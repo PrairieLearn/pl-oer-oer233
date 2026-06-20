@@ -173,5 +173,6 @@
         }
       ]
     }
-  ]
+  ],
+  "shareSourcePublicly": true
 }

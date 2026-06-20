@@ -208,5 +208,6 @@
         }
       ]
     }
-  ]
+  ],
+  "shareSourcePublicly": true
 }

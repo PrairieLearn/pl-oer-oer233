@@ -232,5 +232,6 @@
         }
       ]
     }
-  ]
+  ],
+  "shareSourcePublicly": true
 }

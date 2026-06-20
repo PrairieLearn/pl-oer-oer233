@@ -90,5 +90,6 @@
         }
       ]
     }
-  ]
+  ],
+  "shareSourcePublicly": true
 }
