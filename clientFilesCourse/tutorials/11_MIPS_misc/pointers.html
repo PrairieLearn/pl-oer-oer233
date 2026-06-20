@@ -1,0 +1,628 @@
+<h1>Pointers</h1>
+<p>A pointer is an address. Specifically for a 32-bit MIPS architecture, a pointer is a 32-bit address.</p>
+
+<p>That is all.</p>
+
+<p>Oh wait? You want to know more?</p>
+
+<h3>Pointers to Basic Data Types</h3>
+
+<p>What makes pointers tricky is that while they are all fundamentally the same thing, we use them in many different ways. Knowing what you are supposed to do with a pointer depends on the context. Changing a pointer's type doesn't change what the pointer is - it is still a 32-bit address. Changing a pointer's type chnanges what is stored starting at the address of the data memory pointed at by the pointer.</p>
+
+<p>MIPS requires that all data types must start at an address that is evenly divisible by the size of the data type. This requirement is called <strong>alignment</strong>. Correspondingly the various load and store instructions must use addresses that are aligned.</p>
+
+<p>A pointer that has the value 0x00000000 is a NULL pointer regardless of the data type it points to. NULL is not a valid address to store any data.</p>
+
+<table class="table-condensed table-striped table-bordered" style="margin: 0 auto;">
+<tr>
+    <th>Pointer type</th><th>Size of data<br>pointed at</th><th>How to<br>dereference</th><th>Alignment - Valid first address of data</th>
+</tr>
+<tr>
+    <td><code>char *</code></td><td>1B</td><td><code>lb</code>/<code>sb</code></td><td>Any address</td>
+</tr>
+<tr>
+    <td><code>unsigned char *</code></td><td>1B</td><td><code>lbu</code>/<code>sb</code></td><td>Any address</td>
+</tr>
+<tr>
+    <td><code>short *</code></td><td>2B</td><td><code>lh</code>/<code>sh</code></td><td>Any address evenly divisible by 2</td>
+</tr>
+<tr>
+    <td><code>int *</code></td><td>4B</td><td><code>lw</code>/<code>sw</code></td><td>Any address evenly divisible by 4</td>
+</tr>
+<tr>
+    <td><code>long *</code> or <code>long long *</code></td><td>8B</td><td><code>ld</code>/<code>sd</code></td><td>Any address evenly divisible by 8</td>
+</tr>
+</table>
+
+<h3>Example</h3>
+<p>The register file has three pointers stored in registers <code>$t0</code>, <code>$t1</code>, and <code>$t2</code>. The <code>char *</code> can point to any address, but <code>short *</code> is at an address that is evenly divisible by 2 and <code>int *</code> is at in address that is evenly divisible by 4. Because of these alignment constraints, address 0x70010141 is left unallocated to make alignment work. The addresses of stored by <code>short *</code> and <code>int *</code> are only the first address of several addresses used to store</p>
+
+<p>Each pointer is dereferenced by its corresponding load instruction. If, for example, we tried to execute the instruction <code>lw $t4, 0($t1)</code>, there would be an address unaligned error.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t0</td><td class="memory-data">0x70010140</td><td><code>char *</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x70010142</td><td><code>short *</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x70010144</td><td><code>int *</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td><td>Unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t4</td><td class="memory-data">0x????????</td><td>Unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t5</td><td class="memory-data">0x????????</td><td>Unallocated</td>
+</tr>
+</table>
+
+<p>Suppose the MIPS code is run</p>
+<pl-code language="bash">
+lb   $t3, 0($t0)
+lh   $t4, 0($t1)
+lw   $t5, 0($t2)
+</pl-code>
+<p><strong>Register File Final State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t0</td><td class="memory-data">0x70010140</td><td><code>char *c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x70010142</td><td><code>short *s</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x70010144</td><td><code>int *i</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x00000084</td><td><code>char x = *c;</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t4</td><td class="memory-data">0x000082AB</td><td><code>short y = *s;</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t5</td><td class="memory-data">0xCAFE0233</td><td><code>int z = *i;</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Data Type</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010140</td><td class="memory-data">0x84</td><td><code>char</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">0x23</td><td>Padding for alignment</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">0xAB</td><td rowspan="2" style="vertical-align: middle;"><code>short</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">0x82</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;"><code>int</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010146</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010147</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info">
+<pl-code language="c++">
+int *a = 0x10010000;
+*a = 3;
+</pl-code>
+<code>*a</code> in the two lines of code above are different! 
+<ul>
+    <li><code>int *a = 0x10010000;</code> is a variable declaration telling you that <code>a</code> is a pointer and sets the address of the pointer to be 0x10010000. For example, this might be <code>li $t0, 0x10010000</code> in MIPS assembly.</li>
+    <li><code>*a = 3;</code> is a pointer dereference that assigns the value 3 to the data memory address 0x10010000. For example, this might be the two lines <code>li $t1, 3 &nbsp;&nbsp; sw $t1, 0($t0)</code> in MIPS assembly.</li>
+</ul>
+</div>
+<h3>Pointers to Data Structures</h3>
+<p>There is no syntactical difference between a pointer to a basic data type and a pointer to a data structure (e.g., array, queue, or stack) composed of that data type. The only way to tell the difference is how the pointer is used in the code.</p>
+
+<h5>Example</h5>
+<p>Consider the C code</p>
+<pl-code language="c++">
+int string_init(char *letter, char *string) {
+    int ii = 0;
+    while (string[ii] != 0) {
+        string[ii] = *letter;
+        ii++;
+    } 
+}
+</pl-code>
+
+<p>In the code above, both <code>letter</code> and <code>string</code> are <code>char *</code>. <code>letter</code> is used as a pointer to a single <code>char</code> since it is only being dereferenced directly. <code>string</code>is used as a pointer to an array of <code>char</code> since we are indexing several <code>char</code> using base+offset dereferencing on the <code>string</code> pointer.</p> 
+
+<div class="alert alert-info">
+<code>*</code> and <code>[]</code> are both pointer dereference operators. <code>*</code> is a plain dereference: copy the data to/from the address of the pointer. <code>[]</code> is a base+offset dereference: copy the data to/from the address of the pointer + the offset indicated by the index.
+</div>
+
+<p>How <code>string</code> and <code>letter</code> are related is unclear. Following are two possible initial allocations for the pointers. In the first example, <code>letter</code> and <code>string</code> point to disjoint sets of <code>char</code>. In the second example, <code>letter</code> points to a <code>char</code> in <code>string</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x70010140</td><td><code>char *letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a1</td><td class="memory-data">0x70010141</td><td><code>char *string</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Which <code>char</code>?</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010140</td><td class="memory-data">'a'</td><td><code>letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">'f'</td><td><code>string[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">'o'</td><td><code>string[1]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">'o'</td><td><code>string[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data">'d'</td><td><code>string[3]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data">0x00</td><td><code>string[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x70010144</td><td><code>char *letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a1</td><td class="memory-data">0x70010141</td><td><code>char *string</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Which <code>char</code>?</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">'f'</td><td><code>string[0]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">'o'</td><td><code>string[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">'o'</td><td><code>string[2]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data">'d'</td><td><code>string[3]</code> and <code>letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data">0x00</td><td><code>string[4]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x70010140</td><td><code>char *letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a1</td><td class="memory-data">0x70010141</td><td><code>char *string</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Which <code>char</code>?</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010140</td><td class="memory-data">'a'</td><td><code>letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">'f'</td><td><code>string[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">'o'</td><td><code>string[1]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">'o'</td><td><code>string[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data">'d'</td><td><code>string[3]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data">0x00</td><td><code>string[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial State</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x70010144</td><td><code>char *letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a1</td><td class="memory-data">0x70010141</td><td><code>char *string</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Which <code>char</code>?</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">'f'</td><td><code>string[0]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">'o'</td><td><code>string[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">'o'</td><td><code>string[2]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data">'d'</td><td><code>string[3]</code> and <code>letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data">0x00</td><td><code>string[4]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<h3>Pointer Arithmetic</h3>
+<p>Pointer arithmetic increments or decrements based on the size of the data type that is pointed at.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>C code</strong></p>
+<pl-code language="c++">
+char *cp = 0x10010045;
+cp++;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+li   $t0, 0x10010045
+add  $t0, $t0, 1
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>C code</strong></p>
+<pl-code language="c++">
+int *ip = 0x10010048;
+ip++;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+li   $t0, 0x10010048
+add  $t0, $t0, 4
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>The index of an array is a form of pointer arithmetic (i.e., base+offset is pointer arithmetic)</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>C code</strong></p>
+<pl-code language="c++">
+// declared earlier
+// short *small = {1, 2, 3};
+small[i] = x;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# small is in $t0
+# i is in $t1
+# x is in $t2
+mul   $t3, $t1, 2    # multiply by data size
+add   $t3, $t3, $t0  # add to base pointer
+sh    $t2, 0($t3)    # dereference base+offset
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>C code</strong></p>
+<pl-code language="c++">
+// declared earlier
+// int *big = {1, 2, 3};
+x = big[i];
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# big is in $t0
+# i is in $t1
+# x is in $t2
+mul   $t3, $t1, 4    # multiply by data size
+add   $t3, $t3, $t0  # add to base pointer
+lw    $t2, 0($t3)    # dereference base+offset
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<h3>Double Pointers</h3>
+<p>Double (or triple or quadruple) pointers (e.g., <code>int **</code> or <code>char **</code>) are a special case of pointers. They are still just a 32-bit address, but the memory address they point to stores another memory address. This memory address can be either a basic data type or a data structure. As before, you can only tell what a double pointer points to by seeing how it is used in the code.</p>
+
+<h5>Examples</h5>
+<p>The following examples are some of the valid things that could be pointed at by <code>char **cp</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong><code>cp</code> points to a pointer to a <code>char</code></strong></p>
+<pl-figure file-name="tutorials/11_MIPS_misc/pointer_data.png" directory="clientFilesCourse"></pl-figure>
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+char c = *(*cp);
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0
+lw   $t1, 0($t0)  # pointer is word sized
+lb   $t1, 0($t1)  # char is byte sized
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong><code>cp</code> points to a pointer to an array of <code>char</code></strong></p>
+<pl-figure file-name="tutorials/11_MIPS_misc/pointer_array.png" directory="clientFilesCourse"></pl-figure>
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+char c = (*cp)[2];
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0
+lw   $t1, 0($t0)  # pointer is word sized
+lb   $t1, 2($t1)  # char is byte sized
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<hr>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong><code>cp</code> points to an array of pointers to <code>char</code></strong></p>
+<pl-figure file-name="tutorials/11_MIPS_misc/array_pointer.png" directory="clientFilesCourse"></pl-figure>
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+char c = *(cp[0]);
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0
+lw   $t1, 0($t0)  # pointer is word sized
+lb   $t1, 0($t1)  # char is byte sized
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong><code>cp</code> points to an array of pointers that each point to arrays of <code>char</code></strong></p>
+<pl-figure file-name="tutorials/11_MIPS_misc/array_array.png" directory="clientFilesCourse"></pl-figure>
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+char c = cp[1][2];
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0
+lw   $t1, 4($t0)  # pointer is word sized
+lb   $t1, 2($t1)  # char is byte sized
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<h5>More examples (when to use a load or a store)</h5>
+
+<p>Use a load when you need to dereference a pointer to evaluate an expression. For example, any time a pointer is on the right of an assignment operator.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+... = *ip;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# ip in $t0, points to int
+lw   $t1, 0($t0)  # int is word sized
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+... = A[*sp];
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# sp in $t0, points to short
+# A in $t2, points to int array
+lh   $t1, 0($t0)   # short is half-word sized
+mul  $t1, $t1, 4   # offset
+add  $t1, $t1, $t2 # base + offset
+lw   $t1, 0($t1)   # dereference int
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>Use a store when the dereference is the direct target of an assignment.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+*cp = ...;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0, points to char
+sb   $t1, 0($t0)  # char is byte sized
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+*lp = ...;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# lp in $t0, points to long
+sd   $t1, 0($t0)
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>If there are multiple dereferences to the left of the assignment operator, only the last one is a store.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+*(*cp) = ...;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# cp in $t0, points to a pointer of a char
+lw   $t1, 0($t0)  # pointer is word sized
+sb   $t2, 0($t1)  # char is byte sized
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>C Code</strong></p>
+<pl-code language="c++">
+A[*ip] = ...;
+</pl-code>
+<p><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+# ip in $t0, points to int
+# A in $t2, points to int array
+lw   $t1, 0($t0)   # pointer is word sized
+mul  $t1, $t1, 4   # offset
+add  $t1, $t1, $t2 # base + offset
+sw   $t3, 0($t1)   # dereference
+</pl-code>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+        text-align: center;
+    }
+</style>

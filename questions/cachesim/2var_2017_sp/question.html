@@ -1,0 +1,179 @@
+<style>
+  table div.form-check span.badge-danger {
+    display: None;
+  }
+  table div.form-check span.badge-success {
+    display: None;
+  }
+</style>
+
+<pl-question-panel>
+<div class="alert alert-info" role="alert">
+This is the hardest question possible in the Practice Quiz. No question on the actual quiz will be this hard. If you can reason about this question on your own, you are probably ready for the quiz.
+</div>
+  <p>
+    For a <strong>{{params.size}}</strong>KB <strong>{{params.asso}}</strong>-way set associative cache with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the
+    following code snippet. The cache uses a Least Recently Used replacement policy. <i>Note: The memory is byte
+      addressable as always and data is stored in row-major order. Assume that the cache is initially empty.</i>
+  </p>
+  <p>
+    You may also assume that expressions in C code get evaluated in the order from left to right - e.g.
+    <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.
+  </p>
+  <p><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</p>
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Only data structures <code>A</code> and <code>B</code> are stored in memory, and all other variables are register allocated. <code>A</code> is stored
+    starting at address <code>{{params.addrA}}</code> and <code>B</code> is stored starting at address <code>{{params.addrB}}</code>.
+  </p>
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<pl-hide-in-panel answer="true">
+<p>
+  <b>Part(a) </b>For the second iteration of Loop 1 (<code>k=1</code>), write down the first 6 addresses accessed and if each access is a cache HIT or MISS. For Hit/Miss, partial credit will be added to your final score but Hit/Miss for an address will appear 0% till you get full points on Part (a). [20% points]
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+  <table class="table table-striped table-bordered table-condensed" summary="">
+    <tbody>
+      <tr>
+        <th width=60%>Address</th>
+        <th width=40%>Hit/Miss</th>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr0"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection0" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit0}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss0}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr1"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection1" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit1}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss1}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr2"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection2" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit2}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss2}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr3"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection3" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit3}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss3}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr4"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection4" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit4}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss4}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr5"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection5" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit5}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss5}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(b) </b>Calculate the number of accesses and misses for arrays <code>A</code> and <code>B</code>.
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <th width=50%>Number of Accesses</th>
+      <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.02 answers-name="num_accessesA"></pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.02 answers-name="num_missesA"></pl-number-input>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <pl-number-input label="Array B:" show-placeholder=false rtol=0.02 answers-name="num_accessesB"></pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="Array B:" show-placeholder=false rtol=0.02 answers-name="num_missesB"></pl-number-input>
+      </td>
+    </tr>
+  </table>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <!-- modify variable names after changing C code -->
+  <b>Part(c) </b>compute the number of misses if we change the cache to a direct-mapped one.
+  <p>
+    <pl-number-input label="Total # of Misses:" show-placeholder=false rtol=0.02 answers-name="new_num_misses">
+    </pl-number-input>
+  </p>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART D ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <!-- modify variable names after changing C code -->
+  <b>Part(d) </b>For the original cache configuration, compute the number of misses if the Loops 2 and 3 were swapped.
+  <p>
+    <pl-number-input label="Total # of Misses:" show-placeholder=false rtol=0.02 answers-name="new_num_misses1">
+    </pl-number-input>
+  </p>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+<h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_f70xxgcj" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_f70xxgcj/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-submission-panel>

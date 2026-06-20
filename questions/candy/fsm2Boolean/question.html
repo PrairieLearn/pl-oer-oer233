@@ -1,0 +1,209 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="State Diagram to Verilog Tutorial">
+
+    <pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/fsm_example.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<h4>FSM Output expressions</h4>
+<p>The state table below describes the outputs of a finite state machine for each state of the candy finite state machine.</p>
+
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">Current State</th>
+  <th style="width: 66%; text-align: center;">Output <b>Candy</b></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">0</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">0</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">0</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">1</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">1</td>
+  </tr>
+  </tbody>
+</table>
+
+<pl-hide-in-panel submission="true">
+<p>Derive a Boolean expression for the output of the finite state machine in terms of the Boolean variables A, B, C, D, and E. Your answer should use only the following symbols: ABCDE+*'()</p>
+</pl-hide-in-panel>
+</pl-question-panel>
+<pl-string-input answers-name="output" label="Output = " remove-spaces="True"></pl-string-input>
+<p></p>
+
+<pl-question-panel>
+<h4>FSM next-state Boolean expressions</h4>
+
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">Current State</th>
+  <th style="width: 33%; text-align: center;">Input</b></th>
+  <th style="width: 33%; text-align: center;">Next State</b></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;"><b>A</b></td>
+  <td style="text-align: center;"><b>d'n'</b></td>
+  <td style="text-align: center;"><b>A</b></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">B</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;">B</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">D</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">D</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">E</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;"><b>D</b></td>
+  <td style="text-align: center;"><b>d'n'</b></td>
+  <td style="text-align: center;"><b>A</b></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">B</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;">B</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">D</td>
+  </tr>
+  </tbody>
+</table>
+
+
+<pl-hide-in-panel submission="true">
+<p>From the table, we can see that there are 5 states. In this class, we will use one-hot encoding where each state corresponds to exactly one flip-flop because this approach makes it easy to derive next-state logic expressions. Consequently, our sequential circuit will have 5 flip-flops and we will need five Boolean expressions for the next states, one for each flip-flop.</p>
+
+<p>We can construct Boolean expressions for the next state logic of the circuit by identifying every row that has the same next state that we are examining. For example if we are examining state A, notice the bolded rows in the next-state table above. We can AND the current state and input of each of these rows and then OR them all together to derive the following next-state Boolean expression for the flip-flop A.</p>
+
+<p>$nextA = A*d'*n'+ D*d'*n'$</p>
+
+<p>Derive a Boolean expression for each next state of the finite state machine in terms of the Boolean variables A, B, C, D, E, d, and n. Your answer should use only the following symbols: ABCDEdn+*'()</p>
+</pl-hide-in-panel>
+</pl-question-panel>
+
+<p><pl-string-input answers-name="nextB" label="nextB = " remove-spaces="True"></pl-string-input></p>
+<p><pl-string-input answers-name="nextC" label="nextC = " remove-spaces="True"></pl-string-input></p>
+<p><pl-string-input answers-name="nextD" label="nextD = " remove-spaces="True"></pl-string-input></p>
+<p><pl-string-input answers-name="nextE" label="nextE = " remove-spaces="True"></pl-string-input></p>
+
+<pl-submission-panel>
+<p>
+{{format_errors.output}}
+</p>
+<p>
+{{format_errors.nextB}}
+</p>
+<p>
+{{format_errors.nextC}}
+</p>
+<p>
+{{format_errors.nextD}}
+</p>
+<p>
+{{format_errors.nextE}}
+</p>
+<p>
+{{feedback.output}}
+</p>
+<p>
+{{feedback.nextB}}
+</p>
+<p>
+{{feedback.nextC}}
+</p>
+<p>
+{{feedback.nextD}}
+</p>
+<p>
+{{feedback.nextE}}
+</p>
+</pl-submission-panel>
+
+<pl-answer-panel>
+<h2>Output logic</h2>
+<p>Output: Candy = D + E</p>
+
+<h2>Next-state logic</h2>
+<p>nextA = Ad'n'+ Dd'n'</p>
+<p>nextB = Ad'n + Bd'n' + Dd'n + Edn'</p>
+<p>nextC = Adn' + Bd'n + Cd'n' + Ddn' + Ed'n</p>
+<p>nextD = Bdn' + Cd'n + Edn'</p>
+<p>nextE = Cdn'</p>
+
+A partial implementation (nextA, nextE, and output) of the circuit is shown below.
+<pl-figure file-name="sequential_circuit.png" directory="clientFilesQuestion"></pl-figure>
+</pl-answer-panel>

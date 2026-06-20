@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-180,-720)">
+        <g id="newInput">
+        </g>
+        <g id="newInput1" serif:id="newInput">
+        </g>
+        <g id="newInput2" serif:id="newInput">
+        </g>
+        <g id="newInput3" serif:id="newInput">
+        </g>
+        <g id="newInput4" serif:id="newInput">
+        </g>
+        <g transform="matrix(1.05,0,0,1.05,-10.5,-37.5)">
+            <rect x="190" y="730" width="40" height="40" style="fill:white;"/>
+        </g>
+        <g>
+            <g transform="matrix(1.5,0,0,1,-95,300)">
+                <path d="M200,430L190,430L190,470L200,470L200,460L195,460L195,440L200,440L200,430Z" style="fill:white;stroke:black;stroke-width:1.57px;"/>
+            </g>
+            <g transform="matrix(-1.5,0,0,1,515,300)">
+                <path d="M200,430L190,430L190,470L200,470L200,460L195,460L195,440L200,440L200,430Z" style="fill:white;stroke:black;stroke-width:1.57px;"/>
+            </g>
+            <g transform="matrix(0.6002,0,0,0.6002,80.957,331.86)">
+                <circle cx="215" cy="705" r="5" style="fill:white;stroke:black;stroke-width:3.33px;"/>
+            </g>
+            <g transform="matrix(0.6002,0,0,0.6002,80.957,321.86)">
+                <circle cx="215" cy="705" r="5" style="fill:white;stroke:black;stroke-width:3.33px;"/>
+            </g>
+            <g id="Shape-74" transform="matrix(1,0,0,1,-75.021,550.016)">
+                <path d="M268.022,199.984C268.022,198.327 266.678,196.983 265.021,196.983C263.364,196.983 262.02,198.327 262.02,199.984C262.02,201.641 263.364,202.985 265.021,202.985C266.678,202.985 268.022,201.641 268.022,199.984Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;stroke-linecap:butt;stroke-miterlimit:4;"/>
+            </g>
+            <g id="Shape-741" serif:id="Shape-74" transform="matrix(1,0,0,1,-35.021,550.016)">
+                <path d="M268.022,199.984C268.022,198.327 266.678,196.983 265.021,196.983C263.364,196.983 262.02,198.327 262.02,199.984C262.02,201.641 263.364,202.985 265.021,202.985C266.678,202.985 268.022,201.641 268.022,199.984Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;stroke-linecap:butt;stroke-miterlimit:4;"/>
+            </g>
+        </g>
+    </g>
+</svg>

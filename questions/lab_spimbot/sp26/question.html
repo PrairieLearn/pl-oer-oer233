@@ -1,0 +1,265 @@
+<pl-question-panel>
+
+<div style="text-align: center">
+    <pl-figure file-name="spimbot_logo.png" directory="clientFilesCourse" width="120px" alt="spimbot logo"></pl-figure>
+    <h2>Welcome to LabSpimbot!</h2>
+</div>
+
+<markdown>
+
+### Introduction
+
+LabSpimbot is structured as a competition, where you will work in teams to
+write MIPS code to play a game using the SPIMBot. Unlike other labs
+thus far, your team will need to "qualify" in order to play in the tournament.
+During the tournament, your team's SPIMBot will play against other team's
+SPIMBot. The winning team will get lots of bragging rights.
+
+### The Objective
+
+The main goal of the game is to be the one with the most points.  You can earn
+points by putting bunnies into your playpen.  
+If points are tied, the bot that solved more puzzles is the winner. 
+
+You will build upon the work you did for Lab 9.  But this time around, we are introducing a new mechanism:
+playpen locking/unlocking.
+
+<ul>
+    <li>When a playpen is unlocked, bunnies will escape at a constant rate (1 bunny escapes every 100,000 cycles) </li>
+    <li>Bunnies will escape in LIFO order (Last In, First Out)</li>
+    <li>You can lock your playpen by writing to the <code>LOCK_PLAYPEN</code> MMIO when you are within 5 pixels of your playpen</li>
+    <li>You can unlock your opponent's playpen by writing to the <code>UNLOCK_PLAYPEN</code> MMIO when you are within 5 pixels of their playpen</li>
+    <li>You can defend against sabotage by listening for the <code>PLAYPEN_UNLOCK</code> interrupt</li>
+    <li>During the tournament, you could either be bot0 or bot1. Make sure your code works for both scenarios.</li>
+</ul>
+
+## Starter Files
+
+<div class="alert alert-danger" role="alert">
+We've replaced the old zip downloading method with a git repository to help you better track the starter file status.
+
+Similar to what you have done previously, instead of downloading a zip file using `curl`, you should now do: 
+
+```bash
+git clone https://github.com/cs233/spimbot_release 
+```
+
+then <code>cd</code> into the directory using:
+```bash
+cd spimbot_release
+```
+
+You would always want to `git clone` before you start working on the lab to get the latest update.
+</div>
+
+
+
+Here is a brief explanation of the provided files:
+
+* `bots/spimbot.s` - this contains starter code for your SPIMBot
+* `writeup.txt` - put your lab writeup here
+
+## Run QtSpimbot
+For this lab (and lab Spimbot), you will need to develop your code locally. Please refer to Preflight 13 for setup directions.
+
+For the qualification part of the lab, run the following command:
+
+```sh
+QtSpimbot -bot0 bots/spimbot.s -bot1 bots/spimbot.s -qual
+```
+
+Note that here you are essentially running against your own spimbot. Here's how it would look like when you start it with two bots:
+
+<pl-figure directory="clientFilesCourse" width="400" file-name="spimbot/images/spimbot-qual.webp"></pl-figure>
+
+
+## Instructions
+
+<div class="alert alert-danger" role="alert">
+  You are <u>HIGHLY RECOMMENDED</u> to review <strong>Preflight 13 Text and Videos</strong> and GA13 before starting, especially to see examples of using MMIO and writing interrupt handlers.
+  We also highly recommend you read the Spimbot documentation in its entirety. It won't be for naught either — you'll be using what you learn now in the final lab of the semester, Lab Spimbot.
+</div>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="Spimbot Documentation">
+      <pl-template directory="clientFilesCourse" file-name="spimbot/spimbot_documentation_sp26.html" log-tag-warnings="false"></pl-template>
+    </pl-hint>
+  </pl-hidden-hints>
+
+#### Qualifications [90 points]
+
+For the qualification round, you will be competing against another SPIMBot with one job: sabotage you!!!
+
+In the qualification round, your SPIMBot needs to 
+
+- Score 150 points (Put 150 Zentners of bunnies in their your playpen) (60 points)
+- Acknowledge the <code>PLAYPEN_UNLOCK</code> interrupt (5 points)
+- Lock your playpen at least once (10 points)
+- Unlock the opponent's playpen at least once (15 points)
+
+We will run the qualifications with three different maps (random seeds for both puzzle and map). 
+To qualify, your code must complete the above requirements in at least one of these runs. 
+
+If you want to run your bot aginst the actual adversary bot, please upload the `spimbot.s` below to PrairieLearn and open [SpimArena](https://sp26-cs233-001.cs.illinois.edu). See more information on SPIMArena below.
+
+Don't worry, we won't grade your submission until after the lab deadline!
+
+#### Tournament [10 points + Extra Credit]
+
+The actual tournament will be held as a single day event near the end of the
+semester.  Only those teams that qualified will be entered into the tournament.
+Your SPIMBot will play against your classmates' SPIMBot in the tournament
+rounds, with the following command:
+
+```bash
+QtSpimbot -bot0 /path/to/bot0.s -bot1 /path/to/bot1.s -tournament
+```
+
+where the two players for the match are `bot0.s` and `bot1.s`. Whichever bot 
+is `bot0.s` and `bot1.s` is randomly selected for each match. 
+
+Because we need to run the tournament before the start of finals week, we cannot provide extensions or a late deadline. 
+
+Note that you **should not** run the tournament locally since other students' submission are not available to you locally. 
+For more information, please refer to the [SpimArena](#SPIMArena) section below.
+
+### Teams
+
+You will work in groups of 2 to 3 students. Your team can choose any name you
+like as long as it's appropriate.  If you want to change your team name, you may
+leave your team in PrairieLearn and create a new team.
+
+### Grading
+
+Your SPIMBot will be scored out of a 100 points.
+
+**Qualifying:** The first 90 points will be awarded when you qualify for the
+tournament. 
+
+**Competing:** The remaining 10 points will be earned during the tournament and
+will be based on your placement. _Note that bots that do not successfully pass
+qualifications will not be able to play in the tournament._ So you cannot earn
+these points unless you meet the qualifying baseline.
+
+A SPIMBot's tournament score is based on your placement in the
+tournament (i.e., how many rounds in the tournament you played). 
+
+#### Lab Writeup
+
+As part of your final submission, you will submit a lab writeup. It should
+contain a few paragraphs that describe your strategy and any
+interesting optimizations that you implemented. Explain what your team focused
+on, why you focused on those goals, and at what points those goals shifted.
+
+In the case that your team's bot does not qualify, we will use your writeup to
+award partial credit. **Please note that you will not get partial credits if `writeup.txt` is missing.**
+
+
+<h3 id="SPIMArena">SPIMArena</h3>
+
+<!-- <div class="alert alert-danger" role="alert">
+    We are still in the process of setting up the SPIMArena. Before we make further announcements on the status of SPIMArena, please
+    use the command provided in the Qualifications section to test your spimbot locally against your own implmentation.
+</div> -->
+
+<pl-figure directory="clientFilesCourse" width="600" file-name="spimbot/images/spimarena.webp"></pl-figure>
+
+Prior to the grading deadline, we will be running mock tournaments, which can 
+be viewed on the [SPIMArena](https://sp26-cs233-001.cs.illinois.edu) 
+webpage. SPIMArena will periodically pull submissions from PrairieLearn and run games between 
+random pairs of teams. 
+
+It will show you that the certificate is invalid, this is expected since we are using a self-signed
+ssl cert. you can view your submission's qualification status by going to `https://sp26-cs233-001.cs.illinois.edu/#/teams/YOUR-TEAM-NAME`
+or by typing your team name in the team lookup section.
+
+<pl-figure directory="clientFilesCourse" width="600" file-name="spimbot/images/spimarena-team.webp"></pl-figure>
+
+
+Spimarena will show whether your submitted bot would have passed qualification.
+If your spimbot did not qualify, it will not compete in the simulated tournaments in Spimarena. 
+It is expected to take hours to run each mock tournament,
+so your submission on PrairieLearn may not be reflected immediately on SPIMArena.
+
+
+
+<pl-hidden-hints>
+  <pl-hint hint-name="SpimArena notes">
+    <ol>
+      <li>If you are not connected to on-campus internet (IllinoisNet), you will need to use a 
+Virtual Private Network (VPN) to connect to SPIMArena. Instructions on downloading 
+and using the UIUC VPN can be found <a href="https://answers.uillinois.edu/illinois/98773">here</a>.</li>
+      <li>You will have to be using campus wifi OR university VPN to use the domain above, if you are off-campus and don't have the vpn setup yet, you can use <a href="https://spimarena.mrsheep.dev/">https://spimarena.mrsheep.dev/</a> instead.</li>
+      <li>Due to PL restrictions, we have to fetch the latest submissions from PrairieLearn periodically, the current refresh period is 600s (10 minutes).</li>
+      <li>If you submit the same file to PL (we compare the sha256 checksum between each version), we will not re-run the same qualification game. If you really really really want to rerun with the same file, you will need to change something (for example adding a new line).</li>
+      <li>Tournament match seeds are deterministic: for any pair of submissions, the server derives the map seed and puzzle seed from their SHA-256 checksums, so the same pair will get the same seeds across runs.</li>
+  </ol> 
+  </pl-hint>
+</pl-hidden-hints>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="Hints (please read if you are stuck)">
+    Here are some ideas that might be useful building a working and/or competitive bot.
+    <ul>
+    <li> At first, don't worry about building a single comprehensive code base.  Work on building useful pieces of code that can later be assembled into a working whole.</li> 
+    <li> De-compose the problem into pieces that group members can make progress on independently.  I.e., someone works on optimizing the puzzle solving, while someone works on driving, and someone else works on catching bunnies.  The "-test" flag is useful for this decomposition.</li> 
+    <li> We've provided a <code>print_xy</code> function that prints two integers to the console, which you can use as an example of how to print things out from your SPIMbot program.  This, along with the debug messages that QtSpimbot writes to the terminal, can be very useful for debugging your code.</li> 
+    <li> It takes much longer to drive somewhere than to figure out where to drive, so there is a lot of benefit to figuring out how to solve puzzles while you are driving.</li> 
+    <li> Since it takes a while to get feedback after each step of puzzle solving, it can be beneficial to interleave the solving of multiple puzzles, but I wouldn't worry about this until you've optimized puzzle solving a bunch first. </li> 
+    </pl-hint>
+</pl-hidden-hints>
+
+### Debugging
+
+Below is an example of how to print things out from your program. This, along with the debug messages that QtSpimbot writes to the terminal (which you can see with `-debug`, please refer to [section 5.1](#cl-args) in the spimbot documentataion Useful Command Line Arguments), can be very useful for debugging your code.
+
+```sh
+# example printing function that takes two arguments ($a0, $a1) 
+# and prints them with a space between and then a return.	
+print_xy:
+  # this syscall takes $a0 as an argument of what INT to print
+  li	$v0, PRINT_INT
+        syscall
+
+  li	$a0, 32		#space
+  li	$v0, PRINT_CHAR
+        syscall
+
+  move	$a0, $a1
+  li	$v0, PRINT_INT
+        syscall
+  
+  li	$a0, 13		#return
+  li	$v0, PRINT_CHAR
+        syscall
+  
+  jr	$ra
+```
+
+### Checking Your Solution
+
+You can check your solution on the terminal in `http://localhost:3000/` (your docker session's terminal). After running Spimbot, you should see your score and our test cases for feedback in the terminal. 
+
+<pl-figure directory="clientFilesCourse" width="600" file-name="spimbot/images/example-solution-std_out.png"></pl-figure>
+
+</markdown>
+
+<h1>Upload Files</h1>
+<pl-hidden-hints>
+  <pl-hint hint-name="Where is my file?">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/upload_instructions.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Upload your team's files here.</p>
+<pl-file-upload file-names="spimbot.s, writeup.txt"></pl-file-upload>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+    <pl-file-preview></pl-file-preview>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

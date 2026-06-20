@@ -1,0 +1,68 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+
+<h2>Example Code Generator</h2>
+  <p>
+  	A useful technique in computing is writing code to write code,
+resulting in what is called ``machine generated code.''  When
+implementing regular structures in Verilog, this can be much less
+error prone than manual copying and editing.  As an example, consider
+this circuit that computes whether a bus is all zeros:
+</p>
+
+<pl-figure file-name="or_chain.png" directory="clientFilesQuestion"></pl-figure>
+
+<pl-code language="verilog">
+   input  [7:0] in;
+   wire   [7:1] chain;
+   output zero;
+
+   or  o1(chain[1], in[1], in[0]);
+   or  o2(chain[2], in[2], chain[1]); // Note how lines from here to 
+   or  o3(chain[3], in[3], chain[2]);
+   or  o4(chain[4], in[4], chain[3]);
+   or  o5(chain[5], in[5], chain[4]);
+   or  o6(chain[6], in[6], chain[5]);
+   or  o7(chain[7], in[7], chain[6]); // here are basically the same
+   not n0(zero, chain[7]);
+</pl-code>
+
+<p>One can write a generator in any language (below is C), run it, and <b>copy/paste
+the result into your verilog file</b>.</p>
+
+<pl-code language="c++">
+// This function generates the repeated part of the circuit 
+int
+main() {
+  for (int i = 2 ; i < width ; i ++) {
+    printf("   or o%d(chain[%d], in[%d], chain[%d]);\n", i, i, i, i-1);
+  }
+  return 0;
+}
+</pl-code>
+
+<h2>What to Submit</h2>
+<p>This technique can be helpful with writing many circuits in this course, especially building large circuits like our 32-bit ALU. Using the 1-bit ALU module interface below, write a code generator (in the language of your choice) to instantiate a 32-bit ALU out of 1-bit ALUs. Make sure that you correctly connect the carry chain and think about possible edge cases. The TAs will grade your code based on style and documentation/commenting. You are free to use or not use your code generator to complete your lab as you see fit. </p>
+<p>In the workspace, we provide an example generator in both C++ and Python. Instructions to <code>make</code> and run those example generators are in comments in each of the respective files (<code>example_generator.cpp</code> and <code>example_generator.py</code>). If you want to write your alu generator code in C++ or Python, you can write your code in <code>generator.cpp</code> or <code>generator.py</code>. Instructions to <code>make</code> and run those generators are in comments in each of the respective files. If you would prefer to use a different language, you can write your code in <code>generator.txt</code>. You need to write a generator in only one of those files.</p>
+
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion"></pl-figure>
+
+
+<pl-code language="verilog">
+  module alu1(out, carryout, A, B, carryin, control);
+</pl-code>
+
+<!--
+  <h4>Upload code with style!</h4>
+  <pl-file-upload file_names="code_generator.txt"></pl-file-upload>
+-->
+
+<pl-workspace></pl-workspace>
+
+<div class="alert alert-danger" role="alert">
+  ONLY THE REFLECTOR SHOULD CLICK "Save"!
+</div>
+
+</pl-question-panel>

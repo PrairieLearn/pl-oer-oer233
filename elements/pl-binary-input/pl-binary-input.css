@@ -1,0 +1,11 @@
+.pl-binary-input-popover {
+    width: 400px;
+    max-width: 100%;
+}
+
+.pl-binary-input-input {
+    height: auto;
+    padding: 0px 1px;
+    margin: 0px 0px;
+    box-shadow: 0 0 2px #ff0000;
+}

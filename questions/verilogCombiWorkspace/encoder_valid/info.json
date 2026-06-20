@@ -1,0 +1,24 @@
+{
+  "uuid": "604dae79-88ed-486b-abf3-6bb2a2313c34",
+  "title": "Building a 4-to-2 encoder in Verilog",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_strict/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_strict/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "encoder.v", "encoder_tb.v"
+    ]
+  }
+}

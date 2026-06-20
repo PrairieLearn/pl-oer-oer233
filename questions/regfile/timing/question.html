@@ -1,0 +1,17 @@
+<pl-question-panel>
+<p>A 2x4 register file (as seen in the previous question) has two 4-bit registers (<code>reg 0</code> (register address 0) and <code>reg1</code> (register address 1)).</p>
+
+<p>The timing diagram below first displays the values of the inputs to the register file and the current state of the registers. The value of all inputs  to the register file are defined. <b>The reset is asynchronous</b>, meaning that it drives the value of all registers to 0 immediately, ignoring the clock. The current state of the registers can change only on the positive clock edge because the D flip-flops that comprise the register can change only on the positive clock edge. In contrast, <code>rdataA</code> and <code>rdataB</code> can change either in response to changes in the current state of the registers <code>reg0</code> and <code>reg1</code> or in response to change in the addresses <code>raddrA</code> and <code>raddrB</code> respectively. See the circuit from the previous question to better understand if you need to.</p>
+<p>Determine how the state of the registers change and how the data sent from the read ports change as the inputs change.</p>
+
+<p>Enter all answers as a single hex digit.</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="regwrite"
+    label="Register file reads and writes"
+    hscale="2.5"
+    feedback="cell"
+    input-mode="text"
+    signals-param="signals">
+</pl-waveform>

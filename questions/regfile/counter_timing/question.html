@@ -1,0 +1,40 @@
+<script>$(() => WaveDrom.ProcessAll());</script>
+<pl-question-panel>
+<div class="alert alert-danger" role="alert">
+Remember, the ALU is asynchronous (can change it's value immediately) but the register is synchronous (can change it's value only on the positive clock edge).
+</div>    
+<p>For both timing diagrams below, interpret the signals as 4-bit unsigned binary numbers, where the signal subscripts indicate the relative positions of the binary bits (i.e., <code>D=D[3:0]</code>)</p>
+    <div style="display: none;">
+     <input type="text" id="PreventChromeAutocomplete"
+      name="PreventChromeAutocomplete" autocomplete="address-level4" />
+    </div>
+
+<pl-figure file-name="counter1.png" directory="clientFilesQuestion" width="350px" alt="The counter consists of a 4-bit adder and a 4-bit register. The input A to the adder is the output of the register. The input B to the adder is the number 4'b0001. The output of the adder is the input to the register. The enable flag is 1 and the reset flag is 0."></pl-figure>
+
+<p>This figure shows a circuit that contains a 4-bit register and a 4-bit adder. The <code>reset</code> signal is asynchronous. Complete the timing diagram below for the circuit.</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="count1"
+    label="Circut 1"
+    hscale="1.5"
+    feedback="cell"
+    input-mode="text"
+    signals-param="count1">
+</pl-waveform>
+
+
+<pl-question-panel>
+    <pl-figure file-name="counter4.png" directory="clientFilesQuestion" width="350px" alt="The counter consists of a 4-bit adder and a 4-bit register. The input A to the adder is the output of the register. The input B to the adder is the number 4'b0100. The output of the adder is the input to the register. The enable flag is 1 and the reset flag is 0."></pl-figure>
+
+<p>This figure shows a similar circuit that contains a 4-bit register and a 4-bit adder. Complete the timing diagram below for the circuit. Enter your answers using 0x formatting.</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="count4"
+    label="Circut 2"
+    hscale="1.5"
+    feedback="cell"
+    input-mode="text"
+    signals-param="count4">
+</pl-waveform>

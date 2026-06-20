@@ -1,0 +1,11 @@
+<pl-question-panel>
+<p>A processor has 32-bit addresses and an L1 and L2 cache. The L1 is a {{params.size1}}B direct-mapped cache with {{params.block}} bytes per block. The L2 is a {{params.size2}}KB 2-way set associative cache with {{params.block}} bytes per block. When executing a program, the processor has {{params.accesses}} accesses and {{params.misses}} misses in the L1 cache.</p>
+
+<p> How many accesses does the program have in the L2 cache?</p>
+</pl-question-panel>
+<pl-integer-input answers-name="accesses2" label="L2 Accesses ="></pl-integer-input>
+
+<pl-answer-panel>
+<p>A multi-level cache has successively larger caches that we only access when our smaller caches don't have the data we need.</p>
+<p>Every miss in the L1 results in an access to the L2 cache to see if the L2 cache has the data we need. Therefore the number of accesses in the L2 cache is the number of misses in the L1 cache - {{params.misses}}. That's it!</p>
+</pl-answer-panel>

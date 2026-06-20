@@ -1,0 +1,23 @@
+<pl-question-panel>
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Design a finite state machine (FSM) for a computing application</li>
+  </ul>
+  <p>
+  <h2>Motivation - Caches</h2>
+  <p>Later this semester, you will learn about caches for computer memory. Briefly, caches store small amounts of data so that that data can be accessed more quickly (memory is slow!). Given their limited capacity, caches need a way to keep track of what data is being used so they can successfully optimize performance. If data hasn't being used recently, then that data can be removed from the cache and replaced when new data needs to be stored in the cache. We can achieve this goal by keeping track of the least-recently-used (LRU) data in a set. 
+  </p>
+  <p>
+    In the context of caches, each piece of data in a set is called a <b>way</b>, so caches are called things like 3-way set-associative caches or 4-way set-associative caches. Each way is given a number for easy tracking (e.g., a 3-way set-associative cache has ways 0, 1 and 2. We will use the terminology of <b>ways</b> in this and the following problem.
+  </p>
+  <h2>Instructions</h2>
+  <p> 
+    You will design a FSM that determines the LRU way in a 3-way set-associative cache set: the set of numbers is 0, 1, 2. For example, suppose the ways of a cache set are accessed in the order 0, 1, 0, 2, 0, 2, where the left-most number is the first way to be accessed. In this example, the LRU way would be 1 because 0 and 2 were both used more recently than 1. If new data needed to be added to the cache set, we would replace the data in way 1.
+  </p>
+  <p>
+    Your FSM receives a 2-bit unsigned binary number (<code>ab</code>) that encodes the values 0, 1, or 2. Each cycle your FSM must output the 2-bit unsigned binary number (<code>xy</code>) that indicates which way is the LRU. Your start state should use the assumption that the numbers 0, 1, 2 were previously seen in that order, making 0 the LRU.
+  </p>
+  <p>The input combination <code>ab=11</code> (i.e., 3) is illegal. If these input combinations are included, in your FSM, they will be ignored.</p>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="ab" outputs="xy" allowed-input-comb="[0,1,2]"></pl-fsm-builder-new>

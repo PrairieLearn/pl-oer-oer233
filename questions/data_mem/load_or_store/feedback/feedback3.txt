@@ -1,0 +1,1 @@
+Reading from a global int requires a load word.

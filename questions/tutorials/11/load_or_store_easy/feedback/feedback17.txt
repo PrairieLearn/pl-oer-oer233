@@ -1,0 +1,2 @@
+Reading from a dereferenced int pointer requires a load word.
+Writing to a dereferenced int pointer requires a store word.

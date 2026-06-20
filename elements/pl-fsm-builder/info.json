@@ -1,0 +1,7 @@
+{
+  "controller": "pl_fsm_builder.py",
+  "dependencies": {
+    "elementScripts": ["pl-fsm-builder.js"],
+    "elementStyles": ["pl-fsm-builder.css"]
+  }
+}

@@ -1,0 +1,207 @@
+<pl-question-panel>
+<h1>Learning Objectives</h1>
+<p>In Lab 4, you created an arithmetic machine by building an instruction decoder and a datapath. You will expand on this arithmetic machine by adding support for control instructions (i.e., branches and jumps) and data movement instructions (i.e., loads and stores).</p>
+
+<h1>Instructions</h1>
+<p>The MIPS instruction decoder plays a critical role in helping translate 32-bit MIPS instructions into the control signals that implement the instructions in the MIPS datapath. Use the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> and your understanding of the MIPS datapath to construct the MIPS instruction decoder. You will need to use combinational design to implement the instruction decoder in Verilog.</p>
+
+<p>Fill out the table below to get feedback on your control signals. In addition to the <code>add</code>, <code>sub</code>, <code>and</code>, <code>or</code>, <code>nor</code>, <code>xor</code>, <code>addi</code>, <code>andi</code>, <code>ori</code>, and <code>xori</code> instructions that you implemented for Lab 4, you will also need to implement the <code>beq</code>, <code>bne</code>, <code>j</code>, <code>jr</code>, <code>lui</code>, <code>slt</code>, <code>lw</code>, <code>lbu</code>, <code>sw</code>, and <code>sb</code> instructions for this lab. For any control signals that can be either a 0 or 1 and yield the correct behavior (e.g., <code>rd_src</code> can be either 0 or 1 when <code>write_enable</code> = 0), you will need to set that value to x (i.e., <code>rd_src</code> = x) for this table. You will need to set all x to 0s for you Verilog code in the actual problem.</p>
+<p>If a bit of a control signal depends on an ALU flag, you should write a Boolean expression for that bit. Use 'o' for Overflow, 'z' for Zero, and 'n' for Negative. For example, if <code>rd_src</code> should be 0 when Overflow=1 and 1 when Overflow=0, you should enter o'.</p>
+<p>You do not need the <code>addm</code> instruction for this part of this lab, but you will need it for Part 2, so it is included in the table. Any answer entered for <code>addm</code> will be given full credit. </p>
+
+<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+</pl-question-panel>
+<style>
+  .tt-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto
+  }
+  .tt-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .tt-table th, .tt-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>
+
+<table class="table table-striped table-bordered table-condensed tt-table" style="width:auto;  margin: 0 auto" id="truthtable"><thead>
+  <tr>
+    <th>inst</th>
+    <th>beq</th>
+    <th>bne</th>
+    <th>j</th>
+    <th>jr</th>
+    <th>lui</th>
+    <th>slt</th>
+    <th>lw</th>
+    <th>lbu</th>
+    <th>sw</th>
+    <th>sb</th>
+    <th>addm</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>alu_op</td>
+    <td><pl-string-embed correct-answer="011" answers-name="alu_op_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="011" answers-name="alu_op_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xxx" answers-name="alu_op_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xxx" answers-name="alu_op_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xxx" answers-name="alu_op_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="011" answers-name="alu_op_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="010" answers-name="alu_op_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="010" answers-name="alu_op_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="010" answers-name="alu_op_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="010" answers-name="alu_op_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xxx" answers-name="alu_op_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="???"></pl-string-embed></td>
+  </tr>
+
+  <tr>
+    <td>rd_src</td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="rd_src_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="rd_src_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="rd_src_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="rd_src_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="rd_src_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>write_enable</td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="write_enable_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="write_enable_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="write_enable_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="write_enable_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="write_enable_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="write_enable_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>alu_src2</td>
+    <td><pl-string-embed correct-answer="00" answers-name="alu_src2_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="alu_src2_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xx" answers-name="alu_src2_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xx" answers-name="alu_src2_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xx" answers-name="alu_src2_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="alu_src2_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="01" answers-name="alu_src2_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="01" answers-name="alu_src2_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="01" answers-name="alu_src2_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="01" answers-name="alu_src2_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="xx" answers-name="alu_src2_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>control_type</td>
+    <td><pl-string-embed correct-answer="0z" answers-name="control_type_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0z'" answers-name="control_type_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="10" answers-name="control_type_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="11" answers-name="control_type_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="00" answers-name="control_type_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="??"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>mem_read</td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="mem_read_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="mem_read_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="mem_read_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="mem_read_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>word_we</td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="word_we_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="word_we_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>byte_we</td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="byte_we_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_we_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>byte_load</td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="byte_load_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="byte_load_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="byte_load_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>lui</td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="lui_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="lui_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="lui_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="0" answers-name="lui_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="lui_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td>slt</td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="1" answers-name="slt_5" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_6" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_7" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_8" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_9" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+    <td><pl-string-embed correct-answer="x" answers-name="slt_10" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="35" weight="0" placeholder="?"></pl-string-embed></td>
+  </tr>
+</tbody>
+</table>
+

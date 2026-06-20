@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 220 200" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-1080,-670)">
+        <g id="Shape-29" transform="matrix(1,0,0,1.28571,390,-194.286)">
+            <rect x="700" y="680" width="200" height="140" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+        <g id="Instruction-Memory-1" transform="matrix(1,0,0,1,1147.51,700)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">Data Memory</text>
+        </g>
+        <g id="Shape-30" transform="matrix(1,0,0,1,389.999,-1.988)">
+            <path d="M703.002,719.989C703.002,718.331 701.659,716.988 700.001,716.988C698.344,716.988 697,718.331 697,719.989C697,721.646 698.344,722.99 700.001,722.99C701.659,722.99 703.002,721.646 703.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="address" transform="matrix(1,0,0,1,1099.73,721.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">address [31:0]</text>
+        </g>
+        <g id="Shape-301" serif:id="Shape-30" transform="matrix(1,0,0,1,389.999,38.012)">
+            <path d="M703.002,719.989C703.002,718.331 701.659,716.988 700.001,716.988C698.344,716.988 697,718.331 697,719.989C697,721.646 698.344,722.99 700.001,722.99C701.659,722.99 703.002,721.646 703.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="address1" serif:id="address" transform="matrix(1,0,0,1,1099.96,761.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">word_we</text>
+        </g>
+        <g id="Shape-302" serif:id="Shape-30" transform="matrix(1,0,0,1,389.999,57.012)">
+            <path d="M703.002,719.989C703.002,718.331 701.659,716.988 700.001,716.988C698.344,716.988 697,718.331 697,719.989C697,721.646 698.344,722.99 700.001,722.99C701.659,722.99 703.002,721.646 703.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="address2" serif:id="address" transform="matrix(1,0,0,1,1099.08,781.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">byte_we</text>
+        </g>
+        <g id="Shape-303" serif:id="Shape-30" transform="matrix(1,0,0,1,389.999,88.012)">
+            <path d="M703.002,719.989C703.002,718.331 701.659,716.988 700.001,716.988C698.344,716.988 697,718.331 697,719.989C697,721.646 698.344,722.99 700.001,722.99C701.659,722.99 703.002,721.646 703.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="address3" serif:id="address" transform="matrix(1,0,0,1,1099.52,811.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">data_in [31:0]</text>
+        </g>
+        <g id="Shape-304" serif:id="Shape-30" transform="matrix(1,0,0,1,389.999,128.012)">
+            <path d="M703.002,719.989C703.002,718.331 701.659,716.988 700.001,716.988C698.344,716.988 697,718.331 697,719.989C697,721.646 698.344,722.99 700.001,722.99C701.659,722.99 703.002,721.646 703.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="address4" serif:id="address" transform="matrix(1,0,0,1,1099.09,851.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">reset</text>
+        </g>
+        <g id="Shape-31" transform="matrix(1,0,0,1,389.999,18.012)">
+            <path d="M903.002,719.989C903.002,718.331 901.659,716.988 900.001,716.988C898.344,716.988 897,718.331 897,719.989C897,721.646 898.344,722.99 900.001,722.99C901.659,722.99 903.002,721.646 903.002,719.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="data" transform="matrix(1,0,0,1,1187.52,741.641)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">data_out [31:0]</text>
+        </g>
+        <g id="Shape-24" transform="matrix(1,0,0,1,319.999,238.001)">
+            <path d="M780,590L770,580L770,600L780,590Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+    </g>
+</svg>

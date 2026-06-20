@@ -1,0 +1,152 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="State Diagram to Verilog Tutorial">
+
+    <pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/fsm_example.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Below is an example state diagram implementation of the candy machine FSM that you created earlier. The meaningful state names have been replaced with letters so that it is easier to make Boolean expressions. In case you wish to interpret the diagram A = 0 cents, B = 5 cents, C = 10 cents, D = 15 cents, E = 20 cents.</p>
+<pl-figure file-name="candy_fsm.png" directory="clientFilesQuestion" width="300" alt="The FSM has states 5 states: A/c', B/c', C/c', D/c, and E/c. Each state has 3 transitions.
+State A/c' has: d'n' which is a self loop, d'n which points to B/c', and dn' which points to C/c'.
+State B/c' has: d'n' which is a self loop, d'n which points to C/c', and dn' which points to D/c',
+State C/c' has: d'n' which is a self loop, d'n which points to D/c, and dn' which points to E/c.
+State D/c has: d'n' which points to A/c', d'n which points to B/c', and dn' which points to C/c'.
+E/c has d'n' which points to B/c', d'n which points to C/c', and dn' which points to D/c."></pl-figure>
+
+<p>Each state bubble consists of a state name followed by the output of that state (i.e., Name/Output). Use this information to complete the state table below that describes the relationship between the current state of the FSM and its output.</p>
+
+</pl-question-panel>
+
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">Current State</th>
+  <th style="width: 66%; text-align: center;">Output <b>Candy</b></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">0</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;"><pl-string-input answers-name="outB" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;"><pl-string-input answers-name="outC" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;"><pl-string-input answers-name="outD" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;"><pl-string-input answers-name="outE" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  </tbody>
+</table>
+
+<pl-question-panel>
+<pl-figure file-name="candy_fsm.png" directory="clientFilesQuestion" width="300" alt="The FSM has states 5 states: A/c', B/c', C/c', D/c, and E/c. Each state has 3 transitions.
+State A/c' has: d'n' which is a self loop, d'n which points to B/c', and dn' which points to C/c'.
+State B/c' has: d'n' which is a self loop, d'n which points to C/c', and dn' which points to D/c',
+State C/c' has: d'n' which is a self loop, d'n which points to D/c, and dn' which points to E/c.
+State D/c has: d'n' which points to A/c', d'n which points to B/c', and dn' which points to C/c'.
+E/c has d'n' which points to B/c', d'n which points to C/c', and dn' which points to D/c."></pl-figure>
+A next-state table describes how the current state and input can be used to determine the next state of the FSM. The first three rows of the next-state table has been provided for you. Fill out the rest of the table.
+</pl-question-panel>
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">Current State</th>
+  <th style="width: 33%; text-align: center;">Input</b></th>
+  <th style="width: 33%; text-align: center;">Next State</b></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;">A</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;">B</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">A</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;">C</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="B00" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;"><pl-string-input answers-name="B01" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">B</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="B10" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="C00" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;"><pl-string-input answers-name="C01" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">C</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="C10" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="D00" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;"><pl-string-input answers-name="D01" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">D</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="D10" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">d'n'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="E00" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">d'n</td>
+  <td style="text-align: center;"><pl-string-input answers-name="E01" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">E</td>
+  <td style="text-align: center;">dn'</td>
+  <td style="text-align: center;"><pl-string-input answers-name="E10" display="inline" remove-spaces="true" size="4" ignore-case="true" show-help-text="false"></pl-string-input></td>
+  </tr>
+  </tbody>
+</table>

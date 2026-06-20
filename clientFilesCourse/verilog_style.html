@@ -1,0 +1,231 @@
+<link rel="stylesheet" href="assets/css/poole.css">
+<link rel="stylesheet" href="assets/css/syntax.css">
+<link rel="stylesheet" href="assets/css/hyde.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+
+
+<h2 id="basics">Verilog Style Guide</h2>
+<h3 id="why-does-style-matter">Why does style matter?</h3>
+<blockquote>
+    <p>Indeed, the ratio of time spent reading versus writing is well over 10 to 1. We are constantly reading old code as part of the effort to write new code. &hellip;[Therefore,] making it easy to read makes it easier to write.</p>
+    <p>Robert C. Martin, Clean Code: A Handbook of Agile Software Craftsmanship</p>
+</blockquote>
+<p>Your computer might not care what the code looks like, but your colleagues certainly do! Just as a mechanic is more efficient with an organized shop, we too are more productive with clean code.</p>
+<h3 id="indentation-and-spacing">Indentation and spacing</h3>
+<p>Indentation helps convey <em>hierarchy</em>. For example, consider this unindented code:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Toggle(out);<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>out;<span style="color: #bbbbbb"></span>
+<span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>X,<span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">initial</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+X<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">0</span>;<span style="color: #bbbbbb"></span>
+Y<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">always</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+out<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+X<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #007020">$display</span>(<span style="color: #4070a0">&quot;out=%d&quot;</span>,<span style="color: #bbbbbb"> </span>out);<span style="color: #bbbbbb"></span>
+#<span style="color: #40a070">10</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+</pre></div>
+</span></div>
+<p>Which lines of code are part of the <code class="language-plaintext highlighter-rouge">always</code> block?</p>
+<p>It&rsquo;s probably not too hard for you to tell, but I&rsquo;ll bet it took a second to find the matching <code class="language-plaintext highlighter-rouge">begin</code> and <code class="language-plaintext highlighter-rouge">end</code> keywords. Consider instead if the code looked like this:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Toggle(out);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>out;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>X,<span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">initial</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">0</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>Y<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">always</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020">$display</span>(<span style="color: #4070a0">&quot;out=%d&quot;</span>,<span style="color: #bbbbbb"> </span>out);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>#<span style="color: #40a070">10</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+<p>It&rsquo;s <em>so</em> much easier now!</p>
+<p>Every level of hierarchy should be indented by the same width. In the code above, the indentation has a width of 4. Any width is fine, though 2 or 4 are pretty typical amounts. You can also use either spaces or tabs to do the indentation.</p>
+<hr>
+<p>It&rsquo;s often helpful to use blank lines to separate chunks of code. For example, let&rsquo;s take the previous code and add some blank lines:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Toggle(out);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>out;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>X,<span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">initial</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">0</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>Y<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">always</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;=</span><span style="color: #bbbbbb"> </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020">$display</span>(<span style="color: #4070a0">&quot;out=%d&quot;</span>,<span style="color: #bbbbbb"> </span>out);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>#<span style="color: #40a070">10</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div><p>In this case the separation isn&rsquo;t that big of a deal since the code is really small, but as your code gets more complex, you&rsquo;ll find that it helps to quickly see which parts of the code are related.</p>
+<h3 id="commenting">Commenting</h3>
+<p>Comments are crucial for reading code. Code is not as intuitive as the actual words we use day to day. For example, what&rsquo;s easier to understand, this?</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>s<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>a<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>b<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>cin;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>cout<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>((a<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>b)<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>cin)<span style="color: #bbbbbb"> </span><span style="color: #666666">|</span><span style="color: #bbbbbb"> </span>(a<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>b);<span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>or this?</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #bbbbbb">   </span><span style="color: #60a0b0; font-style: italic">// full adder</span>
+<span style="color: #bbbbbb"> </span>
+</pre></div>
+</span></div>
+
+<p>Unless you can read and interpret verilog faster than english, you probably understood the second one a lot quicker. However, there&rsquo;s a pitfall here. Good commenting does <em>not</em> consist of just rewriting each line of code in english.</p>
+<p>Let&rsquo;s add some comments to the following example that negates a signed 8-bit number:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Negate(negated,<span style="color: #bbbbbb"> </span>num);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>negated;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>num;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">wire</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>tmp;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">~</span>num;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>negated<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>You might be tempted to write something like this:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #bbbbbb">    </span><span style="color: #60a0b0; font-style: italic">// flip the bits</span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">~</span>num;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #60a0b0; font-style: italic">// add one</span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>compl<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>But these comments aren&rsquo;t exactly useful since it&rsquo;s pretty easy to tell what each line of code does. The comments just take up extra space and clutter the code. It&rsquo;d be way more useful if instead the comments described what the lines actually <em>do</em>:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #bbbbbb">    </span><span style="color: #60a0b0; font-style: italic">// negate num by taking the 2&apos;s complement</span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">~</span>num;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>compl<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>tmp<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>In general we want comments to give us the big picture and answer the question, &ldquo;What am I looking at here?&rdquo;</p>
+<h3 id="documenting">Documenting</h3>
+<p>Another important thing to do is to document your modules using comments. Imagine if you were using a module written by someone else and they didn&rsquo;t tell you what it did or how to use it. There are 3 questions that you&rsquo;ll want to answer about your module:</p>
+<ol>
+    <li>What does the module do?</li>
+    <li>What does the module expect as an input?</li>
+    <li>What does the user of the module expect as an output?</li>
+</ol>
+<p>If you answering these questions by writing comments above the module declaration, you can figure out everything you need to know about the module without having to read any of the code inside it!</p>
+<p>As an example, which do you find easier to work with? The code without the comments&hellip;</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Validator(out,<span style="color: #bbbbbb"> </span>R,<span style="color: #bbbbbb"> </span>G,<span style="color: #bbbbbb"> </span>B);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>out;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>R;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>G;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>B;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>L;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">always</span><span style="color: #bbbbbb"> </span>@(<span style="color: #666666">*</span>) <span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>L<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>(R<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span>G<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span>(B<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">2</span>);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">if</span><span style="color: #bbbbbb"> </span>(L<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">128</span>)<span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">            </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">0</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">            </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>Or the code with the comments&hellip;</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #60a0b0; font-style: italic">// This module takes in an RGB color and tells you whether</span>
+<span style="color: #60a0b0; font-style: italic">// it&apos;s bright enough</span>
+<span style="color: #60a0b0; font-style: italic">//   Inputs: R, G, B are the red, green, and blue components</span>
+<span style="color: #60a0b0; font-style: italic">//           of the color (8 bits each)</span>
+<span style="color: #60a0b0; font-style: italic">//   Outputs: out = 1 if the color is bright enought,</span>
+<span style="color: #60a0b0; font-style: italic">//            otherwise out = 0</span>
+<span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Validator(out,<span style="color: #bbbbbb"> </span>R,<span style="color: #bbbbbb"> </span>G,<span style="color: #bbbbbb"> </span>B);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>out;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>R;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>G;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">7</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>B;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>L;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">always</span><span style="color: #bbbbbb"> </span>@(<span style="color: #666666">*</span>) <span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>L<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>(R<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span>G<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span>(B<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">2</span>);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">if</span><span style="color: #bbbbbb"> </span>(L<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">128</span>)<span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">            </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">0</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">            </span>out<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">1</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+
+<p>You might not be able to understand all that verilog code is doing quite yet, but the comment explains it in simple words, so we don&rsquo;t even <em>have</em> to know how the module does what it does.</p>
+<h2 id="advanced">Advanced</h2>
+<h3 id="named-port-connections">Named Port Connections</h3>
+<p>Say we have the following code that declares a full adder module. We then use this module to create a 3-bit adder. Finally, we take that 3-bit adder and attempt to use it to subtract <code class="language-plaintext highlighter-rouge">001</code> from <code class="language-plaintext highlighter-rouge">011</code>.</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>FullAdder(s,<span style="color: #bbbbbb"> </span>a,<span style="color: #bbbbbb"> </span>b,<span style="color: #bbbbbb"> </span>cin,<span style="color: #bbbbbb"> </span>cout);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span>s,<span style="color: #bbbbbb"> </span>cout;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>a,<span style="color: #bbbbbb"> </span>b,<span style="color: #bbbbbb"> </span>cin;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>s<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>a<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>b<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>cin;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">assign</span><span style="color: #bbbbbb"> </span>cout<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>((a<span style="color: #bbbbbb"> </span><span style="color: #666666">^</span><span style="color: #bbbbbb"> </span>b)<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>cin)<span style="color: #bbbbbb"> </span><span style="color: #666666">|</span><span style="color: #bbbbbb"> </span>(a<span style="color: #bbbbbb"> </span><span style="color: #666666">&amp;</span><span style="color: #bbbbbb"> </span>b);<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+
+<span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Adder3Bit(Sum,<span style="color: #bbbbbb"> </span>X,<span style="color: #bbbbbb"> </span>Y,<span style="color: #bbbbbb"> </span>CarryIn);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>X;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">input</span><span style="color: #bbbbbb"> </span>CarryIn;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>Sum;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">wire</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>Carry;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a1(Sum[<span style="color: #40a070">0</span>],<span style="color: #bbbbbb"> </span>X[<span style="color: #40a070">0</span>],<span style="color: #bbbbbb"> </span>Y[<span style="color: #40a070">0</span>],<span style="color: #bbbbbb"> </span>Carry[<span style="color: #40a070">0</span>],<span style="color: #bbbbbb"> </span>CarryIn);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a2(Sum[<span style="color: #40a070">1</span>],<span style="color: #bbbbbb"> </span>X[<span style="color: #40a070">1</span>],<span style="color: #bbbbbb"> </span>Y[<span style="color: #40a070">1</span>],<span style="color: #bbbbbb"> </span>Carry[<span style="color: #40a070">1</span>],<span style="color: #bbbbbb"> </span>Carry[<span style="color: #40a070">0</span>]);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a3(Sum[<span style="color: #40a070">2</span>],<span style="color: #bbbbbb"> </span>X[<span style="color: #40a070">2</span>],<span style="color: #bbbbbb"> </span>Y[<span style="color: #40a070">2</span>],<span style="color: #bbbbbb"> </span>Carry[<span style="color: #40a070">2</span>],<span style="color: #bbbbbb"> </span>Carry[<span style="color: #40a070">1</span>]);<span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+
+<span style="color: #007020; font-weight: bold">module</span><span style="color: #bbbbbb"> </span>Foo;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>X;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #902000">reg</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>Y;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">output</span><span style="color: #bbbbbb"> </span>[<span style="color: #40a070">2</span><span style="color: #666666">:</span><span style="color: #40a070">0</span>]<span style="color: #bbbbbb"> </span>Result;<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span>Adder3Bit<span style="color: #bbbbbb"> </span>subtract(Result,<span style="color: #bbbbbb"> </span>X,<span style="color: #bbbbbb"> </span><span style="color: #666666">~</span>Y,<span style="color: #bbbbbb"> </span><span style="color: #40a070">1&apos;b1</span>);<span style="color: #bbbbbb"></span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">initial</span><span style="color: #bbbbbb"> </span><span style="color: #007020; font-weight: bold">begin</span><span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>X<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">3&apos;b011</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>Y<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #40a070">3&apos;b001</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span>#<span style="color: #40a070">10</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020">$display</span>(<span style="color: #4070a0">&quot;Result = %b&quot;</span>,<span style="color: #bbbbbb"> </span>Result);<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">        </span><span style="color: #007020">$finish</span>;<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span><span style="color: #007020; font-weight: bold">end</span><span style="color: #bbbbbb"></span>
+<span style="color: #007020; font-weight: bold">endmodule</span><span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p>If you run that code, however, we don&rsquo;t get <code class="language-plaintext highlighter-rouge">Result = 010</code> as you might expect. Instead we get <code class="language-plaintext highlighter-rouge">Result = xx0</code>. Can you find the bug?</p>
+<p>&nbsp;</p>
+<p>The issue is that when we declared our 3-bit adder, we got the connections of the <code class="language-plaintext highlighter-rouge">FullAdder</code> modules backwards. We flipped the carry-out and carry-in bits. The order in which you provide the signals to a module has to match the order of the ports declared in the module you&rsquo;re trying to connect to. This is just like calling a function in your favorite programming language; you have to get the order of the arguments right.</p>
+<p>One way to get the code to work is to just change the order of the parameters. But another way would be to use <em>named port connections</em>, like this:</p>
+<div class="pl-code"><span><div class="mb-2 rounded" style="background: #f0f0f0"><pre style="padding: 0.5rem; margin-bottom: 0px; line-height: 125%;"><span></span><span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a1(.s(Sum[<span style="color: #40a070">0</span>]),<span style="color: #bbbbbb"> </span>.a(X[<span style="color: #40a070">0</span>]),<span style="color: #bbbbbb"> </span>.b(Y[<span style="color: #40a070">0</span>]),<span style="color: #bbbbbb"> </span>.cout(Carry[<span style="color: #40a070">0</span>]),<span style="color: #bbbbbb"> </span>.cin(CarryIn));<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a2(.s(Sum[<span style="color: #40a070">1</span>]),<span style="color: #bbbbbb"> </span>.a(X[<span style="color: #40a070">1</span>]),<span style="color: #bbbbbb"> </span>.b(Y[<span style="color: #40a070">1</span>]),<span style="color: #bbbbbb"> </span>.cout(Carry[<span style="color: #40a070">1</span>]),<span style="color: #bbbbbb"> </span>.cin(Carry[<span style="color: #40a070">0</span>]));<span style="color: #bbbbbb"></span>
+<span style="color: #bbbbbb">    </span>FullAdder<span style="color: #bbbbbb"> </span>a3(.s(Sum[<span style="color: #40a070">2</span>]),<span style="color: #bbbbbb"> </span>.a(X[<span style="color: #40a070">2</span>]),<span style="color: #bbbbbb"> </span>.b(Y[<span style="color: #40a070">2</span>]),<span style="color: #bbbbbb"> </span>.cout(Carry[<span style="color: #40a070">2</span>]),<span style="color: #bbbbbb"> </span>.cin(Carry[<span style="color: #40a070">1</span>]));<span style="color: #bbbbbb"></span>
+</pre></div>
+</span></div>
+
+<p><code class="language-plaintext highlighter-rouge">.s()</code>, <code class="language-plaintext highlighter-rouge">.a()</code>, <code class="language-plaintext highlighter-rouge">.b()</code>, <code class="language-plaintext highlighter-rouge">.cout()</code>, and <code class="language-plaintext highlighter-rouge">.cin()</code> refer to the names of the ports of the <code class="language-plaintext highlighter-rouge">FullAdder</code> module. The things in the parentheses are what signals we want to connect to those ports. Notice that now the orders of the signals don&rsquo;t matter! All we have to do is make sure the signal we&rsquo;re connecting and the port we&rsquo;re connecting it to match up.</p>
+<p>If you run this code, you get <code class="language-plaintext highlighter-rouge">Result = 010</code>, just as we expect!</p>
+<p>One nice thing about using named port connections is that just by looking at the module instantiation, you can tell how you&rsquo;re wiring up the module. You don&rsquo;t need to go back to the module declaration and compare the order of the signals you&rsquo;re passing in to the order of the port declarations. This makes the code a little bit easier to read, <em>especially</em> if you have a module that has dozens of ports&hellip;</p>
+<h2>Code to enter in PrairieLearn</h2>
+<p>ReadyOrNot</p>
+

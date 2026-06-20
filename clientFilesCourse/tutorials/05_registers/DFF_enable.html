@@ -1,0 +1,47 @@
+<h2>D flip-flop with Enable</h2>
+<pl-figure file-name="tutorials/05_registers/ff_en.png" directory="clientFilesCourse" alt="A flip-flop takes an input D, a clock signal, and a reset, then outputs Q."></pl-figure>
+
+<p>Once we have 100s or more D flip-flops in our circuit, we may not want them all to update their states all the time. An enable (<code>EN</code>) signal allows us to <span style="color:#0000ff;">control</span> whether a D flip-flop can update its state.</p>
+
+<p>When <code>EN==0</code>, the D flip-flop keeps the same state on a positive clock edge (<code>Q<sup>+</sup>=Q</code>). When <code>EN==1</code>, the D flip-flop updates its state on a positive clock edge (<code>Q<sup>+</sup>=D</code>).</p>
+
+
+<p style="text-align: center;"><strong>D flip-flop with enable behavior table</strong></p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><code>clk</code></th><th><code>EN</code></th><th>Behavior</th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>Not Positive Edge</td><td>x (don't care)</td><td><code>Q = Q</code></td>
+	</tr>
+	<tr>
+		<td>Positive Edge</td><td>0</td><td><code>Q<sup>+</sup> = Q</code></td>
+	</tr>
+	<tr>
+		<td>Positive Edge</td><td>1</td><td><code>Q<sup>+</sup> = D</code></td>
+	</tr>
+  </tbody>
+</table>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 10px 0px 10px;
+    margin: 0px;
+  }
+</style>

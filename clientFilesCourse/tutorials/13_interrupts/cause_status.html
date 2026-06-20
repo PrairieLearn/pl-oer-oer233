@@ -1,0 +1,214 @@
+<h1>Cause and Status Registers</h1>
+<p>The MIPS ISA provides two special 32-bit registers for identifying when interrupts will happen and when exceptions occur. <strong>These registers are not part of the register file</strong> and are part of what is called co-processor 0 (CP0). CP0 registers are given addresses to identify them.</p>
+
+<h3>The Status Register (<code>$12</code>)</h3>
+<p>The status register keeps track of the <b>permissions status</b> for whether an interrupt is allowed to interrupt the program. There are two types of permissions: global permissions (Interrupt Enable) and device permissions (Interrupt Mask). If Interrupt Enable is 0, no interrupts are allowed no matter what. If Interrupt Enable is 1, the interrupt mask indicates which devices may interrupt. The interrupt mask consists of 8 bits, corresponding to 8 different sources of interrupts. A bit of 0 means that a corresponding source may not interrupt. A bit of 1 means that a corresponding source my interrupt.</p>
+
+<p>The bits that indicate the various permissions are stored at specific bit positions in the status register.</p>
+
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-condensed" style="width: auto;">
+  <thead>
+    <tr style="background: rgba(0, 0, 0, 0.1)">
+      <th colspan="16" style="text-align: center">Not used</th>
+      <th colspan="8" style="text-align: center; border-left: 2px solid; border-right: 2px solid">Interrupt Mask</th>
+      <th colspan="7" style="text-align: center">Not for CS 233</th>
+      <th style="text-align: center; border-left: 2px solid">Interrupt<br>Enable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-edge">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">1</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">1</td>
+      <td class="int-exc-reg-basic">1</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-edge"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-edge">1</td>
+    </tr>
+    <tr style="background-color: white;" border=0>
+      <td colspan="3" style="text-align: left; padding-left: 0">31</td>
+      <td colspan="10"></td>
+      <td colspan="3" style="text-align: right; padding-right: 0">16</td>
+      <td colspan="2" style="text-align: left; padding-left: 0">15</td>
+      <td colspan="5"></td>
+      <td>8</td>
+      <td colspan="7"></td>
+      <td style="text-align: center">0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Since the majority of bits in the register are either not used or are not relevant to our course, we will use the following simplified representation of the 32-bit register.</p>
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" style="text-align: center">&nbsp&nbsp&nbspInterrupt Mask&nbsp&nbsp&nbsp</th>
+    <th style="text-align: center; border-left: 2px solid">Interrupt Enable</th>
+  </tr>
+  <tr>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-edge">1</td>
+  </tr>
+</table>
+</div>
+
+<p>For example, the status register above would indicate that interrupts are enabled globally and the only three sources are allowed to interrupt.</p>
+
+<h3>The Cause Register (<code>$13</code>)</h3>
+<p>The cause register indicates the source of an interrupt or an exception (error).</p>
+
+<p>The exception code is a 5-bit unsigned binary code. If the code is 0, then there is not currently an exception. If the exception code is not 0, then an error has occured. Only one error is allowed to be indicated at a time.</p>
+
+<p>The cause register has 8 pending interrupt bits corresponding to the 8 bit interrupt mask bits in the status register. These bits are flags that indicate whether a source is trying to interrupt: 1 an interrupt is pending, 0 an interrupt is not pending.</p>
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-condensed" style="width: auto;">
+  <thead>
+    <tr style="background: rgba(0, 0, 0, 0.1)">
+      <th colspan="16" style="text-align: center">Not for CS 233</th>
+      <th colspan="8" style="text-align: center; border-left: 2px solid; border-right: 2px solid">Pending Interrupt</th>
+      <th></th>
+      <th colspan="5" style="text-align: center; border-left: 2px solid; border-right: 2px solid">Exception<br>Code</th>
+      <th colspan="2" style="text-align: center">Not<br>Used</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-basic"></td>
+      <td class="int-exc-reg-edge">0</td>
+      <td class="int-exc-reg-basic">1</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">1</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-edge"></td>
+      <td class="int-exc-reg-edge">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-basic">0</td>
+      <td class="int-exc-reg-edge"></td>
+      <td class="int-exc-reg-basic"></td>
+    </tr>
+    <tr style="background-color: white;" border=0>
+      <td colspan="3" style="text-align: left; padding-left: 0">31</td>
+      <td colspan="10"></td>
+      <td colspan="3" style="text-align: right; padding-right: 0">16</td>
+      <td colspan="2" style="text-align: left; padding-left: 0">15</td>
+      <td colspan="5"></td>
+      <td>8</td>
+      <td></td>
+      <td>6</td>
+      <td colspan="3"></td>
+      <tD>2</tD>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Since the majority of bits in the register are either not used or are not relevant to our course, we will use the following simplified representation of the 32-bit register.</p>
+
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" style="text-align: center">Pending Interrupts</th>
+    <th colspan="5" style="text-align: center; border-left: 2px solid">Exception Code</th>
+  </tr>
+  <tr>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-edge">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+  </tr>
+</table>
+</div>
+
+<p>The example cause register above indicates that an exception has not occured (Exception Code == 0) and that two sources are trying to interrupt the program.</p>
+
+<h1>Determining whether an interrupt or an exception will happen next</h1>
+<pl-code>
+if (exception code != 0)
+   handle an exception
+else if (interrupt enable == 1)
+   if (interrupt mask & pending interrupts != 0)
+      handle an interrupt
+</pl-code>
+
+<p>Using the two examples above, we can see that Exception Code == 0, so an exception did not occur. The Interrupt Enable == 1, so an interrupt was possible. The Interrupt Mask and Pending Interrupts are aligned in bits 15:8 to facilitate bitwise ANDing them. Bitwise ANDing the Interrupt Mask with the Pending Interrupts yields: 00101100 &amp; 01001000 = 00001000. 00001000 != 00000000, so an interrupt occurs next.</p>
+
+<p>An interrupt and an exception cannot occur at the same time. Because an exception is an error, it must be handled first.</p>
+
+<style>
+.int-exc-reg-basic {
+  text-align: center;
+  border: 1px solid;
+}
+
+.int-exc-reg-edge {
+  text-align: center;
+  border: 1px solid;
+  border-left: 2px solid;
+}
+
+</style>

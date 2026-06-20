@@ -1,0 +1,15 @@
+{
+  "uuid": "7eebc54c-f439-402d-92d8-69d675c8f05f",
+  "title": "C to MIPS Load/Store Problem",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": ["mips_autograder2/"],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder2/run.sh"
+  },
+  "tags": ["glherman"]
+}

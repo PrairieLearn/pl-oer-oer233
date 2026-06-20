@@ -1,0 +1,82 @@
+{
+  "uuid": "4188767c-19b1-4add-b638-e8f61806c639",
+  "type": "Homework",
+  "title": "Vectorization/SIMD",
+  "module": "Week13",
+  "set": "PRE",
+  "number": "23",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-11-13T00:00:00",
+      "endDate": "2026-11-16T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-11-16T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/23readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "id": "SIMD/dependencies_basic",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "SIMD/XMM_regs",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "SIMD/dependencies_order",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "vectorization/aliasing",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "loop_dep/1",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "vectorization/vectorizable5",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    }
+  ]
+}

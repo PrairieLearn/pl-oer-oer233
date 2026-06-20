@@ -1,0 +1,9 @@
+in enable out
+inputs = 00  0  outputs = 0000
+inputs = 00  1  outputs = 0001
+inputs = 01  0  outputs = 0000
+inputs = 01  1  outputs = 0010
+inputs = 10  0  outputs = 0000
+inputs = 10  1  outputs = 0100
+inputs = 11  0  outputs = 0000
+inputs = 11  1  outputs = 1000

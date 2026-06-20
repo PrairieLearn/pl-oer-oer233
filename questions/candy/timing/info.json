@@ -1,0 +1,11 @@
+{
+  "uuid": "ea8c7565-b8f2-41e5-9d20-6a658a73cec9",
+  "title": "Candy Machine timing diagram",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"],
+  "singleVariant": true
+}

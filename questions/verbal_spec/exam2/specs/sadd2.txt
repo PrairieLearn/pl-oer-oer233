@@ -1,0 +1,3 @@
+Implement the addition of two 2-bit two's complement numbers to produce
+a 2-bit two's complement number (sum) and set the 1-bit overflow output to 1 
+if overflow occured.

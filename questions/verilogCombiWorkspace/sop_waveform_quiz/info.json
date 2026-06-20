@@ -1,0 +1,12 @@
+{
+  "uuid": "b792cc74-34bf-47a8-bbfd-7e8a2c96b0f1",
+  "title": "Debug Sum-of-Products circuit (waveform only)",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace"
+  }
+}

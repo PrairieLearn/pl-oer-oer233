@@ -1,0 +1,95 @@
+<pl-hidden-hints>
+    <pl-hint hint-name="Example: Mapping Arrays to Cache">
+        <pl-template directory="clientFilesCourse" file-name="tutorials/cache_examples/array_to_cache.html" log-tag-warnings="false"></pl-template>
+    </pl-hint>
+</pl-hidden-hints>
+<h2>Address array calculations</h2>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<pl-question-panel>
+<p>
+Let's suppose you have the following array <code>{{{params.type}}} array[100];</code> and the base address for this array is stored in <code>$a0</code> and <code>R[a0] = {{{params.base_address}}} </code>. Calculate the addresses of the elements <code>array[{{{params.elem1}}}]</code> and <code>array[{{{params.elem2}}}]</code>.
+</p>
+<div class="alert alert-danger" role="alert">
+Reminder: <code>char</code> are 1B, <code>short</code> are 2B, <code>int</code> are 4B
+</div>
+</pl-question-panel>
+
+<p><pl-string-input answers-name="elem1_address" label="Address of array[{{{params.elem1}}}] in hex =" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem2_address" label="Address of array[{{{params.elem2}}}] in hex=" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+    </div>
+    <div class="col-sm-3">
+      <pl-question-panel>
+        <pl-hex-calculator></pl-hex-calculator>
+      </pl-question-panel>
+    </div>
+  </div>
+</div>
+
+<h2>Cache Specs</h2>
+<pl-question-panel>
+<p>
+For most cache problems in this class so far, we've been working with unrealistically small main memories and caches so that diagrams could fit on the screen. Let's consider some more realistic systems. The MIPS ISA uses 32-bit addresses to support a main memory of up to 4GB in size. Such a processor could conceivably use a direct-mapped cache with a total capacity of {{params.cache_size}}KB with {{params.block_size}}B cache blocks. Reminder: K = $2^{10}$, M = $2^{20}$, G = $2^{30}$
+</p> 
+
+
+<div class="alert alert-danger" role="alert">
+You will need to determine the total number of blocks in the cache. Unit analysis can help here.
+</div>
+<pl-hidden-hints>
+    <pl-hint hint-name="Cache Formulas">
+        <pl-template directory="clientFilesCourse" file-name="direct_mapped_formulas.html" log-tag-warnings="false"></pl-template>
+    </pl-hint>
+</pl-hidden-hints>
+
+</pl-question-panel>
+<p><pl-string-input answers-name="elem1_tag" label="Tag for array[{{{params.elem1}}}] in hex =" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem1_index" label="Index for array[{{{params.elem1}}}] in hex=" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem1_offset" label="Offset for array[{{{params.elem1}}}] in hex=" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem2_tag" label="Tag for array[{{{params.elem2}}}] in hex =" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem2_index" label="Index for array[{{{params.elem2}}}] in hex =" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+<p><pl-string-input answers-name="elem2_offset" label="Offset for array[{{{params.elem2}}}] in hex=" remove-spaces="true" remove-leading-trailing="true"></pl-string-input></p>
+
+
+<h2>Interpreting Tag/Index/Offset</h2>
+<pl-question-panel>
+<p>
+Assume:
+</p>
+<ul>
+<li>All blocks of the cache are initially empty (i.e., valid bit is 0)</li>
+<li>The two elements of the array are the first two memory accesses in a program</li>
+<li><code>array[{{{params.elem1}}}]</code> is accessed first</li>
+</ul>
+<p>
+Check the boxes for all of the following statements that are true about <code>array[{{{params.elem1}}}]</code> and <code>array[{{{params.elem2}}}]</code>.
+</p>
+</pl-question-panel>
+<pl-checkbox answers-name="access_facts" fixed-order="true">
+  <pl-answer {{{params.hit}}}><code>array[{{{params.elem1}}}]</code> and <code>array[{{{params.elem2}}}]</code> are in the same cache block</pl-answer>
+  <pl-answer>The access of <code>array[{{{params.elem1}}}]</code> is a hit</pl-answer>
+  <pl-answer {{{params.hit}}}>The access of <code>array[{{{params.elem2}}}]</code> is a hit</pl-answer>
+  <pl-answer correct="true">If we accessed the array elements in the opposite order (i.e., <code>array[{{{params.elem2}}}]</code> and then <code>array[{{{params.elem1}}}]</code>), they each would have the same tag, index, and offset, respectively, as they did with the original access order.</pl-answer>
+  <pl-answer {{{params.hit}}}>If we accessed the array elements in the opposite order, the access of <code>array[{{{params.elem1}}}]</code> is a hit</pl-answer>
+  <pl-answer>If we accessed the array elements in the opposite order, the access of <code>array[{{{params.elem2}}}]</code> is a hit</pl-answer>
+</pl-checkbox>
+
+<h2>Exploring spatial locality</h2>
+<pl-question-panel>
+<p>
+Identify at least two elements of <code>array</code> that are in the same cache block as <code>array[{{{params.elem1}}}]</code>, not including <code>array[{{{params.elem1}}}]</code> and possibly <code>array[{{{params.elem2}}}]</code>.
+</p>
+<div class="alert alert-danger" role="alert">
+You shouldn't need to parse 32-bit addresses again. You should only need to modify one of tag/index/offset here. Using the size of your data can help here too!
+</div>
+</pl-question-panel>
+
+<p><pl-integer-input answers-name="extra_elem1" label="array[" suffix="]" size="2" weight="1"></pl-integer-input></p>
+<p><pl-integer-input answers-name="extra_elem2" label="array[" suffix="]" size="2" weight="1"></pl-integer-input></p>
+<pl-hide-in-panel answer="true">
+<p><span style="color:red"><strong>{{{partial_scores.extra_elem1.feedback}}}</strong></span></p>
+</pl-hide-in-panel>
+<pl-answer-panel>
+Possible elements include {{{correct_answers.elem_list}}}
+</pl-answer-panel>

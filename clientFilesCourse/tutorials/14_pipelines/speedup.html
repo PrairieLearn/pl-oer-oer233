@@ -1,0 +1,16 @@
+<h3>Latency</h3>
+<p>Latency is how long it takes to do something (e.g., how long it takes to execute one instruction in a program or how long it takes for a packet to be delivered over a network). A latency will be expressed in a unit of time (e.g., 10 ms or 1 day).</p>
+
+<p>A lower latency for an action indicates higher performance (i.e., something taking 2 ms is better than something taking 20ms). Therefore, we consider the performance of a system to be the reciprocal of latency (i.e., 1/latency).</p>
+
+<p>To calculate the speed-up of system A relative to system B, we calculate the speed-up to be $$\frac{Performance A}{Performance B} = \frac{1/Latency A}{1/Latency B}$$.</p>
+
+<h3>Throughput</h3>
+<p>Throughput is how many times something can be done in a period of time (e.g., number of instructions executed per second on a processor or bits per second in a network connection). A throughput will be expressed in a number of actions per unit of time (e.g., instructions/sec or bits/sec).</p>
+
+<p>A higher throughput for a set of actions indicates higher performance (i.e., getting 20 things done in a ms better than getting 2 things done in a ms). Therefore, we consider the performance of a system to be equivalent to its throughput.</p>
+
+<p>To calculate the speed-up of system A relative to system B, we calculate the speed-up to be $$\frac{Performance A}{Performance B} = \frac{Throughput A}{Throughput B}$$.</p>
+
+<h3>Tradeoffs between latency and throughput</h3>
+<p>In most computing contexts, we can improve throughput or latency only by sacrificing the other quantity. A useful analogy can be seen with vehicles. We can optimize for latency of a trip (i.e., reduce the time it takes for one person to reach their destinaton) by making a car by making it small, nimble and fast, which means only 1 or 2 people can be in the car at a time, reducing throughput. We can optimize for throughput by using a bus or other larger vehicle that can carry lots of people, but it cannot maneuver or accelerate as well, getting each individual person where they want to go more slowly (increasing latency).</p>

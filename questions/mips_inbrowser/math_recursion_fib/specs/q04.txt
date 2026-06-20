@@ -1,0 +1,5 @@
+  // f(n) = 2 * f(n - 1) + 5
+  if (n == 0) // f(0) = 1
+    return 1;
+  
+  return 2 * mips_asm(n - 1) + 5;

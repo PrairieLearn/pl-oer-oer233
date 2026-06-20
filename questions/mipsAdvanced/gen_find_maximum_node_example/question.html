@@ -1,0 +1,101 @@
+<pl-question-panel>
+<div id="instructions">
+<h2>Instructions</h2>
+    <p>
+        Translate the C code below to MIPS assembly. You will need to follow MIPS calling conventions to implement the code correctly. We provide the MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger.
+
+    </p>
+
+<h4>C Code</h4>
+<pl-code language="c++">
+struct node_t {
+    node_t *children[4];
+    int data;
+};
+
+node_t *find_maximum_node(node_t *node) {
+    node_t *max = node;
+    for (int i = 0; i < 4; i++) {
+        if (node->children[i] != NULL) {
+            node_t *max_of_child = find_maximum_node(node->children[i]);
+            if (max_of_child->data > max->data) {
+                max = max_of_child;
+            }
+        }
+    }
+    return max;
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+given_test0:  .word t0xb3dc50 t0xb3dc80 t0xb3dcb0 t0xb3dce0 56
+t0xb3dc50:  .word 0 0 0 0 73
+t0xb3dc80:  .word 0 0 0 0 30
+t0xb3dcb0:  .word 0 0 0 0 64
+t0xb3dce0:  .word 0 0 0 0 19
+.align 2
+given_test1:  .word t0xb3dd40 t0xb3de30 t0xb3df20 t0xb3e010 17
+t0xb3dd40:  .word t0xb3dd70 t0xb3dda0 t0xb3ddd0 t0xb3de00 26
+t0xb3dd70:  .word 0 0 0 0 80
+t0xb3dda0:  .word 0 0 0 0 72
+t0xb3ddd0:  .word 0 0 0 0 56
+t0xb3de00:  .word 0 0 0 0 75
+t0xb3de30:  .word t0xb3de60 t0xb3de90 t0xb3dec0 t0xb3def0 30
+t0xb3de60:  .word 0 0 0 0 31
+t0xb3de90:  .word 0 0 0 0 16
+t0xb3dec0:  .word 0 0 0 0 12
+t0xb3def0:  .word 0 0 0 0 50
+t0xb3df20:  .word t0xb3df50 t0xb3df80 t0xb3dfb0 t0xb3dfe0 9
+t0xb3df50:  .word 0 0 0 0 98
+t0xb3df80:  .word 0 0 0 0 10
+t0xb3dfb0:  .word 0 0 0 0 16
+t0xb3dfe0:  .word 0 0 0 0 86
+t0xb3e010:  .word t0xb3e040 t0xb3e070 t0xb3e0a0 t0xb3e0d0 77
+t0xb3e040:  .word 0 0 0 0 59
+t0xb3e070:  .word 0 0 0 0 79
+t0xb3e0a0:  .word 0 0 0 0 49
+t0xb3e0d0:  .word 0 0 0 0 63
+
+.text
+.globl find_maximum_node
+find_maximum_node:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true" show-stack-panel="true">
+</pl-mips-debugger>
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the first two originally provided test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+</div>
+<pl-code>
+73 
+98 
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

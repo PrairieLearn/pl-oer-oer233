@@ -1,0 +1,108 @@
+<pl-question-panel>
+<div id="instructions">
+  <pl-figure file-name="ASCII.png" directory="clientFilesQuestion"></pl-figure>
+  <p>
+    <a href="{{ options.client_files_course_url }}/alt_text/ascii.html" target="_blank">Image description</a>
+  </p>
+  <p>ASCII characters are 8 bits, hence why <code>char</code> are 8 bits (or 1 byte). The table above shows the 8-bit unsigned binary value for each ASCII character. The ability to compactly store bytes of data in memory is why data memory is byte addressable.</p>
+  <p>A string is an array of ASCII characters. In C, strings are terminated by the <code>NULL</code> character (the binary encoding of 0). For example, the string "You Got This!" below is an array terminated by the NULL character (note that the space character is not 0).</p>
+
+<table class="table string-table">
+  <thead>
+    <tr>
+      <th>89</th><th>111</th><th>117</th><th>32</th><th>71</th><th>111</th><th>116</th>
+      <th>32</th><th>84</th><th>104</th><th>105</th><th>115</th><th>33</th><th>0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Y</td><td>o</td><td>u</td><td></td><td>G</td><td>o</td><td>t</td>
+      <td></td><td>T</td><td>h</td><td>i</td><td>s</td><td>!</td><td>\0</td>
+    </tr>
+  </tbody>
+</table>
+  </p>
+  <p>
+    The C code below can be used to determine the length a string array in C. Translate the C code below to MIPS assembly. Use coding conventions to determine which registers should be used for each variable. You may use any temporary variable registers you need as long as you follow coding conventions. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. Note, <code>string</code> is a pointer that points to the first element (<code>string[0]</code>) of the array.
+  </p>
+  <p>
+    Note, this problem includes "evil" tests. These tests make sure you follow the function calling conventions (i.e., the <code>s</code> temporary registers are returned to their original states by your function)
+  </p>
+  <pl-code language=c++>
+  int strlen(char *string) {
+    int len = 0;
+    while (*string != 0) {
+      string ++;
+      len ++;
+    }
+    return len;
+  }
+  </pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="strlen.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+# Test case 0
+.align 2
+test0_string:  .byte 67 83 50 51 51 0
+# Test case 1
+.align 2
+test1_string:  .byte 0 5 4 3
+
+.text
+.globl  strlen
+strlen: 
+  li    $v0, 0          # len = 0
+while:
+  lw    $t0, 0($a0)     # *string
+  beq   $t0, 0, return  # while(*string != 0)
+  add   $a0, $a0, 1     # string ++
+  add   $v0, $v0, 1     # len ++
+  j     while
+return:
+  jr    $ra
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true>
+</pl-mips-debugger>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>
+
+<style>
+.string-table tr {
+  text-align: center;
+}
+.string-table th {
+  border: solid;
+}
+</style>

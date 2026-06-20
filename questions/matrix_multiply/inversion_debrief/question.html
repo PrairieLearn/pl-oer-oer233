@@ -1,0 +1,52 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+<p>Review your answers to the previous questions.</p>
+
+<h4><code>ijk</code> base</h4>
+<pl-code language="C">
+for (i = 0; i < n; i++) {
+  for (j = 0; j < n; j++) {
+    sum = 0.0;
+    for (k = 0; k < n; k++) {
+      sum += A[i][k] * B[k][j];
+    }
+    C[i][j] = sum;
+  }
+} 
+</pl-code>
+
+<h4><code>kij</code> inversion</h4>
+<pl-code language="C">
+for (k = 0; k < n; k++) {
+  for (i = 0; i < n; i++) {
+    r = A[i][k];
+    for (j = 0; j < n; j++) {
+      C[i][j] += r * B[k][j];   
+    }
+  }
+}
+</pl-code>
+
+<h4><code>jki</code> inversion</h4>
+<pl-code language="C">
+for (j = 0; j < n; j++) {
+  for (k = 0; k < n; k++) {
+    r = B[k][j];
+    for (i = 0; i < n; i++) {
+      C[i][j] += A[i][k] * r;
+    }
+  }
+}
+</pl-code>
+</pl-question-panel>
+
+<p>Which variant of the matrix multiplication code will provide the best cache performance?</p>
+<p><pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer correct="false"><code>ijk</code> base</pl-answer>
+  <pl-answer correct="true"><code>kij</code> inversion</pl-answer>
+  <pl-answer correct="false"><code>jki</code> inversion</pl-answer>
+</pl-multiple-choice>
+</p>
+</pl-question-panel>

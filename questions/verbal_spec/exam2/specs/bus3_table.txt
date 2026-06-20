@@ -1,0 +1,9 @@
+daytime weekday holiday color
+inputs = 0  0  0  outputs = 00   
+inputs = 0  0  1  outputs = 01   
+inputs = 0  1  0  outputs = 00   
+inputs = 0  1  1  outputs = 11   
+inputs = 1  0  0  outputs = 10   
+inputs = 1  0  1  outputs = 10   
+inputs = 1  1  0  outputs = 11   
+inputs = 1  1  1  outputs = 11   

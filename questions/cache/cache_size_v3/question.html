@@ -1,0 +1,24 @@
+<pl-question-panel>
+  <pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+  <p>
+    {{params.description}}
+  </p>
+</pl-question-panel>
+  <p>
+    <pl-string-input answers-name="answer" ignore-case="true"></pl-string-input>
+  </p>
+<pl-question-panel>
+  <p>
+  <i>We're using the notation that 1KB = 1024B and 1MB = 1024KB.<br>You can use 'k' or 'm' in your answer to scale the value by 1024 or 1024*1024, respectively.</i>
+  </p>
+</pl-question-panel>
+
+<pl-answer-panel>
+  <p>
+  {{params.explanation}}
+  <p>
+</pl-answer-panel>

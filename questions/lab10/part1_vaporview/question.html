@@ -1,0 +1,61 @@
+<pl-question-panel>
+<h2>Learning Objectives</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<ol>
+    <li>Learn the fundamentals of pipeline implementation, including <strong>data forwarding</strong>, <strong>stalling</strong>, and <strong>control hazards</strong>.</li>
+</ol>
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>pipelined_adding_machine.v</code>, A 2-stage pipelined implementation of a circuit that adds a bunch of numbers stored in memory.</li>
+</ul>
+<h2>Guidelines</h2>
+<ul>
+    <li>As always, make sure to read over the handout carefully to understand the circuit before attempting to implement it. Take special note of the diagrams provided, as they may give clues into necessary additions/modifications.</li>
+    <li>Alongside the handout diagrams, note that the starter files implement an unpiped version of their respective circuits. Your code will need to interact and build off the existing code; use it to help in accomplishing your goals.</li>
+    <li>Unlike the previous lab, partners are once again allowed for this lab.</li>
+</ul>
+<h2>A 2-stage pipelined adding machine</h2>
+<p>Below is a circuit diagram of a simple adding machine. The values to be added are loaded into the memory (process not shown) and the machine is run. The counter iterates through the memory addresses, one per cycle. As each memory value comes out, it is accumulated into the register.</p>
+<p>&nbsp;</p>
+<p><pl-figure file-name="adding_machine.png" alt="Unpipelined adding machine"></pl-figure></p>
+<h2>Implementation Details</h2>
+<ol>
+    <li>Compile and run this machine using <code>make pipelined_adding_machine</code>. You will be given the correct output for the machine. This can be confirmed by looking at the verilog and the <code>things_to_add.data.dat</code> file.</li>
+    <li>Because of the delays of the components, this machine can&rsquo;t run at faster than 4 time units per clock cycle. For this reason, we have to set our original clock period to 4 by setting each phase of the clock to change after 2 time units. <strong>In the</strong> <code>pipelined_adding_machine_tb.v</code> <strong>testbench, change "</strong>#2<strong>" to "</strong>#1<strong>" so it looks like:</strong> <br><code> always #1 clk = !clk;</code> <br><i>(this new statement will cause each phase of the clock to be 1 time unit, so the clock period will be 2 time units.)</i> <br>Re-compile/run and see that the output is different. We&rsquo;ve clocked our circuit too fast, so it is giving incorrect results.</li>
+    <li>We can make the circuit work at this higher clock frequency by pipelining it, as shown below. Be sure to name the two copies of the <code>data</code> bus differently, and connect them properly. Make sure that your pipelined version behaves the same as the original version, but does so at the higher clock frequency as well.</li>
+</ol>
+<p><pl-figure file-name="adding_machine2.png" alt="Pipelined adding machine"></pl-figure></p>
+<h2>Notes</h2>
+<ul>
+    <li>Remember that each stage of the circuit will execute in parallel, separate from one another. Once each stage receives the correct inputs and passes on the correct outputs, the entire pipeline will act as intended.</li>
+</ul>
+
+<h2>Workspace</h2>
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

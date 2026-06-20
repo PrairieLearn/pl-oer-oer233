@@ -1,0 +1,7 @@
+Build a circuit that outputs a 3-bit unsigned number equal to the 
+length of the longest continuous group of zeros (i.e., without 
+intervening ones) in the input.  For example,
+//
+the input 4'b0010 has a group of two zeros and a group of 1 zero, so it should output the number 2.
+//
+the input 4'b1111 has no zeros, so it should output the number zero.

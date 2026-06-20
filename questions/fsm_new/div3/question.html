@@ -1,0 +1,28 @@
+<pl-question-panel>
+<style>details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Video and Tutorial">
+    <iframe id="kmsembed-1_iqkljeoc" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_iqkljeoc/uiConfId/26883701" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe><iframe id="kmsembed-1_sxf0rhcm" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_sxf0rhcm/uiConfId/26883701" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+	<pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/fsms.html" log-tag-warnings="false"></pl-template>
+	<pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/simple_fsm.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>You've been tasked by an airline to build a device that smashes every 3rd suitcase that is checked. To implement this circuit, design a finite-state machine with a 1-bit input, sensor <code>s</code>, and a 1-bit output, div3 <code>d</code>. <code>d</code> is 1 when the number of cycles that the sensor has been 1 is a number divisible by 3 (i.e., (sum of counter) % 3 = 0). The FSM should basically be a counter that increments every time a suitcase is sensed (how might the modulo operator affect how you need to count?). Hint: The example timing diagram starts at the start state. What is the output when the system first starts?</p>
+
+  <p>A waveform of the expected output of this finite state machine is shown below.</p>
+  <pl-figure file-name="div3.png" alt="Divide by 3 circuit"></pl-figure>
+
+  <p>Hint: Look at the conditional counter example in the tutorial</p>
+
+  <div class="alert alert-warning" role="alert">
+    <strong>Give your states meaningful names</strong>
+  </div>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="s" outputs="d"></pl-fsm-builder-new>

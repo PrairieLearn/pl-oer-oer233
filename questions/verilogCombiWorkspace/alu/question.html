@@ -1,0 +1,168 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>We are building this ALU as a step toward building a MIPS processor. The MIPS processor supports bit-wise logical operations (<code>and</code>, <code>or</code>, <code>nor</code> and <code>xor</code> instructions), two's complement addition (<code>add</code> instruction) and two's complement subtraction (<code>sub</code> instruction) among other operations. You can get more information about MIPS instructions in <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. The ALU (as we described in class) should have two 32-bit inputs (A, B) and a 32-bit output. It should perform operations based on its 3-bit control signal as shown in the table below:</p>
+
+<h4>1-bit ALU Specification</h4>
+<div class="alert alert-success">
+  Implement the 1-bit ALU shown below. Fully correct implementations of the logic unit, multiplexer, and a full adder are provided for you. <strong>No creativity required! Just declare instances of the components shown and connect them with wires.</strong>
+</div>
+
+  <pl-figure file-name="1bitalu.png" directory="clientFilesQuestion" alt="A 1-bit ALU with inputs A, B, carryin, and a 3-bit control. The full adder takes A, B XOR control[0], and carryin as inputs and outputs Sum and Cout. Logic unit takes A, B, control[0], and control[1] as inputs and outputs Out. A mux takes Sum and out as inputs, control[2] as the control signal, and outputs out. The ALU also outputs Cout."></pl-figure>
+
+<p>Reminder: The logic unit has the following behavior</p>
+<table class="table table-striped table-bordered table-condensed" style="width:auto;  margin: 0 auto" id="truthtable">
+    <tbody>
+        <tr>
+            <td><b>control</b></td>
+            <td><b>Operation</b></td>
+            <td><b>control</b></td>
+            <td><b>Operation</b></td>
+        </tr>
+        <tr>
+            <td>00</td>
+            <td>AND</td>
+            <td>01</td>
+            <td>OR</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>NOR</td>
+            <td>11</td>
+            <td>XOR</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>This circuit is a little tricky because you are building a circuit that has to work for all bit slices of the 32-bit ALU. Specifically, when the control input is 3, the two-bit output (<code>carryout</code>, <code>out</code>) should equal the magnitude of $A+B'+carryin$, <strong>not</strong> the result of subtraction. <i>Don't</i> hardwire carryin to 1 for subtraction inside the <code>alu1</code>; we'll do that outside in <code>alu32</code>. For now, just implement the circuit diagram as shown above.</p>
+
+<h4>32-bit ALU Specification</h4>
+
+<div class="alert alert-success">
+  Implement the 32-bit ALU shown below.
+</div>
+
+  <pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
+
+  <br>
+  <p>The 32-bit ALU has the following behavior</p>
+
+<table class="table table-striped table-bordered table-condensed" style="width:auto;  margin: 0 auto" id="truthtable">
+    <tbody>
+        <tr>
+            <td><b>control</b></td>
+            <td><b>Operation</b></td>
+            <td><b>control</b></td>
+            <td><b>Operation</b></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>undefined</td>
+            <td>4</td>
+            <td>bit-wise AND</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>undefined</td>
+            <td>5</td>
+            <td>bit-wise OR</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>two's complement addition</td>
+            <td>6</td>
+            <td>bit-wise NOR</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>two's complement subtraction</td>
+            <td>7</td>
+            <td>bit-wise XOR</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+
+<p>In addition, it should output three single-bit signals: <code>overflow</code>, <code>zero</code>, <code>negative</code>. <code>overflow</code> flag is used to indicate invalid result for signed arithmetic calculation. The values of <code>overflow</code>, <code>zero</code> and <code>negative</code> flags are used in branch instructions.</p>
+<table style="border-collapse: collapse; width: 100%;" border="1">
+    <tbody>
+        <tr>
+            <td>Signal</td>
+            <td>Specification</td>
+        </tr>
+        <tr>
+            <td><code>negative</code></td>
+            <td>1 if the ALU output interpreted as a two's complement number would be negative, 0 otherwise</td>
+        </tr>
+        <tr>
+            <td><code>overflow</code></td>
+            <td>1 if two's complement add or subtract operation caused an overflow, 0 otherwise. While technically undefined for a logical operation, if you implement the ALU as we specify, it will have a predictable behavior.</td>
+        </tr>
+        <tr>
+            <td><code>zero</code></td>
+            <td>1 if the output is equal to zero, 0 otherwise.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Remember we derived Boolean expressions for the flags during class as shown below. Your 32-bit ALU should implement the behavior described by these expressions.</p>
+<ul>
+  <li>negative = out[31]</li>
+  <li>zero = (out[31] + out[30] + ... + out[1] + out[0])'</li>
+  <li>overflow = c_out[31] XOR c_out[30]</li>
+</ul>
+
+<div class="alert alert-info">
+<p>We can figure out many of the test cases we need by first considering the specifications and thinking about all possible inputs, then dividing the inputs into equivalence classes. For example for the overflow flag, the specification tells us that we should be able to add positive and negative numbers and detect overflow errors in those additions. Adding two small numbers (e.g., 5+3 or 2+4) both should not result in overflow, so they would be an example of an equivalence class of small positive number + small positive number does not result in overflow. We can permute the conditions to find other equivalence classes that may include</p>
+<ul>
+<li>Big positive number + big positive number that results in overflow</li>
+<li>Big negative number + big negative number that results in overflow</li>
+<li>Negative number + positive number does not result in overflow</li>
+<li>Small negative number + small negative number does not result in overflow</li>
+</ul>
+<p>From each class, we can select a representative example input to use for our test case and then choose at least one example per class. This is known in the software testing area as equivalence partitioning.</p>
+
+<p>Note: This isn’t a magic, perfect testing approach and we may not think of all test cases that we need initially, but this approach can help with purposefully coming up with our test cases. For example, do we also need a class for “positive number + negative number does not result in overflow”?</p>
+</div>
+
+<p>Our test cases will verify the following:</p>
+<ul>
+    <li>test that each of the operations (add, sub, and, or, nor, xor) work with some input</li>
+    <li>test that subtracting a number from itself gives zero (and raises the zero signal)</li>
+    <li>test that subtracting a very large positive number (e.g., 0x7ffffff0) from a small positive number (e.g., 36) produces the right answer and has <code>negative</code>=1 and <code>overflow</code>=0</li>
+    <li>verify that overflow is asserted when adding two very large positive numbers, when adding two negative numbers of large magnitude, and when subtracting a negative number of large magnitude from a large positive number.</li>
+</ul>
+
+<h2>Compiling, Running and Testing</h2>
+<p>We have included a <code>Makefile</code> that facilitates compilation. The following examples illustrate its use:</p>
+<pl-code language="text">
+make alu1              - compiles the alu1 circuit and runs its test bench
+make alu32             - compiles the alu32 circuit and runs its test bench
+make clean             - removes all compiled and vcd files
+</pl-code>
+
+<div class="alert alert-success">
+We will replace your <code>alu1</code> with our own <code>alu1</code> when grading <code>alu32</code> so that if you can't quite perfect alu1 you can still earn points for <code>alu32</code>.
+</div>
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+    Exhaustive testing of <code>alu1</code> (over 50 test cases) are followed by selected test cases for <code>alu32</code>. We are not showing you what our test cases were because one of the learning objectives of this class is that we want you to determine how to derive your own test cases. We have given you hints about what to test above.
+</div>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

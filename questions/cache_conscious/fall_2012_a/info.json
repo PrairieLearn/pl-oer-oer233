@@ -1,0 +1,15 @@
+{
+   "uuid": "42006ba3-765a-4f05-914f-3d67ac3b7830",
+   "title": "Cache Optimization Question",
+   "topic": "Cache",
+   "type": "v3",
+   "gradingMethod": "External",
+   "externalGradingOptions": {
+       "enabled": true,
+       "image": "suleman23/ubuntu18-cs233:clang6",
+       "serverFilesCourse": ["cache_autograder2/"],
+       "timeout": 30,
+       "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
+   },
+    "tags": ["glherman","msm6"]
+}

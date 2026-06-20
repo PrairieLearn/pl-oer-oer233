@@ -1,0 +1,62 @@
+<pl-question-panel>
+  <p>
+    For a <strong>{{params.size}}</strong>B <strong>{{params.asso}}</strong>-way set associative cache with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the
+    following code snippets. The cache uses a Least Recently Used replacement policy. <i>Note: The memory is byte
+      addressable as always and data is stored in row-major order. Assume that the cache is initially empty.</i>
+  </p>
+  <p>
+    You may also assume that expressions in C code get evaluated in the order from left to right - e.g.
+    <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>. You may enter fractions such as $1/4$ or $3/8$ in your answers.
+  </p>
+  <p>
+    Only data structures <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored
+    starting at address <code>{{params.addrA}}</code>. For both code segments ROW = <strong>{{params.ROW0}}</strong> and COL = <strong>{{params.COL0}}</strong>. Make sure you understand why these two example code snippets sometimes yield the same or different miss rates.
+  </p>
+  <pl-code language="cpp">
+    {{params.code0}}
+  </pl-code>
+ </pl-question-panel>
+  <!-- modify variable names after changing C code -->
+
+<pl-hide-in-panel answer="true">
+      <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(a) </b>Calculate the approximate miss rate for array <code>A</code>.
+</p>
+<pl-number-input label="Miss Rate =" answers-name="parta" rtol=0.05></pl-number-input>
+<br>
+<br>
+<br>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+<pl-hide-in-panel>
+<pl-question-panel>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+  <pl-code language="cpp">
+    {{params.code1}}
+  </pl-code>
+</pl-question-panel>
+
+
+
+<pl-hide-in-panel answer="true">
+<p>
+  <b>Part(b) </b>Calculate the approximate miss rate for array <code>A</code>.
+</p>
+<pl-number-input label="Miss Rate =" answers-name="partb" rtol=0.05></pl-number-input>
+<pl-hide-in-panel>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

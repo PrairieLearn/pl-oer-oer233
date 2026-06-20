@@ -1,0 +1,504 @@
+<h1>Global Variables</h1>
+<p>To allocate global variables to the data memory we use assembler directives (i.e., special instructions to the assembler).</p>
+
+<h3>Assembler allocation directives</h3>
+<p>Two assembler directives tell the assembler whether binary data should be stored in the instruction memory or in the data memory.</p>
+<ul>
+    <li><code>.data</code> Assembly code below this directive will be stored in the data memory in the data segment. Assembly code under this directive typically consists of allocating space in data memory and initializing the value in those spaces.</li>
+    <li><code>.text</code> Assembly code below this directive will be stored in the instruction memory. Assembly code under this directive is typically the assembly instructions for code.</li> 
+</ul>
+
+<p>The remaining directives we teach you allocate space for global variables.</p>
+
+<ul>
+    <li><code>.word   </code><code style="color:blue"># allocates space for 4-byte variable</code></li>
+    <li><code>.byte   </code><code style="color:blue"># allocates space for 1-byte variable</code></li>
+    <li><code>.asciiz </code><code style="color:blue"># allocates space for an ASCII string ending with a zero (0x00: null character)</code></li>
+    <li><code>.space  </code><code style="color:blue"># allocates a defined amount of space.</code></li>
+</ul>
+
+<h3>Labeling and Referencing Global Variables</h3>
+<p>Use labels to tell the assembler to remember the <span style="color:#00aa00">address</span> of where a global variable is stored in the data memory. Construct the address of the global variable using the load address <code>la</code> pseudoinstruction. <code>la $rt, label</code> takes a 32-bit label as an input writes into a register <code>$rt</code> the <span style="color:#00aa00">address</span> associated with the label. 
+</p>
+
+<p>We can't store a 32-bit address directly since the immediate field is only 16 bits. The assembler converts <code>la</code> into two real instructions.</p>
+
+<pl-code language="bash">
+lui  $1, upper_address      # where upper_address are the 16 most-significant bits in address
+ori  $rt, $1, lower_address  # where lower_address are the 16 least-significant bits in address
+</pl-code>
+
+<p>The assembler introduces <code>$1</code> as a temporary register to hold intermediate values. <code>$1</code> is a special register called the <strong>assembler temporary</strong> register. The assembler is allowed to use that register for whatever temporary values it wants to keep track of. Human programmers cannot use <code>$1</code> in their code (The MIPS Debugger won't let you anyway).</p>
+
+<h5>Examples</h5>
+<pl-code language="bash">
+.data
+int_array:
+    .word 0xFEEDFACE 4
+letter:
+    .byte 'b'
+
+.text
+main:
+    la   $2, int_array    # R[2] = address associated with the label "array"
+    la   $3, letter       # R[3] = address associated with the label "letter"
+    la   $4, main         # R[4] = address associated with the label "main"
+</pl-code>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File after <code>la $2, int_array</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x10010000</td><td><code>&int_array</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File after <code>la $3, byte</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x10010000</td><td><code>&int_array</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td><td><code>&letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File after <code>la $4, main</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x00400000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x10010000</td><td><code>&int_array</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td><td><code>&letter</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x00400144</td><td>address of the main function in the instruction memory</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Instruction</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x00400144</td><td class="memory-data">0x01</td><td rowspan="4" style="vertical-align: middle;">Start of <code>main</code> function<br><code>la $2, int_array</code> becomes two instructions<br><code>lui $1, 0x1001</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x00400145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x00400146</td><td class="memory-data">0x01</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x00400147</td><td class="memory-data">0x3C</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400148</td><td class="memory-data">0x00</td><td rowspan="4" style="vertical-align: middle;"><code>ori $2, $1, 0x0000</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400149</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0040014A</td><td class="memory-data">0x22</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0040014B</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014C</td><td class="memory-data">0x01</td><td rowspan="4" style="vertical-align: middle;"><code>la $3, letter</code> becomes two instructions<br><code>lui $1, 0x1001</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014D</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014E</td><td class="memory-data">0x01</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014F</td><td class="memory-data">0x3C</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400150</td><td class="memory-data">0x08</td><td rowspan="4" style="vertical-align: middle;"><code>ori $3, $1, 0x0008</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400151</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400152</td><td class="memory-data">0x23</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400153</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014C</td><td class="memory-data">0x40</td><td rowspan="4" style="vertical-align: middle;"><code>la $4, main</code> becomes two instructions<br><code>lui $1, 0x0040</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014D</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014E</td><td class="memory-data">0x01</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0040014F</td><td class="memory-data">0x3C</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400150</td><td class="memory-data">0x44</td><td rowspan="4" style="vertical-align: middle;"><code>ori $4, $1, 0x0144</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400151</td><td class="memory-data">0x01</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400152</td><td class="memory-data">0x24</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x00400153</td><td class="memory-data">0x34</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010000</td><td class="memory-data">0xCE</td><td rowspan="4" style="vertical-align: middle;"><code>int_array[0]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010001</td><td class="memory-data">0xFA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010002</td><td class="memory-data">0xED</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010003</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010004</td><td class="memory-data">0x04</td><td rowspan="4" style="vertical-align: middle;"><code>int_array[1]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010005</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010006</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010007</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010008</td><td class="memory-data">0x62</td><td><code>letter</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<h5>Modifying Global Variables Examples</h5>
+<p>The C code to the left is implemented by the assembly code to the right. On the left, you can see how the state of the register file changes after instructions that assign to the register file. On the right, you can see how the state of the data memory changes after instructions that assign to the data memory. Notice how <code>string[7]</code>'s value changes only after the <code>sb</code> instruction.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="c++">
+int  array[2];
+char string[9] = {'F','E','E','D','F','A','C','E',0};
+int main(){
+    string[7] += 15;
+    ...
+}
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+.data
+array:
+    .space 8            # space for 2 int, uninitialized
+string:
+    .asciiz "FEEDFACE"  # allocate and initialize"
+
+.text
+main:
+    la   $3, string
+    lb   $4, 7($3)
+    add  $4, $4, 15
+    sb   $4, 7($3)
+...
+</pl-code>
+        </div>
+    </div>
+</div>
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File after <code>la $3, string</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td><td><code>&string</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File after <code>lb $4, 7($3)</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td><td><code>&string</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x00000045</td><td>copy of <code>string[7]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File after <code>add $4, $4, 15</code> Instruction</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td><td>Always 0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td><td>assembler temporary</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x????????</td><td>unallocated</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td><td><code>&string</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x00000054</td><td>copy of <code>string[7]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory After Initialization</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010000</td><td class="memory-data">??</td><td rowspan="4" style="vertical-align: middle;"><code>array[0]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010001</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010002</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010003</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010004</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>int_array[1]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010005</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010006</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010007</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010008</td><td class="memory-data">'F'</td><td><code>string[0]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010009</td><td class="memory-data">'E'</td><td><code>string[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000A</td><td class="memory-data">'E'</td><td><code>string[2]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000B</td><td class="memory-data">'D'</td><td><code>string[3]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000C</td><td class="memory-data">'F'</td><td><code>string[4]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000D</td><td class="memory-data">'A'</td><td><code>string[5]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000E</td><td class="memory-data">'C'</td><td><code>string[6]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000F</td><td class="memory-data">'E'</td><td><code>string[7]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010010</td><td class="memory-data">0x00</td><td><code>string[8]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Data Memory After <code>sb $4, 7($3)</code></strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010000</td><td class="memory-data">??</td><td rowspan="4" style="vertical-align: middle;"><code>array[0]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010001</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010002</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010003</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010004</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>int_array[1]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010005</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010006</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010007</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010008</td><td class="memory-data">'F'</td><td><code>string[0]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x10010009</td><td class="memory-data">'E'</td><td><code>string[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000A</td><td class="memory-data">'E'</td><td><code>string[2]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000B</td><td class="memory-data">'D'</td><td><code>string[3]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000C</td><td class="memory-data">'F'</td><td><code>string[4]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000D</td><td class="memory-data">'A'</td><td><code>string[5]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000E</td><td class="memory-data">'C'</td><td><code>string[6]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000F</td><td class="memory-data">'T'</td><td><code>string[7]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010010</td><td class="memory-data">0x00</td><td><code>string[8]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

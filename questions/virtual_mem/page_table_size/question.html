@@ -1,0 +1,21 @@
+<pl-question-panel>
+<pl-hidden-hints>
+	<pl-hint hint-name="Virtual Memory Terminology">
+		<pl-template file-name="virtual_memory_terminology.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+
+<p>Reminder: M = 2<sup>20</sup>, G = 2<sup>30</sup>, T = 2<sup>40</sup></p>
+<p>Consider the following processor design
+</p>
+<ul>
+	<li>{{params.v_addr}}-bit virtual addresses  (note: a 64-bit system is unlikely to have 64-bit virtual addresses because 16 Exabytes of memory (that's several million TB) is a bit extreme)</li>
+	<li>Monolithic page table</li>
+	<li>{{{params.page_description}}}</li>
+	<li>Physical page number is {{params.ppn_size}} bits. Additional meta data leads to a total of 32 bits being stored for each entry in the page table </li>
+</ul>
+</pl-question-panel>
+<p>
+How many <strong>{{params.units}}</strong> are needed to store the page table?
+<pl-integer-input answers_name="ans"></pl-integer-input>
+</p>

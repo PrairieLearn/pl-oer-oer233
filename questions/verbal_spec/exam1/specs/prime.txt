@@ -1,0 +1,12 @@
+Wikipedia defines:
+//
+   A prime number (or a prime) is a natural number 
+   greater than 1 that has no positive divisors other 
+   than 1 and itself.
+//
+
+Implement a circuit that sets its 1-bit output 'unsigned_prime' to 1 if (and only
+if) its 4-bit input 'in' is prime when interpreted as an unsigned number.
+
+The 1-bit output 'signed_prime' should be set to 1 if (and only if) 'in' is prime 
+OR the negation of a prime number when interpreted as a signed two's complement number.

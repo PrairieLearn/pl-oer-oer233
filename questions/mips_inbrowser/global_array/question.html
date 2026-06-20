@@ -1,0 +1,83 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Examples">
+<pl-template directory="clientFilesCourse" file-name="tutorials/09_MIPS_data/more_data_examples.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+
+<pl-code language="c++">
+
+
+main(){
+  int array[6];
+  // OTHER CODE RUNS AND STORES UNKNOWN VALUES INTO ARRAY
+
+  sum = 0;
+  sum += array[0];
+  sum += array[1];
+  sum += array[2];
+  sum += array[3];
+  sum += array[4];
+  array[5] = sum;
+</pl-code>
+
+  <p>
+    Translate the C code above to MIPS assembly. The address of the array (i.e., the pointer to its base a.k.a. <code>array[0]</code> is stored in <code>$4</code>). Start your MIPS code at <code>sum = 0;</code>. Hint: Your code must use load (e.g., <code>lbu</code> or <code>lw</code>) AND store (e.g., <code>sb</code> or <code>sw</code>) instructions to finish executing properly. Use the data type of the variables to determine which is appropriate. You may use any register from <code>$5-$25</code>. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. 
+  </p>
+</div><!-- end instructions -->
+
+<div style="padding-top: 1.5rem">
+<div id="mips_asm">  
+  <pl-file-editor
+    file-name="mips_asm.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm: 
+# Do not touch the code above
+# Write your code below
+
+{{{params.solution}}}
+
+# If your code does not have load AND store instructions, it's wrong!
+
+# Do not touch the code below
+# Write your code above
+   jr    $ra
+
+  </pl-file-editor>
+</div>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true">
+<h2>MIPS Debugger</h2>
+<p>Recommendation: After you press the <code>Sync Code</code> button, set a breakpoint at the first line of your code. Click the <code>Source Code</code> checkbox; line numbers of the source code correspond to the line numbers in your file editor above. You can inspect the <code>General Registers</code> to see the value of <code>$4</code> when your code starts to determine where the starting address of the array is. Then, you can use the data segment panel to see what data is stored in your array and how the values stored in the array change over time.</p>
+<div class="alert alert-danger" role="alert">
+Don't forget that integers are each 4 bytes large, so each takes 4 addresses of space.
+</div>
+
+</pl-mips-debugger>
+
+<h4>Expected Output</h4>
+<p>Expected output for the first two test cases: each row is a test case. Test case rows print the content of <code>array</code>. You can (should?) check your code with the debugger before submitting.</p>
+<pl-code>
+10 10 20 40 80 160 
+-5 7 6 -3 3 8
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

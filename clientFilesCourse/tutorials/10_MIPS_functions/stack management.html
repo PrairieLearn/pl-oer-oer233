@@ -1,0 +1,827 @@
+<h1>Creating Scope with the Stack</h1>
+<p>We use the stack to create the concept of scope by saving/restoring variables that need to be preserved across function calls.</p>
+
+<p>By convention, <code>$sp</code> stores an address that always points to the "top" of the stack.</p>
+
+<h3>Allocating and Deallocating Stack</h3>
+<p>If your function needs to preserve the value of some registers, allocate stack frame at the start of a function by subtracting the number of registers that need to be saved onto the stack multiplied by 4: Each register is 4 Bytes large, so we need to store 4 Bytes of data.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Allocating space for 3 registers on the stack</p>
+<pl-code language="bash">
+sub   $sp, $sp, 12  # 3*4B = 12B
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Allocating space for 5 registers on the stack</p>
+<pl-code language="bash">
+sub   $sp, $sp, 20  # 5*4B = 20B
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>If you allocated stack at the start of a function, you need to deallocate the same amount of stack frame at the end of the function by adding to the stack pointer.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Dellocating space for 3 registers on the stack</p>
+<pl-code language="bash">
+add   $sp, $sp, 12  # 3*4B = 12B
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Deallocating space for 5 registers on the stack</p>
+<pl-code language="bash">
+add   $sp, $sp, 20  # 5*4B = 20B
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<h3>Saving and Restoring Registers on the Stack</h3>
+<p>Use a <code>sw</code> to copy an entire register to the stack frame for safe keeping. Because we subtracted the stack pointer to allocate stack, we will use a positive offset from the stack pointer to save registers on the stack. Each register should be at a unique offset that is a multiple of 4 (registers store 4B). We recommend saving the first register you save on a stack frame at offset 0, the second register you save at offset 4, the third register you save at offset 8, and so forth.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Saving 2 registers on the stack</p>
+<pl-code language="bash">
+sw   $ra, 0($sp)  # Save $ra on the stack
+sw   $t0, 4($sp)  # Save $t0 on the stack
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Saving 3 registers on the stack</p>
+<pl-code language="bash">
+sw   $ra, 0($sp)  # Save $ra on the stack
+sw   $s0, 4($sp)  # Save $s0 on the stack
+sw   $s1, 8($sp)  # Save $s1 on the stack
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>Use a <code>lw</code> to copy an entire register from the stack from if the value you needed was potentially overwritten. If you used a unique offset, use the same offset from the stack pointer as when you saved it.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Restoring 2 registers from the stack</p>
+<pl-code language="bash">
+lw   $ra, 0($sp)  # Restore $ra from the stack
+lw   $t0, 4($sp)  # Restore $t0 from the stack
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Restoring 3 registers on the stack</p>
+<pl-code language="bash">
+lw   $ra, 0($sp)  # Restore $ra from the stack
+lw   $s0, 4($sp)  # Restore $s0 from the stack
+lw   $s1, 8($sp)  # Restore $s1 from the stack
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<h3>Caller and Callee Save Conventions</h3>
+<p>We use caller and callee save conventions to decide when registers need to be saved/restored.</p>
+
+<ul>
+    <li><strong>Caller:</strong> The function that calls another function (i.e., executes <code>jal</code>)</li>
+    <li><strong>Callee:</strong> The function that is called by another function (i.e., executes <code>jr $ra</code></li>
+</ul>
+
+<h5>An analogy to think about caller/callee save conventions.</h5>
+<p>You live in a single room apartment (register file) with several roommates (a set of functions). You have no walls or doors to enforce rules, so you use conventions to agree on how you will share the space. Only one of your roommates can be in the room at a time (only one function can run at a time). You have two options for how your stuff can or cannot be used by your roommates. 1) You can leave stuff in the common area (i.e., caller-save registers). If your roommates mess it up, you don't care, either because you no longer need the stuff or you have taken a picture of your stuff so that you can restore it to a desired state later (saved a copy on the stack). 2) You can leave stuff in a "put it back how you found it" place (i.e., callee-save registers). Your roommates can use your stuff, but they need to put it back exactly how they found it before they leave. If you use someone else's stuff, you take a picture before you use it (save a copy on the stack) and use the picture to restore the stuff back to it's original condition. There is nothing stopping your roommates from violating your space other than respecting the conventions.</p>
+
+<p><strong>Caller-save conventions:</strong> You have some data in a caller-save register (e.g., <code>$a</code>, <code>$t</code>, and <code>$v</code> registers). If your function calls another function, you must assume that all data in those registers was modified when your function resumes. If any data in those registers was important, save it on the stack before calling a function and restore the data after the function returns.</p>
+
+<p><strong>Callee-save conventions:</strong> If you want to use a callee-save register (e.g., <code>$s</code> registers), you must first save a copy of the register onto the stack before you use the register and then restore the original value from the stack after you have finished using it. If your function calls another function, you may assume that all data in the callee-save registers will still have the same state after the function returns.</p>
+
+<p><strong>Special case <code>$ra</code>:</strong> Register <code>$ra</code> is a special register that inherently gets overwritten when you jump to a function. If your function calls another function, you <strong>must</strong> save <code>$ra</code> on the stack before you call a function and restore it from the stack before your function returns.</p>
+
+<h3>Extended Example Resumed</h3>
+
+<p>We return to our earlier example with the <code>fact</code> function, except we now add stack frames and caller-save conventions to illustrate how register saving works.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="c++">
+int main() {
+    // pretend more code is here
+
+    // Calculate (3!)! + 3!
+
+    int temp1 = fact(3);
+
+    int temp2 = fact(temp1);
+
+    int temp3 = temp2 + temp1;
+
+    // pretend more code is here
+
+    return 0;
+}
+
+int fact(int n) {
+    int i, f = 1;
+
+    for (i = n; n > 1; i--) {
+        f = f * i;
+    }
+
+    return f;
+}
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+main:
+   sub  $sp, $sp, 8    # allocate stack frame for 2 regs
+   sw   $ra, 0($sp)    # save $ra on the stack
+
+   # pretend more code is here
+
+   add  $a0, $0, 3     # set fact argument    
+   jal  fact           # "call" fact function
+   move $t1, $v0       # copy return value to temp1
+
+   sw   $t1, 4($sp)    # save copy of temp1 on stack
+
+   move $a0, $t1       # copy temp1 to argument reg
+   jal  fact           # "call" fact function
+   move $t2, $v0       # copy return value to temp2
+
+   lw   $t1, 4($sp)    # restore copy of temp1 from stack
+
+   add  $t3, $t1, $t2  # temp3 = temp2 + temp1 
+
+   # pretend more code is here
+
+   lw   $ra, 0($sp)    # restore $ra from the stack
+   add  $sp, $sp, 8    # deallocate stack from for 2 regs
+
+   li   $v0, 0         # return 0
+   jr   $ra
+
+fact:
+   # Exact code does not matter!
+   # Use calling conventions to predict its behavior
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<h3>Notes</h3>
+<ul>
+    <li>Allocate/Deallocate 8 Bytes in <code>main</code> because we save 2 registers (2*4B) on the stack.</li>
+    <li>No stack frame needed in <code>fact</code> because it doesn't call any other functions (no need to protect caller-save registers or <code>$ra</code>) and it doesn't use callee-save registers.</li>
+    <li>If you need to allocate stack, it is a recommended practice to allocate it as the first thing in the function and deallocate it just before returning.</li> 
+    <li>It is a recommended practice to save <code>$ra</code> on the stack as the first thing you do after allocating stack and restoring it as the last thing you do before deallocating stack.</li>
+    <li><code>$t1</code> is saved only after it has a useful value. We save it because we must assume that the <code>fact</code> function would overwrite it. We don't need to save <code>$t2</code> or <code>$t3</code>, because they don't have useful values before we call a function. We don't need to save <code>$a0</code> because we don't use the value in <code>$a0</code> after the function call.</li>
+</ul>
+
+<p>At the start of the <code>main</code> function all of the registers will have garbage values, except <code>$ra</code> will have the return address we need to get back to the function that called <code>main</code> and <code>$sp</code> will point to the top of the stack (the stack grows down, I'm sorry, this is convention, so we'll stick to it). The top of the stack is out of scope and <code>main</code> should not access the data stored there.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Starting state of <code>main</code> function</strong></p>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data"><strong>0x7000814C</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x804F104C</strong></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code></code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code></code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x??</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>Allocating stack changes where the stack pointer points to so that we can store to unallocated space in the data memory. Use Little Endian order to store <code>$ra</code> on stack (Least-significant bits go with the smallest address). Argument register value is set in anticipation of jumping to the <code>fact</code></p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after</strong></p>
+<pl-code language="bash">
+main:
+   sub  $sp, $sp, 8    # allocate stack frame for 2 regs
+   sw   $ra, 0($sp)    # save $ra on the stack
+
+   # pretend more code is here
+
+   add  $a0, $0, 3     # set fact argument
+</pl-code>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x00000003</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data"><strong>0x70008144</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x804F104C</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code></code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data"><strong>0x80</strong></td><td rowspan="4" style="vertical-align: middle;">Copy of original <code>$ra</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data"><strong>0x4F</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data"><strong>0x10</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data"><strong>0x4C</strong></td>
+</tr>
+</table>
+
+        </div>
+    </div>
+</div>
+
+
+<p>Without knowing the implementation of <code>fact</code>, we must assume that the value of all caller-save registers could have been overwritten (e.g., <code>$a0</code> is unknown) and that the return value is in <code>$v0</code>. <code>$ra</code> was overwritten by <code>jal fact</code>.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after <code>jal fact</code> (first one)</strong></p>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x????????</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data">0x70008144</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x0040014C</strong></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code></code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x80</td><td rowspan="4" style="vertical-align: middle;">Copy of original <code>$ra</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x4F</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x4C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p><code>temp1</code> gets copied to the stack and the next function call is setup</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after</strong></p>
+<pl-code language="bash">
+   move $t1, $v0       # copy return value to temp1
+
+   sw   $t1, 4($sp)    # save copy of temp1 on stack
+
+   move $a0, $t1       # copy temp1 to argument reg
+</pl-code>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data">0x70008144</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040014C</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data"><strong>0x00</strong></td><td rowspan="4" style="vertical-align: middle;">Copy of <code>temp1</code> (<code>$t1</code>)</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data"><strong>0x00</strong></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data"><strong>0x00</strong></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data"><strong>0x06</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x80</td><td rowspan="4" style="vertical-align: middle;">Copy of original <code>$ra</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x4F</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x4C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>Without knowing the implementation of <code>fact</code>, we must assume that the value of all caller-save registers could have been overwritten (e.g., <code>$a0</code> and <code>$t1</code> are unknown) and that the return value is in <code>$v0</code>. <code>$ra</code> was overwritten again by <code>jal fact</code>.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after <code>jal fact</code> (second one)</strong></p>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data"><strong>0x000002D0</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x????????</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data"><strong>0x????????</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data">0x70008144</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x0040015C</strong></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data"><strong>0x00</strong></td><td rowspan="4" style="vertical-align: middle;">Copy of <code>temp1</code> (<code>$t1</code>)</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data"><strong>0x00</strong></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data"><strong>0x00</strong></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data"><strong>0x06</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x80</td><td rowspan="4" style="vertical-align: middle;">Copy of original <code>$ra</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x4F</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x4C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+
+<p>Copy the return value into desired register (<code>$t2</code>). Restore potentially overwritten value of <code>$t1</code> and then perform addition</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after</strong></p>
+<pl-code language="bash">
+   move $t2, $v0       # copy return value to temp2
+
+   lw   $t1, 4($sp)    # restore copy of temp1 from stack
+
+   add  $t3, $t1, $t2  # temp3 = temp2 + temp1 
+</pl-code>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x000002D0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data"><strong>0x000002D0</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data"><strong>0x000002D6</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data">0x70008144</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040015C</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data">0x00</td><td rowspan="4" style="vertical-align: middle;">Copy of <code>temp1</code> (<code>$t1</code>)</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data">0x06</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x80</td><td rowspan="4" style="vertical-align: middle;">Copy of original <code>$ra</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x4F</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x4C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>Restore original <code>$ra</code> and deallocate the stack frame. Note, deallocating stack frame only restores <code>$sp</code> to its original state and does not erase the values stored in the data memory. Return value is set in anticipation of returning from the function</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>State after</strong></p>
+<pl-code language="bash">
+   lw   $ra, 0($sp)    # restore $ra from the stack
+   add  $sp, $sp, 8    # deallocate stack from for 2 regs
+
+   li   $v0, 0         # return 0
+</pl-code>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data"><strong>0x00000000</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x000002D0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x000002D6</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$sp</td><td class="memory-data"><strong>0x7000814C</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x804F104C</strong></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814F</td><td class="memory-data">0x??</td><td rowspan="4" style="vertical-align: middle;"><code>OUT OF SCOPE</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814E</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814D</td><td class="memory-data">0x??</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000814C</td><td class="memory-data">0x??</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814B</td><td class="memory-data">0x00</td><td rowspan="4" style="vertical-align: middle;"></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000814A</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008149</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70008148</td><td class="memory-data">0x06</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008147</td><td class="memory-data">0x80</td><td rowspan="4" style="vertical-align: middle;"></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008146</td><td class="memory-data">0x4F</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008145</td><td class="memory-data">0x10</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70008144</td><td class="memory-data">0x4C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

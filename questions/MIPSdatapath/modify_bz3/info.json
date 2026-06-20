@@ -1,0 +1,8 @@
+{
+  "uuid": "46efbf7e-41a3-46c9-9700-92d7aab2934a",
+  "title": "Modify the Datapath: Add blez and bgtz Step 3",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": ["datapath", "processor", "glherman"],
+  "singleVariant": true
+}

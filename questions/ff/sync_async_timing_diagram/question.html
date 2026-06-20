@@ -1,0 +1,36 @@
+<pl-question-panel>
+
+<h2>Overview</h2>
+<p>In this problem, you will compare the behavior of synchronous and asynchronous reset signals.</p>
+</pl-question-panel>
+<pl-question-panel>
+<pl-figure file-name="ff_reset_en.png" directory="clientFilesQuestion" alt="A flip-flop takes an input D, a clock signal, an enable bit, and a reset, then outputs Q."></pl-figure>
+
+<h2>Asynchronous reset</h2>
+
+<p>Complete the timing diagram for the state of the flip-flop (Q).</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="async_signals"
+    label="D Flip Flop with asynchronous reset"
+    hscale="4"
+    feedback="row"
+    input-mode="toggle"
+    signals-param="async_signals">
+</pl-waveform>
+
+<pl-question-panel>
+<h2>Synchronous reset</h2>
+
+<p>Complete the timing diagram for the state of the flip-flop (Q).</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="sync_signals"
+    label="D Flip Flop with asynchronous reset"
+    hscale="4"
+    feedback="row"
+    input-mode="toggle"
+    signals-param="sync_signals">
+</pl-waveform>

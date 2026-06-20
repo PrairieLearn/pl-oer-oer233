@@ -1,0 +1,24 @@
+<pl-question-panel>
+    To build a register file with {{params.numRegs}} {{params.regWidth}}-bit registers, 
+    {{params.numWritePorts}} write port(s) and {{params.numReadPorts}} read port(s), you would need:
+    <br>
+</pl-question-panel>
+
+<!-- using string embed because it looks better with the same functionality-->
+<ul class="rf-bullet rf-bigger-spacing">
+    <li>
+        <pl-string-embed answers-name="numDecoders" show-help-text="false" size="30" display="inline"></pl-string-embed>
+        <pl-string-embed answers-name="decoderFrom" show-help-text="false" size="30" display="inline"></pl-string-embed><p class="rf-description-text">-to-</p><pl-string-embed answers-name="decoderTo" show-help-text="false" size="30" display="inline"></pl-string-embed> binary decoder(s), and
+    </li>
+    <li>
+        <pl-string-embed answers-name="numMuxes" show-help-text="false" size="30" display="inline"></pl-string-embed>
+        <pl-string-embed answers-name="regWidth" show-help-text="false" size="30" display="inline"></pl-string-embed>-bit wide
+        <pl-string-embed answers-name="muxFrom" show-help-text="false" size="30" display="inline"></pl-string-embed><p class="rf-description-text">-to-</p><pl-string-embed answers-name="muxTo" show-help-text="false" size="30" display="inline"></pl-string-embed> multiplexer(s)
+    </li>
+</ul>
+
+<pl-answer-panel>
+<p>Each write port has its own k-to-2<sup>k</sup> binary decoder. k-to-2<sup>k</sup> binary decoders are used to turn a k-bit address into 2<sup>k</sup> enable signals. Each set of enable signals will enable at most one register to be written to. Each n-bit register receives the same n-bits of data but at most only one register will be written to per write port. If there are p write ports, then you can write to at most p registers at the same time.</p>
+
+<p>Each read port has its own 2<sup>m</sup>-to-1 multiplexer. If there are n-bit registers, then the 2<sup>m</sup>-to-1 multiplexers are n bits wide. Each 2<sup>m</sup>-to-1 multiplexer chooses 1 set of n-bit data from the 2<sup>m</sup> n-bit registers to send out from the read port. If there are q read ports, then you can read from at most q registers at the same time.</p>
+</pl-answer-panel>

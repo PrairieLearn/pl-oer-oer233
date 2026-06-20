@@ -1,0 +1,12 @@
+<pl-question-panel>
+    {{{prompt}}}
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="tf" fixed-order="true" hide-letter-keys="true">
+    <pl-answer correct={{is_correct}}> True </pl-answer>
+    <pl-answer correct={{is_incorrect}}> False </pl-answer>
+</pl-multiple-choice>
+
+<pl-answer-panel>
+    {{{feedback}}}
+</pl-answer-panel>

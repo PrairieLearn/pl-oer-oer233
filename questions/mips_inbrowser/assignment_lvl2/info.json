@@ -1,0 +1,18 @@
+{
+    "uuid": "a12f55f9-2335-4eae-bc74-37c49f02ba30",
+    "title": "Introduction to MIPS assembly - Level 2",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman", "fcifuen1"]
+}

@@ -1,0 +1,16 @@
+<h2>Finite State Machine (FSM) basics</h2>
+<p>A finite state machine (FSM) is the foundational programming language that we use to program hardware and by which we implement higher level languages like assembly, C, and Python. Hardware FSMs use states (represented as circles or bubbles in state diagrams) to store whatever information we need to make decisions about what operation to perform next in tandem with the FSM inputs (represented as arrows in state diagrams). The top label in a state bubble is the state name and tells us about the programmer's intention for what information the state bubble is intended to remember). A FSM produces outputs (represented as the bottom label inside a state bubble) that are used to tell other circuit components what to do (i.e., create <span style="color: Blue">control</span> signals). Alternatively, the second image below shows the state name under the state bubble and the output in the state bubble.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/state_diagram_basics.png" width="400" alt="FSM state diagram with labels" directory="clientFilesCourse"></pl-figure>
+
+<p></p>
+
+<pl-figure file-name="tutorials/04_FSMs/state_diagram_basics2.png" width="400" alt="FSM state diagram with labels" directory="clientFilesCourse"></pl-figure>
+
+<p>A FSM can represent represent either a sequence of steps and/or a set of conditional decision points. A sequence of steps can be illustrated by a mod-4 counter FSM that will always increment a counter by 1 (and mod by 4). This unconditional sequence is represented as a single transition leaving a state with 1 labeling the state transition arrow indicating that the transition will always be taken. This counter has an output <code>o</code> that is 1 only when the counter's count is 0 because of the mod 4 operation. This FSM will repeatedly output 1000 (i.e., 100010001000). This FSM has an unlabeled arrow with an origin state to indicate that the FSM algorithm starts in that state "count 0." This basic counter behavior is actually what drives most program execution in modern architectures.</p> 
+
+<pl-figure file-name="tutorials/04_FSMs/mod4_counter.png" width="400" alt="mod4 FSM state diagram" directory="clientFilesCourse"></pl-figure>
+
+<p>A conditional decision point can be illustrated by a counter that only increments when an input <code>i</code> is 1. This conditionality is represented by multiple transition arrows leaving a state and a Boolean expression on <code>i</code> indicating what state the FSM should transition to next. In this case, the FSM increments when <code>i==1</code> and keeps the count the same when <code>i==0</code>. This counter's output behaves slightly different, where the output <code>o</code> is 1 when the counter's value is not 0. Each state bubble will have 2<sup>I</sup> state transitions leaving each state where I is the number of inputs to the FSM.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/condition_mod4.png" width="450" alt="FSM state diagram with labels" directory="clientFilesCourse"></pl-figure>

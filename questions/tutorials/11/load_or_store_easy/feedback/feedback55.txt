@@ -1,0 +1,1 @@
+Writing to a two-dimensional char array with constant sizes for ROW and COL can be performed with a single store byte using base+offset addressing and row-major ordering (i.e., store to (base pointer of x + 5*ROW + COL))

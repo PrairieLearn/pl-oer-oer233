@@ -1,0 +1,22 @@
+<pl-question-panel>
+    <pl-code>  {{params.a}}
+{{params.operator}} {{params.b}}</pl-code>
+
+
+   <p>Solve the above {{params.num_bits}}-bit {{params.binary_type}} binary {{params.operation}} problem. Be sure to specify all bits in the answer.</p>
+</pl-question-panel>
+
+<pl-hide-in-panel answer="true">
+    <pl-string-input answers-name="c_binary"></pl-string-input>
+
+    <pl-multiple-choice answers-name="has_overflow" fixed-order=true hide-letter-keys=true>
+        <pl-answer correct="{{params.yes_overflow}}">Overflow</pl-answer>
+        <pl-answer correct="{{params.no_overflow}}">No Overflow</pl-answer>
+    </pl-multiple-choice>
+</pl-hide-in-panel>
+
+<pl-answer-panel>
+    <p>The answer is {{correct_answers.c_binary}} {{correct_answers.overflow}}.</p>
+    <p>Because of the fixed-width binary representation, we are performing modular addition rather than addition. In decimal, this is ${{correct_answers.a}} {{params.operator}} {{correct_answers.b}} = {{correct_answers.c}} \pm {{correct_answers.num_encodings}}$</p>
+    <p>Want to watch a <a href="http://youtube.com/watch?v={{params.video_hash}}">video demonstrating how to solve this kind of problem?</a></p>
+</pl-answer-panel>

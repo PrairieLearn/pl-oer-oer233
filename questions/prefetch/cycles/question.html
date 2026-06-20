@@ -1,0 +1,32 @@
+<pl-question-panel>
+
+<p>Consider a direct-mapped cache with {{params.num_sets}} sets and {{params.block_size}}B blocks. Suppose that a cache miss takes 200 clock cyces to resolve. What amount of pre-fetching on <tt>array</tt> would best optimize the cache performance of the code?
+
+<pl-code language="c++">
+#define M 1000
+float array[M*M];  
+float A = 0;  
+//Other stuff happens
+
+for (int i = 0 ; i < M ; ++ i) {
+  for (int j = 0 ; j < M ; ++ j) {
+    A += array[i*M + j];         
+  }  
+}
+</pl-code>
+
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="num_elements" weight="1">
+  <pl-answer correct="false">{{params.a}} elements</pl-answer>
+  <pl-answer correct="true">{{params.b}} elements</pl-answer>
+  <pl-answer correct="false">{{params.c}} elements</pl-answer>
+  <pl-answer correct="false">{{params.d}} elements</pl-answer>
+</pl-multiple-choice>
+
+<pl-answer-panel>
+<h4>Explanation</h4>
+<p>tl;dr: There is no exact science here. But a good starting place for choosing your pre-fetch length is more than the number of iterations for a cache miss to resolve and less than the size of our cache.</p>
+<p>We could, for example, translate the innermost loop of C code into MIPS assembly code that takes about 7 cycles per iteration (e.g., a multiply, an add, a load, an add, an increment, a jump, and a branch). If a miss takes 200 clock cycles to resolve (i.e., get the data we need into the cache), then it will take about 200/7 = 28 iterations of the innermost loop for the cache to get the data it needs after a miss. Therefore, we would want to pre-fetch at least 28 iterations of the loop ahead (We would likely want more than this because a modern processor could likely implement some parallelism into the code to improve performance). Therefore, {{params.a}} would not be enough iterations ahead to give us the full benefit of pre-fetching (we would still need to stall for many cycles while we wait for the cache to get the data it needs). In contrast, {{params.c}} elements is too big. Our cache can hold only {{params.num_sets}}*{{params.block_size}}B of data, but prefetching {{params.c}} elements ahead would be as big or bigger than our cache causing us to kick potentially useful data out of our cache. Therefore, {{params.b}} elements is the best choice as it is enough elements ahead to take advantage of pre-fetching while not being too many elements ahead.</p>
+<p>Unfortunately, all of this is just a best guess and not an exact science. For example, do you even know that you are running on a MIPS processor or an x64 processor? How many cycles are you going to lose to flushes? You can't know everything about how your code will be compiled or how it will run on the current processor. Picking a pre-fetch amount is both an art and a science. There are some good principles (1. your pre-fetch amount should be big enough to give sufficient time for a cache miss to resolve and 2. your pre-fetch amount should not be bigger than the cache), but you cannot know all of the variables, so you will need to guess on how conservative or aggressive to be in your pre-fetching. </p>
+</pl-answer-panel>

@@ -1,0 +1,92 @@
+<pl-question-panel>
+<pl-figure file-name="datapath.png" directory="clientFilesQuestion"></pl-figure>
+<p>Consider a {{params.num_stages}}-stage pipeline like seen in class, with the following pipeline stages:</p>
+<ul>
+	<li><code>Fetch (f)</code></li>
+	<li><code>Decode (d)</code></li>
+	<li><code>Execute (e)</code></li>
+	<li><code>Memory (m)</code></li>
+	<li><code>Writeback (w)</code></li>
+</ul>
+
+<p>Fill out the table below, indicating which stage each instruction is in each clock cyle using the letters in parentheses above</p>
+<p>This pipeline <b>{{params.forwarding}}</b>.</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  {{{feedback.first_error}}}
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-submission-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>

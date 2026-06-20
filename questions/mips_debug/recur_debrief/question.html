@@ -1,0 +1,32 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="c++">
+int recur(int n){
+  if (n == 0)
+    return 1;
+  
+  return 2 * recur(n - 1) + 5;  
+}</pl-code>
+
+<h2>Debrief the bug</h2>
+<markdown>
+A student has implemented the `recur` function in C and tries the following test cases
+  - `recur(0)` returns 1 when 1 was expected
+  - `recur(1)` returns 19 when 7 was expected
+  - `recur(2)` returns 43 when 19 was expected
+  - `recur(3)` returns 91 when 43 was expected
+
+Did you correctly predict the bug? If you didn't predict the bug, what surprised you about the bug?
+
+In plain English, what was the nature of the bug you found? What might you look for in future code to identify similar bugs?
+</markdown>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

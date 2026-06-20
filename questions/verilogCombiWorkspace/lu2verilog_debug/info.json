@@ -1,0 +1,25 @@
+{
+  "uuid": "cebbc63f-70ce-408e-b6ba-e908fae710ec", 
+  "title": "Logic Unit Behavior Table to Verilog Debug",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_debug/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_debug/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "lu.v",
+      "lu_tb.v"
+    ]
+  }
+}

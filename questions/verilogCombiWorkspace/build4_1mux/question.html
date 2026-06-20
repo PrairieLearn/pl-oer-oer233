@@ -1,0 +1,35 @@
+<pl-question-panel>
+    <h4>Instructions for testing your circuit</h4>
+
+<p>We provide a test bench that partially tests your code. You will need to build a more exhaustive test bench to test your mux for Lab 2, Part 1. You can compile 
+your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o mux mux.v mux_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'mux' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./mux
+</pl-code>
+
+  <h4>Instructions</h4>
+
+Write Verilog code to implement a 4-to-1 multiplexer using 2-to-1 multiplexers.
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+  <pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

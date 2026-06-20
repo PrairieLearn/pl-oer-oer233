@@ -1,0 +1,128 @@
+{
+  "uuid": "197d008d-2d0c-4269-9f5a-957b2186e42e",
+  "type": "Exam",
+  "title": "Lab 5 Part 2",
+  "module": "Week5",
+  "set": "Lab",
+  "number": "05.2",
+  "multipleInstance": false,
+  "maxPoints": 80,
+  "maxBonusPoints": 5,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 103,
+      "startDate": "2026-09-21T00:00:00",
+      "endDate": "2026-09-27T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-27T23:59:59",
+      "endDate": "2026-09-28T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 90,
+      "startDate": "2026-09-28T23:59:59",
+      "endDate": "2026-09-29T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-29T12:00:00",
+      "endDate": "2026-09-29T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 70,
+      "startDate": "2026-09-29T23:59:59",
+      "endDate": "2026-09-30T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 60,
+      "startDate": "2026-09-30T12:00:00",
+      "endDate": "2026-09-30T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-09-30T20:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p><h4>Collaboration Policy Expectations</h4><p>You are expected to work together with your teammates on all parts of collaborative labs. You are expected to schedule time to work together synchronously on the lab as a group. By joining a team and adding your name to an assessment, you are certifying that the work submitted by your team has your approval and represents your efforts. You are responsible for whether all submissions are correct and ethically created. If you are concerned that a teammate did not contribute fairly or ethically to the completion of this lab, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "5.2.1 Full Machine",
+      "questions": [
+        {
+          "id": "lab05/full_machine",
+          "points": [
+            85,
+            85,
+            65,
+            50,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

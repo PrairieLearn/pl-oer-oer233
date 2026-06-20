@@ -1,0 +1,38 @@
+<pl-question-panel>
+  <p>
+    Translate the C code below to MIPS assembly. The variable <code>x</code> should be allocated to <code>$t0</code>. Use code conventions to determine the rest of your register usage. Make sure you pay attention to the datatypes of the variables! Note: yes, this is terrible code. It's just there to give you practice.
+  </p>
+  <p>
+      The key to solving this question is realizing that you cannot use index as an offset directly (<code>sw $t0, $a1($a0)</code> or <code>sb $t0, $a1($a0)</code> won't work because <code>sw</code> and <code>sb</code> are I-type instructions and can take only two registers as inputs, not three!). Rather, you need to recognize that we are still using <code>base+offset</code> addressing, but we just cannot use the immediate field for index. The address that you want to load from can be found with (<code>baseAddress + sizeOfDataType*index + 0</code>), where <code>baseAddress</code> is the pointer to the start of your array, <code>sizeOfDataType</code> is determined by the array datatype, and 0 is the immediate field of your store instruction. In other words, find a way to get <code>baseAddress + sizeOfDataType*index</code> into an unused temporary register and then use that temporary register as your new base register and use 0 for the immediate field in your store instruction.
+  </p>
+
+  <p> 
+    Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.  
+  </p>
+  <pl-code language="c++">
+    void st_array({{params.datatype}}array[], int index) {
+      array[index] = x;
+    }
+  </pl-code>
+  <pl-file-editor
+    file-name="store.s"
+    ace-mode="ace/mode/tcl"
+    >
+.text
+.globl  st_array
+st_array: 
+# Do not touch the code above
+# Write your code below
+
+   jr $ra # make sure this is your last line
+  </pl-file-editor>
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  <a href="https://mediaspace.illinois.edu/media/t/1_wmt2qn2q">Example Solution Video</a>
+  <iframe id="kmsembed-1_wmt2qn2q" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_wmt2qn2q/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>

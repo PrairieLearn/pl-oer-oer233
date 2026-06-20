@@ -1,0 +1,18 @@
+{
+    "uuid": "31c83937-0d5e-43b6-8cb2-d4a4e8ce1b47",
+    "title": "String Length (char array)",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman"]
+}

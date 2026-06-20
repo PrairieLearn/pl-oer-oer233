@@ -1,0 +1,31 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Modular Design">
+<iframe id="kmsembed-1_pzz75ih7" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_pzz75ih7/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/modular_design.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A seven-segment display is commonly used in alarm clocks and simple calculators to display numbers. A simple calculator that can display 8 digits would need to represent at least 10<sup>8</sup> numbers. We don't want to create a truth table with 100,000,000 or more rows, nor do we want to test that big of a circuit all at once. Instead, we will design for one digit and one segment of each digit at a time. This is an example of modular design.</p>
+
+<p>A seven-segment display is composed of seven LED segments labeled A-G. Each segment is controlled by a 1-bit signal that is 1 when the segment should be on or red and 0 when the segment should be off.</p>
+<pl-figure file-name="7-segment.png" width="350" directory="clientFilesQuestion" alt="A figure eight is drawn using seven segments, two vertically on the left (labeled from top to bottom as F and E) and right (labeled from top to bottom as B and C), and one horizontal segment above (labeled A), between (labeled G), and below (labeled D) these segments."></pl-figure>
+
+<p>A seven-segment display receives a 4-bit input <code>X</code> that is interpreted as a 4-bit unsigned binary number. <code>X</code> is composed of the four bits <code>x<sub>3</sub>x<sub>2</sub>x<sub>1</sub>x<sub>0</sub></code>. For example, the number 0 would be encoded as the 4-bit binary bit string <code>0000</code>. This 4-bit binary bit string would display 0 in the figure above where segments A-F would be on or 1 but segment G would be off or 0. The figure below shows which segments should be on or off for each possible value of the 4-bit unsigned binary number (just without the A-G labels). The 4-bit unsigned binary number is displayed as a hexadecimal digit.</p>
+<pl-figure file-name="all_numbers_annotated.png" directory="clientFilesQuestion" alt="The hexadecimal digits 0 through F shown using seven segment format. 0 uses segments B, C, E, and F. 1 uses segments B and C. 2 uses segments A, B, G, E, D. 3 uses segments A, B, G, C, D. 4 uses segments F, G, B, C. 5 uses segments A, F, G, C, and D. 6 uses segments A, F, G, C, D, and E. 7 uses segments F, A, B, and C. 8 uses all of the segments. 9 uses all of the segments except E. A uses all of the segments except D. B uses segments F, G, C, D, and E. C uses segments G, E, and D. D uses segments B, G, C, D, and E. E uses segments A, F, G, D, and E. F uses segments A, F, G, and E."></pl-figure>
+
+<p>In the table below, fill out the truth table for the <code>{{params.segment}}</code> segment</p>
+</pl-question-panel>
+
+<pl-truth-table
+    answers-name="out"
+    input-name="[x<sub>3</sub>, x<sub>2</sub>, x<sub>1</sub>, x<sub>0</sub>]"
+    output-name='{{params.segment}}'
+    show-cell-score="false">
+</pl-truth-table>

@@ -1,0 +1,82 @@
+<pl-question-panel>
+
+<div id="instructions">
+    <h2>Instructions</h2>
+        <p>
+            Translate the C code below to MIPS assembly. You will need to follow MIPS calling conventions to implement the code correctly. We provide the MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger.
+    
+        </p>
+        
+    <h4>This problem used to be in the quiz pool but was removed because it was the hardest one. If you can do this one, you should be good.</h4>
+    
+    <h4>C Code</h4>
+<pl-code language="c++">
+void encrypt(char * src, char * dst, char * key, int length) {
+   int temp = length + 4 - (length % 4);  // For modulo, may use rem $rd, $rs, $rt or rem $rt, $rs, imm
+   for (int i = 0; i < length; i++) {
+      dst[i] = src[i] ^ key[i % 4];  // ^ is bitwise xor
+   }
+   for (int i = length; i < temp; i++) {
+      dst[i] = key[i % 4];
+   }
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+    <!-- Be sure to change the file name to match the function -->
+    <!-- The MIPS code below is what the student will see to start -->
+    <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+# Test case 0: source array with length 5
+.align 2
+test0_src:  .byte   112 122 111 114 109
+.align 2
+test0_len:  .word   5
+.align 2
+test0_key:  .byte   1 50 51 51
+# Test case 1: source array with length 5
+.align 2
+test1_src:  .byte   100 115 120 102 109
+.align 2
+test1_len:  .word   5
+.align 2
+test1_key:  .byte   5 50 51 51
+
+.text
+.globl encrypt
+encrypt:
+
+    </pl-file-editor>
+</div>
+
+<div id="debugging">
+    <pl-mips-debugger editor-id="mips_asm" show-data-panel="true">
+    </pl-mips-debugger>
+    <div style="padding-top: 1.5rem">
+    <h4>Expected Output</h4>
+    <p>Expected output for the first two originally provided test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+    </div>
+<pl-code>
+qH\Al233
+aAKUh233
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+    </pl-question-panel>
+    
+    <pl-submission-panel>
+      <pl-file-preview></pl-file-preview>
+      <pl-external-grader-results></pl-external-grader-results>
+    </pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

@@ -1,0 +1,13 @@
+{
+    "uuid": "6dc3b939-0d9c-4c93-b89f-0a33f94083ec",
+    "title": "Verilog Black Box",
+    "topic": "Verilog",
+    "tags": ["zilles", "glherman", "truth tables"],
+    "type": "v3",
+    "workspaceOptions": {
+        "image": "cs233illinois/workspace-vscode-wave",
+        "port": 8080,
+        "home": "/home/coder/workspace"
+    },
+    "singleVariant": true
+}

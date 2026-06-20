@@ -1,0 +1,172 @@
+<pl-question-panel>
+<pl-overlay width="800" height="375" clip="false">
+    <pl-background>
+      <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+
+    <pl-location left="55" top="10">
+        <strong>Fetch (f)</strong>
+    </pl-location>
+    <pl-location left="180" top="10">
+        <strong>Decode (d)</strong>
+    </pl-location>
+    <pl-location left="360" top="10">
+        <strong>Execute (e)</strong>
+    </pl-location>
+    <pl-location left="555" top="10">
+        <strong>Memory (m)</strong>
+    </pl-location>
+    <pl-location left="650" top="10" halign="left">
+        <strong>Writeback (w)</strong>
+    </pl-location>
+</pl-overlay>
+<p>Consider the {{params.num_stages}}-stage pipeline like seen in class previously (i.e., component latencies are such that we can write to, and read from, the register file in the same clock cycle), with the following pipeline stages:</p>
+<ul>
+  <li><code>Fetch (f)</code></li>
+  <li><code>Decode (d)</code></li>
+  <li><code>Execute (e)</code></li>
+  <li><code>Memory (m)</code></li>
+  <li><code>Writeback (w)</code></li>
+</ul>
+
+<p>Fill out the table below, indicating which stage each instruction is in each clock cyle using the letters in parentheses above</p>
+
+<div class="alert alert-danger" role="alert">
+<p>Important things to remember</p>
+<ul>
+<li>We need to stall whenever we cannot use the forwarding muxes to resolve dependencies</li>
+<li>We stall instructions when they are in the decode stage (i.e., you will need multiple <code>d</code> for a stalled instruction), because we don't know whether we need to stall until we have decoded our instruction and have determined which register(s) our dependent instruction is reading from.</li>
+<li>Only one instruction can be in a stage at a time.</li>
+</ul>
+</div>
+<p>This pipeline <b>has forwarding</b>.</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-question-panel>
+
+<p>Fill out the table if the pipeline <b>does not have forwarding</b>.</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width2}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width2}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table2}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width2}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels2}}}
+        {{{params.questions_tablerows2}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  {{{feedback.first_error}}}
+<p>First Problem</p>
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<p>Second Problem</p>
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width2}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table2}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width2}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels2}}}
+        {{{feedback.submitted_tablerows2}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-submission-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>

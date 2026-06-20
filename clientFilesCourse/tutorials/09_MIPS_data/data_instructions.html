@@ -1,0 +1,364 @@
+<h1>Data Movement Instructions</h1>
+<p>Instructions that move data between the register file and the data memory are called data movement instructions.</p>
+<ul>
+    <li><strong>Store instructions</strong>: Instructions that copy data from the register file to the data memory. Examples: store word (<code>sw</code>) and store byte (<code>sb</code>).</li>
+    <li><strong>Load instructions</strong>: Instructions that copy data from data memory to the register file. Examples: load word (<code>lw</code>) and load byte (<code>lb</code>).</li>
+</ul>
+
+<table style="border-collapse: collapse; width: 96.6667%; height: 304px;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Byte&#xA0;</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">lb</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">lb $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]={ {24{M[R[rs]+SignExtImm](7)}}, M[R[rs]+SignExtImm](7:0)};</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">20<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Byte Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">lbu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">lbu $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]={24&#x2019;b0, M[R[rs]+SignExtImm](7:0)};</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">24<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Word</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">lw</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">lw $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]=M[R[rs]+SignExtImm];</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">23<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Store Byte</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">sb</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">sb $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">M[R[rs]+SignExtImm](7:0)=R[rt](7:0);</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">28<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Store Word</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">sw</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">sw $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">M[R[rs]+SignExtImm]=R[rt];</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">2b<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+</ol>
+
+<h5>Interpreting the MIPS reference guide</h5>
+<div class="alert alert-info" role="alert">
+Whatever is inside a <code>[]</code> is considered an <span style="color:#00aa00">address</span>. <code>M[]</code> indicates the <span style="color: red;">data</span> stored in the data memory at an <span style="color:#00aa00">address</span>.
+</div>
+
+<p><code>M[R[rs]+SignExtImm]</code> is a form of <code>base+offset</code> addressing. <code>R[rs]</code> is a base register that stores a 32-bit address (e.g., <code>0x70000096</code>). <code>SignExtImm</code> is an offset from that address that can be useful for accessing specific elements of indexed data structures like arrays. The load and store instructions use the assembly format <code>$rt, imm($rs)</code>, where <code>imm($rs)</code> indicates that the <code>base+offset</code> addressing will be performed with the <code>$rs</code> and <code>imm</code> fields.</p>
+
+<p><code>M[R[rs]+SignExtImm](7:0)</code> means to consider only the 8 least-significant bits of the <span style="color:red;">data</span> port of the data memory.</p>
+
+<p><code>{24’b0, M[R[rs]+SignExtImm](7:0)}</code> means zero-extend the 8 least-significant bits of the <span style="color:red;">data</span> read from the data memory.</p>
+
+<p><code>{ {24{M[R[rs]+SignExtImm](7)}}, M[R[rs]+SignExtImm](7:0)}</code> means sign-extend the 8 least-significant bits of the <span style="color:red;">data</span> read from the data memory.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="c++">
+int A[3] = {9, 0xcafe0233, 0x1625};
+int x = A[2];
+</pl-code>
+<p>Suppose that the array <code>A</code> was declared as above and that the register file and data memory have the initial states shown below. The base pointer of array <code>A</code> is stored in <code>$3</code> because <code>R[3] == 0x70000000</code>, the first address of the array. Let's suppose that <code>x</code> is a temp variable that is register allocated to <code>$2</code>. We could translate the second line of the C program to the following assembly code.</p>
+<pl-code language="bash">
+lw   $2, 8($3)
+</pl-code>
+<p>We use a load instruction, because we are copying data from the data memory to the register file. We use <code>lw</code> because <code>int</code> are word sized. <code>$2</code> is the destination. <code>$3</code> is our base pointer. <code>8</code> is the address offset <code>A[2]</code>: because <code>int</code> are 4 Bytes large, we multiply the index (2) by the size of the data (4) to get the offset (8). <code>R[3]+SignExtImm</code> = <code>0x70000000+8</code> = <code>0x70000008</code>, the address of <code>A[2]</code>. Since we are copying a word of data, <code>M[0x70000008]</code> gives <code>0x00001625</code> based on Little Endian ordering.</p>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="c++">
+char C[7] = {1, 0xAB, 0xCD, 0xEF, 5, 20, 0};
+C[5] = y;
+</pl-code>
+<p>Suppose that the array <code>C</code> was declared as above and that the register file and data memory have the initial states shown below. The base pointer of array <code>C</code> is stored in <code>$2</code> because <code>R[2] == 0x70000096</code>, the first address of the array. Let's suppose that <code>y</code> is a temp variable that is register allocated to <code>$3</code>. We could translate the second line of the C program to the following assembly code.</p>
+<pl-code language="bash">
+sb   $3, 5($2)
+</pl-code>
+<p>We use a store instruction, because we are copying data from the register file to the data memory. We use <code>sb</code> because <code>char</code> are Byte sized. <code>$3</code> is the source of the data. <code>$2</code> is our base pointer. <code>5</code> is the address offset of <code>C[5]</code>: because <code>char</code> are 1 Byte large, we multiply the index (5) by the size of the data (1) to get the offset (5). Only the 8 least-significant bits of <code>$3</code> (i.e., <code>0x01</code>) are copied to the data memory. <code>R[2]+SignExtImm</code> = <code>0x70000096+5</code> = <code>0x7000009B</code>, the address of <code>C[5]</code>.</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x70000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File Final</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00001625</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x70000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xfe</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xca</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Register File</strong>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010420</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x70000096</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x81040001</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory Initial</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th>Address</th><th style="color: red;">Data</th><th>C[i]</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000096</td><td class="memory-data">0x01</td><td>C[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000097</td><td class="memory-data">0xAB</td><td>C[1]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000098</td><td class="memory-data">0xCD</td><td>C[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000099</td><td class="memory-data">0xEF</td><td>C[3]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009A</td><td class="memory-data">0x05</td><td>C[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009B</td><td class="memory-data">0x14</td><td>C[5]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009C</td><td class="memory-data">0x00</td><td>C[6]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Data Memory Final</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr>
+    <th>Address</th><th style="color: red;">Data</th><th>C[i]</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000096</td><td class="memory-data">0x01</td><td>C[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000097</td><td class="memory-data">0xAB</td><td>C[1]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000098</td><td class="memory-data">0xCD</td><td>C[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000099</td><td class="memory-data">0xEF</td><td>C[3]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009A</td><td class="memory-data">0x05</td><td>C[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009B</td><td class="memory-data">0x01</td><td>C[5]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009C</td><td class="memory-data">0x00</td><td>C[6]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="alert-info">
+The load and store instructions use a physical analogy in their formatting: the register file on the left and the data memory on the right. Unlike all other instructions, we do not assign to the left for store instructions. Store instructions assign to the data memory on the right with the register on the left serving as a source rather than a destination. (We're sorry for any confusion this will cause...we didn't invent this assembly syntax...).
+</div>
+
+<h3>Implementing the Load and Store Instructions</h3>
+<p>The datapath diagram below illustrates our implementation of the <code>lw</code>, <code>lbu</code>, <code>sw</code>, and <code>sb</code> instructions. Notice the register file on the left and the data memory on the right, matching the physical layout of the assembly instructions of the load and store instructions.</p>
+
+<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+
+<p>We calculate the base+offset addressing sent to the data memory for all instructions by taking the data from <code>$rs</code> as the base pointer address and then choosing the <code>SignExtImm</code> with the <code>alu_src2</code> mux and then performing addition with the ALU, resulting in <code>R[rs]+SignExtImm</code>. This value is sent to the <code style="color:#00aa00">addr</code> input of the data memory.</p>
+
+<pl-figure file-name="tutorials/09_MIPS_data/mem_address_zoom.png" directory="clientFilesCourse"></pl-figure>
+
+<h5><code>sw</code> and <code>sb</code> implementation</h5>
+<p>To copy data from <code>R[rt]</code> to the data memory, we connect the <code>B_data</code> read port directly to the data memory <code>data_in</code>. We use the control signals <code style="color: blue;">word_we</code> and <code style="color: blue;">byte_we</code> to differentiate between <code>sw</code> and <code>sb</code>.</p>
+
+<table class="table-condensed table-striped table-condensed" style="margin: 0 auto;">
+    <tr>
+        <td>word_we</td><td>byte_we</td><td>Data memory behavior</td>
+    </tr>
+    <tr>
+        <td>0</td><td>0</td><td>Do not store anything</td>
+    </tr>
+    <tr>
+        <td>0</td><td>1</td><td><code>sb</code></td>
+    </tr>
+    <tr>
+        <td>1</td><td>0</td><td><code>sw</code></td>
+    </tr>
+    <tr>
+        <td>1</td><td>1</td><td>ERROR!!! Don't do this!</td>
+    </tr>
+</table>
+
+<pl-figure file-name="tutorials/09_MIPS_data/sw_and_sb.png" directory="clientFilesCourse"></pl-figure>
+
+<h5><code>lb</code> and <code>lbu</code> implementation</h5>
+<p>For <code>lw</code>, we nee to copy all 32 bits read from the data memory to <code>R[rt]</code>. We route <code>data_out[31:0]</code> from the data memory to the <code>W_data</code> port of the register file (set <code style="color: blue;">byte_load</code>=0, <code style="color: blue;">mem_read</code>=1, and <code style="color: blue;">lui</code>=0).</p>
+
+<p>For <code>lbu</code>, we need to copy 8 bits from the data memory and then zero-extend those bits by appending 24'b0 to the most significant bits and store the copied data to <code>R[rt]</code>. The process for how we accomplish this is a little complicated. Because the MIPS data memory uses word alignment when reading 32 bits, it always reads at addresses that are evenly divisible by 4. In other words, it ignores the 2 least-significant bits of the address field (i.e., <code>out[1:0]</code>). In Little Endian ordering, the least significant Byte of <code>data_out[31:0]</code> (i.e., <code>data_out[7:0]</code>) corresponds comes first (i.e., the address ends in 00). The remaining addresses in the word correspond to the following subsets of wires.</p>
+
+<table class="table-condensed table-striped table-condensed" style="margin: 0 auto;">
+    <tr>
+        <td>out[1:0]</td><td><code>data_out</code> wires</td>
+    </tr>
+    <tr>
+        <td>00</td><td><code>data_out[7:0]</code></td>
+    </tr>
+    <tr>
+        <td>01</td><td><code>data_out[15:8]</code></td>
+    </tr>
+    <tr>
+        <td>10</td><td><code>data_out[23:16]</code></td>
+    </tr>
+    <tr>
+        <td>11</td><td><code>data_out[31:24]</code></td>
+    </tr>
+</table>
+
+<p>The table above translates to the 4:1 mux to the right of the data memory. The mux chooses exactly one Byte from <code>data_out[31:0]</code>. The chosen Byte is zero-extended by concatenating <code>24'b0</code> to the left. The Byte is routed to <code>W_data</code> port of the register file (set <code style="color: blue;">byte_load</code>=1, <code style="color: blue;">mem_read</code>=1, and <code style="color: blue;">lui</code>=0).</p>
+
+<pl-figure file-name="tutorials/09_MIPS_data/lw_and_lb.png" directory="clientFilesCourse"></pl-figure>
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }

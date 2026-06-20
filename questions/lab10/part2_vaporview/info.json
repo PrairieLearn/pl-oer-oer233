@@ -1,0 +1,24 @@
+{
+  "uuid": "d2c57875-c4d1-4c2b-a423-7c211518d44a",
+  "title": "Lab 10 Part 2: 3-Stage Pipelined Datapath (New workspace",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "cs233illinois/ubuntu24.04-iverilog",
+    "serverFilesCourse": ["verilog_autograder_pipelinedMachine/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_pipelinedMachine/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-cpp-spim",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "pipelined_machine.v", "pipelined_machine_tb.v"
+      ]
+  }
+}

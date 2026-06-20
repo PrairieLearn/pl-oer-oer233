@@ -1,0 +1,21 @@
+{
+    "uuid": "3ff81cde-fae6-4d78-8a55-f3e2faf8753d",
+    "title": "Fibonnaci Recursion",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": [
+        "glherman",
+        "fcifuen1"
+    ]
+}

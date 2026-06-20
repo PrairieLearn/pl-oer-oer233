@@ -1,0 +1,7 @@
+{
+    "uuid": "69286850-aa52-4bc8-ae45-5eb7fc297436",
+    "title": "1-bit ALU Datapath",
+    "type": "v3",
+    "topic": "Control/Datapath",
+    "tags": ["decoder", "datapath", "zilles", "glherman"]
+}

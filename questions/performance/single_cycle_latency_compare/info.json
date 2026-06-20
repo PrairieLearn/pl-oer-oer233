@@ -1,0 +1,8 @@
+{
+  "uuid": "4e116916-9acc-474a-bdbe-59eb289537ee",
+  "title": "Single-cycle Datapath Latency and Throughput",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": ["glherman"],
+  "singleVariant": true
+}

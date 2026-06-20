@@ -1,0 +1,53 @@
+<h4>Converting a circuit diagram to a Boolean expression</h4>
+
+<p>To derive a Boolean expression, start at the inputs on the left and trace their values as they propogate to the right. Once all inputs to a gate have been evaluated, add that gate to the Boolean expression.</p> 
+
+
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/01_gates/logic_circuit0.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+        <ol>
+<li>We have all inputs for all NOT gates, so we get <code>x'</code>, <code>y'</code>, and <code>z'</code></li>
+<li>We have all inputs to the bottom OR gate, so we get <code>x'+z'</code></li>
+<li>We have all inputs to the top OR gate, so we get <code>out = x'+y'+z'</code></li>
+        </ol>
+    </div>
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/01_gates/logic_circuit1.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+        <ol>
+<li>We have all inputs for the bottom AND gate and the NOT gate, so we separately have <code>z'</code> and <code>yz</code></li>
+<li>We have all inputs to the OR gate, so we get <code>z'+yz</code></li>
+<li>We have all inputs to the top AND gate, so we get <code>out = (z'+yz)x</code>.</li>
+        </ol>
+    </div>
+  </div>
+</div>
+
+<p>Alternatively, you can start at the right and trace backwards on each gate's inputs.</p> 
+
+
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/01_gates/logic_circuit0.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+        <ol>
+<li>Start at the right-most OR gate <code>()+()</code></li>
+<li>Add the inputs of the OR gate <code>(()')+(()+())</code></li>
+<li>Go back one more level <code>((y)')+((()')+(()'))</code></li>
+<li>Go back one more level <code>((y)')+(((x)')+((z)'))</code></li>
+<li>Remove excess parentheses <code>out = y'+x'+z'</code></li>
+</ol>
+    </div>
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/01_gates/logic_circuit1.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+        <ol>
+<li>Start at the right-most AND gate <code>()*()</code></li>
+<li>Add the inputs of the AND gate <code>(x)*(()+())</code></li>
+<li>Go back one more level <code>(x)*((()')+(()*()))</code></li>
+<li>Go back one more level <code>(x)*(((z)')+((y)*(z))</code></li>
+<li>Remove excess parentheses <code>out = x(z'+yz)</code></li>
+        </ol>
+    </div>
+  </div>
+</div>

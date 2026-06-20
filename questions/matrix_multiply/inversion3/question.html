@@ -1,0 +1,62 @@
+<pl-question-panel>
+<p>Suppose you need to write a program that will apply filters to Instagram photos that are 1080x1080 pixels (i.e., <code>n = 1080</code>). One common operation for applying these filters is matrix multiplication. For the entirety of this problem, you can assume that the code is running on a 2-way set associative, 8KB cache with 32B cache blocks. All arrays are of type <code>double</code>.</p>
+
+<pl-code>C = A*B </pl-code>
+
+<pl-figure file-name="matrix_mult.png" directory="clientFilesQuestion" alt="The dimensions of the matrices are as follows: C has i rows and j columns, A has i rows and k columns, and B has k rows and j columns."></pl-figure>
+
+<pl-question-panel>
+<h4>Now, assume we apply loop inversion to the code to produce the following.</h4>
+<h4><code>jki</code> inversion</h4>
+<pl-code language="C">
+for (j = 0; j < n; j++) {
+  for (k = 0; k < n; k++) {
+    r = B[k][j];
+    for (i = 0; i < n; i++) {
+      C[i][j] += A[i][k] * r;
+    }
+  }
+}
+</pl-code>
+</pl-question-panel>
+
+<p>What are the average number of misses per inner-loop iteration for array <code>A</code>.</p>
+<p>
+  <pl-multiple-choice answers-name="jki_A" weight="1" fixed-order="true" inline="true">
+  <pl-answer correct="false">0</pl-answer>
+  <pl-answer correct="false">0.25</pl-answer>
+  <pl-answer correct="false">0.5</pl-answer>
+  <pl-answer correct="true">1</pl-answer>
+  <pl-answer correct="false">1.25</pl-answer>
+</pl-multiple-choice>
+</p>
+<p>What are the average number of misses per inner-loop iteration for array <code>B</code>.</p>
+<p><pl-multiple-choice answers-name="jki_B" weight="1" fixed-order="true" inline="true">
+  <pl-answer correct="true">0</pl-answer>
+  <pl-answer correct="false">0.25</pl-answer>
+  <pl-answer correct="false">0.5</pl-answer>
+  <pl-answer correct="false">1</pl-answer>
+  <pl-answer correct="false">1.25</pl-answer>
+</pl-multiple-choice>
+</p>
+<p>What are the average number of misses per inner-loop iteration for array <code>C</code>.</p>
+<p><pl-multiple-choice answers-name="jki_C" weight="1" fixed-order="true" inline="true">
+  <pl-answer correct="false">0</pl-answer>
+  <pl-answer correct="false">0.25</pl-answer>
+  <pl-answer correct="false">0.5</pl-answer>
+  <pl-answer correct="true">1</pl-answer>
+  <pl-answer correct="false">1.25</pl-answer>
+</pl-multiple-choice>
+</p>
+<p>What is the total average number of misses per inner-loop iteration for all three arrays.</p>
+<p><pl-multiple-choice answers-name="jki_all" weight="1" fixed-order="true" inline="true">
+  <pl-answer correct="false">0.5</pl-answer>
+  <pl-answer correct="false">1</pl-answer>
+  <pl-answer correct="false">1.25</pl-answer>
+  <pl-answer correct="false">1.5</pl-answer>
+  <pl-answer correct="true">2</pl-answer>
+</pl-multiple-choice>
+</p>
+
+<p>Using your total average number of misses per inner-loop iteration for all three arrays, estimate the total number of misses caused by the inner-most loop for a 1080x1080 instagram photo.</p>
+<p><pl-integer-input answers-name="jki_total" label="Total inner-loop misses ="></pl-integer-input></p>

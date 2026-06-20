@@ -1,0 +1,2 @@
+Reading from a dereferenced char pointer requires a load byte.
+Writing to a dereferenced char pointer requires a store byte.

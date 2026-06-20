@@ -1,0 +1,136 @@
+<h2>Multiplexer (MUX)</h2>
+<p>A common design pattern in hardware is to compute many different values in parallel and then choose only the value that we need using a multiplexer (MUX). We call the collection of values that we want to select from <strong>data inputs</strong>. A MUX that receives N data inputs will need log<sub>2</sub>N <strong>selection input</strong> bits to encode which data input to select. We label the data inputs with decimal number subscripts starting with zero indexing (e.g., <code>I<sub>0</sub></code> or <code>I<sub>2</sub></code>) that should be interpreted as decimal numbers. We label the selection inputs with subscripts (e.g., <code>s<sub>2</sub></code> or <code>s<sub>0</sub></code>) that correspond to the exponents of the N-bit unsigned binary positional notation (i.e., <code>s<sub>2</sub>s<sub>1</sub>s<sub>0</sub></code> correspond <code>s<sub>2</sub>*2<sup>2</sup>+s<sub>1</sub>*2<sup>1</sup>+s<sub>0</sub>*2<sup>0</sup></code>), where N is the number of selection bits. For example, if <code>s<sub>2</sub>s<sub>1</sub>s<sub>0</sub> = 101</code>, it should be interpreted as 5 (i.e., <code>1*2<sup>2</sup>+0*2<sup>1</sup>+1*2<sup>0</sup></code>), which indicates that data input <code>I<sub>5</sub></code> should be selected.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/muxes.png" width="300" inline=true></pl-figure>
+<br>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4:1 MUX &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8:1 MUX</p>
+    </div>
+    <div class="col-sm-6">
+<p>4:1 MUX behavior table</p>
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">s<sub>1</sub></th>
+            <th style="color:Blue">s<sub>0</sub></th>
+            <th style="color:Red">o</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>0</sub></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>1</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>2</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>3</sub></td>
+        </tr>
+    </tbody>
+</table>
+<p>8:1 MUX behavior table</p>
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">s<sub>2</sub></th>
+            <th style="color:Blue">s<sub>1</sub></th>
+            <th style="color:Blue">s<sub>0</sub></th>
+            <th style="color:Red">o</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>0</sub></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>1</sub></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>2</sub></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>3</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>4</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>5</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td style="color:Red">I<sub>6</sub></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td style="color:Red">I<sub>7</sub></td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+<h4>Buses and N-bit wide MUXes</h4>
+<p>To represent N-bit signals like with our N-bit adder, we bundle wires into groups called buses. A bus is often represented as a wire with a slash through it and labeled with the number of wires in that bus. Other times a bus is represented as a thicker wire in the circuit diagram. When wires are bundled as a bus, we use an array notation to indicate the bit positions of the wires. For example, if we had a 4-bit unsigned binary number 1011 stored on bus <code>A</code>, then <code>A[3]==1</code>, <code>A[2]==0</code>, <code>A[1]==1</code>, <code>A[0]==1</code>. If needed, we could indicate the size of bus <code>A</code> by writing it as <code>A[3:0]</code>. The 0 bit position is always interpreted as the least-significant bit position.</p>
+
+<p>When performing operations like bitwise logical operations or other multi-bit operations, we may want to perform the same operation on every wire in the bus. For example, in the image below we are using a single selection input bit for multiple MUXes so that they either choose all of the <code>a</code> inputs or all of the <code>b</code> inputs (and never mix and match). This is fine to draw for a 2-bit signal but painful to draw for signals with more bits, so we use a shorthand like on the right where we show whole buses going into a single MUX. While the schematic shows only one MUX, in reality our circuit will have N MUXes. We call this a N-bit wide MUX. Whenever we use this shorthand with gates or MUXes, we are indicating that we are performing the same operation to every bit-slice in the bus.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/multibit_mux.png" inline=true></pl-figure>
+
+
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

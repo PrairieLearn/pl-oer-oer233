@@ -1,0 +1,172 @@
+<h4>Bitwise Logical Examples</h4>
+<p>Bitwise logical operators (a.k.a. Bitwise operators) treat variables as individual bits. Each individual bit of the output is a function of the two bits in the same bit position. For example, the two least-significant bits of 89 and 103 are both 1, so the least significant bit of the output is 1 &amp; 1 = 1.&nbsp; In contrast, the next pair of least significant bits of 89 and 103 are 0 and 1 respectively, so 0 &amp; 1 = 0.</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>&amp;</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p>
+Example 2, the two least-significant bits of 89 and 103 are both 1, so the least significant bit of the output is 1 | 1 = 1.&nbsp; The next pair of least significant bits of 89 and 103 are 0 and 1 respectively, so 0 | 1 = 1. The most-significant pair of bits are 0 and 0, so 0 | 0 = 0.</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>|</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Logical Example</h4>
+<p>Logical operations treat variables holistically as Boolean values (i.e., a single true or false). Anything that is not 0 is <code>True</code>. For example, the numbers 89 and 103 are both treated as <code>True</code> because they are not 0. If a logical expression evaluates to <code>False</code>, it outputs 0 (i.e., 00000000). If a logical expression evaluates to <code>True</code>, it outputs 1 (i.e., 00000001). In the example below, the operator is actually performing <code>True</code> &amp;&amp; <code>True</code>, which outputs <code>True</code> (00000001).</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>&amp;&amp;</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table class="table table-bordered border-dark" style="border-collapse: collapse; width: 30%;">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Bitwise Logical in code</h4>
+<p>Bitwise logical operations can be used to make many calculations faster by taking advantage of how information is encoded in bits. For example, suppose we store the state of a number (i.e., declare a variable) as a <code>char</code> or <code>int</code> in C. As you will learn in this course, all odd <code>int</code> or <code>char</code> end with a 1 in the least-significant bits place and all even <code>int</code> or <code>char</code> end with a 0 in the least-significant bits place. Naively, we could use the modulus operation and a conditional statement (i.e., <code>in % 2 == 1</code>) to determine if a <code>int</code> or <code>char</code> is odd or even. You could then write the following C code to count the number of 1s in an <code>int</code> or <code>char</code>.</p>
+<pl-code language="C">
+unsigned pop_count(unsigned in) {
+  unsigned count = 0;
+  for ( ; in != 0; in = in >> 1) {
+    if (in % 2 == 1) {
+      count ++;
+    }
+  }
+  return count;
+}
+</pl-code>
+
+<p>Unfortunately as you will learn about more later in the course, conditionals can be slow and the modulus operation is also slow. A faster version of this code would use bitwise logical operations like the following. The <code>& 1</code> is just a one-bit bitmask that adds 1 when the least-significant bit of <code>in</code> is 1 and 0 otherwise. If you don't fully understand why try bitwise 1110 and 1111 with 0001 and then 1100 1101 with 0001 and see what happens. Don't worry if you don't fully understand this idea yet, we will revisit bitwise logical operators again later as we learn more.</p>
+
+<pl-code language="C">
+unsigned pop_count(unsigned in) {
+  unsigned count = 0;
+  for ( ; in != 0; in = in >> 1) {
+    count += (in & 1);
+  }
+  return count;
+}
+</pl-code>
+
+<p>Here is another example of how you can creatively encode information and use bitwise logical operations to achieve insane code performance improvements (start <a href="https://youtu.be/c33AZBnRHks?t=865">here</a> for the juicy bits, but we recommend watching the whole thing)</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/c33AZBnRHks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+<h4>Logical Operations in code</h4>
+<p>We almost exclusively use logical operators to create compound conditional statements like <code>if (x == 0 && y == 1)</code>. Yeah...that's about it!</p>

@@ -1,0 +1,20 @@
+{
+    "uuid": "1f4026c9-cd9b-4891-97d8-4b29c9f582bc",
+    "title": "MIPS programming (encrypt)",
+    "topic": "MIPS Assembly",
+    "tags": [
+        "jbbaile2",
+        "generated"
+    ],
+    "type": "v3",
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+    }
+}

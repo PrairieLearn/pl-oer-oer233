@@ -1,0 +1,60 @@
+<pl-question-panel>
+<h4>Example Verilog Code for FSMs</h4>
+<p>Here is an extended example of the Verilog code template that we encourage you to follow in this problem (<pl-file-download file-name="fsm_coding_example.html" directory="clientFilesCourse" force-download="false" label="Example Verilog Code for FSMs"></pl-file-download>).</p>
+
+  <h4>Instructions</h4>
+
+<pl-code>
+WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
+
+1. primitive gates: and, or, not, xor, nor, nand   (as many inputs as you want)
+2. assign statements using the &, |, ~, !, ^, ==, and != operators and parentheses
+3. bus selection (e.g., x[1]) and concatenation (e.g., { x[1], y[2] })
+4. Verilog constants (e.g., 2'b10, 6'h37)
+5. wires
+</pl-code>
+
+<h4>Specification</h4>
+
+<p>
+  We have provided a skeleton of Verilog code for you in the workspace. Read the comments to remind yourself about how to write Verilog for each major part of the circuit: creating a flip-flop for each state, using the current state and inputs to determine the next state of each flip-flop using logic gates, and using the current state to determine the output using logic gates.
+</p>
+  
+  <pl-figure file-name="sequence3_fsm.png" alt="The FSM has four states: start (output=0), A - '1' (output=0), B - '10' (output=0), and C - '100' (output=1). From the start state, the transition to state A - '1' is labelled i and the self-loop is labelled i'. From state A - '1', the transition to state B - '10' is labelled i' and the self-loop is labelled i. From state B - '10', the transition to C - '100' is labelled i' and the transition to B - '10' is labelled i. From state C - '100', the transition to the start state is labelled i' and to A - '1' is labelled i."></pl-figure>
+
+  <p> 
+    Above is a state diagram for a sequence detector FSM that detects the sequence 100. The sequence detector sets the output to 0 when the last three inputs were not the desired sequence and sets the output to 1 when the last three input were the desired sequence. Resets <b>synchronously</b> go back to the start state. Implement the sequence detector FSM in Verilog in the workspace.
+  </p>
+
+<div class="alert alert-danger" role="alert">
+Read the comments in the workspace for information on how to implement the FSM in Verilog. See resource linked above for examples if you are uncertain of what to do.
+</div>
+
+<h4> Workspace </h4>
+
+  <pl-workspace></pl-workspace>
+
+<h4>Instructions for testing your circuit</h4>
+  
+<p>We provide a test bench that partially tests your code. Consider adding more test cases. You can compile your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o sequence3 sequence3.v sequence3_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'sequence3' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./sequence3
+</pl-code>  
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

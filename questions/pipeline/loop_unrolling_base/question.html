@@ -1,0 +1,145 @@
+<pl-question-panel>
+<p>Consider the following code:</p>
+
+<pl-code language="c++">
+int pow = 1; // pow = in^^N
+for (int i = 0 ; i < N ; i ++) {
+  pow *= in;
+} 
+</pl-code>
+
+<p> which could be written in assembly as the following:</p>
+
+<pl-code language="bash">
+  li $t0, 0            # i = 0
+  li $t1, 1            # pow = 1
+  bge $t0, $a1, loop_done
+loop: 
+  mul $t1, $t1, $a0    # pow *= in
+  add $t0, $t0, 1
+  blt $t0, $a1, loop
+loop_done:
+</pl-code>
+</pl-question-panel>
+
+<p>If this loop were to execute on the 5-stage pipeline discussed in class (<b>with forwarding</b>), how many cycles would it take from the fetch of the first instruction to the writeback of the last instruction if the loop iterated <b>10</b> times? (to simplify this, pretend that the <code>bge</code> and <code>blt</code> execute as a single machine instruction). Assume that branches are predicted as not-taken and resolved in the EX stage.<br></p>
+
+<p>Fill out the first 2 iterations of the loop:</p>
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  {{{feedback.first_error}}}
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</pl-submission-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>
+
+<p>We want to improve the performance of this code. To determine if we're successful, we first need to calculate how many cycles the code takes to run.</p>
+
+<p>To make this process simpler, we will divide the code into the initialization phase and the loop body.</p>
+<h4>Initialization</h4>
+<p>How many cycles does it take to initalize the loop (i.e., finish executing the <code>li</code> and <code>bge</code> instructions)</p>
+
+<p>First, we need to calculate the time it takes to fill the pipeline (Reminder: this happens only once).</p>
+<p><pl-integer-input answers-name="fill" label="How many cycles does it take to fill the pipeline?" display="inline" show-help-text="false" correct-answer="4"></pl-integer-input></p>
+
+<p>After the pipeline is full, we finish executing one instruction every cycle. How many more cycles does it take to finish initilizing the loop?</p>
+<p><pl-integer-input answers-name="initialize_instructions" label="How many dynamic instructions are executed before the body of the loop?" display="inline" show-help-text="false" correct-answer="3"></pl-integer-input></p>
+<p><pl-integer-input answers-name="initialize_stall" label="How many cycles are spent stalling before the body of the loop?" display="inline" show-help-text="false" correct-answer="0"></pl-integer-input></p>
+<p><pl-integer-input answers-name="initialize_flush" label="How many cycles are flushed before the body of the loop?" display="inline" show-help-text="false" correct-answer="0"></pl-integer-input></p>
+
+<h4>Body of the loop</h4>
+
+<div class="alert alert-danger" role="alert">
+We will calculate the time it takes to fill the pipeline once we are in the body of the loop, because we already operating with a full pipeline by this time!
+</div>
+
+<p>Most of the time our code will be iterating through the loop. Calculate how long it takes to execute one iteration of the loop where the <code>blt</code> branch is taken.</p>
+
+<p><pl-integer-input answers-name="loop_instructions" label="How many dynamic instructions are executed in the body of the loop?" display="inline" show-help-text="false" correct-answer="3"></pl-integer-input></p>
+<p><pl-integer-input answers-name="loop_stall" label="How many cycles are spent stalling in the body of the loop?" display="inline" show-help-text="false" correct-answer="0"></pl-integer-input></p>
+<p><pl-integer-input answers-name="loop_flush" label="How many cycles are flushed in the body of the loop (if blt is taken)?" display="inline" show-help-text="false" correct-answer="2"></pl-integer-input></p>
+
+<h4>Total number of cycles for 10 iterations</h4>
+<p>Use your answers above to determine the total number of cycles that it takes for the code to finish 10 iterations of the code.
+</p>
+<div class="alert alert-danger" role="alert">
+Hint: The last iteration will branch differently than all other iterations! What effect will that have on how many cycles get flushed?
+</div>
+
+<pl-integer-input answers-name="cycles" label="Total Cycles after 10 iterations ="></pl-integer-input>
+
+<pl-submission-panel>
+<pl-code language="markdown">
+{{params.feedback}}
+</pl-code>
+</pl-submission-panel>

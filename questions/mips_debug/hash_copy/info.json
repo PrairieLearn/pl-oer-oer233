@@ -1,0 +1,16 @@
+{
+  "uuid": "7576dae1-d1cb-45a1-82d1-7adf93c06f13",
+  "title": "Hash function",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": ["mips_autograder3/"],
+    "entrypoint": ["/grade/serverFilesCourse/mips_autograder3/run.sh"]
+  },
+  "tags": ["glherman"]
+}

@@ -1,0 +1,35 @@
+<pl-question-panel>
+<p>Using the datapath we built during class, remember the Boolean expressions for the flags. Use them to solve this problem.</p>
+<ul>
+  <li>negative = out[31]</li>
+  <li>zero = (out[31] + out[30] + ... + out[1] + out[0])'</li>
+  <li>overflow = c_out[31] XOR c_out[30]</li>
+</ul>
+
+<p>Also remember that control[0] controls the adder_subtractor in the ALU.</p>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="On the left, an ALU that takes 32-bit inputs A and B, a control bit, and outputs a 32-bit output, and flags overflow, zero, and negative. On the right side is a table of control bits and output possibilities. 000 and 001 is undefined. 010 is A+B, 011 is A-B, 100 is A AND B, 101 is 101 A OR B, 110 is A NOR B, and 111 is A XOR B."></pl-figure>
+
+<p>For the ALU defined above, determine the values of the <span style="color:#0000ff;">overflow</span>, <span style="color:#0000ff;">negative</span>, and <span style="color:#0000ff;">zero</span> flags for the following values of <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#0000ff;">control</span>.</p>
+
+</pl-question-panel>
+
+<p><span style="color:#0000ff;">control</span> = {{params.control}}</p>
+<p><span style="color:#ff0000;">A</span> = {{params.A}}</p>
+<p><span style="color:#ff0000;">B</span> = {{params.B}}</p>
+
+<div class="alert alert-info" role="alert">
+<p>Hint: Focus on the most significant bits, you likely don't need to do a full calculation. For example if your calculation has</p>
+<pl-code>
+ 0100
++0110
+</pl-code>
+<p>in the most significant bits, you can determine that overflow = 1 (the most-significant positions will cause positive + positive to be negative) and that negative=1 (same reason), and therefore zero=0.</p>
+</div>
+
+<div class="alert alert-info" role="alert">
+Hint 2: Use the formulas above to determine your flags!
+</div>
+
+<p><pl-string-input answers-name="overflow" label="Overflow = "></pl-string-input></p>
+<p><pl-string-input answers-name="negative" label="Negative = "></pl-string-input></p>
+<p><pl-string-input answers-name="zero" label="Zero = "></pl-string-input></p>

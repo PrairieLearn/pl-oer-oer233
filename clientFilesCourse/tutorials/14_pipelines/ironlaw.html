@@ -1,0 +1,26 @@
+<h3>Iron Law of Computing</h3>
+<p>The iron law of computing tells us how long it takes to run a program in seconds. The iron law is derived from three properties of a program/processor.</p>
+
+<p>$$\frac{seconds}{program} = \frac{instructions}{program}\times\frac{cycles}{instruction}\times\frac{seconds}{cycles}$$</p>
+
+<p><b>Instructions per program</b> is determined by the number of dynamic machine-code instructions that a program runs. Two important things to note about this number. 1) We are concerned about machine code instructions, so this number is ISA specific and will not necessarily be reflected in the high-level languages you will typically use. 2) We are concerned about dynamic instructions, so this is the number of instructions that the processor runs at run time, not the number of lines of machine code in the program. For example, if your program has loops, the more times the loops run, the higher the number of dynamic instructions.</p>
+
+<p>Programmers can significantly influence this number by writing more efficient programs.</p>
+
+<p><b>Cycles per instruction (CPI)</b> is determined by how the processor is physically designed. The single-cycle processor that we implemented so far in this class has a CPI of 1. Some processors can complete multiple instructions in a single cycle (through pipelining or parallelism), pushing CPI lower (i.e., potentially below 1), and some complex instructions can take multiple cycles (e.g., division), pushing CPI higher (i.e., potentially above 1).</p>
+
+<p>Programmers can slightly influence this number by writing code that is aware of the typical operations and program structures that can take advantage of parallelism, pipelining, and caches.</p>
+
+<p><b>Seconds per cycle</b> is determined by how the processor is physically designed - essentially the clock speed of the processor.</p>
+
+<p>Programmers have almost no influence over this number when writing code.</p>
+
+<h3>Using the iron law</h3>
+<p>Three things can complicate using the iron law in practice</p>
+<ol>
+  <li>Sometimes the reciprocal of the quantities we want are easier to figure out. For example, processor speed is typically measured in <i>Hz</i>, which is the cycles/sec. To use this quantity, you need to use 1/the speed in Hz.</li>
+  <li>Sometimes you will be provided with quantities that combine two of the quantities in the iron law. Pay attention to units!</li>
+  <li>Sometimes you will not be given enough information</li>
+</ol>
+
+<p>The most important tip to calculating execution time is to pay attention to the units of the quantities that you are given. Make sure that the units cancel out when you multiply!</p>

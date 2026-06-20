@@ -1,0 +1,31 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="cpp">
+int *array[1000];
+
+// some other code
+
+for (int i = 0; i < 1000; ++i) {
+  total += *array[i];
+}
+</pl-code>
+
+<p>Consider the code snippet above. This code would likely have poor cache performance, even if we had support for hardware pre-fetching. We could however have great cache performance if we used software pre-fetching intelligently. Why do you think this code would have poor cache performance with hardware pre-fetching but potentially great performance if we used software pre-fetching? Try adding some pre-fetching to the code that you think would improve cache performance. Hint: Don't pre-fetch the same way that you did in the first three problems. Hardware pre-fetching could do that for you quite well.</p>
+
+<pl-code language="cpp">
+builtin_prefetch(&array[index + prefetch_amount]);
+</pl-code>
+
+</pl-question-panel>
+
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>

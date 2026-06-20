@@ -1,0 +1,8 @@
+  value1 += value0;
+  if (value0 != value1) {
+    out = value1;
+  } else if (value0 < value1) {
+    out = value0;
+  } else {
+    out = value0 + value1;
+  }

@@ -1,0 +1,40 @@
+{
+    "all": false,
+    "cbtf": false,
+    "cross": false,
+    "directory": "out_soln/find_maximum_node",
+    "example": true,
+    "function_name": "find_maximum_node",
+    "question_name": "mips_asm",
+    "s_name": "question_5_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "depth": 2,
+            "name": "test0",
+            "seed": 36
+        },
+        {
+            "depth": 3,
+            "name": "test1",
+            "seed": 503
+        },
+        {
+            "depth": 4,
+            "name": "test2",
+            "seed": 876
+        },
+        {
+            "depth": 2,
+            "name": "test3",
+            "seed": 891
+        },
+        {
+            "depth": 3,
+            "name": "test4",
+            "seed": 728
+        }
+    ]
+}

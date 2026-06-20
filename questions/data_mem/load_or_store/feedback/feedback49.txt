@@ -1,0 +1,2 @@
+Reading from an array to get a pointer to a pointer (i.e., the x[0]) requires a load word.
+Writing to a dereferenced pointer to a char requires a store byte.

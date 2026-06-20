@@ -1,0 +1,39 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+  <p>
+    The C code below determines the length an integer array that is terminated by the number 0. <code>array</code> is a pointer that points to the first element (<code>array[0]</code>) of the array.
+  </p>
+
+<pl-code language="c++">
+int arrlen(int *array) {
+  int len = 0;
+  while (*array != 0) {
+    array ++;
+    len ++;
+  }
+  return len;
+}
+</pl-code>
+
+<h2>Predict the bug</h2>
+<markdown>
+A student has implemented the `arrlen` C function in MIPS assembly and tries the following test cases
+  - `array = [67, 83, 50, 51, 51, 0]` results in a `Unaligned address in inst/data fetch` error
+  - `array = [0, 5, 4, 3]` returns 0
+
+Help the student hypothesize about what might be causing the bug in their MIPS implementation. Discuss with your group and generate as many testable hypotheses as possible for why those test cases result in an error. A testable hypothesis (e.g., "used the condition less than 5 (`blt $a0, 5, elseif`) instead of less than or equal to 5 (`ble $a0, 5, elseif`)") is something that could be inserted into an if/then statement like the following.
+</markdown>
+ 
+<pl-code language="text">If the student used the condition less than 5 (blt $a0, 5, elseif) 
+instead of less than or equal to 5 (ble $a0, 5, elseif), 
+then they might always end up returning -5.</pl-code>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

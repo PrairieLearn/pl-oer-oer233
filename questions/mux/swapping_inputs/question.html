@@ -1,0 +1,166 @@
+<pl-question-panel>
+
+<p>A 4-to-1 multiplexer has four data inputs (<span style="color:#ff0000;">d3-d0</span>) and 2 selection or control inputs (<span style="color:#0000ff;">s[1], s[0]</span>). A 4-to-1 multiplexer has the following behavior output = d0 (when <span style="color:#0000ff;">s[1:0]</span> == 00) or d1 (when <span style="color:#0000ff;">s[1:0]</span> == 01) or d2 (when <span style="color:#0000ff;">s[1:0]</span> == 10) or d3 (when <span style="color:#0000ff;">s[1:0]</span> == 11). Notice how the binary encoding of <span style="color:#0000ff;">s[1:0]</span> matches the decimal suffix of the data inputs. In this problem, you will examine whether two proposed implementations accurately implement the desired behavior of a 4-to-1 multiplexer.</p>
+
+<div class="alert alert-danger" role="alert">
+We do not promise that both implementations are correct. You need to determine which implementation is correct
+</div>
+
+<h2>First configuration</h2>
+ <p>Below is a proposed implementation of a 4-to-1 multiplexer using a set of 2-to-1 multiplexers. Is it correct?</p>
+ <p>Trace the datapath when <span style="color:#0000ff;">s[1]</span> = {{params.s1}} and <span style="color:#0000ff;">s[0]</span> = {{params.s0}}.</p>
+</pl-question-panel>
+
+<pl-overlay width="600" height="425" clip="false">
+    <pl-background>
+    <pl-figure file-name="4_1mux.png" width="300" directory="clientFilesQuestion" alt="This configuration has three muxes that take four one-bit inputs (d0, d1, d2, and d3) and one two-bit control s. The first mux takes inputs d0 and d1, and control bit {{params.m0_0}}. The second mux takes inputs d2 and d3, and control bit {{params.m1_0}}. The outputs of these two muxes are the input to the third mux with control bit {{params.m2_0}}. The output of that mux is the output of the 4-to-1 mux."></pl-figure>
+    </pl-background>
+    <pl-location left="139" top="31">
+        <font size="5"><span style="color:#ff0000;"><b>d0</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="83">
+        <font size="5"><span style="color:#ff0000;"><b>d1</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="260">
+        <font size="5"><span style="color:#ff0000;"><b>d2</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="310">
+       <font size="5"> <span style="color:#ff0000;"><b>d3</b></span></font>
+    </pl-location>
+    <pl-location left="215" top="160">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m0_0}}$</b></span></font>
+    </pl-location>
+    <pl-location left="214" top="390">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m1_0}}$</b></span></font>
+    </pl-location>
+    <pl-location left="393" top="285">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m2_0}}$</b></span></font>
+    </pl-location>
+    <pl-location left="285" top="45">
+        <pl-string-embed answers-name="w0_0" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+    <pl-location left="285" top="318">
+        <pl-string-embed answers-name="w1_0" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="165">
+        <pl-string-embed answers-name="out0" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+<p>Fill out the table below to indicate which data input will be sent to the output for each combination of control inputs</p>
+</pl-question-panel>
+
+<br>
+
+<table class="table table-striped table-bordered table-condensed" style="width:25%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 50%; text-align: center;"><span style="color:#0000ff;">s[1:0]</span></th>
+  <th style="width: 50%; text-align: center;">output</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">00</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out00_0" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">01</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out01_0" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">10</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out10_0" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">11</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out11_0" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Second configuration</h2>
+<pl-question-panel>
+
+<p>Repeat the prior analysis with a different configuration of S[1:0] for the multiplexers</p>
+<p>keeping <span style="color:#0000ff;">s[1]</span> = {{params.s1}} and <span style="color:#0000ff;">s[0]</span> = {{params.s0}}.</p>
+</pl-question-panel>
+
+<pl-overlay width="600" height="425" clip="false">
+    <pl-background>
+    <pl-figure file-name="4_1mux.png" width="300" directory="clientFilesQuestion" alt="This configuration has three muxes that take four one-bit inputs (d0, d1, d2, and d3) and one two-bit control s. The first mux takes inputs d0 and d1, and control bit {{params.m0_1}}. The second mux takes inputs d2 and d3, and control bit {{params.m1_1}}. The outputs of these two muxes are the input to the third mux with control bit {{params.m2_1}}. The output of that mux is the output of the 4-to-1 mux."></pl-figure>
+    </pl-background>
+    <pl-location left="139" top="31">
+        <font size="5"><span style="color:#ff0000;"><b>d0</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="83">
+        <font size="5"><span style="color:#ff0000;"><b>d1</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="260">
+        <font size="5"><span style="color:#ff0000;"><b>d2</b></span></font>
+    </pl-location>
+    <pl-location left="139" top="310">
+       <font size="5"> <span style="color:#ff0000;"><b>d3</b></span></font>
+    </pl-location>
+    <pl-location left="215" top="160">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m0_1}}$</b></span></font>
+    </pl-location>
+    <pl-location left="214" top="390">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m1_1}}$</b></span></font>
+    </pl-location>
+    <pl-location left="393" top="285">
+        <font size="5"><span style="color:#0000ff;"><b>${{params.m2_1}}$</b></span></font>
+    </pl-location>
+    <pl-location left="285" top="45">
+        <pl-string-embed answers-name="w0_1" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+    <pl-location left="285" top="318">
+        <pl-string-embed answers-name="w1_1" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="165">
+        <pl-string-embed answers-name="out1" show-help-text="false" placeholder = "d?" remove-spaces="true" size="30" weight="1"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+<p>Fill out the table below to indicate which data input will be sent to the output for each combination of control inputs</p>
+</pl-question-panel>
+
+<br>
+
+<table class="table table-striped table-bordered table-condensed" style="width:25%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 50%; text-align: center;"><span style="color:#0000ff;">s[1:0]</span></th>
+  <th style="width: 50%; text-align: center;">output</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">00</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out00_1" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">01</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out01_1" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">10</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out10_1" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">11</td>
+  <td style="text-align: center;"><pl-string-embed answers-name="out11_1" display="inline" placeholder = "d?" remove-spaces="true" size="30" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  </tbody>
+</table>
+
+<pl-question-panel>
+<h2>Wrap up</h2>
+<p>Which implementation above is the correct implementation? In the next question, you will implement the correct implementation in Verilog. Reflector: Make sure everyone knows why</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="correct_implementation" weight="1" fixed-order="true">
+  <pl-answer correct="false">First Configuration</pl-answer>
+  <pl-answer correct="true">Second Configuration</pl-answer>
+</pl-multiple-choice>

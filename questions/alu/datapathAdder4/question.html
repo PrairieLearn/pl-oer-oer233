@@ -1,0 +1,58 @@
+<pl-question-panel>
+  <p>
+    Please enter the expected signal values in the boxes, based on the circuit's input.
+  </p>
+</pl-question-panel>
+
+  <pl-overlay height="275" width="800">
+    <pl-background>
+      <pl-figure file-name="adder4.png"
+        alt="A four-bit adder consists of four one-bit adders. The input to the four-bit adder is two four-bit numbers and a cin - {{params.cin}}. The first adder takes X = {{params.x1}} and Y = {{params.y1}} XOR cin as inputs, cin as the carryin, and outputs cout and S. The cout of that adder becomes the cin of the next adder, which takes X = {{params.x2}} and Y = {{params.y2}} XOR cin as inputs and again outputs S and cout. The cout of that adder becomes the cin of the next adder, which takes X = {{params.x3}} and Y = {{params.y3}} XOR cin as inputs and again outputs S and cout. The final adder takes that cout as the cin and X = {{params.x4}} and Y = {{params.y4}} XOR cin as inputs. There are text boxes to determine the Cin and S for each adder as well as the Cout for the entire module, which is the Cout of the last adder">
+      </pl-figure>
+    </pl-background>
+
+    <!-- given information -->
+    <pl-location left="150" top="10">{{params.y4}}</pl-location>
+    <pl-location left="205" top="10">{{params.x4}}</pl-location>
+    <pl-location left="280" top="10">{{params.y3}}</pl-location>
+    <pl-location left="335" top="10">{{params.x3}}</pl-location>
+    <pl-location left="415" top="10">{{params.y2}}</pl-location>
+    <pl-location left="470" top="10">{{params.x2}}</pl-location>
+    <pl-location left="545" top="10">{{params.y1}}</pl-location>
+    <pl-location left="600" top="10">{{params.x1}}</pl-location>
+    <pl-location left="675" top="45">{{params.cin}}</pl-location>
+
+    <!-- inputs -->
+    <pl-location left="565" top="255" halign="left">
+      <pl-string-embed answers-name="s1" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="500" top="185" halign="left">
+      <pl-string-embed answers-name="cin2" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="430" top="255" halign="left">
+      <pl-string-embed answers-name="s2" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="365" top="185" halign="left">
+      <pl-string-embed answers-name="cin3" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="295" top="255" halign="left">
+      <pl-string-embed answers-name="s3" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="230" top="185" halign="left">
+      <pl-string-embed answers-name="cin4" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="160" top="255" halign="left">
+      <pl-string-embed answers-name="s4" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="85" top="255" halign="left">
+      <pl-string-embed answers-name="cout" remove-leading-trailing="true" size="15" display="inline" show-help-text="false"></pl-string-embed>
+    </pl-location>
+
+  </pl-overlay>

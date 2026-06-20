@@ -1,0 +1,15 @@
+{
+    "uuid": "7660d6a2-f6d3-46f5-bd11-51a0f7418972",
+    "title": "Cache Miss Count: Fixed size 1D array strided access",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["glherman", "msm6"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    }
+}

@@ -1,0 +1,44 @@
+<h1>Memory-Mapped Input/Output (MMIO)</h1>
+<p>Input/Output devices such as keyboards, monitors, speakers, and external storage devices are not part of the processor but need a way to send/receive information to/from the processor. Memory-mapped I/O is a system where we pretend that these external devices are part of the data memory. Each device is assigned a range of memory addresses depending on how much data that device needs to send/receive. For example, in the image below the data memory only has addresses <code>0x00000000</code> to <code>0xFFFF0000</code>. Any load or store instruction to addresses not in that range would send or receive data to/from the external devices.</p>
+
+<pl-figure file-name="tutorials/13_interrupts/MMIO.png" directory="clientFilesCourse"></pl-figure>
+
+<h3>Examples</h3>
+<div class="container">
+   <div class="row">
+      <div class="col-sm-6">
+<p>Read what key was pressed on a keyboard</p>
+<pl-code language="bash">
+lw   $t0, 0xFFFF0008($0)
+</pl-code>
+      </div>
+      <div class="col-sm-6">
+<p>Send a sound to the speaker</p>
+<pl-code language="bash">
+sw   $t0, 0xFFFF0304($0)
+</pl-code>
+      </div>
+   </div>
+</div>
+
+<p>In the two examples above, we are taking advantage of a feature of the assembler. The assembler will re-assemble the 32-bit immediate into two 16-bit immediates to meet the requirements of I-type instructions.</p>
+
+<h3>Examples continued</h3>
+<div class="container">
+   <div class="row">
+      <div class="col-sm-6">
+<p>Keyboard code is assembled into</p>
+<pl-code language="bash">
+lui  $at, 0xFFFF
+lw   $t0, 0x0008($at)
+</pl-code>
+      </div>
+      <div class="col-sm-6">
+<p>Speaker code is assembled into</p>
+<pl-code language="bash">
+lui  $at, 0xFFFF
+sw   $t0, 0x0304($at)
+</pl-code>
+      </div>
+   </div>
+</div>

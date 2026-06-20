@@ -1,0 +1,70 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<h2>Learning Objectives</h2>
+<ul>
+    <li>Build a datapath that implements a least-recently-used algorithm.</li>
+</ul>
+
+<h2>Scaling up a least-recently-used FSM</h2>
+<p>The least-recently-used (LRU) FSM essentially keeps track of every permutation of each way that can be accessed within the system. As you learned in discrete math, the number of permutations of a set scales as a factorial function. For example, the LRU FSM for 3 ways can be minimally implemented with 3! = 6 states (012, 021, 102, 120, 201, 210), one for each permutation of 3 numbers. Scaling to a 4-way LRU FSM would lead to 4! = 24 states (see following figure). We <b>thought</b> about asking you to design and implement the FSM, but that seemed like a terrible idea.</p>
+
+<pl-figure file-name="4way-lru.png" directory="clientFilesCourse"></pl-figure>
+
+<p>Because there are patterns in what state transitions are possible, we can design a conceptually simpler circuit to implement the behavior of the LRU FSM. To build your intuition for this implementation, notice that the right-most number in each set is always the number that was just accessed (e.g., the transition from 0123 to 0132 is caused by accessing 2). Also notice that the relative order of the numbers that were not accessed stay the same (e.g., continuing the example, we have 0 before 1 before 3 for both 0123 and 0132). Each access moves the accessed number to the far right and then shifts the remaining numbers to the left without reordering them. This operation is analogous to bit-shifting that we previously taught you.</p>
+
+<h2>LRU Shifter Circuit</h2>
+<p>The circuit below implements the "shifter" LRU algorithm. The circuit has one 2-bit input <code>num_access</code>, which is the 2-bit unsigned binary encoding of which way is accessed. The circuit has one 2-bit output <code>lru</code>, which is the 2-bit unsigned binary encoding of whichever way was least-recently-used.</p>
+
+<p>Each vertical pair of D flip-flops forms a special 2-bit register (the flip-flops share the same control signals reset and enable). These registers are special because they reset to different values when <code>reset = 1</code>. The left-most register (<code>Q3</code>) resets to the 2-bit unsigned binary encoding for 3 (i.e., 11) whereas the next register (<code>Q2</code>) resets to the 2-bit unsigned binary encoding for 2 (i.e., 10) and so on. The reset values will reset the LRU FSM to the start state shown in the image above (0123), where 0 is the LRU.</p>
+
+<p>The circuit has 3 comparators (==) which together identify which registers need to be shifted. For example, if <code>Q0</code> matches <code>num_access</code>, then all registers will shift their values. If <code>Q1</code> matches <code>num_access</code>, then <code>Q0</code>'s value will stay the same but all other registers will shift their values.</p>
+
+<p>You will implement the LRU shifter circuit in <code>lru_shifter.v</code> and NOT the FSM directly. We provide implementations of the D flip-flops and the comparator in <code>component_lib.v</code>.</p>
+
+<pl-figure file-name="lru_shifter.png" width="700" directory="clientFilesQuestion"></pl-figure>
+
+<h2>Verilog parameters</h2>
+<p>If you look at the implementation of the D flip-flops in <code>component_lib.v</code>, you can see that the reset value gets set by a parameter (<code>parameter reset_val = 0;</code>). You can set the desired value for this parameter by adding <code>#(parameter_value)</code> after the name of the module name and before the instance name (e.g., <code>dffe #(1) ff0(q0, d0, clk, enable, reset);</code> or <code>dffe #(0) ff0(q0, d0, clk, enable, reset);</code>). </p>
+
+<h2>Testing</h2>
+<p>We provide a test bench <code>lru_shifter_tb.v</code> that goes through the states 0123 then 1230 then 2301.</p>
+
+<h4>Friendly Advice</h4>
+<p>We recommend using the FSM diagram above to help you write additional test cases to test your circuit.</p>
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+<h2>File that will be graded</h2>
+<ul>
+    <li><code>lru_shifter.v</code></li>
+</ul>
+
+<h2>Compiling</h2>
+<p>We have provided a Makefile that you can use for the compilation of all of your files.</p>
+<pl-code>
+make clean         - removes all executables and .vcd files
+make lru_shifter   - compiles and runs the lru_shifter test bench.
+</pl-code>
+
+<p>You will need to create additional test cases in <code>lru_shifter_tb.v</code>. Your test bench will not be autograded but it can be used for regrade requests.</p>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+  We do not show our exact test cases because one of the learning objectives of this class is that we want you to determine how to derive your own test cases. We have given you hints about what to test above.
+</div>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

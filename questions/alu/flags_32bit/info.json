@@ -1,0 +1,7 @@
+{
+  "uuid": "a6cef924-0bce-4347-9898-11be1cabdfce",
+  "title": "Determine ALU flags",
+  "type": "v3",
+  "topic": "Datapath/Control",
+  "tags": ["glherman"]
+}

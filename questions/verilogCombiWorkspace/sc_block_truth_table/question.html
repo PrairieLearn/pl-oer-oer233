@@ -1,0 +1,62 @@
+<pl-question-panel>
+   <h4>Useful Verilog Information</h4>
+
+<p>
+In a future question, you will write Verilog code to implement a circuit diagram. This question will prepare you for that question. Below is an example Verilog code that implements the Boolean expression <code>w = x'y + z</code>.
+</p>
+<pl-code language="verilog">
+module example(w, x, y, z); // new circuit definition
+   output  w;               // output of new circuit
+   input   x, y, z;         // input of new circuit
+   wire    and1_out, not_x;               // connecting wire
+   
+   not     n1(not_x, x);
+   and     a1(and1_out, not_x, y);     // circuit name(out, in1, in2);
+   or      o1(w, and1_out, z);     // each called circuit needs a unique name
+endmodule // example done
+</pl-code>
+
+<p>
+  You can re-use a new module in the same way that you use a logic gate (i.e. primitive): define the type of module to use and give each instance of that module a unique name. Hint: It can be useful to think of primitives as basic data types like int or char and think of modules as objects. Below is a second example.
+</p>
+<pl-code language="verilog">
+module example2(p, u, q, r, s);  // another circuit definition
+    output  p, u;
+    input   q, r, s;
+    
+    example pony(p, q, r, s);    // one instance of example
+    example unicorn(u, s, r, q); // another instance of example
+endmodule // example2 done
+</pl-code>
+
+<h4>Specification</h4>
+
+<p>Below is a diagram for a module called <code>sc2_block</code>, which performs binary addition. You will learn more about how binary addition works next class. For now, you just need to know that this circuit  takes three inputs (A, B, and Cin) and produces 2 outputs (S and Cout). Your task is to use another module, called <code>sc_block</code>, to implement the block diagram below, which uses multiple instances of <code>sc_block</code>. The implementation of <code>sc_block</code> is provided to you for this problem. Hint: Look at how we used multiple instances of the <code>example</code> module above.
+</p>
+
+  <pl-figure file-name="sc2block.png" directory="clientFilesQuestion" alt="The sc2_block is built from two sc_blocks. sc2_block takes three inputs, A, B, and Cin. The first sc_block takes inputs A and B and outputs S1 and C1. The second sc_block takes S1 and Cin as the inputs and outputs S2 and C2. The output of sc2_block is S = S2 and C = C1 or C2."></pl-figure>
+
+<h4><code>sc_block</code> truth table</h4>
+
+<pl-truth-table
+  answers-name="sc"
+  input-name="[a, b]"
+  output-name="[c, s]"
+  correct-answer="[[0,0,0,1],[0,1,1,0]]"
+  is-material="true">
+</pl-truth-table>
+
+<h4><code>sc2_block</code> truth table</h4>
+<p>Fill out the following truth table according to the <code>sc2_block</code> module. </p>
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+  <pl-truth-table
+  answers-name="sc2"
+  input-name="[A, B, Cin]"
+  output-name="[Cout, S]"
+  show-cell-score="true"
+  show-column-score="true">
+</pl-truth-table>
+
+</pl-hide-in-panel>

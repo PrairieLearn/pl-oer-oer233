@@ -1,0 +1,8 @@
+  if (arg0 >= arg1) {
+    arg1 = 0;
+  } else if (arg0 == 0) {  
+    return arg1; 
+  } else {
+    arg0 *= 2;
+  }
+  return arg0 + 2 * arg1;

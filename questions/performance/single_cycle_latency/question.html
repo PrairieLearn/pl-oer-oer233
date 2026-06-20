@@ -1,0 +1,88 @@
+<pl-question-panel>
+  <p>Consider the single-cycle datapath discussed in class below. The table below lists the component latencies of several components. Any components that are not listed (e.g., multiplexers) can be considered to be zero.</p>
+  <div class="center-container">
+    <pl-figure file-name="single_cycle_datapath.png" directory="clientFilesQuestion" width="600px"></pl-figure>
+  </div>
+  <br>
+  <p>
+    <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+  </p>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Latency in ns</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td>${{params.inst_mem}}$</td>
+      </tr>
+      <tr>
+        <td>MIPS Instruction Decoder</td>
+        <td>${{params.decoder}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>${{params.reg_read}}$</td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td>${{params.alu}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>${{params.data_mem}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>${{params.reg_write}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    The shortest clock period for the single-cycle datapath is equal to the worst-case scenario path delay from a register read to a register write (note: this includes both registers in the register file and the program counter). The execution of every instruction starts by reading the address from the Program Counter Register. Use the component latencies above to determine a) the shortest clock period of the single-cycle datapath, b) the latency of the single-cycle datapath to run a single instruction, c) the amount of time it takes the single-cycle datapath to run 100 instructions, and d) the throughput of instructions in one second. Be careful to trace all possible pathways. The worst-case pathway may change based on the specific component latencies.
+  </p>
+</pl-question-panel>
+<p>Determine the following performance metrics of the datapath.</p>
+<div style="text-align: center;">
+  <p>Shortest clock period</p>
+  <p><pl-integer-input answers-name="sclock" label = "Clock period = " suffix="ns"></pl-integer-input></p>
+  <p>Latency of executing one instruction</p>
+  <p><pl-integer-input answers-name="slatency" label = "Latency = " suffix="ns/instruction"></pl-integer-input></p>
+  <p>Time to execute 100 instructions</p>
+  <p><pl-integer-input answers-name="s100" label = "100 instructions =" suffix="ns"></pl-integer-input></p>
+  <p>Number of instructions that execute per second (round to nearest integer)</p>
+  <p><pl-integer-input answers-name="sthroughput" label = "Throughput = " suffix="instructions/s"></pl-integer-input></p>
+</div>
+
+<pl-answer-panel>
+  <h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_e0ss33sh" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_e0ss33sh/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 30%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

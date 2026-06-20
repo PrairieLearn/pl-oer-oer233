@@ -1,0 +1,180 @@
+<style>
+  table div.form-check span.badge-danger {
+    display: None;
+  }
+  table div.form-check span.badge-success {
+    display: None;
+  }
+</style>
+
+<pl-question-panel>
+  <p>
+    For a <strong>{{params.size}}</strong>KB direct-mapped cache with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the
+    following code snippet. <i>Note: The memory is byte
+      addressable as always and data is stored in row-major order. Assume that the cache is initially empty.</i>
+  </p>
+  <p><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</p>
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Assume that <code>sum</code>, <code>i</code>, <code>j</code>, and <code>k</code> are allocated to
+     registers for the duration of the code. Assume that the memory instructions are executed in
+     the order specified by the program.
+You should also assume that arrays <code>A</code> and <code>B</code> are contiguous in memory. <code>A</code> is stored
+    starting at address <code>{{params.addrA}}</code> and <code>B</code> is stored starting at address <code>{{params.addrB}}</code>.
+  </p>
+  <p>
+    <b>Grading Scheme for Number of Accesses and Number of Misses:</b> <br>
+    Answers within 2% tolerance will get full credit. <br>
+    Answers within 5% tolerance will get 98% credit. <br>
+    Answers within 10% tolerance will get 90% credit. <br>
+    Answers within 20% tolerance will get 66% credit. <br>
+    Answers within 30% tolerance will get 33% credit. <br>
+  </p>
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<pl-hide-in-panel answer="true">
+
+<p>
+  <b>Part(a) </b>Write down the first 3 addresses accessed and if each access is a cache HIT or MISS. For Hit/Miss, partial credit will be added to your final score but Hit/Miss for an address will appear 0% till you get full points on Part (a). <b>[20% points]</b>
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+  <table class="table table-striped table-bordered table-condensed" summary="">
+    <tbody>
+      <tr>
+        <th width=60%>Address</th>
+        <th width=40%>Hit/Miss</th>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr0"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection0" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit0}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss0}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr1"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection1" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit1}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss1}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addr2"></pl-string-input>
+        </td>
+        <td>
+          <pl-multiple-choice answers-name="selection2" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit2}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss2}}>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+<b>Part(b) </b>Select all of the following elements that are in
+the cache after the first iteration of the outermost loop. Partial credit will be added to your final score but Part(b) score will appear 0% till you select all correct options. <b>[10% points]</b>
+</p>
+<table class="table table-bordered table-striped table-condensed">
+<tr>
+  <th>Array <code>A</code>:</th>
+  <th>Array <code>B</code>:</th>
+</tr>
+<!-- modify variable names after changing C code -->
+<tr>
+  <td width=50.0%>
+    <pl-checkbox answers-name="checkboxA" fixed-order=true hide-help-text=true>
+      <pl-answer correct={{params.checkboxA0}}><code>A[{{params.indexA0}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxA1}}><code>A[{{params.indexA1}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxA2}}><code>A[{{params.indexA2}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxA3}}><code>A[{{params.indexA3}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxANA}}><code>None of the above</code></pl-answer>
+    </pl-checkbox>
+  </td>
+  <td width=50.0%>
+    <pl-checkbox answers-name="checkboxB" fixed-order=true hide-help-text=true>
+      <pl-answer correct={{params.checkboxB0}}><code>B[{{params.indexB0}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxB1}}><code>B[{{params.indexB1}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxB2}}><code>B[{{params.indexB2}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxB3}}><code>B[{{params.indexB3}}]</code></pl-answer>
+      <pl-answer correct={{params.checkboxBNA}}><code>None of the above</code></pl-answer>
+    </pl-checkbox>
+  </td>
+</tr>
+</table>
+
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+
+<p>
+  <b>Part(c) </b>Compute the number memory accesses and cache misses for i=0, that is, for the first iteration of the outermost loop. <b>[50% points]</b>
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <th width=50%>Number of Accesses</th>
+      <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+      <td>
+        <pl-number-input label="Accesses:" show-placeholder=false rtol=0.02 answers-name="num_accesses"></pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="Misses:" show-placeholder=false rtol=0.02 answers-name="num_misses"></pl-number-input>
+      </td>
+    </tr>
+  </table>
+</p>
+
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART D ───────────────────────────────────────────────────────────────────── -->
+
+<p>
+  <b>Part(d) </b>Compute the number of misses for i=1, that is, for the second iteration of the outermost loop. <b>[10% points]</b>
+  <p>
+   <pl-number-input label="Total # of Misses:" show-placeholder=false rtol=0.02 answers-name="num_missesD">
+   </pl-number-input>
+  </p>
+
+  <!-- ──────────────────────────────────────────────────────────────────────────────── -->
+  <!-- ─── PART E ───────────────────────────────────────────────────────────────────── -->
+
+  <p>
+    <b>Part(e) </b>Compute the number of misses for i = 1, that is, for the second iteration of the outermost
+    loop. assuming the cache is fully associative (instead of
+    direct-mapped). Assume the cache uses an LRU (Least Recently Used) replacement policy. <b>[10% points]</b>
+    <p>
+     <pl-number-input label="Total # of Misses:" show-placeholder=false rtol=0.02 answers-name="num_missesE">
+     </pl-number-input>
+    </p>
+
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+<p><a href="https://mediaspace.illinois.edu/media/t/1_9zeij7g2">Example solution</a></p>
+<iframe id="kmsembed-1_9zeij7g2" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_9zeij7g2/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-submission-panel>

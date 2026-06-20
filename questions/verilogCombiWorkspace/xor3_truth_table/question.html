@@ -1,0 +1,37 @@
+<pl-question-panel>
+<h4>Specification</h4>
+
+<p> In this problem, you are going to build two modules that both will detect whether an odd or even number of the input bits is 1. 
+</p>
+
+<p> <code>odd_even2</code> receives two input bits and outputs 1 when an odd number of those input bits is 1 (i.e., when one input is 1, whereas it's even if zero or two input bits are 1).</p>
+
+<p> <code>odd_even3</code> receives three input bits and outputs 1 when an odd number of those input bits is 1 (i.e., when one or three inputs is 1). Use <code>odd_even2</code> to build <code>odd_even3</code> as shown below. </p>
+
+ <pl-figure file-name="odd_even3.png" directory="clientFilesQuestion" alt="An odd_even3 module is constructed from two odd_even2 modules by connecting the output of the first odd_even2 module to the A (first) input of the second module. The odd_even3 module takes three inputs A, B, and C, where A and B are used as inputs to the first odd_even2 module and C is used as the B (second) input to the second odd_even2 module. The output of the odd_even3 module is the output of the second odd_even2 module."></pl-figure>
+
+
+  <h4>Instructions</h4>
+
+<p>Fill out the following truth table according to the <code>odd_even2</code> module.</p>
+
+</pl-question-panel>
+
+<pl-truth-table
+    answers-name = "out1"
+    input-name = "[A,B]"
+    output-name = "out"
+    show-cell-score = "false">
+</pl-truth-table>
+
+<pl-question-panel>
+    
+<p>Fill out the following truth table according to the <code>odd_even3</code> module.</p>
+</pl-question-panel>
+
+<pl-truth-table
+    answers-name = "out2"
+    input-name = "[A,B,C]"
+    output-name = "out"
+    show-cell-score = "false">
+</pl-truth-table>

@@ -1,0 +1,36 @@
+<pl-question-panel>
+    <p>Determine the values of each forwarding MUX when the following instructions are in the indicated stages. Enter MUX control signals as binary numbers with the appropriate number of bits. Values are forwarded as soon as they are available and are forwarded only once. If the output of the forwarding MUX does not matter, choose input 0.</p>
+</pl-question-panel>
+
+<pl-overlay width="800" height="375" clip="false">
+    <pl-background>
+      <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+
+    <pl-location left="360" top="20">
+        <code>{{{params.inst2}}}</code>
+    </pl-location>
+    <pl-location left="555" top="20">
+        <code>{{{params.inst1}}}</code>
+    </pl-location>
+    <pl-location left="650" top="20" halign="left">
+        <code>{{{params.inst0}}}</code>
+    </pl-location>
+
+    <pl-location left="355" top="72" halign="left">
+      <pl-binary-input answers-name="forwardA" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="356" top="175" halign="left">
+      <pl-binary-input answers-name="forwardB" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="550" top="195" halign="left">
+      <pl-binary-input answers-name="forwardC" placeholder="?" display ="inline"></pl-binary-input>
+    </pl-location>
+</pl-overlay>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_qbbsn69f" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_qbbsn69f/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>

@@ -1,0 +1,3 @@
+## a code generator for a 32-bit register
+## look at example_generator.py or example_generator.cpp for inspiration
+## 

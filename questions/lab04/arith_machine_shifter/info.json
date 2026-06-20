@@ -1,0 +1,27 @@
+{
+  "uuid": "bf49ecff-e8f3-4e49-bfc3-b0aa54667883",
+  "title": "Arithmetic Machine",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_arithMachineShifter/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_arithMachineShifter/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "arith_machine.v",
+          "arith_machine_tb.v",
+          "test_alu.s",
+          "decoder.v"
+      ]
+  }
+}

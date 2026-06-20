@@ -1,0 +1,799 @@
+<h1 class="page-title">Spimbot Documentation</h1>
+
+<h1>The Spimbot Documentation</h1>
+<p>Version <strong>1.0.0</strong><br>Last updated <strong>October 15, 2025</strong></p>
+<h1>Table of Contents</h1>
+<ul>
+    <li><a href="#game">1 The Game</a>
+        <ul>
+            <li><a href="#map">1.1 The Map</a></li>
+            <li><a href="#hud">1.2 The HUD</a></li>
+            <li><a href="#bunnies">1.3 Bunnies!</a></li>
+            <ul>
+                <li><a href="#finding-bunnies">1.3.1 Finding Bunnies</a></li>
+                <li><a href="#catching-bunnies">1.3.2 Catching Bunnies</a></li>
+                <li><a href="#hopping-bunnies">1.3.3 Hopping Bunnies</a></li>
+            </ul>
+            <li><a href="#playpen">1.4 Playpen</a></li>
+            <ul>
+                <li><a href="#dropping-bunnies">1.4.1 Dropping Off Bunnies</a></li>
+                <li><a href="#playpen-locking">1.4.2 Playpen Locking</a></li>
+                <li><a href="#playpen-unlocking">1.4.3 Playpen Unlocking</a></li>
+            </ul>
+            <li><a href="#objective">1.5 The Objective</a></li>
+            <li><a href="#points">1.6 Scoring Points</a></li>
+            <li><a href="#bots">1.7 The SPIMBot</a></li>
+            <!-- <li><a href="#slabs">1.7 Slab Control</a></li> -->
+        </ul>
+    </li>
+    <li><a href="#mmio">2 SPIMBot MMIO</a>
+        <ul>
+            <li><a href="#orientation">2.1 Orientation Control</a></li>
+            <li><a href="#odometry">2.2 Odometry</a></li>
+            <li><a href="#bonk">2.3 Bonk (Wall Collision) Sensor</a></li>
+            <li><a href="#timer">2.4 Timer</a></li>
+            <li><a href="#puzzle">2.5 Puzzle</a>
+                <ul>
+                    <li><a href="#request-puzzle">2.5.1 Requesting a Puzzle</a></li>
+                    <li><a href="#puzzle-submission">2.5.2 Submitting your Solution</a></li>
+                    <li><a href="#puzzle-feedback">2.5.3 Getting Feedback</a></li>
+                    <li><a href="#puzzle-slow-solver">2.5.4 The Slow Solver</a></li>
+                </ul>
+            </li>
+            <li><a href="#status">2.6 MMIO_STATUS</a></li>
+        </ul>
+    </li>
+    <li><a href="#interrupts">3 Interrupts</a>
+        <ul>
+            <li><a href="#interrupt-ack">3.1 Interrupt Acknowledgement</a></li>
+            <li><a href="#bonk-ack">3.2 Bonk</a></li>
+            <li><a href="#request-puzzle-ack">3.3 Puzzle Feedback</a></li>
+        </ul>
+    </li>
+    <li><a href="#physics">4 SPIMBot Physics</a>
+        <ul>
+            <li><a href="#position-velocity">4.1 Position and Velocity</a></li>
+            <li><a href="#collisions">4.2 Collisions</a></li>
+        </ul>
+    </li>
+    <li><a href="#running">5 Running and Testing Your Code</a>
+        <ul>
+            <li><a href="#cl-args">5.1 Useful Command Line Arguments</a></li>
+        </ul>
+    </li>
+    <li><a href="#tournament">6 Tournament Rules</a>
+        <ul>
+            <li><a href="#tournament-quals">6.1 Qualifying Round</a></li>
+            <li><a href="#tournament-rounds">6.2 Tournament Rounds</a></li>
+            <li><a href="#grading">6.3 LabSpimbot Grading</a></li>
+        </ul>
+    </li>
+    <li><a href="#app-a">Appendix A</a></li>
+    <li><a href="#app-b">Appendix B</a></li>
+</ul>
+<h1 id="game">1 The Game</h1>
+<p>For this semester, we have deployed SPIMbot to a strange but extremely joyous land, which is inhabited
+    by adorable bunnies. These bunnies are known to have mystical powers of cuteness that can fix almost
+    any problem, and it is suspected that these powers are the key towards world peace. SPIMbot must catch
+    bunnies so that their cuteness can be magnified to bring great joy and prosperity to the SPIMbot species.
+    You can befriend a bunny by giving it a carrot, at which point the bunny will jump onto SPIMbot's back.
+    Furthermore, the bunnies are very clever and will devise ways to escape from SPIMbot, so SPIMbot must
+    work very hard in order to acquire the mystical bunny cuteness. Here are some fast facts:</p>
+<ul>
+    <li>You'll play for <strong>10 million</strong> cycles</li>
+    <li>You get points when you capture bunnies and put them in your playpen</li>
+    <li>Solving puzzles will earn you carrots:
+        <ul>
+            <li>You will use these to capture bunnies</li>
+        </ul>
+    </li>
+</ul>
+<!-- TODO: add this back maybe
+    <p>To help you think about how your bot should behave, here's an example of what a full game might look like. All the cycle numbers except for <strong>0</strong> and <strong>10,000,000</strong> are just examples, and the bots could interact with each other more or less depending on the match-up.</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Cycle</th>
+                <th>Event</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>The game begins. Bots each have <strong>0</strong> points, <strong>0</strong> bullets, and <strong>50/50</strong> tile ownership (see <a href="#map"><strong>1.1 The Map</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>1 - 73,432</td>
+                <td>Bots compete for tile ownership and try to shoot each other. <strong>Bot 1</strong> earns some points for owning the most tiles on average (see <a href="#points"><strong>1.5 Scoring Points</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>73,433</td>
+                <td><strong>Bot 0</strong> shoots <strong>bot 1</strong> and earns <strong>17,000</strong> points. Everything except score resets to how it was in cycle 0 (see <a href="#reset"><strong>1.6 Resetting</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>73,434 - 608,404</td>
+                <td>Bots continue to compete as before. This time, <strong>bot 0</strong> earns some points for owning the most tiles on average.</td>
+            </tr>
+            <tr>
+                <td>608,405</td>
+                <td><strong>Bot 0</strong> shoots <strong>bot 1</strong> again and earns <strong>17,000</strong> points. Everything except score resets to how it was in cycle 0.</td>
+            </tr>
+            <tr>
+                <td>608,406 - 10,000,000</td>
+                <td>Bots continue to compete as before. This time, <strong>bot 1</strong> earns some points for owning the most tiles on average.</td>
+            </tr>
+            <tr>
+                <td>10,000,000</td>
+                <td>The game ends because <strong>10 million</strong> cycles have passed. <strong>Bot 0</strong> wins because it earned more points in total.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Now that you know what a match might look like, let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
+-->
+<p>Let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
+<h2 id="map">1.1 The Map</h2>
+<p>You'll see the map when you run QtSpimbot. It looks like this.</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/maponly_tournament_FA25.png"></pl-figure>
+<p>Here's what you should know:</p>
+<ul>
+    <li>The map is a <strong>300x300</strong> grid of <strong>pixels</strong></li>
+    <li><strong>Bot 0</strong> (red) will always start in a randomized location</li>
+    <li><strong>Bot 1</strong> (blue) will always start in a randomized location</li>
+    <li><strong>Bot 0's Playpen</strong> (red) will always start in a randomized location</li>
+    <li><strong>Bot 1's Playpen</strong> (blue) will always start in a randomized location</li>
+    <li><strong>Bunnies</strong> will always start in randomized locations</li>
+</ul>
+<h2 id="hud">1.2 The HUD</h2>
+<p>The HUD is displayed directly below the map and contains information about each player. The image below labels each component.</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/hud_FA25.png"></pl-figure>
+<p>Here's what each field means:</p>
+<ul>
+    <li><strong>Weight:</strong> amount of weight the bot is carrying. Limit is <storng>100 Zentners</storng> </li>
+    <li><strong>Score:</strong> a player's score, increased by putting bunnies into the playpen and decreased from bunnies escaping from the playpen. Whoever has the higher score at the end of the game wins! </li>
+    <li><strong>Carrots:</strong> a resource usable for "capturing" bunnies. More is earned by solving puzzles.</li>
+    </li>
+</ul>
+<h2 id="bunnies">1.3 Bunnies!</h2>
+<p>Bunnies will weigh between 5 and 20 Zentners.</p>
+<p>There will be 10 bunnies at random locations with different weights at the beginning. More will spawn throughout the game.</p>
+<h3 id="finding-bunnies">1.3.1 Finding Bunnies</h3>
+<p>You can get information about the bunnies by using the <code>SEARCH_BUNNIES</code> MMIO, which will return a BunniesInfo struct:</p>
+<p>In order to get the BunniesInfo struct, a memory mapped address, called <code>SEARCH_BUNNIES</code>, is provided. You should allocate a static memory space for your BunniesInfo struct in your <code>.data</code> section using the <code>.space</code> directive. You should allocate 484 bytes (4 bytes (num_bunnies int) + 4 bytes × 4 words (in Bunny struct) × 30 Bunny structs). It is also recommended that you use the <code>.align</code> directive to ensure word alignment.You can then write the address of that memory space to the <code>SEARCH_BUNNIES</code> memory I/O. This will tell SPIMbot to write the BunniesInfo struct to the memory space you provided.</p>
+
+<h3 id="catching-bunnies">1.3.2 Catching Bunnies</h3>
+<p>Once you know where bunnies are located, SPIMbot can drive above these bunnies, and catch them. You can control SPIMbot using the <code>VELOCITY</code>, <code>ANGLE</code>, and <code>ANGLE_CONTROL</code> memory mapped I/O addresses (Learn more in <a href="#mmio">2 SPIMBot MMIO</a>). You can get SPIMbot's position using the <code>BOT_X</code> and <code>BOT_Y</code> memory mapped I/O addresses. Keep in mind that the world is a 300 × 300 coordinate system. You can control SPIMbot’s bunny catching mechanism using the <code>CATCH_BUNNY</code> memory mapped I/O address. This will use 1 carrot to befriend and catch one bunny within 5 pixels of SPIMbot.</p>
+
+<p><strong>Note: Writing to <code>CATCH_BUNNY</code> will still use 1 carrot even if there is no bunny within 5 pixels of SPIMbot.</strong></p>
+
+<h3 id="hopping-bunnies">1.3.3 Hopping Bunnies</h3>
+<p>SPIMbot can use the <code>BUNNY_MOVE</code> interrupt to detect when a bunny has hopped to a different location. The bunny move interrupt will fire whenever a bunny hops to a new location. Note that the BunniesInfo struct will not be updated automatically when a bunny moves, and will only be updated whenever you write its address to <code>SEARCH_BUNNIES</code>. Therefore, after a bunny move interrupt has fired, you will have to use <code>SEARCH_BUNNIES</code> memory mapped I/O address to find out exactly which bunny triggered the interrupt.</p>
+
+<p>See <a href="#app-a"><strong>Appendix A</strong></a> and <a href="#app-b"><strong>Appendix B</strong></a> for more information!</p>
+
+<h2 id="playpen">1.4 Playpen</h2>
+<p>It can be heavy carrying so many bunnies around on your back! Luckily, a mysterious playpen has appeared in this land, and SPIMbot can drop off bunnies in this playpen</p>
+<h3 id="dropping-bunnies">1.4.1 Dropping Off Bunnies</h3>
+<p>After you catch a bunny, you will have to use <code>PLAYPEN_LOCATION</code> to find the playpen, and <code>PUT_BUNNIES_IN_PLAYPEN</code> to put some number of bunnies into the playpen.</p>
+<p><code>PLAYPEN_LOCATION</code> will return a 32-bit number where the upper 16 bits have the x_location and the lower 16 bits have the y_location. You will use logical and bitwise operations (probably) to extract the two numbers.</p>
+<p>Once you know where your playpen is located and SPIMbot is armed with bunnies, SPIMbot can drive above
+    the playpen, and place bunnies into the playpen. You can control SPIMbot’s bunny placement mechanism
+    by writing to the <code>PUT_BUNNIES_IN_PLAYPEN</code> memory mapped I/O address with a non-negative integer.
+    This mechanism will drop off the given number of bunnies into the playpen, based on the order that they
+    were caught. </p>
+<p><strong>Note that if the provided number of bunnies is larger than the number of bunnies
+    carried, or if the bot location is not within 5 pixels of the playpen location, this action will fail
+    entirely (neither bunnies carried, nor bunnies in the playpen will change).</strong></p>
+
+<h3 id="playpen-locking">1.4.2 Playpen Locking</h3>
+<p>The bunnies have become very curious after their interactions with SPIMbot. They enjoy exploring and will
+    wander off. Therefore, we have introduced a locking mechanism to the playpen.</p>
+
+<p>When the playpen is unlocked, bunnies will run away at a constant rate (1 bunny per every 100,000 cycles).
+    Bunnies will run away in a LIFO (Last In, First Out) order, that is, the last bunny to be placed in the
+    playpen will be the first to run away.</p>
+
+<p>It is important to keep your playpen locked! You can lock your playpen by writing to the <code>LOCK_PLAYPEN</code>
+    memory mapped I/O when you are within 5 pixels of your playpen location. If you are not within 5 pixels of
+    your playpen location, this action will fail and the playpen's lock status will not change.</p>
+
+<h3 id="playpen-unlocking">1.4.3 Playpen Unlocking</h3>
+<p><strong>Sabotage!</strong></p>
+<p>The enemy bot will be collecting bunnies in their own playpen. If you want to sabotage your enemy, you
+    can unlock their playpen and let their bunnies escape. You can unlock any playpen by writing to the
+    <code>UNLOCK_PLAYPEN</code> memory mapped I/O when you are within 5 pixels of any playpen location. If you are
+    not within 5 pixels of a playpen location, this action will fail and the playpen's lock status will not change.</p>
+
+<p>Note that you can only help the enemy bot's bunnies escape - you cannot catch them as they are escaping.</p>
+
+<p><strong>Defending From Sabotage</strong></p>
+<p>Keep in mind that the enemy bot can sabotage you as well! To detect this treachery, SPIMbot can use the <code>PLAYPEN_UNLOCK</code> interrupt. This interrupt will fire when your playpen is unlocked by the opponent bot. To counter this sabotage, you can drive to your playpen to lock it before
+    too many bunnies escape. It may be advantageous for you to stay near the playpen so that you can readily
+    defend from the enemy bot's sabotage.</p>
+
+<p><strong>Once the playpen is locked, it will remain locked for 100,000 cycles before anyone can unlock it.</strong></p>
+
+<p>See <a href="#app-a"><strong>Appendix A</strong></a> and <a href="#app-b"><strong>Appendix B</strong></a> for more information!</p>
+
+
+<h2 id="objective">1.5 The Objective</h2>
+<p>The player with the most points after 10 million cycles of gameplay wins. <strong>Your objective is to be that player.</strong>  As a tiebreaker condition, we will use the number of puzzles solved.</p>
+<h2 id="points">1.6 Scoring Points</h2>
+<p>You can earn points by putting bunnies in your playpen. Points will correspond to the weight of the bunny placed in the playpen. For example, when the bot puts a bunny that weights 13 Zentners into the playpen, you will earn 13 points.</p>
+
+<p>You can lose points if bunnies escape from your playpen. For example, if 2 bunnies weighing 10 and 12 Zentners respectively escape from your playpen, you will use 22 points.</p>
+
+<h2 id="bots">1.7 The SPIMBot</h2>
+<p>The SPIMbot <strong>executes MIPS code</strong> you write for it and uses memory-mapped IO (MMIO) to interact with the world. This section is a summary of your bot's abilities; for detailed information on <strong>MMIO commands</strong>, see <a href="#mmio"><strong>Part 2, SPIMBot MMIO</strong></a>.</p>
+
+<p>Bots can move around the map <strong>in the four carindal directions</strong>, but they cannot move outside these tiles. They can also use MMIO sensors to see where they are on the map .</p>
+
+<p>In addition to moving around, bots can <strong>solve puzzles</strong>, which will grant them <strong>carrots</strong> (see <a href="#puzzle"><strong>2.5 Puzzle</strong></a>). They can then <strong>catch bunnies</strong> using the <code>CATCH_BUNNY</code> MMIO. Doing so will remove <strong>1</strong> carrot from the bot's reserve. Catching a bunny will also increment the number of bunnies the bot is carrying (received from <code>NUM_BUNNIES_CARRIED</code>), as well as the weight the bot is carrying. The bot can only carry up to 100 Zentners of bunnies, after which they will not be able to catch any more bunnies.</p>
+
+<p>Bots can also <strong>lock or unlock</strong> a playpen using the <code>LOCK_PLAYPEN</code> and <code>UNLOCK_PLAYPEN</code> MMIOs respectively. When the player's playpen is unlocked, an interrupt will be raised as notification.</p>
+<p>Bots can also read from <strong>MMIO_STATUS</strong> to see if the last command they used worked successfully. A value of <strong>0</strong> indicates success, and information on other possible values can be found in the starter MIPS code.</p>
+<p>Now that you know roughly what your bot can do, let's take a closer look at all the available MMIO commands.</p>
+
+
+<!-- <h2 id="slabs">1.7 Slab Control</h2>
+<p>Slabs are used for <a href="#points">1.5 Scoring Points</a></p>
+<p>Slabs can be pushed around the floor.  Slabs can not push other slabs.</p>
+<p>Slabs can be locked, which means that only the owner can push it.  After being locked or unlocked, there is a <strong>cooldown</strong> of 200,000 cycles before it can be unlocked/locked again.  If you attempt to lock/unlock a block during its cooldown period, you lose the energy, but the block doesn't change state.</p>
+<p>Slabs can be followed. If SPIMBot requests to <strong>FOLLOW</strong> a slab, it will receive an interrupt whenever that slab gets locked/unlocked, or pushed.</p>
+<p>Slabs have an associated <strong>index</strong> that will not change throughout the game. The index is its position in the global <code>slab_info_t</code> struct, which can be accesses through the <strong>GET_SLABS</strong> MMIO.</p> -->
+
+
+<h1 id="mmio">2 SPIMBot MMIO</h1>
+<p>SPIMBot's sensors and controls are manipulated via memory-mapped IO; that is, the IO devices are queried and controlled by reading and writing particular memory locations. All of SPIMBot's devices are mapped in the memory range <strong>0xffff0000 - 0xffffffff</strong>. This section will describe the available MMIO devices; for a summary of all MMIO addresses, see <a href="#app-a"><strong>Appendix A</strong></a>.</p>
+<h2 id="orientation">2.1 Orientation Control</h2>
+<p>SPIMBot's orientation can be controlled in two ways:</p>
+<ol>
+    <li>By specifying an adjustment relative to the current orientation (<strong>turn by</strong> x degrees)</li>
+    <li>By specifying an absolute orientation (<strong>point at</strong> x degrees)</li>
+</ol>
+<p>In both cases, an integer value (multiple of 90° between <strong>-360°</strong> and <strong>360°</strong>) is written to <code>ANGLE</code> and then a command value is written to <code>ANGLE_CONTROL</code>. If the command value is <strong>0</strong>, the orientation value is interpreted as a <strong>relative</strong> angle (the bot will <strong>turn</strong> by that amount). If the command value is 1, the orientation value is interpreted as an <strong>absolute</strong> angle (the bot will <strong>point in</strong> that direction). Note that writing to <code>ANGLE</code> will <strong>not</strong> do anything on its own; you need to write to <code>ANGLE_CONTROL</code> to actually make the bot turn.</p>
+<p>Angles are measured in degrees, with <strong>0</strong> defined as facing right. <strong>Positive angles</strong> turn the bot <strong>clockwise</strong>. While it may not sound intuitive, this matches the normal Cartesian coordinates (the <code>+x</code> direction is 0°, <code>+y</code> is 90°, <code>-x</code> is 180°, and <code>-y</code> is 270°), since we consider the top-left corner to be (0,0) with <code>+x</code> and <code>+y</code> being right and down, respectively. For more details see <a href="#physics"><strong>Part 4, SPIMBot Physics</strong></a>.</p>
+<h2 id="odometry">2.2 Odometry</h2>
+<p>Your bot has sensors that tell you its <strong>current position</strong>. Reading from addresses <code>BOT_X</code> and <code>BOT_Y</code> will return your bot's x-coordinate and y-coordinate respectively, <strong>in pixels</strong>. Storing to these addresses, unfortunately, does nothing - no teleporting :)</p>
+<h2 id="bonk">2.3 Bonk (Wall Collision) Sensor</h2>
+<p>The bonk sensor <strong>raises an interrupt</strong> whenever your bot <strong>runs into a wall.</strong></p>
+<p><strong>Note:</strong> Your bot's velocity is set to zero when it "bonk"s, so you'll need to get it moving again.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h2 id="timer">2.4 Timer</h2>
+<p>You can do two things with the timer:</p>
+<ol>
+    <li>Check the number of cycles since the start of the game by reading from <code>TIMER</code>.</li>
+    <li>Request a <strong>timer interrupt</strong> (like setting an alarm) by writing the time you want to be interrupted to <code>TIMER</code>. This is great for switching between solving puzzles and moving around the map.</li>
+</ol>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h2 id="puzzle">2.5 Puzzle</h2>
+<p>Solving puzzles is the only way to get more <strong>carrots</strong>, which facilitates scoring points (see <a href="#points"><strong>1.5 Scoring Points</strong></a>). Each correct solution results in <strong>1</strong> carrot.  You will be solving wordle puzzles (as we started in Labs 6 and 7). <strong>We provide solutions to Lab 6 and Lab 7 that you can use as part of your solver!</strong></p>
+<h3 id="request-puzzle">2.5.1 Requesting a Puzzle</h3>
+<p>The first step to solving a puzzle is requesting that a puzzle is generated.  By storing a value (any value) to the <code>REQUEST_PUZZLE</code> MMIO address, an additional puzzle will be available to you.  Creating a puzzle is instantaneous.  SPIMbot can have multiple puzzles available at the same time.</p>
+<p>The number of available puzzles can be found by reading (<code>lw</code>) from <code>AVAIL_PUZZLES</code>.  Initially, this value will be 0.  As puzzles are requested, this number will be incremented.  The puzzles are numbered from 0 to (<code>AVAIL_PUZZLES</code> - 1).</p>
+<p>SPIMbot can specify which puzzle it wants to solve, by storing the puzzle's number to <code>CURRENT_PUZZLE</code>.  Writing to this address doesn't have a side effect.  It's most recently value is used when a puzzle solution is submitted.</p>
+
+<h3 id="puzzle-submission">2.5.2 Submitting your Solution</h3>
+<p>After deciding what word you want to try next on the wordle puzzle, you need to submit the word.  To submit a solution, first, make sure that <code>CURRENT_PUZZLE</code> was written with the puzzle's number.  Then write the pointer to your word to <code>SUBMIT_SOLUTION</code>.  Submissions take 10,000 cycles to process.  If your word is correct, you will be rewarded with 1 carrot. You can monitor your number of carrots by reading from <code>NUM_CARROTS</code>.</p>  
+
+<p>If your submitted word isn't a valid wordle word or doesn't fit the feedback recieved up to this point, then subsequent submissions to that wordle puzzle will be ignored.  Once a wordle has been solved, subsequent submissions to it will also be ignored.</p>
+
+<h3 id="puzzle-feedback">2.5.3 Getting Feedback</h3>
+<p>Not every wordle word submission is going to be the right answer.  To get feedback on your submission, allocate space for a <code>struct wordle_feedback_t</code> and write its address to the <code>PUZZLE_FEEDBACK</code> MMIO address <b>before</b> you submit your word.  Like <code>CURRENT_PUZZLE</code>, <code>PUZZLE_FEEDBACK</code> has no side-effect, but the most recent value written is used when <code>SUBMIT_SOLUTION</code> is written.  </p>
+
+<p>However, it takes some time to evaluate a solution and generate the feedback, so you will have to wait for a <strong>FEEDBACK</strong> interrupt. When you get the <strong>FEEDBACK</strong> interrupt, the feedback will be in the allocated space with the address you gave.  Note that you must enable the <strong>FEEDBACK</strong> interrupt or else you will never receive feedback.</p>
+
+<p>To accept puzzle interrupts, you must turn on the mask bit specified by <strong>FEEDBACK_INT_MASK</strong>. You must acknowledge the interrupt by writing any value to <code>FEEDBACK_ACK</code>. Before the interrupt is raised, the feedback will then be stored in the pointer written to <code>PUZZLE_FEEDBACK</code>.</p>
+<p>You can submit words to other wordles while you are waiting for feedback. Be sure to set the correct <code>CURRENT_PUZZLE</code> before submitting a solution.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+
+<h3 id="puzzle-slow-solver">2.5.4 The Slow Solver</h3>
+<p>We've given you the pseudocode for a slow solver that you can use in your Spimbot. For all intents and purposes, it is just a combination of solutions to Lab6 and Lab7 and can be greatly optimized to give your bot an edge over the competition.</p>
+
+<h2 id="status">2.6 MMIO_STATUS</h2>
+<p>Sometimes your MMIO actions can <strong>FAIL</strong>, e.g. when you pass it invalid arguments. Read the results of the last MMIO action by reading from <strong>MMIO_STATUS</strong></p>
+
+<h1 id="interrupts">3 Interrupts</h1>
+<p>The MIPS interrupt controller resides as part of co-processor 0. The following co-processor 0 registers (which are described in detail in section A.7 of your book) are of potential interest:</p>
+<table class="table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Register</th>
+            <th>Explanation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Status Register</td>
+            <td>$12</td>
+            <td>This register contains the interrupt mask and interrupt enable bits.</td>
+        </tr>
+        <tr>
+            <td>Cause Register</td>
+            <td>$13</td>
+            <td>This register contains the exception code field and pending interrupt bits.</td>
+        </tr>
+        <tr>
+            <td>Exception Program Counter (EPC)</td>
+            <td>$14</td>
+            <td>This register holds the PC of the executing instruction when the exception/interrupt occurred.</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="interrupt-ack">3.1 Interrupt Acknowledgement</h2>
+<p>When handling an interrupt, it is important to notify the device that its interrupt has been handled, so that it can stop requesting the interrupt. This process is called "acknowledging" the interrupt. As is usually the case, interrupt acknowledgment in SPIMBot is done by writing any value to a memory-mapped I/O location.</p>
+<p>In all cases, writing the acknowledgment addresses with any value will clear the relevant interrupt bit in the Cause register, which enables future interrupts to be detected.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Interrupt Mask</th>
+            <th>Acknowledge Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Timer</td>
+            <td>0x8000</td>
+            <td>0xffff006c</td>
+        </tr>
+        <tr>
+            <td>Bonk (wall collision)</td>
+            <td>0x1000</td>
+            <td>0xffff0060</td>
+        </tr>
+        <tr>
+            <td>Feedback</td>
+            <td>0x0800</td>
+            <td>0xffff00e4</td>
+        </tr>
+        <tr>
+            <td>Bunny Move</td>
+            <td>0x0400</td>
+            <td>0xffff00e8</td>
+        </tr>
+        <tr>
+            <td>Playpen Unlock</td>
+            <td>0x2000</td>
+            <td>0xffff0028</td>
+        </tr>
+        <tr>
+            <td>Exceeding Carry Limit</td>
+            <td>0x4000</td>
+            <td>0xffff002c</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="bonk-ack">3.2 Bonk</h2>
+<p>You will receive the <strong>Bonk</strong> interrupt if your SPIMBot runs into a wall on unmovable slab. Your SPIMBot's velocity will also be set to zero if it runs into a wall. You will also receive the interrupt when SPIMBot is pushing a slab which hits a boundary.</p>
+<h2 id="request-puzzle-ack">3.3 Feedback</h2>
+<p>You will receive the <strong>Feedback</strong> interrupt once the feedback has been written into the provided memory address.</p>
+<h1 id="physics">4 SPIMBot Physics</h1>
+<h2 id="position-velocity">4.1 Position and Velocity</h2>
+<p>In the SPIM Universe, positions are given in pixels. Pixels start in the upper left at <code>(x=0,y=0)</code> and end in the bottom right at <code>(x=300,y=300)</code>. Just as with the Cartesian plane, the <strong>x-coordinate increases</strong> as you go to the <strong>right</strong>. However, unlike the Cartesian plane, the <strong>y-coordinate increases</strong> as you go <strong>down</strong>. This is the convention for computer graphics, so we're sticking with it.</p>
+<p>An angle of 0° is parallel to the positive x-axis. As the angle moves clockwise, it increases. When the angle is parallel to the positive y-axis (pointing <strong>down</strong>), it's at 90°.</p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/3110425/preview" alt="Diagram of coordinate space" width="534" height="440" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/3110425" data-api-returntype="File"></p> -->
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/graphics_coordinates.png"></pl-figure>
+<p>When we describe the position of a SPIMBot, we refer to the coordinates of its center. The bot is just a circle with a radius of 3 pixels centered around a given point. It has a little stem pointing off in one direction to indicate which way the bot is facing.</p>
+<p>Your bot's velocity is measured in units of pixels/10,000 cycles. This means that at maximum speed (±10), the bot moves at a speed of 1 pixel per 1000 cycles, or 1 tile (8 pixels) per 8000 cycles.</p>
+<p>The SPIMBot has no inertia and does not quite obey the laws of real-world physics. This means that you can rotate your bot instantly by using the <code>ANGLE</code> and <code>ANGLE_CONTROL</code> commands, and it can accelerate to a given speed instantaneously using the <code>VELOCITY</code> command.</p>
+<h2 id="collisions">4.2 Collisions</h2>
+<p>If your position is about to go out-of-bounds (either less than 0 or greater than 300 on either axis) or cross into an impassible cell, your velocity will be set to zero and you will receive a <strong>bonk interrupt</strong>.  
+<p><strong>Note:</strong> Your position is the center of your SPIMBot! This means that your bot will partially overlap the wall before it “collides” with it. That's right, bots don't have real "hitboxes" when it comes to colliding with walls.</p>
+<h1 id="running">5 Running and Testing Your Code</h1>
+<p>To specify the MIPS file that will control your bot, use the <code>-bot0</code> or <code>-bot1</code> arguments followed by the file's name. Be sure to put any other flags before this flag.</p>
+<p>If you use <code>-bot0</code>, your bot will play as <strong>Bot 0</strong>. If you use <code>-bot1</code>, your bot will play as <strong>Bot 1</strong>. Again, it is important that your code works for bot 0 <strong>and</strong> bot 1, because you will be randomly assigned one or the other during each round of the tournament.</p>
+<p>Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labelled.</p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/4135988/preview" alt="QtSpim window" width="430" height="343" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/4135988" data-api-returntype="File"></p> -->
+<pl-figure directory="clientFilesCourse" width="600" height="600" file-name="spimbot/images/QtSpimLabelled.png"></pl-figure>
+<p>To enable lots of useful debug information to be printed to the command line, telling you what's going on in the game, you can use the <code>-debug</code> flag. You can also use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.</p>
+<p>In addition, QtSpimbot includes two arguments (<code>-maponly</code> and <code>-run</code>) to facilitate rapidly evaluating whether your program is robust under a variety of initial conditions (these options are most useful once your program is debugged).</p>
+<p>During the tournament, we'll run with the following parameters: <code>-maponly</code> <code>-run</code> <code>-tournament</code> <code>-exit_when_done</code></p>
+<p>Note: the <strong>-tournament</strong> flag will suppress MIPS error messages!</p>
+<p>Is your QtSpimbot instance running slowly? Try selecting the "Data" tab instead of the "Text" one.</p>
+<p>Are you on Linux and having theming issues? Try adding <code>-style breeze</code> to your command line arguments.</p>
+<h2 id="cl-args">5.1 Useful Command Line Arguments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Argument</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>-bot0 &lt;file1.s&gt; </code></td>
+            <td>Specifies the assembly file to use</td>
+<!--            <td><code>-bot0 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use</td> -->
+        </tr>
+        <tr>
+            <td><code>-bot1 &lt;file1.s&gt; </code></td>
+            <td>Specifies the assembly file to use for a second SPIMBot</td>
+<!--            <td><code>-bot1 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use for a second SPIMBot</td> -->
+        </tr>
+        <tr>
+            <td><code>-part1</code></td>
+            <td>Run SPIMBot under Lab 9 part 1 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-part2</code></td>
+            <td>Run SPIMBot under Lab 9 part 2 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-qual</code></td>
+            <td>Run SPIMBot under qualification conditions</td>
+        </tr>
+        <tr>
+            <td><code>-test</code></td>
+            <td>Run SPIMBot starting with 65535 carrots. Useful for testing.</td>
+        </tr>
+        <tr>
+            <td><code>-debug</code></td>
+            <td>Enable debug information printed to the command line</td>
+        </tr>
+        <tr>
+            <td><code>-limit</code></td>
+            <td>Change the number of cycles the game runs for. Default is 10,000,000. Set to 0 for unlimited cycles</td>
+        </tr>
+        <tr>
+            <td><code>-randommap</code></td>
+            <td>Randomly generate a scenario map with the current time as the seed. Potentially affect bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-mapseed</code>.  This is the default.</td>
+        </tr>
+        <tr>
+            <td><code>-mapseed &lt;seed&gt;</code></td>
+            <td>Randomly generate scenario map based on the given seed. The seed should be a non-negative integer. Potentially affects bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-randommap</code></td>
+        </tr>
+        <tr>
+            <td><code>-randompuzzle</code></td>
+            <td>Randomly generate puzzles with the current time as the seed. Note that this overrides <code>-puzzleseed</code>.  This is the default.</td>
+        </tr>
+        <tr>
+            <td><code>-puzzleseed &lt;seed&gt;</code></td>
+            <td>Randomly generate puzzles based on the given seed. The seed should be a non-negative integer. Note that this overrides <code>-randompuzzle</code></td>
+        </tr>
+        <tr>
+            <td><code>-drawcycles &lt;num&gt;</code></td>
+            <td>Causes the map to be redrawn every num cycles. Default is 8192, and lower values slow execution down, allowing movement to be observed much better</td>
+        </tr>
+        <tr>
+            <td><code>-largemap</code></td>
+            <td>Draws a larger map (but runs a little slower)</td>
+        </tr>
+        <tr>
+            <td><code>-nomap</code></td>
+            <td>Does not pop up the map, only the QtSpim window</td>
+        </tr>
+        <tr>
+            <td><code>-maponly</code></td>
+            <td>Doesn't pop up the QtSpim window. Most useful when combined with <code>-run</code></td>
+        </tr>
+        <tr>
+            <td><code>-run</code></td>
+            <td>Immediately begins the execution of SPIMBot's program</td>
+        </tr>
+        <tr>
+            <td><code>-tournament</code></td>
+            <td>A command that disables the console, SPIM syscalls, and some other features of SPIM for the purpose of running a smooth tournament. Also forces the map and puzzle seeds to be random. This includes disabling errors, which can make debugging more difficult</td>
+        </tr>
+        <tr>
+            <td><code>-prof_file &lt;file&gt;</code></td>
+            <td>Specifies a file name to put gcov style execution counts for each statement. Make sure to stop the simulation before exiting, otherwise the file won't be generated</td>
+        </tr>
+        <tr>
+            <td><code>-exit_when_done</code></td>
+            <td>Automatically closes SPIMBot when the contest is over</td>
+        </tr>
+        <tr>
+            <td><code>-quiet</code></td>
+            <td>Suppress extraneous error messages and warnings</td>
+        </tr>
+        <tr>
+            <td><code>--version</code></td>
+            <td>Prints the version of the binary (note the double-dash!)<br><strong>Latest version:</strong> 1.2.1 (Apr 23, 2025)</td>
+        </tr>
+    </tbody>
+</table>
+<!-- <p><strong>Tip:</strong> If you're trying to optimize your code, run with <code>-prof_file &lt;file&gt;</code> to dump execution counts to a file to figure out which areas of your code are being executed more frequently and could be optimized for more benefit!</p> -->
+<p>Note that <code>-randommap</code> and <code>-mapseed</code> override one another, and that <code>-randompuzzle</code> and <code>-puzzleseed</code> override one another. The <code>-tournament</code> flag also overrides most other flags. The flag that is typed last will be the overriding flag.</p>
+
+<h1 id="tournament">6 Tournament Rules - WIP</h1>
+
+<h2 id="tournament-quals">6.1 Qualifying Round</h2>
+<p>In qualification, your bot will play against three random maps. To pass qualifications, you will need to have at least one game where your bot scores 150 points, and unlocks and locks the playpens.  We will use the following command to run each of the three games.</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -mapseed X -puzzleseed Y -qual
+</code></pre>
+<p>Where X and Y represent a set seed. Since you don't know what seeds we'll use, you'll want to test with random seeds, via:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -randommap -randompuzzle -qual
+</code></pre>
+<p>For details on how a bot wins a game, see <a href="#objective"><strong>1.4 The Objective</strong></a> and <a href="#points"><strong>1.5 Scoring Points</strong></a>.</p>
+<h2 id="tournament-rounds">6.2 Tournament Rounds</h2>
+<p>Once you have qualified, You will then have to compete in a tournament against your classmates. In each round, your bot will be randomly paired with another bot. The bot that has the highest score at the end of the round will win. In the case of a tie, the winner will be selected based who solved more puzzles. The tournament might be round-robin, double-elimination, etc., depending on the number of teams qualified.</p>
+<p>We will use the following command to run two different bots against each other:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbotA.s -bot1 spimbotB.s -tournament
+</code></pre>
+
+<h2 id="grading">6.3 LabSpimbot Grading</h2>
+<p>See the <strong>Lab Spimbot Handout</strong> for a breakdown of how your grade will be calculated.</p>
+<h1 id="app-a">Appendix A</h1>
+<p>Below is a table of MMIO commands and their memory addresses. You can read or write to these addresses to get information about the game and perform in-game actions.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>MMIO</th>
+            <th>Address</th>
+            <th>Acceptable Values</th>
+            <th>Read</th>
+            <th>Write</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>VELOCITY</code></td>
+            <td>0xffff0010</td>
+            <td>-10 to 10</td>
+            <td>Current velocity</td>
+            <td>Updates velocity of the SPIMBot</td>
+        </tr>
+        <tr>
+            <td><code>ANGLE</code></td>
+            <td>0xffff0014</td>
+            <td>-360 to 360</td>
+            <td>Current orientation</td>
+            <td>Updates angle of SPIMBot when <code>ANGLE_CONTROL</code> is written</td>
+        </tr>
+        <tr>
+            <td><code>ANGLE_CONTROL</code></td>
+            <td>0xffff0018</td>
+            <td>0 (relative)<br>1 (absolute)</td>
+            <td>N/A</td>
+            <td>Updates angle to last value written to <code>ANGLE</code></td>
+        </tr>
+        <tr>
+            <td><code>TIMER</code></td>
+            <td>0xffff001c</td>
+            <td>Anything</td>
+            <td>Number of elapsed cycles</td>
+            <td>Timer interrupt when elapsed cycles == write value</td>
+        </tr>
+        <tr>
+            <td><code>TIMER_ACK</code></td>
+            <td>0xffff006c</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge timer interrupt</td>
+        </tr>
+        <tr>
+            <td><code>BONK_ACK</code></td>
+            <td>0xffff0060</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge bonk interrupt</td>
+        </tr>
+        <tr>
+            <td><code>FEEDBACK_ACK</code></td>
+            <td>0xffff00e4</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge receipt of feedback</td>
+        </tr>
+        <tr>
+            <td><code>BOT_X</code></td>
+            <td>0xffff0020</td>
+            <td>N/A</td>
+            <td>Current X-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>BOT_Y</code></td>
+            <td>0xffff0024</td>
+            <td>N/A</td>
+            <td>Current Y-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>OTHER_X</code></td>
+            <td>0xffff00a0</td>
+            <td>N/A</td>
+            <td>Opponent's X-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>OTHER_Y</code></td>
+            <td>0xffff00a4</td>
+            <td>N/A</td>
+            <td>Opponent's Y-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>SCORES_REQUEST</code></td>
+            <td>0xffff1018</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>M[address] = [your score, opponent score]</td>
+        </tr>
+        <tr>
+            <td><code>REQUEST_PUZZLE</code></td>
+            <td>0xffff00d0</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>increments <code>AVAIL_PUZZLES</code></td>
+        </tr>
+        <tr>
+            <td><code>AVAIL_PUZZLES</code></td>
+            <td>0xffff00b4</td>
+            <td>non-negative integers</td>
+            <td>Number of puzzles available</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>CURRENT_PUZZLE</code></td>
+            <td>0xffff00b8</td>
+            <td>0-(AVAIL_PUZZLES - 1)</td>
+            <td>N/A</td>
+            <td>identifies which puzzle you are trying to solve</td>
+        </tr>
+        <tr>
+            <td><code>PUZZLE_FEEDBACK</code></td>
+            <td>0xffff00e0</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Indicates feedback should be written to M[address]</td>
+        </tr>
+        <tr>
+            <td><code>SUBMIT_SOLUTION</code></td>
+            <td>0xffff00d4</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Submits solution at M[address];</td>
+        </tr>
+
+        <!-- New Stuff -->
+        <tr>
+            <td><code>BUNNY_MOVE_ACK</code></td>
+            <td>0xffff00e8</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge bunny move interrupt</td>
+        </tr>
+        <tr>
+            <td><code>PLAYPEN_UNLOCK_ACK</code></td>
+            <td>0xffff0028</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge playpen unlock interrupt</td>
+        </tr>
+        <tr>
+            <td><code>EX_CARRY_LIMIT_ACK</code></td>
+            <td>0xffff002c</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge carry limit exceeded interrupt</td>
+        </tr>
+
+        <tr>
+            <td><code>NUM_CARROTS</code></td>
+            <td>0xffff0040</td>
+            <td>N/A</td>
+            <td>Returns the number of carrots that the bot has</td>
+            <td>N/A</td>
+        </tr>
+
+        <tr>
+            <td><code>NUM_BUNNIES_CARRIED</code></td>
+            <td>0xffff0050</td>
+            <td>N/A</td>
+            <td>Returns the number of bunnies the bot is carrying</td>
+            <td>N/A</td>
+        </tr>
+
+
+        <tr>
+            <td><code>SEARCH_BUNNIES</code></td>
+            <td>0xffff0054</td>
+            <td>Valid Memory Address</td>
+            <td>N/A</td>
+            <td>Writes updated <code>BunniesInfo</code> struct to given memory location.</td>
+        </tr>
+        <tr>
+            <td><code>CATCH_BUNNY</code></td>
+            <td>0xffff0058</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Captures a bunny within 5 pixels of bot; Decrements number of carrots</td>
+        </tr>
+        <tr>
+            <td><code>PUT_BUNNIES_IN_PLAYPEN</code></td>
+            <td>0xffff005c</td>
+            <td>Positive Integer</td>
+            <td>N/A</td>
+            <td>Puts number of bunnies written into the playpen</td>
+        </tr>
+
+        <tr>
+            <td><code>PLAYPEN_LOCATION</code></td>
+            <td>0xffff0044</td>
+            <td>N/A</td>
+            <td>Returns 32-bit number where first 16-bits is the x location and last 16-bits is the y-location</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><code>LOCK_PLAYPEN</code></td>
+            <td>0xffff0048</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Locks the playpen that is closest to the bot that is within 5 pixels of the bot</td>
+        </tr>
+        <tr>
+            <td><code>UNLOCK_PLAYPEN</code></td>
+            <td>0xffff004c</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Unocks the playpen that is closest to the bot that is within 5 pixels of the bot</td>
+        </tr>
+        <tr>
+            <td><code>PLAYPEN_OTHER_LOCATION</code></td>
+            <td>0xffff00dc</td>
+            <td>N/A</td>
+            <td>Returns 32-bit number where first 16-bits is the x location and last 16-bits is the y-location</td>
+            <td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+<h1 id="app-b">Appendix B: Struct and Enum Definitions</h1>
+<p>Some MMIO commands, like <code>SEARCH_BUNNIES</code>, write a struct to an address you provide, while others read a struct from an address you provide. The contents of any aforementioned structs are shown below.</p>
+<pre><code class="language-C++">
+// struct for encoding a bunny
+typedef struct Bunny
+{
+    // x location of bunny, in range [5, 295]
+    int x;
+    // y location of bunny, in range [5, 295]
+    int y;
+    // weight in Zentners, in range [5, 20]
+    int weight;
+    // cycles remaning before bunny hops, in range [0, 1000000]
+    int remaining_cycles;
+} Bunny;
+
+// struct for encoding all bunnies on map
+typedef struct BunniesInfo
+{
+    // number of bunnies on map
+    int num_bunnies;
+    // array of Bunny structs containing info about each bunny
+    Bunny info[30];
+} BunniesInfo;
+
+// the results of MMIO operations
+enum InteractionStatus : unsigned char
+{
+    // everything goes well
+    Success = 0,
+    // could not LOCK, UNLOCK, or REQUEST_PUZZLE due to lack of energy
+    OutOfActions = 1,
+    // could not LOCk or UNLOCK due to invalid argument
+    InvalidIndex = 2,
+    // could not LOCK or UNLOCK because slab was recently locked/unlocked
+    Cooldown = 4,
+    NUM_ELEMS = 5
+};
+
+struct wordle_feedback_t {
+  char word[5];
+  char feedback[5];
+  struct wordle_feedback_t *prev;
+};
+
+struct letter_info_t {
+  char letter_index;
+  char count;
+};
+
+struct wordle_state_t {
+  unsigned int letter_flags[5];
+  struct letter_info_t letters[5];
+};
+
+</code></pre>

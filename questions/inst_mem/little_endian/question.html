@@ -1,0 +1,58 @@
+<pl-question-panel>
+  <p>
+    In this problem, you are given a 32-bit piece of data. This data needs to be stored into a byte addressable memory (each memory address stores 8 bits) using <b>Little Endian</b> order. Please enter the values that will be stored into each memory address <b>in hexadecimal</b> (include the 0x prefix and two hex digits) in the memory table for the instruction:
+  </p>
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm register-inst">
+      <code>{{params.tostore}}</code>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm">
+        <table class="table table-striped table-bordered table-condensed" style="width:auto;  margin: 0 auto"> 
+        <tr>
+          <th style="width: 125px">Address</th>
+          <th>Instruction Memory</th>
+        </tr>
+        <tr>
+          <td>0x00000000</td>
+          <td>
+            <pl-string-embed answers-name="M0_final" display="inline" ignore-case="true" placeholder="0x00" size="60"></pl-string-embed>
+          </td>
+        </tr>
+        <tr>
+          <td>0x00000001</td>
+          <td>
+            <pl-string-embed answers-name="M1_final" display="inline" ignore-case="true" placeholder="0x00" size="60"></pl-string-embed>
+          </td>
+        </tr>
+        <tr>
+          <td>0x00000002</td>
+          <td>
+            <pl-string-embed answers-name="M2_final" display="inline" ignore-case="true" placeholder="0x00" size="60"></pl-string-embed>
+          </td>
+        </tr>
+        <tr>
+          <td>0x00000003</td>
+          <td>
+            <pl-string-embed answers-name="M3_final" display="inline" ignore-case="true" placeholder="0x00" size="60"></pl-string-embed>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .register-inst {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+</style>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_wpe8zu93">Example Solution Video</a></p>
+</pl-answer-panel>

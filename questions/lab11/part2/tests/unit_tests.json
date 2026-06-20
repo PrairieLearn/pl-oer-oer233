@@ -1,0 +1,16 @@
+{
+    "student files": ["cacheblock.cpp", "cacheconfig.cpp", "utils.cpp"],
+    "grading function": "grade_unit_tests",
+    "make target" : "unit_tests",
+    "executable name" : "unit_tests",
+    "compilation flags": ["-g", "-Wall", "-Werror", "-Wno-unused-parameter", "-Wno-unused-private-field", "-std=c++11", "-isystem", "gtest-1.8.0/include"],
+    "points" : 16,
+    "normal exit codes" : [0, 1],
+
+    "tests" : [
+        {
+          "test args": [],
+          "grading args": []
+        }
+    ]
+}

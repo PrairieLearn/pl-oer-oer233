@@ -1,0 +1,91 @@
+<h1>Machine Code for Control Instructions</h1>
+<p>The machine code encodings for <code>jr</code>, <code>lui</code>, <code>slt</code>, and<code>slti</code> are straightforward R-type and I-type encodings, so we will not discuss them. <code>beq</code>, <code>bne</code>, and <code>j</code> can be a little confusing.</p>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">beq</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">beq $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] == R[rt])</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">4<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Not Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">bne</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">bne $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] != R[rt])</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">5<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">j</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">j address</code> or <code class="mips">j label</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">PC=JumpAddr</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">J / (5)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">2<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code class="mips">BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+    <li><code class="mips">JumpAddr = { PC+4[31:28], address, 2'b0 }</code></li>
+</ol>
+
+<h5><code>beq</code> and <code>bne</code> machine code</h5>
+<p>Unlike all other I-type instructions you have seen so far, <code>beq</code> and <code>bne</code> do not make an assignment, so they order the registers as <code>$rs, $rt, imm</code>. Other than that, translate the assembly code like other I-type instructions</p>
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+bne  $1, $0, 24
+</pl-code>
+<ul>
+    <li>Convert operands to binary: <code style="color: blue;">opcode</code>=000101, <code style="color:#00aa00">rs</code>=00001, <code style="color:#00aa00">rt</code>=00000, <code style="color:#00aa00">imm</code>=0000 0000 0001 1000.</li>
+    <li>Concatenate the binary: 000101 00001 00000 0000 0000 0001 1000</li>
+</ul>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+beq  $5, $4, -5
+</pl-code>
+<ul>
+    <li>Convert operands to binary: <code style="color: blue;">opcode</code>=000100, <code style="color:#00aa00">rs</code>=00101, <code style="color:#00aa00">rt</code>=00100, <code style="color:#00aa00">imm</code>=1111 1111 1111 1011.</li>
+    <li>Concatenate the binary: 000100 00101 00100 1111 1111 1111 1011</li>
+</ul>
+        </div>
+    </div>
+</div>
+
+<h5><code>j</code> machine code</h5>
+<p><code>j</code> instructions use a 32-bit consant address in assembly code, but the <code style="color:#00aa00">address</code> field is only 26 bits. To find the <code style="color:#00aa00">address</code> field binary, we need to decompose the 32-bit constant using <code>JumpAddr</code>. Remove the 4 most-significant bits because those come from <code>PC+4[31:28]</code> and remove the 2 least-significant bits because those come from <code>2'b0</code>. You can get the <code style="color:blue;">opcode</code> from the reference guide.</p>
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+j  0x10010000
+</pl-code>
+<ul>
+    <li>Strip off the 4 most-significant bits: 0x0010000 (0000 0000 0001 0000 0000 0000 0000)</li>
+    <li>Shift to the right by two bits: <code style="color:#00aa00">address</code> = 00 0000 0000 0100 0000 0000 0000</li>
+    <li>Concatenate with <code style="color:blue;">opcode</code>: 000010 00 0000 0000 0100 0000 0000 0000</li>
+</ul>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+j  0x04004248
+</pl-code>
+<ul>
+    <li>Strip off the 4 most-significant bits: 0x4004248 (0100 0000 0000 0100 0010 0100 1000)</li>
+    <li>Shift to the right by two bits: <code style="color:#00aa00">address</code> = 01 0000 0000 0001 0000 1001 0010</li>
+    <li>Concatenate with <code style="color:blue;">opcode</code>: 000010 01 0000 0000 0001 0000 1001 0010</li>
+</ul>
+        </div>
+    </div>
+</div>

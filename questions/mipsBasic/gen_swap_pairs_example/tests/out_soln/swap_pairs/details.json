@@ -1,0 +1,40 @@
+{
+    "all": false,
+    "cbtf": false,
+    "cross": false,
+    "directory": "out_soln/swap_pairs",
+    "example": true,
+    "function_name": "swap_pairs",
+    "question_name": "mips_asm",
+    "s_name": "question_4_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "length": 5,
+            "name": "test0",
+            "seed": 664
+        },
+        {
+            "length": 12,
+            "name": "test1",
+            "seed": 218
+        },
+        {
+            "length": 15,
+            "name": "test2",
+            "seed": 989
+        },
+        {
+            "length": 9,
+            "name": "test3",
+            "seed": 816
+        },
+        {
+            "length": 10,
+            "name": "test4",
+            "seed": 207
+        }
+    ]
+}

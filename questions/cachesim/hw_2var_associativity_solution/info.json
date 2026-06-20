@@ -1,0 +1,15 @@
+{
+    "uuid": "48201c49-5c9c-4ed9-8ad0-7d76da54b35c",
+    "title": "Miss rate estimation - Set Associativity",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["glherman", "msm6"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    }
+}

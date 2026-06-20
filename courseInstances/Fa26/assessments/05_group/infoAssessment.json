@@ -1,0 +1,196 @@
+{
+  "uuid": "7ba9929d-823e-4a3e-a542-52d948b86116",
+  "type": "Homework",
+  "title": "Decoders, Registers, and Register Files",
+  "module": "Week3",
+  "set": "GA",
+  "number": "05",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-08T09:00:00",
+      "endDate": "2026-09-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-09T23:59:59",
+      "endDate": "2026-09-16T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-09-16T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objectives</h2><p>A register is an array of flip-flops and a register file is an array of registers. Arrays index starting at 0, because the index tells you how many elements you are from the beginning of the array. In this exercise, you will explore how we use the concepts of <span style=\"color:#0000ff;\"><b>control</b></span> (<span style=\"color:#0000ff;\"><b>which</b></span> operation a circuit performs), <span style=\"color:#00aa00;\"><b>addressing</b></span> (<span style=\"color:#00aa00;\"><b>where</b></span> some data can be found), and <span style=\"color:#ff0000;\"><b>data</b></span> (<span style=\"color:#ff0000;\"><b>what</b></span> is being stored or read)</span> to create the data storage arrays. By the end of this exercise, you will be able to determine the behavior of a register file based on its timing diagram. Understanding the idea of addressing now, will help you better understand pointers later in this course.</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Decoders",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/mcq",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Flip-flop Timing Diagrams",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "ff/sync_async_timing_diagram",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/reset",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Build a 4-bit register (Verilog)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogSeq/reg",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/register",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Trace the Register File",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/trace",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Register File Timing Diagram (2x4)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/timing",
+          "points": 5,
+          "maxPoints": 15,
+          "triesPerVariant": 5
+        }
+      ]
+    },
+    {
+      "title": "Register File Timing Diagram (4x4 registers)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/timing2",
+          "points": 10,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        }
+      ]
+    },
+    {
+      "title": "Register File Timing Diagram (4x4 read ports)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/timing3",
+          "points": 10,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief05",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canView": [
+            "Reflector"
+          ],
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

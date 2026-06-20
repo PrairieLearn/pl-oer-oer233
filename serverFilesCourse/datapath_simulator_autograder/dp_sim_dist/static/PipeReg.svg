@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 80 170" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-1150,-40)">
+        <g id="Shape-7" transform="matrix(0.423359,0,0,0.608,839.014,19.6)">
+            <rect x="758.19" y="50" width="141.724" height="246.711" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:3.82px;"/>
+        </g>
+        <g id="Register-File-1" transform="matrix(1,0,0,1,1175.7,70)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">Pipe</text>
+            <text x="1.169px" y="14px" style="font-family:'Helvetica';font-size:14px;">Reg</text>
+        </g>
+        <g id="rsNum" transform="matrix(1,0,0,1,1171.35,104)">
+            <text x="-2.721px" y="0px" style="font-family:'Helvetica';font-size:14px;">Pgm C.</text>
+        </g>
+        <g id="rsNum1" serif:id="rsNum" transform="matrix(1,0,0,1,1171.35,124)">
+            <text x="1.548px" y="0px" style="font-family:'Helvetica';font-size:14px;">Inst32</text>
+        </g>
+        <g id="Shape-13" transform="matrix(1,0,0,1,259.999,10.011)">
+            <path d="M903.002,89.989C903.002,88.331 901.659,86.988 900.001,86.988C898.344,86.988 897,88.331 897,89.989C897,91.646 898.344,92.99 900.001,92.99C901.659,92.99 903.002,91.646 903.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-131" serif:id="Shape-13" transform="matrix(1,0,0,1,319.999,10.011)">
+            <path d="M903.002,89.989C903.002,88.331 901.659,86.988 900.001,86.988C898.344,86.988 897,88.331 897,89.989C897,91.646 898.344,92.99 900.001,92.99C901.659,92.99 903.002,91.646 903.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-132" serif:id="Shape-13" transform="matrix(1,0,0,1,259.999,30.011)">
+            <path d="M903.002,89.989C903.002,88.331 901.659,86.988 900.001,86.988C898.344,86.988 897,88.331 897,89.989C897,91.646 898.344,92.99 900.001,92.99C901.659,92.99 903.002,91.646 903.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-133" serif:id="Shape-13" transform="matrix(1,0,0,1,319.999,30.011)">
+            <path d="M903.002,89.989C903.002,88.331 901.659,86.988 900.001,86.988C898.344,86.988 897,88.331 897,89.989C897,91.646 898.344,92.99 900.001,92.99C901.659,92.99 903.002,91.646 903.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-16" transform="matrix(1,0,0,1,390,-80)">
+            <path d="M780,260L770,250L770,270L780,260Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+        <g id="newInput">
+        </g>
+        <g id="newInput1" serif:id="newInput">
+        </g>
+        <g id="newInput2" serif:id="newInput">
+        </g>
+        <g id="newInput3" serif:id="newInput">
+        </g>
+        <g id="newInput4" serif:id="newInput">
+        </g>
+        <g transform="matrix(1,0,0,1,-2.51831,-43.7871)">
+            <g transform="matrix(0.785714,0,0,0.785714,255.947,83.7871)">
+                <path d="M1206,133C1206,129.137 1202.86,126 1199,126L1185,126C1181.14,126 1178,129.137 1178,133L1178,147C1178,150.863 1181.14,154 1185,154L1199,154C1202.86,154 1206,150.863 1206,147L1206,133Z" style="fill:rgb(235,235,235);fill-opacity:0;stroke:black;stroke-width:2.55px;stroke-linecap:round;stroke-miterlimit:1.5;"/>
+            </g>
+            <g id="rsNum2" serif:id="rsNum" transform="matrix(1,0,0,1,1171.9,198.719)">
+                <text x="16.529px" y="0px" style="font-family:'Helvetica';font-size:14px;">+</text>
+            </g>
+        </g>
+    </g>
+</svg>

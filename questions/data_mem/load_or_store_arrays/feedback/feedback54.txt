@@ -1,0 +1,2 @@
+Dereferencing a pointer to an char (i.e., the *p) requires a load byte.
+Reading from an array of char (i.e., the x[]) requires a load byte.

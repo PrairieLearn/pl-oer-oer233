@@ -1,0 +1,14 @@
+{
+  "controller": "pl_fsm_builder.py",
+  "dependencies": {
+    "elementStyles": [
+      "node_modules/@zojize/fsm-builder/dist/fsm-builder.css"
+    ]
+  },
+  "dynamicDependencies": {
+    "elementScripts": {
+      "fsm-validate": "fsm-validate.js",
+      "@zojize/fsm-builder": "node_modules/@zojize/fsm-builder/dist/fsm-builder.js"
+    }
+  }
+}

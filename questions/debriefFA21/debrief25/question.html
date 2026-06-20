@@ -1,0 +1,27 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>Consider the matrix multiplication code below.</p>
+<pl-code language="c++">
+for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+        for (int k = 0; k < N; k++) {
+            C[i*N + j] += A[i*N + k] * B[k*N + j];
+        }
+    }
+}
+</pl-code>
+<p>From outer-most to inner-most loop, we could have 6 possible orders for our iteration variables: <code>ijk</code>, <code>ikj</code>, <code>jik</code>, <code>jki</code>, <code>kji</code>, and <code>kij</code>. Which of these six would run the fastest (there may be ties) and which would run the slowest (there may be ties). Why?</p>
+
+</pl-question-panel>
+
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>

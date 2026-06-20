@@ -1,0 +1,66 @@
+<pl-question-panel>
+    <p>Determine the values of each forwarding MUX when the following instructions are in the indicated stages. Enter MUX control signals as binary numbers with the appropriate number of bits.  If the output of the forwarding MUX does not matter, choose input 0.</p>
+</pl-question-panel>
+
+<div class="alert alert-danger" role="alert">
+<p>Reminders:</p>
+<ul>
+<li>Pay attention to which instructions change the value stored in registers</li>
+<li>Depedencies need to be forwarded only once and are done as soon as can be done</li>
+<li>It might be helpful to write out the program that's being executed like you might normally expect to see it</li>
+</ul>
+</div>
+
+<h4>Q2</h4>
+<pl-overlay width="800" height="375" clip="false">
+    <pl-background>
+      <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+
+    <pl-location left="360" top="20">
+        <code>add $2, $5, $4</code>
+    </pl-location>
+    <pl-location left="555" top="20">
+        <code>sw $5, 4($6)</code>
+    </pl-location>
+    <pl-location left="650" top="20" halign="left">
+        <code>xor $4, $3, $2</code>
+    </pl-location>
+
+    <pl-location left="355" top="72" halign="left">
+      <pl-binary-input answers-name="forwardA1" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="356" top="175" halign="left">
+      <pl-binary-input answers-name="forwardB1" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="550" top="195" halign="left">
+      <pl-binary-input answers-name="forwardC1" placeholder="?" display ="inline"></pl-binary-input>
+    </pl-location>
+</pl-overlay>
+
+<h4>Q3</h4>
+<pl-overlay width="800" height="375" clip="false">
+    <pl-background>
+      <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+
+    <pl-location left="360" top="20">
+        <code>add $3, $3, $6</code>
+    </pl-location>
+    <pl-location left="555" top="20">
+        <code>add $3, $3, $5</code>
+    </pl-location>
+    <pl-location left="650" top="20" halign="left">
+        <code>add $3, $3, $4</code>
+    </pl-location>
+
+    <pl-location left="355" top="72" halign="left">
+      <pl-binary-input answers-name="forwardA2" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="356" top="175" halign="left">
+      <pl-binary-input answers-name="forwardB2" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="550" top="195" halign="left">
+      <pl-binary-input answers-name="forwardC2" placeholder="?" display ="inline"></pl-binary-input>
+    </pl-location>
+</pl-overlay>

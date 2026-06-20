@@ -1,0 +1,23 @@
+<h2>Two's complement representation (signed integers)</h2>
+<p>We use N-bit two's complement representation because the algorithm for performing addition (and subtraction) is the same as for N-bit unsigned binary representation. N-bit two's complement representation uses a Base 2 positional notation, except the most-significant bit has a negative weight. All negative numbers have a 1 in the most-significant bit position. All positive numbers have a 0 in the most-significant bit position. Therefore, we call the most-siginficant bit in 2's complement representations the sign bit.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/2s comp.png" width="500"></pl-figure>
+
+<table style="border-collapse: collapse; width: 100%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 49.9475%; text-align: center;">N-bit Unsigned Binary</td>
+            <td style="width: 49.9475%; text-align: center;">N-bit Two's Complement</td>
+        </tr>
+        <tr>
+            <td style="width: 49.9475%; text-align: center;">1011 = $1*2^3 + 0*2^2 + 1*2^1 + 1*2^0 = 11_{10}$</td>
+            <td style="width: 49.9475%; text-align: center;">1011 = $1*-2^3 + 0*2^2 + 1*2^1 + 1*2^0 = -5_{10}$</td>
+        </tr>
+        <tr>
+            <td style="width: 49.9475%; text-align: center;">0110 = $0*2^3 + 1*2^2 + 1*2^1 + 0*2^0 = 6_{10}$</td>
+            <td style="width: 49.9475%; text-align: center;">0110 = $0*-2^3 + 1*2^2 + 1*2^1 + 0*2^0 = 6_{10}$</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Like N-bit unsigned binary, we can represent $2^N$ integers in N-bit two's complement. The range of numbers we can represent are $-2^{N-1}$ to $2^{N-1}-1$.</p>

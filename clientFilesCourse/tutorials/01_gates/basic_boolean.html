@@ -1,0 +1,28 @@
+<h4>Basic Boolean operators</h4>
+<pl-figure file-name="4Booleans.png" alt="Boolean algebra, truth table, circuit diagram, and Verilog representations of the NOT, AND, OR, and XOR Boolean operators"></pl-figure>
+<p>Figure 1: Boolean algebra, truth table, circuit diagram, and Verilog representations of the NOT, AND, OR, and XOR Boolean operators</p>
+
+<p>All Boolean functions can be expressed with three operators: NOT, AND, and OR (we use all caps when using thes words as Boolean operators). Boolean operators are summarized in Figure 1 above and the list below.</p>
+<ul>
+    <li>NOT</li>
+        <ul>
+            <li>Truth table: When the input is <code>True</code> or 1, the output is <code>False</code> or 0. When the input is <code>False</code> or 0, the output is <code>True</code> or 1. </li>
+            <li>Algebra: We use the <code>'</code> operator after a variable (or sub-expression) for NOT.</li>
+            <li>Circuit: A triangle with input on the left and a circle on the right, the output side.</li>
+            <li>Verilog: <code>not name(out, in);</code> Note: May have only 1 input variable</li>
+        </ul>
+    <li>AND</li>
+        <ul>
+            <li>Truth table: When both inputs are <code>True</code> or 1, the output is <code>True</code> or 1, otherwise the output is <code>False</code> or 0.</li>
+            <li>Algebra: We will use multiplication notation like <code>*</code> or adjacent variables with no operator.</li>
+            <li>Circuit: It is represented as a "D" shaped gate in circuit diagrams with inputs on the left and outputs on the right.</li>
+            <li>Verilog: <code>and name(out, in0, in1, ...);</code> Note: must have at least two input variables, may have more</li>
+        </ul>
+    <li>OR</li>
+        <ul>
+            <li>Truth table: When any input is <code>True</code> or 1, the output is <code>True</code> or 1, otherwise the output is <code>False</code> or 0.</li>
+            <li>Algebra: We will use addition notation (i.e., <code>+</code>).</li>
+            <li>Circuit: It is represented as an "arrowhead" shaped gate in circuit diagrams with inputs on the left and outputs on the right.</li>
+            <li>Verilog: <code>or name(out, in0, in1, ...);</code> Note: must have at least two input variables, may have more</li>
+        </ul>
+</ul>

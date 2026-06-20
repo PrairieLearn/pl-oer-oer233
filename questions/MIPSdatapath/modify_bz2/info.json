@@ -1,0 +1,8 @@
+{
+  "uuid": "1d8021e5-d2af-49ff-bb66-55e942256fe5",
+  "title": "Modify the Datapath: Add blez and bgtz Step 2",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": ["glherman"],
+  "singleVariant": true
+}

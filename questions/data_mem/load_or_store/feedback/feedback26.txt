@@ -1,0 +1,2 @@
+Dereferencing a pointer to an int (i.e., the *p) requires a load word.
+Reading from an array of pointers (i.e., the x[]) requires a load word.

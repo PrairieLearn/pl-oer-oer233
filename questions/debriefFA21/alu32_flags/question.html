@@ -1,0 +1,44 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The <strong>REFLECTOR</strong> should guide the team in discussing and then write up and submit the team's response.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>Our overarching goal this week is to build a 32-bit ALU that achieves the following spec.</p>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="On the left, an ALU that takes 32-bit inputs A and B, a control bit, and outputs a 32-bit output, and flags overflow, zero, and negative. On the right side is a table of control bits and output possibilities. 000 and 001 is undefined. 010 is A+B, 011 is A-B, 100 is A AND B, 101 is 101 A OR B, 110 is A NOR B, and 111 is A XOR B."></pl-figure>
+
+<p>One confusing thing about circuit design is that while a specification may be undefined, once we implement the circuit it will have a well defined behavior. In previous problems, we showed you the implementation of a 1-bit ALU and how we used that 1-bit ALU to build a 32-bit ALU (both shown below). </p>
+
+<pl-figure file-name="alu1.png" directory="clientFilesQuestion" alt="A 1-bit ALU with inputs A, B, carryin, and control (3-bit). The full adder takes A, B XOR control[0], and carryin as inputs and outputs Sum and Cout. Logic unit takes A, B, control[0], and control[1] as inputs and outputs Out. A mux takes Sum and out as inputs, control[2] as the control signal, and outputs out. The ALU also outputs Cout."></pl-figure>
+
+<pl-figure file-name="alu32_circuit.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
+
+<p>Further, we implemented the Boolean logic expressions below for the flags.</p>
+<ul>
+  <li>negative = out[31]</li>
+  <li>zero = (out[31] + out[30] + ... + out[1] + out[0])'</li>
+  <li>overflow = c_out[31] XOR c_out[30]</li>
+</ul>
+
+<p>Using the implemented circuits and Boolean expressions shown above, what function will the 32-bit ALU perform when control = 000? Why?</p>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="alu32_explanation.txt" 
+    ace-mode="ace/mode/plain-text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+
+<p>Suppose A = 0x7FFFFFFF, B = 0x00000001, and control = 100, what will happen with the negative, zero, and overflow flags? Why? Hint: The overflow flag completely ignores the actual output of the 32-bit ALU.</p>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="flags_explanation.txt" 
+    ace-mode="ace/mode/plain-text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+
+
+</pl-question-panel>

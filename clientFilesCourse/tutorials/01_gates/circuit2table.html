@@ -1,0 +1,74 @@
+<h4>Converting a circuit diagram to a truth table</h4>
+
+<p>To derive a truth table, start with the values in the top row of the table (e.g., <code>x=0</code>, <code>y=0</code>, <code>z=0</code>) and substitute those into the circuit diagram. Then trace the values of 1s and 0s as they propogate through the circuit.</p> 
+
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-overlay width="300" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/01_gates/logic_circuit0.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="35" top="10"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="50"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="82"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="210" top="10"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="170" top="50"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="170" top="82"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="229" top="67"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="284" top="43"><span style="color:red;"><strong>1</strong></span></pl-location>
+</pl-overlay>
+    </div>
+    <div class="col-sm-6">
+<pl-overlay width="300" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/01_gates/logic_circuit1.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="35" top="0"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="22"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="65"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="170" top="42"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="188" top="82"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="229" top="67"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="284" top="38"><span style="color:red;"><strong>0</strong></span></pl-location>
+</pl-overlay>
+    </div>
+  </div>
+</div>
+
+<p>Repeat the process for all rows. We'll do just one more (<code>x=0</code>, <code>y=0</code>, <code>z=1</code>).</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-overlay width="300" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/01_gates/logic_circuit0.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="35" top="10"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="50"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="82"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="210" top="10"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="170" top="50"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="170" top="82"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="229" top="67"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="284" top="43"><span style="color:red;"><strong>1</strong></span></pl-location>
+</pl-overlay>
+    </div>
+    <div class="col-sm-6">
+<pl-overlay width="300" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/01_gates/logic_circuit1.png" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="35" top="0"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="35" top="22"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="35" top="65"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="170" top="42"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="188" top="82"><span style="color:red;"><strong>0</strong></span></pl-location>
+  <pl-location left="229" top="67"><span style="color:red;"><strong>1</strong></span></pl-location>
+  <pl-location left="284" top="38"><span style="color:red;"><strong>0</strong></span></pl-location>
+</pl-overlay>
+    </div>
+  </div>
+</div>

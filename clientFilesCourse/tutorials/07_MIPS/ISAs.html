@@ -1,0 +1,137 @@
+<h2>Instruction Set Architectures</h2>
+<p>An Instruction Set Architecture (ISA) specifies what operations (or instructions) a processor can perform. An ISA ensures code binary compatibility: all code compiled for a specific ISA will result in the same binary machine code. This machine code should be able to run on any processor from that ISA family regardless of implementation. For example, a program compiled for the x86 ISA should run properly whether the processor chip was designed/manufactured by Intel or AMD. We will teach you the MIPS ISA.</p>
+
+<h2>MIPS ALU (Our Implementation)</h2>
+<p>The MIPS ISA specifies that an implementation of the ISA must be able to perform 32-bit arithmetic operations (e.g., addition, subtraction, multiplication, and division), bitwise logical operations (e.g., bitwise AND, OR, NOR, XOR), and bit shifting operations. It does not specify how these operations must be implemented.</p>
+
+<p>We will not implement every operation in the the MIPS ISA, because that adds complexity without more clarity. We will implement only ADD, SUB, AND, OR, NOR, and XOR so that we can use the ALU we had you build in Lab 2.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-figure file-name="tutorials/03_ALU/32bit_alu_schematic.png" directory="clientFilesCourse" width="350"></pl-figure>
+    </div>
+    <div class="col-sm-6">
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">control[2:0]</th>
+            <th style="color:Red">out</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>000</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>001</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>010</td>
+            <td>A + B</td>
+        </tr>
+        <tr>
+            <td>011</td>
+            <td>A - B</td>
+        </tr>
+        <tr>
+            <td>100</td>
+            <td>A AND B</td>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>A OR B</td>
+        </tr>
+        <tr>
+            <td>110</td>
+            <td>A NOR B</td>
+        </tr>
+        <tr>
+            <td>111</td>
+            <td>A XOR B</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+<h2>MIPS register file</h2>
+<p>The MIPS ISA specifies the following features of the MIPS register file. This is the register file you implemented in Lab 3.</p>
+
+<pl-figure file-name="tutorials/05_registers/register_file.png" directory="clientFilesCourse"></pl-figure>
+
+<ul>
+    <li>It is a 2<sup><span style="color:#00aa00;">5</span></sup>x<span style="color:#ff0000;">32</span> register file (32 registers each storing 32 bits) that has two read ports and one write port.</li>
+    <li>MIPS registers are syntactically indicated with a <code>$</code>. For example, <code>$4</code> is read as "Register 4", <code>$31</code> is read as "Register 31."</li>
+    <li>MIPS registers are <span style="color:#00aa00;">addressed</span> using 5-bit unsigned binary numbers. For example, Register 9 (<code>$9</code>) would have address 01001.</li>
+    <li>The register file is represented with variable <code>R</code>. Registers are dereferenced using brackets and without the <code>$</code>. For example, the data stored in register 9 would be <code>R[9]</code>, the data to be stored in register 31 after the next clock edge would be <code>R[31]=...</code></li>
+    <li><code>$0</code> is not an actual register but is instead 32 wires connected to ground, so that <code>R[0]</code> is always 0. Writes to <code>$0</code> are ignored.</li>
+</ul>
+
+<h2>The Arithmetic Machine</h2>
+<p>We combine the register file and ALU to create the core of a MIPS processor called the arithmetic machine. The arithmetic machine performs one arithmetic or logic operation per clock cycle. These arithmetic and logic instruction are generally performed in a single clock cycle by the arithmetic machine: state data is read from the register file, the state data is manipulated by the ALU, and then sent back to the register file just before the next positive clock so that the result can be written to a register.</p>
+
+<pl-figure file-name="tutorials/07_MIPS/arithmetic_machine_base.png" directory="clientFilesCourse"></pl-figure>
+
+<p>The ISA specifies the name of three registers as address variables for the arithmetic machine: <code style="color:#00aa00;">rs</code>, <code style="color:#00aa00;">rt</code>, and <code style="color:#00aa00;">rd</code>. For example we might use <code style="color:#00aa00;">rs</code> and <code style="color:#00aa00;">rt</code> to indicate <span style="color:#00aa00;">where</span> we want to read from and <code style="color:#00aa00;">rd</code> to indicate <span style="color:#00aa00;">where</span> we want to write to.</p>
+
+<p>Since we designed the ALU, we determine how to <span style="color:#0000ff;">control</span> the datapath. We decide both what <span style="color:#0000ff;">control</span> signals to include in the datapath (<code style="color:#0000ff;">alu_op[2:0]</code> and <code style="color:#0000ff;">W_enable</code>) and what values they should have.</p>
+
+<h2>MIPS machine code</h2>
+<p>MIPS is a 32-bit system, where every machine code instruction is encoded in 32 bits. Every machine code instruction can do one fundamental operation such as add two numbers (e.g., <code>00000001011011000010100000100000</code>) or perform a bitwise OR (e.g., <code>00110100011001011010101010101010</code>) on two numbers. </p>
+
+<p>Machine code is designed so that it can be parsed into a series of smaller bit fields. We will teach you about three ways that MIPS machine code can be parsed: R-, I-, and J-type. For example, the add machine code instruction above would be parsed using the R-type format <code style="color:#0000ff;">000000</code> <code style="color:#00aa00;">01011</code> <code style="color:#00aa00;">01100</code> <code style="color:#00aa00;">00101</code> <code style="color:#ff0000;">00000</code> <code style="color:#0000ff;">100000</code> and the bitwise OR instruction using the I-type format <code style="color:#0000ff;">001101</code> <code style="color:#00aa00;">00011</code> <code style="color:#00aa00;">00101</code> <code style="color:#ff0000;">1010101010101010</code>.</p>
+
+<pl-figure file-name="instruction_formats.png" directory="clientFilesCourse"></pl-figure>
+
+<ul>
+    <li><span style="color:#0000ff;"><strong>opcode</strong></span> (operation code): 6-bit field. Specificies which operation the operation or instruction should perform (e.g., addition or bitwise OR).</li>
+    <li><span style="color:#00aa00;"><strong>rs</strong></span>: 5-bit field. Interpreted as a 5-bit unsigned binary number, which becomes an address for the register file. Specifies which register to read from. r<strong>s</strong> is always a <strong>s</strong>ource (i.e., where we read from).</li>
+    <li><span style="color:#00aa00;"><strong>rt</strong></span>: 5-bit field. Interpreted as a 5-bit unsigned binary number, which becomes an address for the register file. Can be used to specify which register to read from or write to. r<strong>t</strong> can <strong>t</strong>ransition between being a source and a destination (i.e., where we write to).</li>
+    <li><span style="color:#00aa00;"><strong>rd</strong></span>: 5-bit field. Interpreted as a 5-bit unsigned binary number, which becomes an address for the register file. Specifies which register to write to. r<strong>d</strong> is always a <strong>d</strong>estination.</li>
+    <li><span style="color:#ff0000;"><strong>shamt</strong></span> (<strong>SH</strong>ift <strong>AM</strong>oun<strong>T</strong>): 5-bit field. Interpreted as a 5-bit unsigned binary number. Specifies how much to shift a register by (i.e., up to 32 bits to the left or right).</li>
+    <li><span style="color:#0000ff;"><strong>funct</strong></span> (function code): 6-bit field. Complements opcode to allow the specification of more operations or instructions that can performed.</li>
+    <li><span style="color:#ff0000;"><strong>immediate</strong></span>: 16-bit field. Used as a 16-bit constant (in unsigned or 2's complement depending on the instruction). Called an immediate, because the constant is immediately available without needing to be dereferenced from the register file.</li>
+    <li><span style="color:#00aa00;"><strong>address</strong></span>: 26-bit field. Used to construct a 32-bit instruction memory address. More on that in future classes</li>
+</ul>
+
+<div class="alert alert-info" role="alert">
+Because rs, rt, and rd are 5-bit address fields for the register file, so we know that the register file must have 2<sup>5</sup>=32 registers.
+</div>
+
+<p>These binary fields can be translated into assembly code using a lookup table (discussed later).</p>
+
+<h2>MIPS assembly code</h2>
+
+<p>Assembly code is essentially the human readable equivalent of machine code, where one line of assembly code roughly translates to 32 bits of machine code (we will discuss exceptions later). For example, the 32-bit MIPS machine code 00000001011011000010100000100000 would correspond to the MIPS assembly code instruction <code style="color:#0000ff;">add</code> <code style="color:#00aa00;">$5</code>, <code style="color:#00aa00;">$11</code>, <code style="color:#00aa00;">$12</code>.</p>
+
+<p>MIPS assembly instructions generally take the form of a mnemonic (e.g., <code style="color:#0000ff;">add</code>, <code style="color:#0000ff;">sub</code>, or <code style="color:#0000ff;">ori</code>) followed by operators such as register numbers (e.g., <code style="color:#00aa00;">$4</code> or <code style="color:#00aa00;">$29</code>) or constants (e.g., an immediate such as <code style="color:#ff0000;">29</code> or a shift amount such as <code style="color:#ff0000;">4</code>).</p>
+
+<div class="alert alert-info" role="alert">
+Register numbers have a <code>$</code> in front of them. Constants do not.
+</div>
+
+<p>All MIPS instructions follow the pattern of reading state from a memory device, manipulating that state in some way, and then storing a new state into a memory device.</p>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

@@ -1,0 +1,2 @@
+Reading from a char array requires a load byte.
+Writing to a char array requires a store byte.

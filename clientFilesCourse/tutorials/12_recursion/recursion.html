@@ -1,0 +1,219 @@
+<p>We recommend using a callee-save recursive coding style, but you are free to use any approach that follows coding conventions that works for you.</p>
+
+<h1>Tips for Writing Callee-Save Recursive Code</h1>
+<ol>
+    <li>Handle your base case first (should end with <code>jr $ra</code>), probably won't need to allocate stack.</li>
+    <li>In your recursive case, you must allocate some stack</li>
+    <li>Save <code>$ra</code> and any other registers you need onto the stack before you call recursive functions</li>
+    <li>Calculate your recursive arguments and call your recursive function</li>
+    <li>When you return from a recursive function, consume your return values as appropriate</li>
+    <li>Restore <code>$ra</code> and other registers from the stack as needed and deallocate stack before your <code>jr $ra</code></li>
+</ol>
+
+<h3>Callee-Save Example</h3>
+<pl-code language="c++">
+int fact (int n) {
+   if (n == 0)
+      return 1;
+   else
+      return n*fact(n-1);
+}
+</pl-code>
+
+<pl-code language="bash">
+fact:
+   # 1) Handle base case first
+   bne   $a0, $0, fact_recurse   # if (n == 0)
+   li    $v0, 1                  # return 1
+   jr    $ra
+fact_recurse
+   # 2) Allocate some stack
+   sub   $sp, $sp, 8             # allocate stack, space for 2 registers (2*4B)
+
+   # 3) Save $ra and other registers
+   sw    $ra, 0($sp)             # save $ra on stack
+   sw    $s0, 4($sp)             # save $s0 on stack
+
+   # 4) Calculate recursive arguments and call recursive function
+   move  $s0, $a0                # copy n to $s for safe keeping
+   add   $a0, $a0, -1            # arg = n-1
+   jal   fact                    # assume $a overwritten, $s saved
+                                 # assume $v0 has return value
+
+   # 5) Consume return value
+   mul   $v0, $v0, $s0           # n * fact(n-1) and make as new return value
+
+   # 6) Restore $ra, other reg, and dellocate stack
+   lw    $s0, 4($sp)             # restore $s0 from stack
+   lw    $ra, 0($sp)             # restore $ra from stack
+   add   $sp, $sp, 8             # deallocate stack
+   jr    $ra
+</pl-code>
+
+
+<h1>Tips for Writing Caller-Save Recursive Code</h1>
+<ol>
+    <li>Handle your base case first (should end with <code>jr $ra</code>), probably won't need to allocate stack.</li>
+    <li>In your recursive case, you must allocate some stack</li>
+    <li>Save <code>$ra</code> onto the stack before you call recursive functions</li>
+    <li>Save any other registers you need after the recursive call</li>
+    <li>Calculate your recursive arguments and call your recursive function</li>
+    <li>When you return from a recursive function, restore any needed registers and consume your return values as appropriate</li>
+    <li>Restore <code>$ra</code> and other registers from the stack as needed and deallocate stack before your <code>jr $ra</code></li>
+</ol>
+
+<h3>Caller-Save Example</h3>
+<pl-code language="c++">
+int fact (int n) {
+   if (n == 0)
+      return 1;
+   else
+      return n*fact(n-1);
+}
+</pl-code>
+
+<pl-code language="bash">
+fact:
+   # 1) Handle base case first
+   bne   $a0, $0, fact_recurse   # if (n == 0)
+   li    $v0, 1                  # return 1
+   jr    $ra
+fact_recurse
+   # 2) Allocate some stack
+   sub   $sp, $sp, 8             # allocate stack, space for 2 registers (2*4B)
+
+   # 3) Save $ra and other registers
+   sw    $ra, 0($sp)             # save $ra on stack
+
+   # 4) Save any values needed after the function call
+   sw    $a0, 4($sp)             # save $a0 (n) on stack
+
+   # 5) Calculate recursive arguments and call recursive function
+   add   $a0, $a0, -1            # arg = n-1
+   jal   fact                    # assume $a overwritten
+                                 # assume $v0 has return value
+
+   # 6) Restore needed registers and consume return value
+   lw    $t0, 4($sp)
+   mul   $v0, $v0, $t0           # n * fact(n-1) and make as new return value
+
+   # 7) Restore $ra, other reg, and dellocate stack
+   lw    $ra, 0($sp)             # restore $ra from stack
+   add   $sp, $sp, 8             # deallocate stack
+   jr    $ra
+</pl-code>
+
+<h1>Another Callee-Save Example</h1>
+<pl-code language="c++">
+int fib(int n){
+  // n'th Fibonacci number
+  if (n <= 1)
+    return n;
+  
+  return fib(n - 1) + fib(n - 2);  
+}
+</pl-code>
+
+<pl-code language="bash">
+fib:
+   # 1) Handle base case first
+   bgt   $a0, 1, fib_recurse  # if (n <= 1)
+   move  $v0, $a0             # return n
+   jr    $ra
+fib_recurse:
+   # 2) Allocate some stack
+   sub   $sp, $sp, 12            # allocate stack, space for 3 registers (3*4B)
+
+   # 3) Save $ra and other registers
+   sw    $ra, 0($sp)             # save $ra on stack
+   sw    $s0, 4($sp)             # save $s0 on stack
+   sw    $s1, 8($sp)             # save $s1 on stack
+
+   # 4) Calculate recursive arguments and call recursive function
+   move  $s0, $a0                # copy n to $s for safe keeping
+   sub   $a0, $a0, 1             # arg = n-1
+   jal   fib                     # assume $a overwritten, $s saved
+                                 # assume $v0 has return value
+
+   # 5) Consume return value
+   move  $s1, $v0                # copy fib(n-1) to $s for safe keeping
+
+   # 4) Calculate recursive arguments and call recursive function
+   sub   $a0, $s0, 2             # arg = n-2
+   jal   fib                     # assume $a overwritten, $s saved
+                                 # assume $v0 has return value
+
+   # 5) Consume return value
+   add   $v0, $s1, $v0           # fib(n-1) + fib(n-2) as new return value
+
+   # 6) Restore $ra, other reg, and dellocate stack
+   lw    $s1, 8($sp)             # restore $s1 from stack
+   lw    $s0, 4($sp)             # restore $s0 from stack
+   lw    $ra, 0($sp)             # restore $ra from stack
+   add   $sp, $sp, 12            # deallocate stack
+   jr    $ra
+</pl-code>
+
+<h1>Another Caller-Save Example</h1>
+<pl-code language="c++">
+int fib(int n){
+  // n'th Fibonacci number
+  if (n <= 1)
+    return n;
+  
+  return fib(n - 1) + fib(n - 2);  
+}
+</pl-code>
+
+<pl-code language="bash">
+fib:
+   # 1) Handle base case first
+   bgt   $a0, 1, fib_recurse  # if (n <= 1)
+   move  $v0, $a0             # return n
+   jr    $ra
+fib_recurse:
+   # 2) Allocate some stack
+   sub   $sp, $sp, 12            # allocate stack, space for 3 registers (3*4B)
+
+   # 3) Save $ra 
+   sw    $ra, 0($sp)             # save $ra on stack
+
+   # 4) Save any values needed after the function call
+   sw    $a0, 4($sp)             # save $a0 (n) on stack
+
+   # 5) Calculate recursive arguments and call recursive function
+   sub   $a0, $a0, 1             # arg = n-1
+   jal   fib                     # assume $a overwritten, $s saved
+                                 # assume $v0 has return value
+
+   # 6) Consume return value and 4) save any values needed after the function call
+   sw    $v0, 8($sp)             # save fib(n-1) on stack
+
+   # 5) Calculate recursive arguments and call recursive function
+   lw    $a0, 4($sp)             # restore n from stack
+   sub   $a0, $s0, 2             # arg = n-2
+   jal   fib                     # assume $a overwritten, $s saved
+                                 # assume $v0 has return value
+
+   # 6) Consume return value
+   lw    $t0, 8($sp)             # restore fib(n-1) from stack
+   add   $v0, $t0, $V0           # fib(n-1) + fib(n-2) as new return value
+
+   # 7) Restore $ra, other reg, and dellocate stack
+   lw    $ra, 0($sp)             # restore $ra from stack
+   add   $sp, $sp, 12            # deallocate stack
+   jr    $ra
+</pl-code>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+        text-align: center;
+    }
+</style>

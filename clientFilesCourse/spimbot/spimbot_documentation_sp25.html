@@ -1,0 +1,726 @@
+<h1 class="page-title">Spimbot Documentation</h1>
+
+<h1>The Spimbot Documentation</h1>
+<p>Version <strong>1.0.0</strong><br>Last updated <strong>April 23, 2025</strong></p>
+<h1>Table of Contents</h1>
+<ul>
+    <li><a href="#game">1 The Game</a>
+        <ul>
+            <li><a href="#map">1.1 The Map</a></li>
+            <li><a href="#hud">1.2 The HUD</a></li>
+            <li><a href="#tiles">1.3 Tile Types</a></li>
+            <li><a href="#objective">1.4 The Objective</a></li>
+            <li><a href="#points">1.5 Scoring Points</a></li>
+            <li><a href="#bots">1.6 The SPIMBot</a></li>
+            <li><a href="#slabs">1.7 Slab Control</a></li>
+        </ul>
+    </li>
+    <li><a href="#mmio">2 SPIMBot MMIO</a>
+        <ul>
+            <li><a href="#orientation">2.1 Orientation Control</a></li>
+            <li><a href="#odometry">2.2 Odometry</a></li>
+            <li><a href="#bonk">2.3 Bonk (Wall Collision) Sensor</a></li>
+            <li><a href="#timer">2.4 Timer</a></li>
+            <li><a href="#puzzle">2.5 Puzzle</a>
+                <ul>
+                    <li><a href="#request-puzzle">2.5.1 Requesting a Puzzle</a></li>
+                    <li><a href="#puzzle-submission">2.5.2 Submitting your Solution</a></li>
+                    <li><a href="#puzzle-feedback">2.5.3 Getting Feedback</a></li>
+                    <li><a href="#puzzle-slow-solver">2.5.4 The Slow Solver</a></li>
+                </ul>
+            </li>
+            <li><a href="#status">2.6 MMIO_STATUS</a></li>
+        </ul>
+    </li>
+    <li><a href="#interrupts">3 Interrupts</a>
+        <ul>
+            <li><a href="#interrupt-ack">3.1 Interrupt Acknowledgement</a></li>
+            <li><a href="#bonk-ack">3.2 Bonk</a></li>
+            <li><a href="#request-puzzle-ack">3.3 Puzzle Feedback</a></li>
+        </ul>
+    </li>
+    <li><a href="#physics">4 SPIMBot Physics</a>
+        <ul>
+            <li><a href="#position-velocity">4.1 Position and Velocity</a></li>
+            <li><a href="#collisions">4.2 Collisions</a></li>
+        </ul>
+    </li>
+    <li><a href="#running">5 Running and Testing Your Code</a>
+        <ul>
+            <li><a href="#cl-args">5.1 Useful Command Line Arguments</a></li>
+        </ul>
+    </li>
+    <li><a href="#tournament">6 Tournament Rules</a>
+        <ul>
+            <li><a href="#tournament-quals">6.1 Qualifying Round</a></li>
+            <li><a href="#tournament-rounds">6.2 Tournament Rounds</a></li>
+            <li><a href="#grading">6.3 LabSpimbot Grading</a></li>
+        </ul>
+    </li>
+    <li><a href="#app-a">Appendix A</a></li>
+    <li><a href="#app-b">Appendix B</a></li>
+</ul>
+<h1 id="game">1 The Game</h1>
+<p>For this year's SPIMBot competition, you will be writing MIPS code for a bot to play a territorial game. You'll score points by pushing "slabs" across the middle line.  Think of slabs like nuclear waste that you don't want on your property, so you want to push them onto your neighbor's territory.  (Obviously, we wouldn't do that in real life, but this is just a game.)  Here are some fast facts:</p>
+<ul>
+    <li>You'll play for <strong>10 million</strong> cycles</li>
+    <li>You get points when more slabs are on your opponent's half of the map</li>
+    <li>Solving puzzles will earn you energy:
+        <ul>
+            <li>You can use it to claim ownership over unowned slab ("locking", so that only you can move the slab) </li>
+            <li>You can use it to release ownership over opponent's slab ("unlocking", undoing the lock) </li>
+        </ul>
+    </li>
+</ul>
+<!-- TODO: add this back maybe
+    <p>To help you think about how your bot should behave, here's an example of what a full game might look like. All the cycle numbers except for <strong>0</strong> and <strong>10,000,000</strong> are just examples, and the bots could interact with each other more or less depending on the match-up.</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Cycle</th>
+                <th>Event</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>The game begins. Bots each have <strong>0</strong> points, <strong>0</strong> bullets, and <strong>50/50</strong> tile ownership (see <a href="#map"><strong>1.1 The Map</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>1 - 73,432</td>
+                <td>Bots compete for tile ownership and try to shoot each other. <strong>Bot 1</strong> earns some points for owning the most tiles on average (see <a href="#points"><strong>1.5 Scoring Points</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>73,433</td>
+                <td><strong>Bot 0</strong> shoots <strong>bot 1</strong> and earns <strong>17,000</strong> points. Everything except score resets to how it was in cycle 0 (see <a href="#reset"><strong>1.6 Resetting</strong></a>)</td>
+            </tr>
+            <tr>
+                <td>73,434 - 608,404</td>
+                <td>Bots continue to compete as before. This time, <strong>bot 0</strong> earns some points for owning the most tiles on average.</td>
+            </tr>
+            <tr>
+                <td>608,405</td>
+                <td><strong>Bot 0</strong> shoots <strong>bot 1</strong> again and earns <strong>17,000</strong> points. Everything except score resets to how it was in cycle 0.</td>
+            </tr>
+            <tr>
+                <td>608,406 - 10,000,000</td>
+                <td>Bots continue to compete as before. This time, <strong>bot 1</strong> earns some points for owning the most tiles on average.</td>
+            </tr>
+            <tr>
+                <td>10,000,000</td>
+                <td>The game ends because <strong>10 million</strong> cycles have passed. <strong>Bot 0</strong> wins because it earned more points in total.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Now that you know what a match might look like, let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
+-->
+<p>Let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
+<h2 id="map">1.1 The Map</h2>
+<p>You'll see the map when you run QtSpimbot. It looks like this.</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/maponly_tournament_SP25.png"></pl-figure>
+<p>Here's what you should know:</p>
+<ul>
+    <li>The map is a <strong>40x40</strong> grid of <strong>tiles</strong>
+        <ul>
+            <li>Each tile is made of <strong>8x8 pixels</strong></li>
+        </ul>
+    </li>
+    <li><strong>Bot 0</strong> (red) always starts in the top left corner <strong>(Tile [6, 5] = pixel [52, 44])</strong></li>
+    <li><strong>Bot 1</strong> (light blue) starts in the bottom right corner <strong>(Tile [33, 34] = pixel [268, 276])</strong></li>
+    <li>Slabs can be owned by a bot, or not:
+        <ul>
+            <li>Spimbot can push the slabs in the four cardinal directions. Slabs can not push other slabs</li>
+            <li>A red slab indicates that Bot 0 owns it (i.e. only Bot 0 can push it)</li>
+            <li>A light blue slab indicates that Bot 1 owns it (i.e. only Bot 1 can push it)</li>
+            <li>A yellow slab indicates that neither bot owns it (i.e. both bots can push it)</li>
+        </ul>
+    </li>
+</ul>
+<p><strong>Note:</strong> During lab 10 and tournament qualification, <strong>your SPIMBot will always be assigned to be bot #0.</strong>  The map is mirrored for bot1, so your code should perform similarly as bot 0 and bot 1; please let us know if you think this is not the case. </p>
+<p>The wall configurations are always the same. However, the initial positions of the slabs are partially randomized <strong>once at the start of the game</strong>.  Specifically, for the tournament, there are 14 slabs on the field.  Eight of the slabs begin the game locked and have fixed starting locations; on each player's side, two slabs are locked for them and two are locked for the other player.  The remaining six slabs begin unlocked and are placed at random locations, three on each player's side.  These random slabs will not start on the outermost 4 tiles on the map.  Slab locations are mirrored so that neither bot has an advantage. </p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/4224109/preview" alt="Map with obstacles marked" width="330" height="330" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/4224109" data-api-returntype="File"></p> -->
+<p>See <a href="#tiles"><strong>1.3 Tile Types</strong></a> below for a summary of tile types on the map.</p>
+<h2 id="hud">1.2 The HUD</h2>
+<p>The HUD is displayed directly below the map and contains information about each player. The image below labels each component.</p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/3764992/preview" alt="Annotated HUD" width="495" height="140" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/3764992" data-api-returntype="File"></p> -->
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/hud_annotated_SP25.png"></pl-figure>
+<p>Here's what each field means:</p>
+<ul>
+    <li><strong>Score:</strong> a player's score, increased by having more slabs across the middle line than the opponent.  Whoever has the higher score at the end of the game wins! </li>
+    <li><strong>Energy:</strong> a resource useable for "locking" and "unlocking" slabs.  More is earned by solving puzzles. </li>
+    <li><strong>Slab state:</strong> indicates how many slabs are on opponent's side of the field (across the X = 20 tiles line).  Your <strong>slab delta (ΔS)</strong> is your "slab state" minus your opponent's "slab state".  Every 100,000 cycles, you earn points proportional to your slab delta if it is positive (i.e., <strong>if ΔS &gt; 0, score += ΔS</strong>)</li>
+    </li>
+</ul>
+<h2 id="tiles">1.3 Tile Types</h2>
+<p>Below is a summary of the different tile types:</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Tile Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Floor</td>
+            <td>painted <strong>blue</strong> on the map. <strong>Bot 0 and 1 can walk</strong> on these and slabs can be pushed across them.</td>
+        </tr>
+        <tr>
+            <td>Wall</td>
+            <td>An immovable wall, painted <strong>orange</strong> on the map. <strong>Nobody can walk</strong> here and slabs cannot be pushed into/through them.</td>
+        </tr>
+        <tr>
+            <td>Boundary</td>
+            <td>A special type of floor, painted <strong>white</strong> on the map. <strong>Slabs can not be pushed across boundaries</strong>, but bots can move through them normally.</td>
+        </tr>
+    </tbody>
+</table>
+<p>You can access the map using the <strong>GET_MAP</strong> command. It'll return a struct that contains a 2D array with each entry corresponding to a tile on the map. The value of each entry will contain information about the corresponding tile, including the tile type. See <a href="#app_a"><strong>Appendix A</strong></a> and <a href="#app-b"><strong>Appendix B</strong></a> for more information!</p>
+<h2 id="objective">1.4 The Objective</h2>
+<p>The player with the most points after 10 million cycles of gameplay wins. <strong>Your objective is to be that player.</strong>  As a tiebreaker condition, we will use the number of puzzles solved.</p>
+<h2 id="points">1.5 Scoring Points</h2>
+<p>You can earn points in exactly one way:</p>
+<ol>
+    <li>There are <strong>more slabs on your opponents side of the map than yours</strong> 
+        <ul>
+            <li>This condition is checked when <strong>(cycle % 100000 == 99999)</strong></li>
+            <li>The median line is determined by <strong>x-pixel > 160</strong>, i.e. a vertical median line</li>
+            <li>If your ΔS (slab delta) is positive, <strong>your score is incremented by ΔS</strong></li>
+            <li>Points will <strong>not be lost</strong> for having a negative ΔS</li>
+            <li>The locked status of the slab does not affect this counter</li>
+        </ul>
+    </li>
+</ol>
+<h2 id="bots">1.6 The SPIMBot</h2>
+<p>The SPIMbot <strong>executes MIPS code</strong> you write for it and uses memory-mapped IO (MMIO) to interact with the world. This section is a summary of your bot's abilities; for detailed information on <strong>MMIO commands</strong>, see <a href="#mmio"><strong>Part 2, SPIMBot MMIO</strong></a>.</p>
+
+<p>Bots can move around the map <strong>in the four carindal directions</strong>, but they cannot move outside these tiles. They can also use MMIO sensors to see where they are on the map and to check who owns which tiles.</p>
+
+<p>In addition to moving around, bots can <strong>solve puzzles</strong>, which will grant them <strong>energy</strong> (see <a href="#puzzle"><strong>2.5 Puzzle</strong></a>). They can then <strong>unlock or lock</strong> slabs using the <strong>UNLOCK</strong> and <strong>LOCK</strong> MMIO. Doing so will remove <strong>30</strong> and <strong>90</strong> energy from the bot's energy reserve, respective.  These locks can be used strategically to prevent the enemy from pushing slabs.</p>
+
+<p>Bots can also <strong>follow</strong> a slab using the <strong>FOLLOW</strong> MMIO. When the slab is moved, an interrupt will be raised as notification.</p>
+<p>Bots can also read from <strong>MMIO_STATUS</strong> to see if the last command they used worked successfully. A value of <strong>0</strong> indicates success, and information on other possible values can be found in the starter MIPS code.</p>
+<p>Now that you know roughly what your bot can do, let's take a closer look at all the available MMIO commands.</p>
+<h2 id="slabs">1.7 Slab Control</h2>
+<p>Slabs are used for <a href="#points">1.5 Scoring Points</a></p>
+<p>Slabs can be pushed around the floor.  Slabs can not push other slabs.</p>
+<p>Slabs can be locked, which means that only the owner can push it.  After being locked or unlocked, there is a <strong>cooldown</strong> of 200,000 cycles before it can be unlocked/locked again.  If you attempt to lock/unlock a block during its cooldown period, you lose the energy, but the block doesn't change state.</p>
+<p>Slabs can be followed. If SPIMBot requests to <strong>FOLLOW</strong> a slab, it will receive an interrupt whenever that slab gets locked/unlocked, or pushed.</p>
+<p>Slabs have an associated <strong>index</strong> that will not change throughout the game. The index is its position in the global <code>slab_info_t</code> struct, which can be accesses through the <strong>GET_SLABS</strong> MMIO.</p>
+<h1 id="mmio">2 SPIMBot MMIO</h1>
+<p>SPIMBot's sensors and controls are manipulated via memory-mapped IO; that is, the IO devices are queried and controlled by reading and writing particular memory locations. All of SPIMBot's devices are mapped in the memory range <strong>0xffff0000 - 0xffffffff</strong>. This section will describe the available MMIO devices; for a summary of all MMIO addresses, see <a href="#app-a"><strong>Appendix A</strong></a>.</p>
+<h2 id="orientation">2.1 Orientation Control</h2>
+<p>SPIMBot's orientation can be controlled in two ways:</p>
+<ol>
+    <li>By specifying an adjustment relative to the current orientation (<strong>turn by</strong> x degrees)</li>
+    <li>By specifying an absolute orientation (<strong>point at</strong> x degrees)</li>
+</ol>
+<p>In both cases, an integer value (multiple of 90° between <strong>-360°</strong> and <strong>360°</strong>) is written to <strong>ANGLE</strong> and then a command value is written to <strong>ANGLE_CONTROL</strong>. If the command value is <strong>0</strong>, the orientation value is interpreted as a <strong>relative</strong> angle (the bot will <strong>turn</strong> by that amount). If the command value is 1, the orientation value is interpreted as an <strong>absolute</strong> angle (the bot will <strong>point in</strong> that direction). Note that writing to <strong>ANGLE</strong> will <strong>not</strong> do anything on its own; you need to write to <strong>ANGLE_CONTROL</strong> to actually make the bot turn.</p>
+<p>Angles are measured in degrees, with <strong>0</strong> defined as facing right. <strong>Positive angles</strong> turn the bot <strong>clockwise</strong>. While it may not sound intuitive, this matches the normal Cartesian coordinates (the <code>+x</code> direction is 0°, <code>+y</code> is 90°, <code>-x</code> is 180°, and <code>-y</code> is 270°), since we consider the top-left corner to be (0,0) with <code>+x</code> and <code>+y</code> being right and down, respectively. For more details see <a href="#physics"><strong>Part 4, SPIMBot Physics</strong></a>.</p>
+<h2 id="odometry">2.2 Odometry</h2>
+<p>Your bot has sensors that tell you its <strong>current position</strong>. Reading from addresses <strong>BOT_X</strong> and <strong>BOT_Y</strong> will return your bot's x-coordinate and y-coordinate respectively, <strong>in pixels</strong> (not tiles!). Storing to these addresses, unfortunately, does nothing - no teleporting :)</p>
+<h2 id="bonk">2.3 Bonk (Wall Collision) Sensor</h2>
+<p>The bonk sensor <strong>raises an interrupt</strong> whenever your bot <strong>runs into a wall or when the slab(s) hit a boundary or another slab.</strong></p>
+<p><strong>Note:</strong> Your bot's velocity is set to zero when it "bonk"s, so you'll need to get it moving again.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h2 id="timer">2.4 Timer</h2>
+<p>You can do two things with the timer:</p>
+<ol>
+    <li>Check the number of cycles since the start of the game by reading from <strong>TIMER</strong>.</li>
+    <li>Request a <strong>timer interrupt</strong> (like setting an alarm) by writing the time you want to be interrupted to <strong>TIMER</strong>. This is great for switching between solving puzzles and moving around the map.</li>
+</ol>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h2 id="puzzle">2.5 Puzzle</h2>
+<p>Solving puzzles is the only way to get more <strong>energy</strong>, which facilitates scoring points and preventing your opponent from scoring points (see <a href="#points"><strong>1.5 Scoring Points</strong></a>). Each correct solution results in <strong>10</strong> energy.  You will be solving wordle puzzles (as we started in Labs 6 and 7). <strong>We provide solutions to Lab 6 and Lab 7 that you can use as part of your solver!</strong></p>
+<h3 id="request-puzzle">2.5.1 Requesting a Puzzle</h3>
+<p>The first step to solving a puzzle is requesting that a puzzle is generated.  By storing a value (any value) to the <strong>REQUEST_PUZZLE</strong> MMIO address, an additional puzzle will be available to you.  Creating a puzzle costs <strong>1</strong> energy and is instantaneous.  If SPIMbot doesn't have any energy, no puzzle will be created.  SPIMbot can have multiple puzzles available at the same time.</p>
+<p>The number of available puzzles can be found by reading (lw) from <strong>AVAIL_PUZZLES</strong>.  Initially, this value will be 0.  As puzzles are requested, this number will be incremented.  The puzzles are numbered from 0 to (AVAIL_PUZZLES - 1).</p>
+<p>SPIMbot can specify which puzzle it wants to solve, by storing the puzzle's number to <strong>CURRENT_PUZZLE</strong>.  Writing to this address doesn't have a side effect.  It's most recently value is used when a puzzle solution is submitted.</p>
+
+<h3 id="puzzle-submission">2.5.2 Submitting your Solution</h3>
+<p>After deciding what word you want to try next on the wordle puzzle, you need to submit the word.  To submit a solution, first, make sure that <strong>CURRENT_PUZZLE</strong> was written with the puzzle's number.  Then write the pointer to your word to <strong>SUBMIT_SOLUTION</strong>.  Submissions take 10,000 cycles to process.  If your word is correct, you will be rewarded with 10 energy.  You can monitor your energy level by reading from <strong>GET_ENERGY</strong>.</p>  If your submitted word isn't a valid wordle word or doesn't fit the feedback recieved up to this point, then subsequent submissions to that wordle puzzle will be ignored.  Once a wordle has been solved, subsequent submissions to it will also be ignored. 
+
+<h3 id="puzzle-submission">2.5.3 Getting Feedback</h3>
+Not every wordle word submission is going to be the right answer.  To get feedback on your submission, allocate space for a <code>struct wordle_feedback_t</code> and write its address to the <strong>PUZZLE_FEEDBACK</strong> MMIO address <b>before</b> you submit your word.  Like <strong>CURRENT_PUZZLE</strong>, <strong>PUZZLE_FEEDBACK</strong> has no side-effect, but the most recent value written is used when <strong>SUBMIT_SOLUTION</strong> is written.  
+
+However, it takes some time to evaluaate a solution and generate the feedback, so you will have to wait for a <strong>FEEDBACK</strong> interrupt. When you get the <strong>FEEDBACK</strong> interrupt, the feedback will be in the allocated space with the address you gave.  Note that you must enable the <strong>FEEDBACK</strong> interrupt or else you will never receive feedback.</p>
+
+<p>To accept puzzle interrupts, you must turn on the mask bit specified by <strong>FEEDBACK_INT_MASK</strong>. You must acknowledge the interrupt by writing any value to <strong>FEEDBACK_ACK</strong>. Before the interrupt is raised, the feedback will then be stored in the pointer written to <strong>PUZZLE_FEEDBACK</strong>.</p>
+<p>You can submit words to other wordles while you are waiting for feedback. Be sure to set the correct <strong>CURRENT_PUZZLE</strong> before submitting a solution.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+
+<h3 id="puzzle-slow-solver">2.5.4 The Slow Solver</h3>
+<p>We've given you a slow solver that you can use in your Spimbot. For all intents and purposes, it is just a combination of solutions to Lab6 and Lab7 and can be greatly optimized to give your bot an edge over the competition.</p>
+
+<h2 id="status">2.6 MMIO_STATUS</h2>
+<p>Sometimes your MMIO actions can <strong>FAIL</strong>, e.g. when you pass it invalid arguments. Read the results of the last MMIO action by reading from <strong>MMIO_STATUS</strong></p>
+
+<h1 id="interrupts">3 Interrupts</h1>
+<p>The MIPS interrupt controller resides as part of co-processor 0. The following co-processor 0 registers (which are described in detail in section A.7 of your book) are of potential interest:</p>
+<table class="table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Register</th>
+            <th>Explanation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Status Register</td>
+            <td>$12</td>
+            <td>This register contains the interrupt mask and interrupt enable bits.</td>
+        </tr>
+        <tr>
+            <td>Cause Register</td>
+            <td>$13</td>
+            <td>This register contains the exception code field and pending interrupt bits.</td>
+        </tr>
+        <tr>
+            <td>Exception Program Counter (EPC)</td>
+            <td>$14</td>
+            <td>This register holds the PC of the executing instruction when the exception/interrupt occurred.</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="interrupt-ack">3.1 Interrupt Acknowledgement</h2>
+<p>When handling an interrupt, it is important to notify the device that its interrupt has been handled, so that it can stop requesting the interrupt. This process is called "acknowledging" the interrupt. As is usually the case, interrupt acknowledgment in SPIMBot is done by writing any value to a memory-mapped I/O location.</p>
+<p>In all cases, writing the acknowledgment addresses with any value will clear the relevant interrupt bit in the Cause register, which enables future interrupts to be detected.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Interrupt Mask</th>
+            <th>Acknowledge Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Timer</td>
+            <td>0x8000</td>
+            <td>0xffff006c</td>
+        </tr>
+        <tr>
+            <td>Bonk (wall collision)</td>
+            <td>0x1000</td>
+            <td>0xffff0060</td>
+        </tr>
+        <tr>
+            <td>Feedback</td>
+            <td>0x0800</td>
+            <td>0xffff00e8</td>
+        </tr>
+        <tr>
+            <td>Follow</td>
+            <td>0x0400</td>
+            <td>0xffff00f4</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="bonk-ack">3.2 Bonk</h2>
+<p>You will receive the <strong>Bonk</strong> interrupt if your SPIMBot runs into a wall on unmovable slab. Your SPIMBot's velocity will also be set to zero if it runs into a wall. You will also receive the interrupt when SPIMBot is pushing a slab which hits a boundary.</p>
+<h2 id="request-puzzle-ack">3.3 Feedback</h2>
+<p>You will receive the <strong>Feedback</strong> interrupt once the feedback has been written into the provided memory address.</p>
+<h1 id="physics">4 SPIMBot Physics</h1>
+<h2 id="position-velocity">4.1 Position and Velocity</h2>
+<p>In the SPIM Universe, positions are given in pixels. Pixels start in the upper left at <code>(x=0,y=0)</code> and end in the bottom right at <code>(x=320,y=320)</code>. Just as with the Cartesian plane, the <strong>x-coordinate increases</strong> as you go to the <strong>right</strong>. However, unlike the Cartesian plane, the <strong>y-coordinate increases</strong> as you go <strong>down</strong>. This is the convention for computer graphics, so we're sticking with it.</p>
+<p>An angle of 0° is parallel to the positive x-axis. As the angle moves clockwise, it increases. When the angle is parallel to the positive y-axis (pointing <strong>down</strong>), it's at 90°.</p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/3110425/preview" alt="Diagram of coordinate space" width="534" height="440" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/3110425" data-api-returntype="File"></p> -->
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/graphics_coordinates.png"></pl-figure>
+<p>When we describe the position of a SPIMBot, we refer to the coordinates of its center. The bot is just a circle with a radius of 3 pixels centered around a given point. It has a little stem pointing off in one direction to indicate which way the bot is facing.</p>
+<p>Your bot's velocity is measured in units of pixels/10,000 cycles. This means that at maximum speed (±10), the bot moves at a speed of 1 pixel per 1000 cycles, or 1 tile (8 pixels) per 8000 cycles.</p>
+<p>The SPIMBot has no inertia and does not quite obey the laws of real-world physics. This means that you can rotate your bot instantly by using the <strong>ANGLE</strong> and <strong>ANGLE_CONTROL</strong> commands, and it can accelerate to a given speed instantaneously using the <strong>VELOCITY</strong> command.</p>
+<h2 id="collisions">4.2 Collisions</h2>
+<p>If your position is about to go out-of-bounds (either less than 0 or greater than 320 on either axis), cross into an impassible cell, or attempt to push a slab that can't move, your velocity will be set to zero and you will receive a <strong>bonk interrupt</strong>.  
+<p><strong>Note:</strong> Your position is the center of your SPIMBot! This means that your bot will partially overlap the wall before it “collides” with it. That's right, bots don't have real "hitboxes" when it comes to colliding with walls.</p>
+<h1 id="running">5 Running and Testing Your Code</h1>
+<p>To specify the MIPS file that will control your bot, use the <code>-bot0</code> or <code>-bot1</code> arguments followed by the file's name. Be sure to put any other flags before this flag.</p>
+<p>If you use <code>-bot0</code>, your bot will play as <strong>Bot 0</strong>. If you use <code>-bot1</code>, your bot will play as <strong>Bot 1</strong>. Again, it is important that your code works for bot 0 <strong>and</strong> bot 1, because you will be randomly assigned one or the other during each round of the tournament.</p>
+<p>Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labelled.</p>
+<!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/4135988/preview" alt="QtSpim window" width="430" height="343" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/4135988" data-api-returntype="File"></p> -->
+<pl-figure directory="clientFilesCourse" width="600" height="600" file-name="spimbot/images/QtSpimLabelled.png"></pl-figure>
+<p>Lots of useful debug information will be printed to the command line, telling you what's going on in the game. You can disable this with <code>-nodebug</code> ("no debug", not "node bug"). You can also use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.</p>
+<p>In addition, QtSpimbot includes two arguments (<code>-maponly</code> and <code>-run</code>) to facilitate rapidly evaluating whether your program is robust under a variety of initial conditions (these options are most useful once your program is debugged).</p>
+<p>During the tournament, we'll run with the following parameters: <code>-maponly</code> <code>-run</code> <code>-tournament</code> <code>-exit_when_done</code> <code>-nodebug</code></p>
+<p>Note: the <strong>-tournament</strong> flag will suppress MIPS error messages!</p>
+<p>Is your QtSpimbot instance running slowly? Try selecting the "Data" tab instead of the "Text" one.</p>
+<p>Are you on Linux and having theming issues? Try adding <code>-style breeze</code> to your command line arguments.</p>
+<h2 id="cl-args">5.1 Useful Command Line Arguments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Argument</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>-bot0 &lt;file1.s&gt; </code></td>
+            <td>Specifies the assembly file to use</td>
+<!--            <td><code>-bot0 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use</td> -->
+        </tr>
+        <tr>
+            <td><code>-bot1 &lt;file1.s&gt; </code></td>
+            <td>Specifies the assembly file to use for a second SPIMBot</td>
+<!--            <td><code>-bot1 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use for a second SPIMBot</td> -->
+        </tr>
+        <tr>
+            <td><code>-part1</code></td>
+            <td>Run SPIMBot under Lab 10 part 1 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-part2</code></td>
+            <td>Run SPIMBot under Lab 10 part 2 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-qual</code></td>
+            <td>Run SPIMBot under qualification conditions</td>
+        </tr>
+        <tr>
+            <td><code>-test</code></td>
+            <td>Run SPIMBot starting with 65535 energy. Useful for testing.</td>
+        </tr>
+        <tr>
+            <td><code>-nodebug</code></td>
+            <td>Disable debug information printed to the command line</td>
+        </tr>
+        <tr>
+            <td><code>-limit</code></td>
+            <td>Change the number of cycles the game runs for. Default is 10,000,000. Set to 0 for unlimited cycles</td>
+        </tr>
+        <tr>
+            <td><code>-randommap</code></td>
+            <td>Randomly generate a scenario map with the current time as the seed. Potentially affect bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-mapseed</code>.  This is the default.</td>
+        </tr>
+        <tr>
+            <td><code>-mapseed &lt;seed&gt;</code></td>
+            <td>Randomly generate scenario map based on the given seed. The seed should be a non-negative integer. Potentially affects bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-randommap</code></td>
+        </tr>
+        <tr>
+            <td><code>-randompuzzle</code></td>
+            <td>Randomly generate puzzles with the current time as the seed. Note that this overrides <code>-puzzleseed</code>.  This is the default.</td>
+        </tr>
+        <tr>
+            <td><code>-puzzleseed &lt;seed&gt;</code></td>
+            <td>Randomly generate puzzles based on the given seed. The seed should be a non-negative integer. Note that this overrides <code>-randompuzzle</code></td>
+        </tr>
+        <tr>
+            <td><code>-drawcycles &lt;num&gt;</code></td>
+            <td>Causes the map to be redrawn every num cycles. Default is 8192, and lower values slow execution down, allowing movement to be observed much better</td>
+        </tr>
+        <tr>
+            <td><code>-largemap</code></td>
+            <td>Draws a larger map (but runs a little slower)</td>
+        </tr>
+        <tr>
+            <td><code>-smallmap</code></td>
+            <td>Draws a smaller map (but runs a little faster)</td>
+        </tr>
+        <tr>
+            <td><code>-maponly</code></td>
+            <td>Doesn't pop up the QtSpim window. Most useful when combined with <code>-run</code></td>
+        </tr>
+        <tr>
+            <td><code>-run</code></td>
+            <td>Immediately begins the execution of SPIMBot's program</td>
+        </tr>
+        <tr>
+            <td><code>-tournament</code></td>
+            <td>A command that disables the console, SPIM syscalls, and some other features of SPIM for the purpose of running a smooth tournament. Also forces the map and puzzle seeds to be random. This includes disabling errors, which can make debugging more difficult</td>
+        </tr>
+        <tr>
+            <td><code>-prof_file &lt;file&gt;</code></td>
+            <td>Specifies a file name to put gcov style execution counts for each statement. Make sure to stop the simulation before exiting, otherwise the file won't be generated</td>
+        </tr>
+        <tr>
+            <td><code>-exit_when_done</code></td>
+            <td>Automatically closes SPIMBot when the contest is over</td>
+        </tr>
+        <tr>
+            <td><code>-quiet</code></td>
+            <td>Suppress extraneous error messages and warnings</td>
+        </tr>
+        <tr>
+            <td><code>--version</code></td>
+            <td>Prints the version of the binary (note the double-dash!)<br><strong>Latest version:</strong> 1.2.1 (Apr 23, 2025)</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Tip:</strong> If you're trying to optimize your code, run with <code>-prof_file &lt;file&gt;</code> to dump execution counts to a file to figure out which areas of your code are being executed more frequently and could be optimized for more benefit!</p>
+<p>Note that <code>-randommap</code> and <code>-mapseed</code> override one another, and that <code>-randompuzzle</code> and <code>-puzzleseed</code> override one another. The <code>-tournament</code> flag also overrides most other flags. The flag that is typed last will be the overriding flag.</p>
+
+<h1 id="tournament">6 Tournament Rules</h1>
+
+<h2 id="tournament-quals">6.1 Qualifying Round</h2>
+<p>In qualification, your bot will play against three random maps. To pass qualifications, you will need to have at least one game where your bot moves all blocks onto the other side of the screen.  We will use the following command to run each of the three games.</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -mapseed X -puzzleseed Y -qual
+</code></pre>
+<p>Where X and Y represent a set seed. Since you don't know what seeds we'll use, you'll want to test with random seeds, via:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -randommap -randompuzzle -qual
+</code></pre>
+<p>For details on how a bot wins a game, see <a href="#objective"><strong>1.4 The Objective</strong></a> and <a href="#points"><strong>1.5 Scoring Points</strong></a>.</p>
+<h2 id="tournament-rounds">6.2 Tournament Rounds</h2>
+<p>Once you have qualified, You will then have to compete in a tournament against your classmates. In each round, your bot will be randomly paired with another bot. The bot that has the highest score at the end of the round will win. In the case of a tie, the winner will be selected based who solved more puzzles. The tournament might be round-robin, double-elimination, etc., depending on the number of teams qualified.</p>
+<p>We will use the following command to run two different bots against each other:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbotA.s -bot1 spimbotB.s -tournament
+</code></pre>
+
+<h2 id="grading">6.3 LabSpimbot Grading</h2>
+<p>See the <strong>Lab Spimbot Handout</strong> for a breakdown of how your grade will be calculated.</p>
+<h1 id="app-a">Appendix A</h1>
+<p>Below is a table of MMIO commands and their memory addresses. You can read or write to these addresses to get information about the game and perform in-game actions.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>MMIO</th>
+            <th>Address</th>
+            <th>Acceptable Values</th>
+            <th>Read</th>
+            <th>Write</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>VELOCITY</strong></td>
+            <td>0xffff0010</td>
+            <td>-10 to 10</td>
+            <td>Current velocity</td>
+            <td>Updates velocity of the SPIMBot</td>
+        </tr>
+        <tr>
+            <td><strong>ANGLE</strong></td>
+            <td>0xffff0014</td>
+            <td>-360 to 360</td>
+            <td>Current orientation</td>
+            <td>Updates angle of SPIMBot when <strong>ANGLE_CONTROL</strong> is written</td>
+        </tr>
+        <tr>
+            <td><strong>ANGLE CONTROL</strong></td>
+            <td>0xffff0018</td>
+            <td>0 (relative)<br>1 (absolute)</td>
+            <td>N/A</td>
+            <td>Updates angle to last value written to <strong>ANGLE</strong></td>
+        </tr>
+        <tr>
+            <td><strong>TIMER</strong></td>
+            <td>0xffff001c</td>
+            <td>Anything</td>
+            <td>Number of elapsed cycles</td>
+            <td>Timer interrupt when elapsed cycles == write value</td>
+        </tr>
+        <tr>
+            <td><strong>TIMER_ACK</strong></td>
+            <td>0xffff006c</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge timer interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>BONK_ACK</strong></td>
+            <td>0xffff0060</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge bonk interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>FEEDBACK_ACK</strong></td>
+            <td>0xffff00e8</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge receipt of feedback</td>
+        </tr>
+        <tr>
+            <td><strong>FOLLOW_ACK</strong></td>
+            <td>0xffff00f4</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge receipt of follow interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>BOT_X</strong></td>
+            <td>0xffff0020</td>
+            <td>N/A</td>
+            <td>Current X-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>BOT_Y</strong></td>
+            <td>0xffff0024</td>
+            <td>N/A</td>
+            <td>Current Y-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>OTHER_X</strong></td>
+            <td>0xffff00a0</td>
+            <td>N/A</td>
+            <td>Opponent's X-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>OTHER_Y</strong></td>
+            <td>0xffff00a4</td>
+            <td>N/A</td>
+            <td>Opponent's Y-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>SCORES_REQUEST</strong></td>
+            <td>0xffff1018</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>M[address] = [your score, opponent score]</td>
+        </tr>
+        <tr>
+            <td><strong>REQUEST_PUZZLE</strong></td>
+            <td>0xffff00d0</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>costs 1 energy; increments AVAIL_PUZZLES</td>
+        </tr>
+        <tr>
+            <td><strong>AVAIL_PUZZLES</strong></td>
+            <td>0xffff00d4</td>
+            <td>non-negative integers</td>
+            <td>Number of puzzles available</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>CURRENT_PUZZLE</strong></td>
+            <td>0xffff00d8</td>
+            <td>0-(AVAIL_PUZZLES - 1)</td>
+            <td>N/A</td>
+            <td>identifies which puzzle you are trying to solve</td>
+        </tr>
+        <tr>
+            <td><strong>PUZZLE_FEEDBACK</strong></td>
+            <td>0xffff00e0</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Indicates feedback should be written to M[address]</td>
+        </tr>
+        <tr>
+            <td><strong>SUBMIT_SOLUTION</strong></td>
+            <td>0xffff00e4</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Submits solution at M[address]; FEEDBACK interrupt when feedback available</td>
+        </tr>
+        <tr>
+            <td><strong>GET_MAP</strong></td>
+            <td>0xffff2008</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Writes current <strong>Map</strong> struct to given memory location.</td>
+        </tr>
+        <tr>
+            <td><strong>MMIO_STATUS</strong></td>
+            <td>0xffff204c</td>
+            <td>N/A</td>
+            <td>Returns the status of previously used MMIO. See the debug output in your terminal for more info.</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>GET_SLABS</strong></td>
+            <td>0xffff200c</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>Returns list of your slabs at M[address]</td>
+        </tr>
+        <tr>
+            <td><strong>GET_ENERGY</strong></td>
+            <td>0xffff2014</td>
+            <td>N/A</td>
+            <td>Returns the number of energy that the bot has in reserve (no max)</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>LOCK</strong></td>
+            <td>0xffff2000</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>Locks the slab at index (see <a href="#slabs">1.7 Slab Control</a>) of the written value. If this index is invalid, MMIO_STATUS will be set to InvalidIndex.</td>
+        </tr>
+        <tr>
+            <td><strong>UNLOCK</strong></td>
+            <td>0xffff2004</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>Unlock the slab at index (see <a href="#slabs">1.7 Slab Control</a>) of the written value. If this index is invalid, MMIO_STATUS will be set to InvalidIndex.</td>
+        </tr>
+        <tr>
+            <td><strong>FOLLOW</strong></td>
+            <td>0xffff2010</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>Follows the slab at index (see <a href="#slabs">1.7 Slab Control</a>) of the written value. If this index is invalid, MMIO_STATUS will be set to InvalidIndex.</td>
+        </tr>
+    </tbody>
+</table>
+<h1 id="app-b">Appendix B: Struct and Enum Definitions</h1>
+<p>Some MMIO commands, like <strong>GET_MAP</strong>, write a struct to an address you provide, while others read a struct from an address you provide. The contents of any aforementioned structs are shown below.</p>
+<pre><code class="language-C++">
+// 4 byte struct for encoding a slab
+typedef struct slab_encoding_t
+{
+    // ROW and COL of the TILE for the CENTER of the slab
+    unsigned int pos_row : 8;
+    unsigned int pos_col : 8;
+    // 0 when bot0 owns, 1 when bot1 owns, undefined when not locked
+    unsigned int owner : 1;
+    // 0 when not locked, 1 when locked (by either bot)
+    unsigned int locked : 1;
+    // padding bits
+    unsigned int pad : 14;
+} slab_encoding_t;
+
+#define MAX_SLABS 20;
+typedef struct slab_info_t
+{
+    // how many slabs are written
+    int length;
+    // array of all slabs
+    // the order of the slabs is undefined, but will not change throughout the scenario
+    slab_encoding_t metadata[MAX_SLABS];
+} slab_info_t;
+
+typedef struct map_info_t {
+    // 2: wall
+    // 3: boundary
+    // 4: neutral tile
+    char[HEIGHT][WIDTH] board;
+} map_info_t;
+
+
+// the results of MMIO operations
+enum InteractionStatus : unsigned char
+{
+    // everything goes well
+    Success = 0,
+    // could not LOCK, UNLOCK, or REQUEST_PUZZLE due to lack of energy
+    OutOfActions = 1,
+    // could not LOCk or UNLOCK due to invalid argument
+    InvalidIndex = 2,
+    // could not LOCK or UNLOCK because slab was recently locked/unlocked
+    Cooldown = 4,
+    NUM_ELEMS = 5
+};
+
+struct wordle_feedback_t {
+  char word[5];
+  char feedback[5];
+  struct wordle_feedback_t *prev;
+};
+
+struct letter_info_t {
+  char letter_index;
+  char count;
+};
+
+struct wordle_state_t {
+  unsigned int letter_flags[5];
+  struct letter_info_t letters[5];
+};
+
+</code></pre>

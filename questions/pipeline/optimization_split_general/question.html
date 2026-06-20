@@ -1,0 +1,126 @@
+<pl-question-panel>
+  <p>Consider the ${{params.num_stages}}$-stage pipelined datapath below.</p>
+  <div class="pipeline-stages">
+      {{#params.list}}
+          <div class="stage">
+              {{#stage.comps}}
+              <span>{{comp}}</span>
+              {{/stage.comps}}
+          </div>
+          {{#stage.is_not_last}}
+          <div class="register">
+              
+          </div>
+        {{/stage.is_not_last}}
+          
+    {{/params.list}}
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="center-table" border = "1">
+      <tr>
+        <th>Component</th>
+        <th>Component Name</th>
+        <th>Latency in ns</th>
+        <th>Stage number</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td>inst_mem</td>
+        <td>${{params.inst_mem}}$</td>
+        <td>${{params.inst_mem_s}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>reg_read</td>
+        <td>${{params.reg_read}}$</td>
+        <td>${{params.reg_read_s}}$</td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td>alu</td>
+        <td>${{params.alu}}$</td>
+        <td>${{params.alu_s}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>data_mem</td>
+        <td>${{params.data_mem}}$</td>
+        <td>${{params.data_mem_s}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>reg_write</td>
+        <td>${{params.reg_write}}$</td>
+        <td>${{params.reg_write_s}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    Use the component latencies above to determine which pipeline stage should be split into two smaller  stages to maximally improve the throughput of the pipelined datapath. If a component is split over multiple stages, divide its latency evenly between the stages.
+  </p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="stages" weight="1" inline="true" fixed-order="true">
+    {{#params.answers}}
+        <pl-answer correct={{stage_name.is_correct}}>{{stage_name.num}}</pl-answer>
+    {{/params.answers}}
+</pl-multiple-choice>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_mtlct0pq" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_mtlct0pq/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>
+<style>
+  .pipeline-stages {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; 
+    
+    height: 300px;
+    align-items: center;
+    position: relative;
+  }
+  .stage {
+     background-color:#F8F8FF; 
+     height: 70%;
+     width: 15%;
+     margin: 5px;
+     display: flex;
+     border: 1px solid black;
+    flex-direction: column;
+    justify-content: space-around; 
+    align-items: center;
+  }
+  .register {
+    background-color: #708090;
+    height: 100%;
+    width: 20px;
+  }
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

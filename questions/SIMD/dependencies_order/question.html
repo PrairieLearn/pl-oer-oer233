@@ -1,0 +1,23 @@
+<pl-question-panel>
+<p>
+Suppose we originally want to execute the code below.
+</p>
+
+<pl-code language="c++">
+A = B + D;
+C = A + T;
+Z = P + T;
+</pl-code>
+
+Can the code be safely re-ordered in the following manner?
+<pl-code language="c++">
+{{{params.first}}}
+{{{params.second}}}
+{{{params.third}}}
+</pl-code>
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer correct={{params.yes}}>Yes</pl-answer>
+  <pl-answer correct={{params.no}}>No</pl-answer>
+</pl-multiple-choice>

@@ -1,0 +1,8 @@
+<h2>Overflow</h2>
+<p><strong><span style="font-size: 14pt;">We define overflow in this class as any time our desired mathematical result (e.g., traditional addition) does not match the reality of what our circuits give us (e.g., modular addition).</span></strong></p>
+
+<p>Because we use fixed-width binary (N-bit) representations in computers, there is a limited range of numbers that any N-bit representation can encode. This limitation means that any N-bit arithmetic operation is actually performing a form of modular arithmetic instead of normal arithmetic. For example, if adding two N-bit unsigned binary numbers, $X$ and $Y$, then we are actually performing $(X + Y) \mod{2^N}$.&nbsp;</p>
+
+<p>Because our computer circuits perform modular arithmetic, the actual results of our circuits may not match the expected results of the arithmetic operation we had hoped to perform. <strong>We call this mismatch overflow.</strong> Alternatively, we can say that overflow occurs when an arithmetic operation goes outside the range of numbers that the N-bit representation can represent.</p>
+
+<p>Rounding for integer division is not a mathematical error. Integer division always rounds down to the nearest integer (e.g., 1/2 = 0,&nbsp; -1/2 = -1), which is not a blatant error like saying 5+3=-8.</p>

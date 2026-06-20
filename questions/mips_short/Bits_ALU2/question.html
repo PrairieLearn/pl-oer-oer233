@@ -1,0 +1,33 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-figure directory="clientFilesCourse" file-name="instruction_formats.png" alt="R fields: opcode, rs, rt, rd, shamt, funct. I fields: opcode, rs, rt, immediate. J fields: opcode, address."></pl-figure>
+</pl-hint>
+</pl-hidden-hints>
+  <p>
+  Convert the following MIPS instruction into machine language. If a field of the machine code is not defined, enter all 0s for that field.
+  </p>
+  <pl-code language="bash">
+    {{params.mips_inst}}
+  </pl-code>
+</pl-question-panel>
+
+  <pl-string-input answers_name="mips_machine" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" remove-spaces="true" remove-leading-trailing="true" ignore-case="true" label="Machine Code = " size="48"></pl-string-input>
+
+<pl-question-panel>
+<p>Your answer should consist of 32 ones and zeros. Feel free to uses spaces to group your bits; we'll remove them before checking your answer.</p>
+
+<p>A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference</p>
+</pl-question-panel>
+
+<pl-submission-panel>
+<p>
+{{partial_scores.mips_machine.feedback}}
+</p>
+</pl-submission-panel>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_8p2k0jpg">Example Solution Video</a></p>
+</pl-answer-panel>

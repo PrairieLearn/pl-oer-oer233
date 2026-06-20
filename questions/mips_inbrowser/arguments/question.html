@@ -1,0 +1,47 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Video">
+<iframe id="kmsembed-1_qrm21mot" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_qrm21mot/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-hint>
+
+<pl-hint hint-name="Calling and Returning from Functions">
+<pl-template directory="clientFilesCourse" file-name="tutorials/10_MIPS_functions/function_calls.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+  <p>
+    Translate the C code below to MIPS assembly. Use register conventions to determine which variable is assigned to which register. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+
+  </p>
+
+<pl-code language="c++">
+int function(int arg0, int arg1, int arg2, int arg3) {
+   return {{{params.c_code}}}
+}
+
+</pl-code>
+
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm:
+
+  </pl-file-editor>
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+<p>Your solution needs to be only two lines. 1) Copy the chosen argument to the return value register: <code>move $v0, {{{params.mips_code}}}</code>. 2) Return to the caller function: <code>jr $ra</code>.</p>
+</pl-answer-panel>

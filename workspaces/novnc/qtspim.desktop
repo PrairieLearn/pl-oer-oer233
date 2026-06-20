@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=QtSpim
+Comment=Run QtSpim
+Icon=/usr/lib/qtspim/qtspim.png
+Exec=/usr/local/bin/QtSpim-datapath
+Terminal=false
+Categories=Utility

@@ -1,0 +1,75 @@
+{
+    "student files": ["cacheblock.cpp", "cacheconfig.cpp", "cachesimulator.cpp", "utils.cpp"],
+    "grading function": "grade_trace_test",
+    "make target" : "cachesim",
+    "executable name" : "cachesim",
+    "test name" : "Simulator Test ",
+    "compilation flags": ["-g", "-Wall", "-Werror", "-Wno-unused-parameter", "-Wno-unused-private-field", "-std=c++11"],
+    "points": 4,
+    "tests":  [
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "1", "1", "1", "0", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_1.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "1", "1", "1", "0", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_2.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "1", "1", "1", "1", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_3.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "1", "1", "1", "1", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_4.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "65536", "1024", "8", "0", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_5.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "65536", "1024", "8", "0", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_6.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "65536", "1024", "8", "1", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_7.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "65536", "1024", "8", "1", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_8.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "131072", "512", "2", "0", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_9.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "131072", "512", "2", "0", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_10.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "131072", "512", "2", "1", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_11.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "131072", "512", "2", "1", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_12.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "2048", "32", "4", "0", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_13.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "2048", "32", "4", "0", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_14.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "2048", "32", "4", "1", "0", "verbose"],
+            "grading args": ["'sol_output/correctoutput_15.txt'"]
+        },
+        {
+            "test args": ["gcc-trace", "gcc-trace-data", "2048", "32", "4", "1", "1", "verbose"],
+            "grading args": ["'sol_output/correctoutput_16.txt'"]
+        }
+    ]
+}

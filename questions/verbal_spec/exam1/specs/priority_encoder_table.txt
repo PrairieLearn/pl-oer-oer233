@@ -1,0 +1,17 @@
+a0 a1 a2 a3 out valid
+inputs = 0  0  0  0  outputs = 00  0
+inputs = 0  0  0  1  outputs = 11  1
+inputs = 0  0  1  0  outputs = 10  1
+inputs = 0  0  1  1  outputs = 11  1
+inputs = 0  1  0  0  outputs = 01  1
+inputs = 0  1  0  1  outputs = 11  1
+inputs = 0  1  1  0  outputs = 10  1
+inputs = 0  1  1  1  outputs = 11  1
+inputs = 1  0  0  0  outputs = 00  1
+inputs = 1  0  0  1  outputs = 11  1
+inputs = 1  0  1  0  outputs = 10  1
+inputs = 1  0  1  1  outputs = 11  1
+inputs = 1  1  0  0  outputs = 01  1
+inputs = 1  1  0  1  outputs = 11  1
+inputs = 1  1  1  0  outputs = 10  1
+inputs = 1  1  1  1  outputs = 11  1

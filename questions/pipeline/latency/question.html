@@ -1,0 +1,83 @@
+<pl-question-panel>
+  <p>Consider the 5-stage pipelined datapath discussed in class below.</p>
+  <div class="center-container">
+    <pl-figure file-name="pipeline_datapath.png" width="600px"></pl-figure>
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Latency in ns</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td><strong>{{params.inst_mem}}</strong></td>
+      </tr>
+      <tr>
+        <td>MIPS Instruction Decoder</td>
+        <td><strong>{{params.decoder}}</strong></td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td><strong>{{params.reg_read}}</strong></td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td><strong>{{params.alu}}</strong></td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td><strong>{{params.data_mem}}</strong></td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td><strong>{{params.reg_write}}</strong></td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    Use the component latencies above to determine a) the shortest clock period of the equivalent single-cycle datapath (i.e., remove the pipeline registers), b) the latency of the single-cycle datapath to run a single instruction, and c) the amount of time it takes the single-cycle datapath to run 100 instructions. Also, use the latencies above to determine d) the shortest clock period for the pipelined datapath, e) the latency of the pipelined datapath to run a single instruction, and f) the amount of time it takes the pipelined datapath to run 100 instructions. Be careful to trace all possible pathways. The worst-case pathway may change based on the specific component latencies.
+  </p>
+</pl-question-panel>
+<p>Provide the time for each part in ns.</p>
+<div style="text-align: center;">
+  <p><pl-integer-input answers-name="sclock" label = "Shortest single-cycle clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="slatency" label = "Latency of one single-cycle instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="sthroughput" label = "Time for 100 single-cycle instructions" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pclock" label = "Shortest pipelined clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="platency" label = "Latency of one pipelined instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pthroughput" label = "Time for 100 pipelined instructions" suffix="ns"></pl-integer-input></p>
+</div>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_1xsqg0nf" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_1xsqg0nf/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

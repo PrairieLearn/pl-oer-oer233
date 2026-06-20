@@ -1,0 +1,18 @@
+{
+    "uuid": "18b15e7e-813c-4e29-bf54-6c6f3e3f2617",
+    "title": "Swap function",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman"]
+}

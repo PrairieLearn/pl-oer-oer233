@@ -1,0 +1,17 @@
+a b out
+inputs = 00  00  outputs = 0000
+inputs = 00  01  outputs = 0000
+inputs = 00  10  outputs = 0000
+inputs = 00  11  outputs = 0000
+inputs = 01  00  outputs = 0000
+inputs = 01  01  outputs = 0001
+inputs = 01  10  outputs = 0010
+inputs = 01  11  outputs = 0011
+inputs = 10  00  outputs = 0000
+inputs = 10  01  outputs = 0010
+inputs = 10  10  outputs = 0100
+inputs = 10  11  outputs = 0110
+inputs = 11  00  outputs = 0000
+inputs = 11  01  outputs = 0011
+inputs = 11  10  outputs = 0110
+inputs = 11  11  outputs = 1001

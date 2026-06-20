@@ -1,0 +1,1 @@
+Writing to a global char requires a store byte.

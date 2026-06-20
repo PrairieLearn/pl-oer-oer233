@@ -1,0 +1,8 @@
+{
+  "uuid": "4961a3cf-e241-4c89-8212-ebb579e5a4f0",
+  "title": "Swapping inputs on a 4-to-1 MUX",
+  "type": "v3",
+  "topic": "Datapath/Control",
+  "tags": ["glherman"],
+  "singleVariant": true
+}

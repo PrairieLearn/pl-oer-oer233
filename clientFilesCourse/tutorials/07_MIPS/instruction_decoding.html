@@ -1,0 +1,62 @@
+<h2>Instruction Decoding</h4>
+<p>The arithmetic machine datapath has four <span style="color:#0000ff;">control</span> signals <code style="color:#0000ff;">alu_op[2:0]</code>, <code style="color:#0000ff;">wr_enable</code>, <code style="color:#0000ff;">rd_src</code>, and <code style="color:#0000ff;">alu_src2[1:0]</code>. These four control signals are not defined by the ISA but rather exist because of how we chose to implement the arithmetic machine.</p>
+
+<p><pl-figure file-name="tutorials/07_MIPS/instruction_decoder.png" directory="clientFilesCourse"></pl-figure></p>
+
+<p>The MIPS instruction decoder is a circuit that receives the <code style="color:#0000ff;">opcode</code> and <code style="color:#0000ff;">funct</code> code from the 32-bit machine code instruction defined by the ISA and converts it to the <span style="color:#0000ff;">control</span> signals of our specific implementation of MIPS. We decide the value of these control signals by reasoning about what behavior the MIPS ISA requires for each instruction we implement. The MIPS reference guide can help (a portion of it is shown below again).</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr>
+            <td style="vertical-align: middle;">Add</td>
+            <td style="vertical-align: middle;"><code class="mips">add</code></td>
+            <td style="vertical-align: middle;"><code class="mips">add $rd, $rs, $rt</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rd]=R[rs]+R[rt];</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">R / (1)</td>
+            <td style="vertical-align: middle;">0 / 20<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="vertical-align: middle;">Add Immediate</td>
+            <td style="vertical-align: middle;"><code class="mips">addi</code></td>
+            <td style="vertical-align: middle;"><code class="mips">addi $rt, $rs, imm</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rt]=R[rs] + SignExtImm;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">I / (1,2)</td>
+            <td style="vertical-align: middle;">8<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="vertical-align: middle;">Or Immediate</td>
+            <td style="vertical-align: middle;"><code class="mips">ori</code></td>
+            <td style="vertical-align: middle;"><code class="mips">ori $rt, $rs, imm</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rt]=R[rs] | ZeroExtImm;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">I / (3)</td>
+            <td style="vertical-align: middle;">d<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1&apos;b0}}, inst[15:0] }</code></li>
+</ol>
+
+<p>The outputs of the MIPS instruction decoder are the four <span style="color:#0000ff;">control</span> signals for our datapath and an <code>except</code> output that indicates that an exception or error occurred.</p>
+
+<ul>
+<li><code style="color:#0000ff;">alu_op[2:0]</code>: Controls which operation our ALU performs. Look at the "Operation (In Verilog)" column of the MIPS reference. What arithmetic/logical operation is performed on the register file data (i.e., code with the form <code>R[rd]=...</code> or <code>R[rt]=...</code>. Ignore <code>PC=PC+4</code> for now, we will discuss that soon)? Match the operation in the Verilog to the <span style="color:#0000ff;">control</span> signals for the ALU. For example, <code>add</code> and <code>addi</code> both perform addition, which is 010 for the ALU. <code>or</code> performs a bitwise OR, which is 101 for the ALU.</li>
+<li><code style="color:#0000ff;">wr_enable</code>: Controls whether we write to the register file. Look at the "Operation (In Verilog)" column of the MIPS reference. Does the Verilog assign to the register file (i.e., code with the form <code>R[??]=...</code>)? If yes, <code style="color:#0000ff;">wr_enable=1</code>, else <code style="color:#0000ff;">wr_enable=0</code></li>
+<li><code style="color:#0000ff;">rd_src</code>: Controls where we write to in the register file. Look at the "Operation (In Verilog)" column of the MIPS reference. Does the Verilog assign to rd (i.e., <code>R[rd]=...</code>) or rt (i.e., <code>R[rt]=...</code>)? If it assigns to rd, <code style="color:#0000ff;">rd_src=0</code>, because that will cause the mux to choose rd (see datapath below). If it assigns to rt, <code style="color:#0000ff;">rd_src=1</code>, because that will cause the mux to choose rt. If neither, it doesn't matter what <code style="color:#0000ff;">rd_src</code> is, because no register is being written to (i.e., when <code style="color:#0000ff;">wr_enable==0</code>).</li>
+<li><code style="color:#0000ff;">alu_src2[1:0]</code>: Controls which source or operand to choose for the B input (input2) of the ALU. Look at the "Operation (In Verilog)" column of the MIPS reference. What is the 2nd operand in the Verilog? If <code>R[rt]</code>, <code style="color:#0000ff;">alu_src2[1:0]=00</code>, because that will cause the mux to choose <code>R[rt]</code> (see datapath below). If <code>SignExtImm</code>, <code style="color:#0000ff;">alu_src2[1:0]=01</code>, because that will cause the mux to choose <code>SignExtImm</code>. If <code>ZeroExtImm</code>, <code style="color:#0000ff;">alu_src2[1:0]=10</code>, because that will cause the mux to choose <code>ZeroExtImm</code>.</li>
+<li><code>except</code>: Indicates that an error occurred. Should be 0 if the <code style="color:#0000ff;">opcode</code> and <code style="color:#0000ff;">funct</code> code match an instruction that exists in the MIPS ISA. Should be 1 if the <code style="color:#0000ff;">opcode</code> and <code style="color:#0000ff;">funct</code> code do not match an instruction that exists in the MIPS ISA.</li>
+</ul>
+
+<p>Correctly implementing the MIPS instruction decoder requires coordinating your understanding of what the MIPS ISA specifies, the particular implementation of the MIPS datapath, and how the circuit components behave.</p>
+
+<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse"></pl-figure></p>

@@ -1,0 +1,116 @@
+<h2>I-type Arithmetic/Logic Instruction Format</h2>
+<p>All I-type instructions have the following 32-bit machine code format.</p>
+
+<pl-figure file-name="tutorials/07_MIPS/I-type.png" directory="clientFilesCourse"></pl-figure>
+
+<p>I-type MIPS instructions that perform arithmetic or logical operations read from one register (source: <code style="color:#00aa00;">rs</code>) and an immediate constant value (<code style="color:#ff0000;">imm</code>), perform an arithmetic or logical operation on the content of those two registers, and then write to one register (destination <code style="color:#00aa00;">rt</code>). Register numbers are read as 5-bit unsigned binary values.</p>
+
+<p>The arithmetic/logical I-type assembly code instructions will use the format of <span style="color:#0000ff">mnemonic</span> <span style="color:#00aa00">destination</span>, <span style="color:#00aa00">register source</span>, <span style="color:#ff0000">immediate source</span>.</p>
+
+<table>
+<tr><td style="color:#0000ff">mnemonic&nbsp;&nbsp;&nbsp;</td></td><td  style="color:#00aa00">dest&nbsp;&nbsp;&nbsp;</td><td style="color:#00aa00">src</td><td style="color:#ff0000">immediate</td>
+<tr><td style="color:#0000ff; text-align:right;">addi</td><td style="color:#00aa00; text-align:center;">$rt,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#ff0000">imm</td></tr>
+<tr><td style="color:#0000ff; text-align:right;">ori</td><td style="color:#00aa00; text-align:center;">$rd,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#ff0000">imm</td></tr>
+</table>
+
+<p>To translate MIPS assembly code to machine code, we use our knowledge of how the assembly code is formatted, how machine code is parsed, and look-up tables like the partial table from the MIPS Reference Guide shown below.</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="vertical-align: middle;">Add Immediate</td>
+            <td style="vertical-align: middle;"><code class="mips">addi</code></td>
+            <td style="vertical-align: middle;"><code class="mips">addi $rt, $rs, imm</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rt]=R[rs] + SignExtImm;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">I / (1,2)</td>
+            <td style="vertical-align: middle;">8<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="vertical-align: middle;">Or Immediate</td>
+            <td style="vertical-align: middle;"><code class="mips">ori</code></td>
+            <td style="vertical-align: middle;"><code class="mips">ori $rt, $rs, imm</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rt]=R[rs] | ZeroExtImm;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">I / (3)</td>
+            <td style="vertical-align: middle;">d<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1&apos;b0}}, inst[15:0] }</code></li>
+</ol>
+
+<h4>I-type opcode lookup</h4>
+
+<p>All I-type instructions have different opcodes (e.g., <code>addi</code> has opcode <code>0x08</code> and <code>ori</code> has opcode <code>0x0d</code>. If only one number is listed under Opcode/Funct, that number is the opcode. Since the opcode field is 6 bits but hex digits are a multiple of 4 bits, we are interested in only the 6 least-significant bits of the hexadecimal representation or we zero-extend the hexadecimal representation to 6 bits. For example, 0x08 is 00 1000 and  0xd is 00 1101.</p>
+
+<h4>I-type register number conversion</h4>
+<p>To convert assembly code register numbers to machine code binary, we match up the register number fields across the two formats and then convert the decimal numbers to 5-bit unsigned binary representation.</p>
+
+<div class="alert alert-info" role="alert">
+Careful! The ordering of registers in the machine code and the assembly code are different. Assembly code instructions are formatted such that we assign to the register on the left (i.e., <code style="color:#00aa00">rd</code>) just like how we assign to the variable to the left of an "=" in C code (i.e., we assign to <code>x</code> in <code>x = y + 1;</code>). Machine code is formatted to make the physical wiring of circuits easier.</div>
+
+<h4>I-type immediate field</h4>
+<p>The <span style="color:#ff0000">immediate</span> field is 16-bit constant. For arithmetic instructions, the immediate field is treated as a signed or 16-bit 2's complement represented number, so we need to sign extend the immediate to become a 32-bit 2's complement represented number before we can before arithmetic operations with it (see footnote 2 in the table above). For logical instructions, the immediate field is treated as an unsigned 16-bit number, so we need to zero extend the immediate to become a 32-bit unsigned binary number before we perform logical operations with it (see footnote 3 in the table below).</p>
+
+<p>We will discuss how to construct immediate constants bigger than 16 bits later if you need them.</p>
+
+<h4>I-type conversion examples</h4>
+<p>Following are two examples of how to convert assembly instructions to machine code.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<p style="text-align:center;"><code style="color:#0000ff">addi</code> <code style="color:#00aa00">$5</code>, <code style="color:#00aa00">$11</code>, <code style="color:#ff0000">12</code></p>
+<ul>
+    <li>Convert the mnemonic using the lookup table: <span style="color:#0000ff">opcode=001000</span></li>
+    <li>Convert the registers: <code style="color:#00aa00">rs=01011</code> and <code style="color:#00aa00">rt = 00101</code></li>
+    <li>Convert the immediate: <code style="color:#ff0000">imm=0000 0000 0000 1100</code></li>
+    <li>Combine the fields to get machine code</li>
+</ul>
+<table>
+    <tr><td style="text-align:center; color:#0000ff;">opcode</td> <td style="text-align:center; color:#00aa00;">rs</td> <td style="text-align:center; color:#00aa00;">rt</td> <td style="text-align:center; color:#ff0000;">immediate</td></tr>
+    <tr><td style="color:#0000ff;">001000</td> <td style="color:#00aa00;">01011</td> <td style="color:#00aa00;">00101</td> <td style="color:#ff0000;">0000000000001100</td></tr>
+</table>
+   </div>
+    <div class="col-sm-6">
+<p style="text-align:center;"><code style="color:#0000ff">ori</code> <code style="color:#00aa00">$21</code>, <code style="color:#00aa00">$3</code>, <code style="color:#ff0000">5</code></p>
+<ul>
+    <li>Convert the mnemonic using the lookup table: <span style="color:#0000ff">opcode=001101</span></li>
+    <li>Convert the registers: <code style="color:#00aa00">rs=00011</code> and <code style="color:#00aa00">rt = 10101</code></li>
+    <li>Convert the immediate: <code style="color:#ff0000">imm=0000 0000 0000 0101</code></li>
+    <li>Combine the fields to get machine code</li>
+</ul>
+<table>
+    <tr><td style="text-align:center; color:#0000ff;">opcode</td> <td style="text-align:center; color:#00aa00;">rs</td> <td style="text-align:center; color:#00aa00;">rt</td> <td style="text-align:center; color:#ff0000;">immediate</td></tr>
+    <tr><td style="color:#0000ff;">001101</td> <td style="color:#00aa00;">00011</td> <td style="color:#00aa00;">10101</td> <td style="color:#ff0000;">0000000000000101</td></tr>
+</table>
+    </div>
+  </div>
+</div>
+
+<h4>I-type Instructions and the Arithmetic Machine</h4>
+<p>Unfortunately, we cannot implement I-type instructions with just the basic arithmetic machine since it does not have the ability to perform sign extension or zero extension or the ability to choose between them before sending their values to the ALU. Also, the destination register for these I-type instructions is <code style="color:#00aa00">rt</code> rather than <code style="color:#00aa00">rd</code>. To solve both of these issues, we will add some multiplexers.</p>
+
+<div class="alert alert-info" role="alert">
+<code>inst[31:0]</code> is a 32-bit machine code instruction. Notice how the signals rs, rt, rd, and imm16 are taken as subsets from the 32-bit instruction.
+</div>
+
+<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse"></pl-figure></p>
+
+<p>We add a mux controlled by <code style="color:#0000ff">rd_src</code> to choose whether we want to write to <code style="color:#00aa00">rd</code> for R-type instructions (<code style="color:#0000ff">rd_src=0</code>) or <code style="color:#00aa00">rt</code> for some I-type instructions (<code style="color:#0000ff">rd_src=1</code>).</p>
+
+<p>We also add a sign extender and a zero extender to create the functionality that we were missing with the original arithmetic machine. We then add a mux controlled by <code style="color:#0000ff">alu_src2</code> to choose whether we want to read from the register file (<code style="color:#0000ff">alu_src2=00</code>) or the sign-extended immediate (<code style="color:#0000ff">alu_src2=01</code>) or the zero-extended immediate (<code style="color:#0000ff">alu_src2=10</code>).</p>
+
+<div class="alert alert-info" role="alert">
+This new datapath lets us implement both R-type and I-type arithmetic and logical instructions just by changing the control signals. This is an example of how a datapath can become flexibly programmable!
+</div>

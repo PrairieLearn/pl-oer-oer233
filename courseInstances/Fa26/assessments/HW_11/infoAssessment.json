@@ -1,0 +1,82 @@
+{
+  "uuid": "afd2180f-6a9a-4a29-8924-a12943759784",
+  "type": "Homework",
+  "title": "Cache Performance",
+  "module": "Week11",
+  "set": "HW",
+  "number": "11",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-11-05T00:00:00",
+      "endDate": "2026-11-11T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-11-11T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Address sequences",
+      "questions": [
+        {
+          "id": "cache/address_sequence16",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/address_sequence24",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Hit/Miss Estimation: These problems are aimed at helping you understand relationships between the code, cache, and data that govern general patterns in performance",
+      "questions": [
+        {
+          "id": "cachesim/hw_1var_size",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "cachesim/hw_1var_stride",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    },
+    {
+      "title": "Mapping arrays to cache",
+      "questions": [
+        {
+          "id": "cache/array_to_tio_mod",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        }
+      ]
+    }
+  ]
+}

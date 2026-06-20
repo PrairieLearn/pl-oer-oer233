@@ -1,0 +1,55 @@
+<pl-question-panel>
+<h2>Learning Objectives</h2>
+<ol>
+    <li>Basic Cache Design and Implementation</li>
+</ol>
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>simplecache.cpp</code>: contains your find and insert implementations.</li>
+</ul>
+<h2>Guidelines</h2>
+<p>You may want to spend some time drawing out data structures before you begin coding.</p>
+<p>Follow good programming practices: comment your code, label variables and functions according to their purpose, use a debugger, and stick to a single coding style.</p>
+<h2>Simple Cache</h2>
+<p>For part 1, you have to finish <code>simplecache.cpp</code>. A header file, <code>simplecache.h</code>, has been provided to you with a simplified cache store and some public functions that you can use. Read the file to understand how the Simple Cache Simulator works. We have also provided simplecache_main.cpp, which provides some initial test cases and some more comments to help you understand how the simplecache simulator works. &nbsp;</p>
+<p>You have to write the two basic functions a cache should be capable of:</p>
+<ol>
+    <li><em>Find</em>: This function simulates a cache hit/miss detector. Given a tag, index, and offset combination, the function should indicate whether that combination would be a hit or a miss. When given a set index, you will need to check all cache blocks in the set to see if any of the blocks have a tag that matches the tag you are looking for. If the tag matches AND the <strong><span style="color: #e03e2d;">block is valid</span></strong>, you have a cache hit, and the function should return the correct byte of data from the cache block. If a tag match cannot be found or the found cache block is invalid, you have a cache miss, and the function should return <code>0xdeadbeef</code>, the universal <span style="text-decoration: line-through;">slaughterhouse</span> &lsquo;bad address&rsquo; code.</li>
+    <li><em>Insert</em>: This function simulates what would happen when you copy a block of data from main memory to the cache after a cache miss. Notice that this function does not have `block_offset` as an argument because you copy entire cache blocks (i.e., all offsets in a block) when you copy a cache block. When given a set index, you will need to identify the blocks associated with that set and search for an invalid cache block. If an invalid cache block is found, replace it with the block of data being inserted and return. If there is no invalid cache block, replace the 0th block in the set (overwriting whatever was in it). You can perform these replacements by calling the <code>replace</code> function provided in <code>simplecache.h</code> for the cache block you identifed (e.g., <code>block_to_replace.replace(tag, data);</code>). Note: This is NOT the Least-Recently Used replacement ploicy that we've taught you in class, but is instead a simplified (and admittedly poor) replacement policy.</li>
+</ol>
+<p>The purpose of this exercise is to get you used to how the cache hierarchy and some basic cache properties work: sets, blocks, bytes, indices, tags, etc. Keep in mind that this is a (heavily) simplified version of Part 2, so understanding it will make it easier for you to understand the subtler aspects of caching (as well as help you for the exam and future labs).</p>
+<h2>Compiling and Testing</h2>
+<p>Compile and run using the following commands:</p>
+<p><code>make simplecache</code></p>
+<p><code>./simplecache</code></p>
+<p>The expected output is in the comments in <code>simplecache_main.cpp</code></p>
+<ul>
+    <li>Our test programs will try to break your code. You are encouraged to create your own test scenarios to verify the correctness of your code.&nbsp;</li>
+    <li>Try varying the number of set indices or the set associativity of the cache in <code>simplecache_main.cpp</code>.</li>
+</ul>
+
+<h2>Workspace</h2>
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

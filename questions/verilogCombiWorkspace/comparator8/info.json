@@ -1,0 +1,24 @@
+{
+  "uuid": "56555639-4911-42ad-989c-55dbd98732eb",
+  "title": "Building an 8-bit comparator in Verilog",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_strict/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_strict/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "comparator8.v", "comparator8_tb.v"
+    ]
+  }
+}

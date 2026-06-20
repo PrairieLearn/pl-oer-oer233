@@ -1,0 +1,10 @@
+{
+  "uuid": "1ed9ac07-2898-49ff-8833-98d843dd62a9",
+  "title": "Register file timing diagram",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"]
+}

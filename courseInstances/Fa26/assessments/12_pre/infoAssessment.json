@@ -1,0 +1,83 @@
+{
+  "uuid": "1574ace9-a7fa-45c4-9b67-2425aa3470ac",
+  "type": "Homework",
+  "title": "Recursion",
+  "module": "Week7",
+  "set": "PRE",
+  "number": "12",
+  "maxPoints": 50,
+  "maxBonusPoints": 10,
+  "allowIssueReporting": false,
+  "autoClose": false,
+  "requireHonorCode": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-02T00:00:00",
+      "endDate": "2026-10-05T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-05T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/12readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "id": "mips_inbrowser/math_recursion_fib",
+          "points": 1,
+          "maxPoints": 1,
+          "triesPerVariant": 20
+        },
+        {
+          "id": "mips_inbrowser/math_recursion_sum",
+          "points": 20,
+          "maxPoints": 20,
+          "triesPerVariant": 20
+        },
+        {
+          "id": "mips_inbrowser/math_recursion_randmath",
+          "points": 15,
+          "maxPoints": 20,
+          "triesPerVariant": 20
+        },
+        {
+          "id": "mips_inbrowser/math_recursion_mySum",
+          "points": 20,
+          "maxPoints": 20,
+          "triesPerVariant": 20
+        },
+        {
+          "id": "mips_inbrowser/array_recursion",
+          "points": 15,
+          "maxPoints": 20,
+          "triesPerVariant": 20
+        }
+      ]
+    }
+  ]
+}

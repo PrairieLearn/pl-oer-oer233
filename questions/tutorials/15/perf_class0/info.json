@@ -1,0 +1,8 @@
+{
+  "uuid": "85f6a657-61d9-4d2f-8166-3288a0e6a03c",
+  "title": "Pipeline Performance (Tutorial)",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"],
+  "singleVariant": true
+}

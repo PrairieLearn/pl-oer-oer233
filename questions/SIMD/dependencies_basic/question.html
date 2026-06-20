@@ -1,0 +1,17 @@
+<pl-question-panel>
+<p>
+Identify which types of dependencies are present in the C code below.
+</p>
+
+<pl-code language="cpp">
+  {{params.code}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="acc" weight="1">
+  <pl-answer correct={{params.RAW}}>Read After Write (RAW)</pl-answer>
+  <pl-answer correct={{params.WAR}}>Write After Read (WAR)</pl-answer>
+  <pl-answer correct={{params.WAW}}>Write After Write (WAW)</pl-answer>
+</pl-multiple-choice>

@@ -1,0 +1,32 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/mips_asm",
+    "example": false,
+    "function_name": "mips_asm",
+    "question_name": "mips_asm",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "xptr": 0,
+            "yptr": 5
+        },
+        {
+            "name": "test1",
+            "xptr": 100,
+            "yptr": 42
+        },
+        {   "name": "test2",
+            "xptr": 233,
+            "yptr": 233
+        },
+        {   "name": "test3",
+            "xptr": 0,
+            "yptr": 0
+        }
+    ]
+}

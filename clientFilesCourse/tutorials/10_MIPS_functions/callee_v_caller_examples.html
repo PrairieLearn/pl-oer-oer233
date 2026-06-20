@@ -1,0 +1,290 @@
+<h1>Caller vs. Callee Save Examples</h1>
+<h3>Example 1: Caller vs. Callee vs Mixed</h3>
+<p>For the following C code</p>
+<pl-code language="c++">
+int main() {
+    // pretend more code is here
+
+    // Calculate (3!)! + 3!
+
+    int temp1 = fact(3);
+
+    int temp2 = fact(temp1);
+
+    int temp3 = temp2 + temp1;
+
+    // pretend more code is here
+
+    return 0;
+}
+
+int fact(int n) {
+    int i, f = 1;
+
+    for (i = n; n > 1; i--) {
+        f = f * i;
+    }
+
+    return f;
+}
+</pl-code>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>Caller-save style</strong></p>
+<pl-code language="bash">
+main:
+   sub  $sp, $sp, 8    # allocate stack frame for 2 regs
+   sw   $ra, 0($sp)    # save $ra on the stack
+
+   # pretend more code is here
+
+   add  $a0, $0, 3     # set fact argument    
+   jal  fact           # "call" fact function
+   move $t1, $v0       # copy return value to temp1
+
+   sw   $t1, 4($sp)    # save copy of temp1 on stack
+
+   move $a0, $t1       # copy temp1 to argument reg
+   jal  fact           # "call" fact function
+   move $t2, $v0       # copy return value to temp2
+
+   lw   $t1, 4($sp)    # restore copy of temp1 from stack
+
+   add  $t3, $t1, $t2  # temp3 = temp2 + temp1 
+
+   # pretend more code is here
+
+   lw   $ra, 0($sp)    # restore $ra from the stack
+   add  $sp, $sp, 8    # deallocate stack from for 2 regs
+
+   li   $v0, 0         # return 0
+   jr   $ra
+
+fact:
+   # Exact code does not matter!
+   # Use calling conventions to predict its behavior
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>Callee-save style</strong></p>
+<pl-code language="bash">
+main:
+   sub  $sp, $sp, 20   # allocate stack frame for 4 regs
+   sw   $ra, 0($sp)    # save $ra on the stack
+   sw   $s1, 4($sp)    # save $s1 on the stack
+   sw   $s2, 8($sp)    # save $s2 on the stack
+   sw   $s3, 12($sp)   # save $s3 on the stack
+
+   # pretend more code is here
+
+   add  $a0, $0, 3     # set fact argument    
+   jal  fact           # "call" fact function
+   move $s1, $v0       # copy return value to temp1
+
+   move $a0, $s1       # copy temp1 to argument reg
+   jal  fact           # "call" fact function
+   move $s2, $v0       # copy return value to temp2
+
+   add  $s3, $s1, $s2  # temp3 = temp2 + temp1 
+
+   # pretend more code is here
+
+   lw   $s1, 4($sp)    # restore $s1 from the stack
+   lw   $s2, 8($sp)    # restore $s2 from the stack
+   lw   $s3, 12($sp)   # restore $s3 from the stack
+   lw   $ra, 0($sp)    # restore $ra from the stack
+   add  $sp, $sp, 20   # deallocate stack from for 2 regs
+
+   li   $v0, 0         # return 0
+   jr   $ra
+
+fact:
+   # Exact code does not matter!
+   # Use calling conventions to predict its behavior
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>You can also mix and match.</p>
+<pl-code language="bash">
+main:
+   sub  $sp, $sp, 8   # allocate stack frame for 4 regs
+   sw   $ra, 0($sp)    # save $ra on the stack
+   sw   $s1, 4($sp)    # save $s1 on the stack
+
+   # pretend more code is here
+
+   add  $a0, $0, 3     # set fact argument    
+   jal  fact           # "call" fact function
+   move $s1, $v0       # copy return value to temp1
+
+   move $a0, $s1       # copy temp1 to argument reg
+   jal  fact           # "call" fact function
+   move $t2, $v0       # copy return value to temp2
+
+   add  $t3, $s1, $t2  # temp3 = temp2 + temp1 
+
+   # pretend more code is here
+
+   lw   $s1, 4($sp)    # restore $s1 from the stack
+   lw   $ra, 0($sp)    # restore $ra from the stack
+   add  $sp, $sp, 8   # deallocate stack from for 2 regs
+
+   li   $v0, 0         # return 0
+   jr   $ra
+
+fact:
+   # Exact code does not matter!
+   # Use calling conventions to predict its behavior
+</pl-code>
+
+<h3>Example 2: Caller vs. Callee for "leaf" functions (functions that don't call other functions)</h3>
+<p>For the following C code</p>
+<pl-code language="c++">
+int fact(int n) {
+    int i, f = 1;
+
+    for (i = n; n > 1; i--) {
+        f = f * i;
+    }
+
+    return f;
+}
+</pl-code>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>Caller-save style</strong></p>
+<pl-code language="bash">
+fact:
+   li    $v0, 1          # f = 1
+   move  $t1, $a0        # i = n
+for_loop:
+   ble   $t1, 1, done_loop
+   mul   $v0, $v0, $t1   # f = f * i 
+   sub   $t1, $t1, 1     # i--
+   j     for_loop
+done_loop:
+   jr    $ra             # return f
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>Callee-save style</strong></p>
+<pl-code language="bash">
+fact:
+   sub   $sp, $sp, 4    # allocate stack space for 1 reg
+   sw    $s0, 0($sp)    # save $s0 on the stack
+
+   li    $v0, 1         # f = 1
+   move  $s0, $a0       # i = n
+for_loop:
+   ble   $s0, 1, done_loop
+   mul   $v0, $v0, $s0  # f = f * i
+   sub   $s0, $s0, 1    # i--
+   j     for_loop
+done_loop:
+
+   lw    $s0, 0($sp)     # restore $s0 from the stack
+   add   $sp, $sp, 4     # deallocate stack
+   jr    $ra             # return f
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>If you have a leaf function, it's probably best to use only caller-save registers as your code is simpler.</p>
+
+
+<h3>Example 3: Caller vs. Callee </h3>
+<p>For the following C code</p>
+<pl-code language="c++">
+// pointer to x in $a0
+int function(int x[SIZE]) {
+  int temp0 = 2*x[0];
+  int temp1 = 3*x[1];
+  // temp0 needs to be in $a0
+  // temp1 needs to be in $a1
+  int temp2 = other_func(temp0, temp1);
+
+  int temp3 = temp0 + temp1 + temp2
+  return temp3;
+}
+</pl-code>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p><strong>Caller-save style</strong></p>
+<pl-code language="bash">
+function:
+   sub   $sp, $sp, 12    # allocate space for 3 registers (3*4B)
+   sw    $ra, 0($sp)     # save $ra on the stack
+
+   lw    $t0, 0($a0)     # copy x[0] from data memory
+   mul   $t0, $t0, 2     # 2*x[0]
+   lw    $t1, 4($a0)     # copy x[1] from data memory
+   mul   $t1, $t1, 3     # 3*x[1]
+
+   move  $a0, $t0
+   move  $a1, $t1
+   sw    $t0, 4($sp)     # save 2*x[0] on stack
+   sw    $t1, 8($sp)     # save 3*x[1] on stack
+   jal   other_func      # assume $a0, $a1, $t0 get overwritten
+                         # $v0 is temp2
+
+   lw    $t0, 4($sp)     # restore 2*x[0] from stack
+   lw    $t1, 8($sp)     # restore 3*x[1] from stack
+
+   add   $v0, $v0, $t0   # temp0 + temp2
+   add   $v0, $v0, $t1   # temp0 + temp1 + temp2
+
+   lw    $ra, 0($sp)     # restore $ra from stack
+   jr    $ra             # return temp3
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p><strong>Callee-save style</strong></p>
+<pl-code language="bash">
+function:
+   sub   $sp, $sp, 12    # allocate space for 3 registers (3*4B)
+   sw    $ra, 0($sp)     # save $ra on the stack
+   sw    $s0, 4($sp)     # save $s0 on the stack
+   sw    $s1, 8($sp)     # save $s1 on the stack
+
+   lw    $s0, 0($a0)     # copy x[0] from data memory
+   mul   $s0, $s0, 2     # 2*x[0]
+   lw    $s1, 4($a0)     # copy x[1] from data memory
+   mul   $s1, $s1, 3     # 3*x[1]
+
+   move  $a0, $s0        # setup function arguments
+   move  $a1, $s1        # setup function arugments
+
+   jal   other_func      # assume $s0, $s1 are not changed
+                         # $v0 is temp2
+
+   add   $v0, $v0, $s0   # temp0 + temp2
+   add   $v0, $v0, $s1   # temp0 + temp1 + temp2
+
+   lw    $s1, 8($sp)     # restore $s1 from the stack
+   lw    $s0, 4($sp)     # restore $s0 from the stack
+   lw    $ra, 0($sp)     # restore $ra from stack
+   jr    $ra             # return temp3
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

@@ -1,0 +1,90 @@
+<h3>Control Hazard</h3>
+<p>Most MIPS assembly instructions update the Program Counter (PC) by incrementing by 4 (i.e., <code>PC = PC + 4</code>). Consequently, most of the time we can safely increment PC without any problems. However, control instructions (e.g., <code>j</code>, <code>jr</code>, <code>beq</code>, <code>bne</code>) don't always (or never) increment PC and instead change PC to a value that we can't know at the time that we are fetching the instruction. For example, notice in this datapath that <code>PC+4</code> is calculated in the Fetch cycle but <code>PC + 4 + BranchAddr</code> is calculated in the Execute stage. It takes longer to figure out where to branch to. Until a branch resolves (i.e., we know what value PC should change to), we might potentially fetch instructions that we don't want to actually execute. This problem is called a <b>control hazard</b>. We resolve control hazards by "flushing" the pipeline.</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/control_hazard.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 2"></pl-figure>
+
+<p>A key challenge with control instructions is we don't know whether an instruction will be a control instruction until after we fetch and decode it. Consequently, we have to predict how to update PC every clock without knowing for sure what value PC should have next. The easiest thing to do is to predict the <code>PC = PC + 4</code> since most instructions will do that.</p>
+
+<p>In the case of branches, this means that we will predict that the branch is "not taken." When we say a branch is "taken", we mean that the next instruction to fetch should be after the label in the instruction (i.e., <code>PC = PC + 4 + BranchAddr</code> or <code>PC = JumpAddr</code>). When we say a branch is "not taken," we mean that the next instruction to fetch should be the instruction immediately below the branch (i.e., <code>PC = PC + 4</code>).</p>
+
+<h3>Flushing</h3>
+
+<p>To illustrate how to flush, let's work through an example program where the <code>beq</code> branch is "taken". 
+
+<pl-code language="bash" show-line-numbers="true">
+  beq $t0, $t1, skip
+  add $t2, $t1, $t1
+  add $t3, $t1, $t1
+  add $t4, $t1, $t1
+skip:
+  add $t2, $t2, $t2
+</pl-code>
+
+<p><b>Cycle 1</b></p>
+<ul>
+	<li><code>beq $t0, $t1, skip</code> is getting fetched from the instruction memory, but we don't know what instruction it is yet, so we predict to fetch <code>PC = PC + 4</code> (i.e., <code>add $t2, $t1, $t1</code>.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/flushing1.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 1"></pl-figure>
+
+<p><b>Cycle 2</b></p>
+<ul>
+	<li><code>beq $t0, $t1, skip</code> is decoded, but we don't know whether the branch is taken yet, so we predict that the branch will not be taken and fetch <code>PC = PC + 4</code> (i.e., <code>add $t3, $t1, $t1</code>.</li>
+	<li><code>add $t2, $t1, $t1</code> is getting fetched.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/flushing2.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 2"></pl-figure>
+
+<p><b>Cycle 3</b></p>
+<ul>
+	<li><code>beq $t0, $t1, skip</code> is in the execute stage, so we can use the ALU to perform subtraction and compare <code>$t1</code> and <code>$t0</code>. Since the <code>zero</code> flag is 1, we know that we should take the branch. We should have fetched <code>PC = PC + 4 + BranchAddr</code> 2 cycles ago (i.e., <code>add $t2, $t2, $t2</code>.</li>
+	<li><code>add $t2, $t1, $t1</code> is getting decoded.</li>
+	<li><code>add $t3, $t1, $t1</code> is getting fetched.</li>
+</ul>
+
+<p>Because it took 3 cycles for the branch to resolve, we incorrectly fetched two instructions we actually didn't want to execute. Consquently, we need to flush the fetch and decode stages of the pipeline by turning the two instructions into <code>nop</code> instructions (see the next cycle).</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/flushing3.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 3"></pl-figure>
+
+<p><b>Cycle 4</b></p>
+<ul>
+	<li><code>beq $t0, $t1, skip</code> is in the memory stage.</li>
+	<li><code>nop</code> is in the execute stage.</li>
+	<li><code>nop</code> is in the decode stage.</li>
+	<li><code>add $t2, $t2, $t2</code> is getting fetched.</li>
+</ul>
+
+<p>Our program now effectively has <code>beq $t0, $t1, skip</code> followed by <code>add $t2, $t2, $t2</code>, which is what we wanted. We just lost 2 cycles to flushing. In other words, flushing caused our program to dynamically change to the following.</p>
+
+<pl-code language="bash" show-line-numbers="true">
+  beq $t0, $t1, skip
+  nop
+  nop
+skip:
+  add $t2, $t2, $t2
+</pl-code>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/flushing4.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 4"></pl-figure>
+
+
+<h3>Table View</h3>
+
+<p>The table view of this program is illustrated below.</p>
+<table class="table table-condensed table-striped table-bordered" style="width: auto;" id="instructions" alt="The first column lists a set of instructions. Each following column is a clock cycle. Each cell indicates which stage of the pipeline each instruction is in for each clock cycle.">
+<tbody>
+	<tr>
+		<td><b>Instructions</b></td><td><b>1</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td><b>6</b></td><td><b>7</b></td><td><b>8</b></td><td><b>9</b></td><td><b>10</b></td><td><b>11</b></td><td><b>12</b></td>
+	</tr>
+	<tr>
+		<td><code>beq $t0, $t1, skip</code></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>add $t2, $t2, $t2</code></td><td></td><td></td><td></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td>
+	</tr>
+</tbody>
+</table>
+
+<p>Notice that the two flushed instructions do not appear at all in the table view and that there are no repeated stages in the table unlike a stall.</p>
+
+<h3>Generalizing flushing</h3>
+<p>The number of cycles that get flushed from a control instruction depends on the design of the pipeline and the instruction. For example, conditional branches (e.g., <code>beq</code> or <code>bne</code>) resolve in the execute stage because we need to know the result of a subtraction, so they flush 2 cycles in our 5-stage pipeline. In contrast, jump instructions (also known as unconditional branches) resolve in the decode stage (i.e., we know how to update PC as soon as we finish decoding these instructions), so they flush 1 cycle in our 5-stage pipeline. More generally, we flush N-1 instructons when a branch (conditional or unconditional) resolves in its Nth cycle of the pipeline.</p>

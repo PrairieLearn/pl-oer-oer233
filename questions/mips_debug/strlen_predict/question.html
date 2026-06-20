@@ -1,0 +1,70 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+  <pl-figure file-name="ASCII.png" directory="clientFilesQuestion"></pl-figure>
+  <p>
+    <a href="{{ options.client_files_course_url }}/alt_text/ascii.html" target="_blank">Image description</a>
+  </p>
+  <p>
+    ASCII characters are 8 bits, hence why <code>char</code> are 8 bits (or 1 byte). The table above shows the 8-bit unsigned binary value for each ASCII character. The ability to compactly store bytes of data in memory is why data memory is byte addressable.</p>
+    <p>A string is an array of ASCII characters. In C, strings are terminated by the <code>NULL</code> character (the binary encoding of 0). For example, the string "You Got This!" below is an array terminated by the NULL character (note that the space character is not 0).</p>
+
+<table class="table string-table">
+  <thead>
+    <tr>
+      <th>89</th><th>111</th><th>117</th><th>32</th><th>71</th><th>111</th><th>116</th>
+      <th>32</th><th>84</th><th>104</th><th>105</th><th>115</th><th>33</th><th>0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Y</td><td>o</td><td>u</td><td></td><td>G</td><td>o</td><td>t</td>
+      <td></td><td>T</td><td>h</td><td>i</td><td>s</td><td>!</td><td>\0</td>
+    </tr>
+  </tbody>
+</table>
+
+  <p>
+    The C code below can be used to determine the length of a string array in C. <code>string</code> is a pointer that points to the first element (<code>string[0]</code>) of the string.
+  </p>
+
+<pl-code language="c++">
+int strlen(char *string) {
+  int len = 0;
+  while (*string != 0) {
+    string ++;
+    len ++;
+  }
+  return len;
+}
+</pl-code>
+
+<h2>Predict the bug</h2>
+<markdown>
+A student has implemented the `strlen` C function in MIPS assembly and tries the following test cases
+  - `string = [67, 83, 50, 51, 51]` results in a `Unaligned address in inst/data fetch` error
+  - `string = [0, 5, 4, 3]` results in a `Unaligned address in inst/data fetch` error
+
+Help the student hypothesize about what might be causing the bug in their MIPS assembly. Discuss with your group and generate as many testable hypotheses as possible for why those test cases result in an error. A testable hypothesis (e.g., "used the condition less than 5 (`blt $a0, 5, elseif`) instead of less than or equal to 5 (`ble $a0, 5, elseif`)") is something that could be inserted into an if/then statement like the following.
+</markdown>
+ 
+<pl-code language="text">If the student used the condition less than 5 (blt $a0, 5, elseif) 
+instead of less than or equal to 5 (ble $a0, 5, elseif), 
+then they might always end up returning -5.</pl-code>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>
+
+<style>
+.string-table tr {
+  text-align: center;
+}
+.string-table th {
+  border: solid;
+}
+</style>

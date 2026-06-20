@@ -1,0 +1,12 @@
+<pl-question-panel>
+    <p>Consider the C code below, with <code>a</code> and <code>b</code> being assigned 8-bit bit strings:</p>
+
+    <pl-code language="c++">
+        char a = {{params.A}};      // {{params.Abinary}}
+        char b = {{params.B}};      // {{params.Bbinary}}
+        char c = a {{{params.operation}}} b;    // Watchout for bitwise vs. logical operations
+    </pl-code>
+    <p>What will be the value of <code>c</code> after the code above executes? Include all 8 binary digits.</p>
+
+</pl-question-panel>
+<p><pl-string-input answers-name="out0" label="Final value of c = 0b" remove-spaces="true" placeholder="" show-help-text="false" ignore-case="true"></pl-string-input></p>

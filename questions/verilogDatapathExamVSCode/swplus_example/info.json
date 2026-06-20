@@ -1,0 +1,23 @@
+{
+    "uuid": "2985befc-390f-40c6-ac68-38fb91652c0e",
+    "title": "Verilog Datapath Modification (swplus example)",
+    "topic": "Verilog",
+    "tags": ["zilles","workspace"],
+    "type": "v3",
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-verilog",
+        "serverFilesCourse": ["datapath_autograder/"],
+        "entrypoint": "/grade/serverFilesCourse/datapath_autograder/run.sh"
+    },
+    "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+        "machine.v"
+      ]
+  }
+}

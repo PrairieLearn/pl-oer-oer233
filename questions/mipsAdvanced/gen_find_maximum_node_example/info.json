@@ -1,0 +1,20 @@
+{
+    "uuid": "f4f5f05f-caba-47b2-9caf-f4b2c86d6767",
+    "title": "MIPS programming (find_maximum_node example)",
+    "topic": "MIPS Assembly",
+    "tags": [
+        "jbbaile2",
+        "generated"
+    ],
+    "type": "v3",
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+    }
+}

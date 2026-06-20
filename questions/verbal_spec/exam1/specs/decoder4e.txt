@@ -1,0 +1,8 @@
+A decoder is a device which does the reverse operation of an encoder, 
+converting an n-bit encoded signal into a 2^n-bit one-hot encoded signal.  
+One-hot encoding is where only a single bit in a bus is set to 1.
+
+Specifically, bit m of the output should be set to 1 if the input bits 
+encode the binary representation of the number m.
+
+if the enable input is 0, then all outputs should be zero.

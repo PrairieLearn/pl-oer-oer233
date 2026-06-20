@@ -1,0 +1,196 @@
+<pl-question-panel>
+
+<p>Consider the following C pseudo-code for the interrupt handler:</p>
+
+<pl-code language="c++">
+void interrupt_handler() {
+  // save assembler temporary (so we don't accidentally overwrite it)
+  // save $a0, $a1 registers (so we have some registers to work with)
+
+  int cause_register = get_cause_register();  // read a coprocessor register
+  if (((cause_register >> 2) & 0x1f) != 0) {
+    // handle exception
+    return; 
+  }
+
+  // otherwise it was an interrupt
+  while (1) {
+    cause_register = get_cause_register();  // it could have changed
+    if (cause_register == 0) {
+      break;  // no more unhandled interrupts
+    }
+    if (cause_register & 0x1000) {  // bonk interrupt (we ran into a wall)
+      // handle bonk interrupt
+      acknowledge_bonk_interrupt();
+      continue;
+    }
+    if (cause_register & 0x8000) {  // handle other interrupt
+      // ...
+    } 
+  }
+  // restore $a0, $a1, assembler temporary
+  return_from_exception();
+}
+</pl-code>
+
+<h4>Co-Processor 0</h4>
+<p>For MIPS, interrupt control is handled by co-processor 0, which we can control and query by reading and writing its numbered registers using two
+special instructions.</p>
+
+<p><code>mtc0</code>: copies from a general-purpose register (e.g., <code>$t4</code>) to a numbered register on co-processor 0 (e.g., <code>$12</code>).</p>
+
+<p><code>mfc0</code>: reads a numbered register on co-processor 0 (e.g., <code>$13</code>) into a general-purpose register (e.g., <code>$t4</code>).</p>
+
+<p>The following table lists the relevant co-processor 0 numbered registers. Note, these numbered registers are NOT the same as the registers in the register file (sorry it's confusing, we didn't name them).</p>
+
+  <table class="register-table" border = "1">
+    <tr>
+      <th style="width: 175px">Register Number</th>
+      <th>What it does</th>
+    </tr>
+    <tr>
+      <td><code>$12</code></td>
+      <td><b>status register</b>; for controlling which interrupts are enabled</td>
+    </tr>
+    <tr>
+      <td><code>$13</code></td>
+      <td><b>cause register</b>; for seeing what the cause of an interrupt/exception was</td>
+    </tr>
+    <tr>
+      <td><code>$14</code></td>
+      <td><b>exception PC register</b>; where to return to after handling interrupt/exception</td>
+    </tr>
+  </table>
+<p></p>
+
+<div id="question-prompt">
+<h2>Questions</h2>
+
+<p>Following are a series of questions about how the MIPS code below handles interrupts that come from a hypothetical SPIMbot. The MIPS code is an implementation of the C pseudocode above for the MIPS interrupt handler. A few things to note about the MIPS code. First, there is both a user program that begins with <code>.text</code> and a kernal (or Operating System) program that begins with <code>.ktext</code>. The user program is an example of a program that you might write. The kernel program is an example of an interrupt handler that you might use for SPIMbot labs. Figuring out how the interrupt handler works now will save you a lot of time later when you need to program the SPIMbot.</p>
+
+<div class="alert alert-danger" role="alert">
+Beneath the MIPS code is a table of SPIMbot operations that can be accessed by memory-mapped IO. Use the table to determine the behavior of the SPIMbot in the code below.
+</div>
+</div><!-- end question-prompt -->
+
+<div style="margin-bottom: 1rem;">
+  <pl-split-view left-ids="question-prompt question-list" right-ids="interrupt-code-table"></pl-split-view>
+</div>
+
+</pl-question-panel>
+
+<div id="question-list">
+<h4>Q1: Bonk Interrupt</h4>
+<pl-question-panel>
+<p>What happens if SPIMbot hits a wall (i.e., a bonk interrupt is triggered)?</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="q1" weight="1">
+  <pl-answer correct="false">Requests the current x/y-coordinates of the SPIMbot</pl-answer>
+  <pl-answer correct="false">Sets the velocity to 0</pl-answer>
+  <pl-answer correct="false">Sets a timer</pl-answer>
+  <pl-answer correct="false">Makes the SPIMbot go west</pl-answer>
+  <pl-answer correct="true">Turns the SPIMbot around (i.e., 180 degree turn)</pl-answer>
+</pl-multiple-choice>
+
+<h4>Q2: Timer interrupt</h4>
+<pl-question-panel>
+<p>What happens on a timer interrupt (check all that apply)</p>
+</pl-question-panel>
+<pl-checkbox answers-name="q2" weight="1">
+  <pl-answer>Triggers a bonk interrupt</pl-answer>
+  <pl-answer correct="true">Requests another timer interrupt</pl-answer>
+  <pl-answer>Turns the SPIMbot around (i.e., 180 degree turn)</pl-answer>
+  <pl-answer>Performs a relative turn of 90 degrees to the left</pl-answer>
+  <pl-answer correct="true">Performs a relative turn of 90 degrees to the right</pl-answer>
+</pl-checkbox>
+
+<h4>Q3: More Timer Interrupt</h4>
+<pl-question-panel>
+<p>What path should SPIMbot take if it doesn't hit a wall?</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="q3" weight="1">
+  <pl-answer correct="false">Move for 50,000 cycles and stop</pl-answer>
+  <pl-answer correct="false">Move in a line, turning around every 50,000 cycles</pl-answer>
+  <pl-answer correct="false">Bounce between two walls in a line</pl-answer>
+  <pl-answer correct="false">Move in a counter-clockwise square</pl-answer>
+  <pl-answer correct="true">Move in a clockwise square</pl-answer>
+</pl-multiple-choice>
+
+<h4>Q4: Exception</h4>
+<pl-question-panel>
+<pl-figure file-name="interrupt_pc.png" directory="clientFilesQuestion"></pl-figure>
+<p>
+An exception occurs when a running program tries to do something illegal (e.g., read from an unaligned address or uses an unrecognized instruction). The Program Counter of the problematic instruction is stored in the Exception PC (<code>$14</code> in co-processor 0) so that feedback about the error can be sent to the programmer/user if desired (this is how the console in the MIPS debugger knows which instructions have errors). On the datapath, <code>exc==1</code> on an exception, so <code>EPC=PC</code>. At the same time, the <code>PC</code> is assigned the address of the interrupt handler function in the OS (i.e., <code>PC=0x80000180</code>). On the datapath, this is done by the MUX just to the left of the PC Register.</p>
+
+<p>The last instruction of the interrupt handler is <code>eret</code> which sets the PC back to the value stored in the Exception PC <code>PC = EPC</code> (i.e., the address of the instruction that tried to something illegal). In the datapath, this is done by the <code>eret</code> mux.</p>
+</p>
+
+<p>What happens on an exception? To figure this out, start at line 70.</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="q4" weight="1">
+  <pl-answer correct="false">Does nothing and returns to the user code</pl-answer>
+  <pl-answer correct="false">Prints "Non-interrupt exception\n" once</pl-answer>
+  <pl-answer correct="false">Prints "Unhandled interrupt type\n" once</pl-answer>
+  <pl-answer correct="false">Prints "Unhandled interrupt type\n" infinitely</pl-answer>
+  <pl-answer correct="true">Prints "Non-interrupt exception\n" infinitely</pl-answer>
+</pl-multiple-choice>
+<pl-submission-panel>
+We keep repeating the same error over-and-over again because nothing is done to fix the error by the interrupt/exception handler. <code>EPC = PC</code> when the error happens. <code>PC = EPC</code> when the exception handling returns, so we get stuck in an infinite loop.
+</pl-submission-panel>
+</div><!-- end question-list -->
+
+<pl-question-panel>
+<div id="interrupt-code-table">
+<h2>SPIMbot Memory-mapped I/O and Interrupts</h2>
+
+  <table class="register-table" border = "1">
+    <tr>
+      <th>What</th>
+      <th>How</th>
+    </tr>
+    <tr>
+      <td>get SPIMbot's current x/y-coordinate</td>
+      <td><code>lw</code> from <code>0xffff0020</code> (x)<br> <code>lw</code> from <code>0xffff0024</code> (y)</td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's angle (absolute)</td>
+      <td><code>sw</code> the angle to <code>0xffff0014</code><br><code>sw</code> 1 to <code>0xffff0018</code></td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's angle (relative)</td>
+      <td><code>sw</code> the angle to <code>0xffff0014</code> <br> <code>sw</code> 0 to <code>0xffff0018</code></td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's velocity</td>
+      <td><code>sw</code> a number between -10 and 10 to <code>0xffff0010</code></td>
+    </tr>
+    <tr>
+      <td>read the current time</td>
+      <td><code>lw</code> from <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>request a timer interrupt</td>
+      <td><code>sw</code> the desired (future) time to <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>acknowledge a bonk interrupt</td>
+      <td><code>sw</code> any value to <code>0xffff0060</code></td>
+    </tr>
+    <tr>
+      <td>acknowledge a timer interrupt</td>
+      <td><code>sw</code> any value to <code>0xffff006c</code></td>
+    </tr>
+  </table>
+<br />
+<pl-code language="bash" directory="clientFilesCourse" source-file-name="interrupt_handler.s" show-line-numbers="true"></pl-code>
+</div><!-- end interrupt-code-table -->
+</pl-question-panel>
+
+<style>
+  .register-table {
+    width: 100%;
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+  }
+</style>

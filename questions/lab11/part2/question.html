@@ -1,0 +1,114 @@
+<pl-question-panel>
+<h2>Learning Objectives</h2>
+<ol>
+    <li>Basic Cache Design and Implementation</li>
+</ol>
+<h2>Files that will be graded</h2>
+<ul>
+    <li>
+        <p><code><em>cacheblock.cpp</em>, <em>cacheconfig.cpp</em>, <em>cachesimulator.cpp</em>, and <em>utils.cpp</em></code>: contain your cache implementation.&nbsp;</p>
+    </li>
+</ul>
+<h2>Guidelines</h2>
+<ul>
+    <li>You may want to spend some time drawing out data structures before you begin coding.</li>
+    <li>Follow good programming practices: comment your code, label variables and functions according to their purpose, use a debugger, and stick to a single coding style.&nbsp;</li>
+    <li>Our test programs will try to break your code. You are encouraged to create your own test scenarios to verify the correctness of your code. One good test is to run your cache with different cache block lengths and sizes, with different levels of associativity, and with different writing policies. We <strong>strongly recommend</strong> following the steps listed in the Specifics section. Writing small portions and then testing them immediately will make your life a lot easier.</li>
+</ul>
+<h2>Cache Write Policies</h2>
+<p>There are two sets of policies you need to be aware of when writing to the cache. The first two policies - <code>write-back</code> and <code>write-through</code> - indicate when to write to the cache and data memory on a cache hit.</p>
+<ul>
+    <li><code>write-through</code>: Write to both the cache and main memory on a cache hit for a store instruction. Good because the cache and memory stay coherent (i.e., store the same value), but not generally used because it is slow, effectively making all cache writes into slow cache misses that must access the main memory.</li>
+    <li><code>write-back</code>: Write to only the cache on a cache hit for a store instruction. Use a dirty bit to keep track of whether a cache blocks has ever been written to: 1 for dirty or written to, 0 for clean or never written to. When a dirty cache block needs to be replaced because of a future cache miss, write the data in the cache block back to memory before replacing the cache block. Good because it makes writes faster, but at the expense of slightly more complexity. Baseline behavior for modern caches.</li>
+</ul>
+<p>The other two policies - <code>write-allocate</code> and <code>write-around</code> - indicate when to write to the cache and data memory on a cache miss. </p>
+<ul>
+    <li><code>write-allocate</code>: Write to both the cache and main memory on a cache miss for a store instruction. Keeps coherence (i.e., dirty bit = 0) between the cache and memory to start. Good assuming you plan to re-use the data you just stored. Baseline behavior for modern caches.</li>
+    <li><code>write-around</code>: Write to only the main memory on a cache miss for a store instruction. Useful when you know you are not planning to re-use the data you are storing and want to keep more useful data in your cache.</li>
+</ul>
+<h2>Cache Simulator</h2>
+<p>A cache simulator is a program that is used by computer architects to estimate the performance of caches of different sizes for a given workload. A key idea of a simulator is that <em>it is not a cache design itself</em>; it is instead a model. So we design a simulator slightly differently than a cache. For instance, keeping track of flag values and the such are done in ways that are easy to do in software, and are not implemented how they actually are in hardware. Also, while cache indices are tracked implicitly in hardware (they are intrinsic to the circuit design), in the simulator we explicitly store the index of each cache block within the block for simplicity. For the second deadline, you will be completing a program to simulate a cache for a processor. The simulator will read in a trace of memory instructions (32-bit addresses) that has two kinds of operations:</p>
+<ul>
+    <li>R x: Reads the data at location x.</li>
+    <li>A x y z: Reads the data at memory locations y and z (in that order), adds them, and writes the result into location x.</li>
+</ul>
+<p>Additionally, the simulator will determine which are cache hits and which are cache misses. The pattern of writing data to memory will be based on the various paradigms that you have learned in class.</p>
+<p><strong>We have provided some functions to get you started so that you do not need to worry about the specific implementation of how we store and manage the data</strong> (though you are welcome to go through it for your own interest).</p>
+<p>Your cache should be able to handle variable total sizes, variable block sizes and degrees of associativity, and different writing paradigms:</p>
+<ul>
+    <li>The block size <strong>will </strong>be a power of two.</li>
+    <li>The cache size <strong>does not</strong> need to be a power of two.</li>
+    <li>The number of sets <strong>will </strong>be a power of two to allow for easy indexing.</li>
+    <li>The number of blocks per set (the associativity) <strong>does not</strong> need to be a power of two.</li>
+</ul>
+<p>For example, 20 cache blocks with 5-way associativity will mean 4 sets.</p>
+<p>For associative caches, you should implement a Least Recently Used replacement policy. LRU can be implemented in a variety of ways. For this lab, the simulator keeps a &ldquo;clock&rdquo; (the <code>_use_clock</code> member of <code>CacheSimulator</code>), which is just a counter of accesses. Each block has a <code>last_used_time</code> member. When a block is accessed, you increment the clock and update the last used time of the block. For LRU replacement, the block in a set with the oldest (i.e. smallest) last used time is the LRU block.</p>
+<h2>Specifics</h2>
+<p>The simulator is split across a few classes. You should take a look at all the header files to see what functionality each class provides, and how you can use that functionality in your implementation.</p>
+<p>We&rsquo;ve provided both unit tests (in <code>cacheblock_test.cpp, cacheconfig_test.cpp</code> and <code>utils_test.cpp</code>) and full simulator tests (in the <code>trace_files</code> directory). As always, you should augment these tests with your own. You can compile and run the unit tests using the following commands:</p>
+<p><code>make unit_tests</code></p>
+<p><code>./unit_tests</code></p>
+<p>The details of the simulator tests and how to run them are in the next section. Here&rsquo;s the order we <strong>very strongly</strong> suggest following for completing this lab; the key idea is completing a portion at a time and then testing it immediately (and fixing any bugs).</p>
+<ol>
+    <li>Implement the <code>CacheConfig</code> constructor in <code>cacheconfig.cpp</code>, which computes and stores the number of bits in each portion of the address for a specific cache configuration. Some handy functions such as <code>log_2</code> are available in <code>utils.h</code>. Remember that our addresses are 32 bits. <strong>Test it using the unit tests.</strong> (see <code>CacheConfig.NumBits</code>)</li>
+    <li>Implement <code>extract_block_offset</code>, <code>extract_index</code> and <code>extract_tag</code> in <code>utils.cpp</code>. Some handy functions are available in <code>utils.h</code>. Test it using the unit tests. (see <code>Utils.Extract</code> and <code>Utils.Extract32BitTag</code>) <em>Hint</em>: to get a bitstring of N 1s, you can do <code>(1 &lt;&lt; N) - 1</code>. However, shifting by an amount greater than or equal to the width of your type (in this case, 32 bits) is undefined behavior, so make sure you don&rsquo;t run into that, hence the <code>Utils.Extract32BitTag</code> test.</li>
+    <li>Implement the <code>get_address</code> function in <code>cacheblock.cpp</code>, which computes the <em>starting </em>memory address of a block. <strong>Test it using the unit tests</strong>. (see <code>CacheBlock.GetAddress)</code> <strong>At this point, all of our provided unit tests should pass.</strong></li>
+    <li>Implement the <code>find_block</code> function in <code>cachesimulator.cpp</code>, which searches for the block containing a particular address in the cache (if such a block exists). The function comment has implementation details.</li>
+    <li><strong></strong>Implement the <code>bring_block_into_cache</code> function in <code>cachesimulator.cpp</code>, which loads a block from memory into the cache. The function comment has implementation details.</li>
+    <li>Implement the <code>read_access</code> function in <code>cachesimulator.cpp</code>. The function comment has implementation details, and our LRU implementation is detailed in the previous section.</li>
+    <li>Try out the simulator with the <code>basic</code>, <code>block</code>, <code>associativity</code>, and <code>lru</code> traces; details are in the next section. Make sure cache reads work correctly for a variety of cache sizes, block sizes and associativities.</li>
+    <li>Implement the <code>write_access</code> function in <code>cachesimulator.cpp</code>. The function comment has implementation details.</li>
+    <li>Try out the simulator with the <code>write_back</code> and <code>write_allocate</code> traces to make sure the writing policies are implemented correctly.</li>
+    <li>For final testing, run your simulator against <code>gcc-trace.verbose</code> and then <code>gcc-trace</code>. Unfortunately, the sheer size of these traces make debugging difficult, but they at least tell you if your simulator is behaving correctly for complicated traces.</li>
+</ol>
+<h2>Running the simulator</h2>
+<p>Compile and run the simulator as follows:</p>
+<p><code>make cachesim</code></p>
+<p><code>./cachesim &lt;trace_file&gt; &lt;data_file&gt; &lt;cache_size&gt; &lt;block_size&gt; &lt;associativity&gt; &lt;write_back&gt; &lt;write_allocate&gt; [verbose]</code></p>
+<ul>
+    <li><code>trace_file</code> is a file containing the loads and adds the simulator will run.</li>
+    <li><code>data_file</code> is a file containing the initial values stored in each memory location.</li>
+    <li><code>cache_size</code> is an integer representing the cache size in words.</li>
+    <li><code>block_size</code> is an integer representing the number of words in each block.</li>
+    <li>associativity is an integer representing the associativity of the cache.</li>
+    <li><code>write_back</code> is a <code>1</code> or a <code>0</code>, if the cache is a write-back cache or not, respectively.</li>
+    <li><code>write_allocate</code> is a <code>1</code> or a <code>0</code>, if the cache allocates on writes or not, respectively</li>
+    <li><code>verbose </code>is an optional argument. If you include <code>verbose</code> as the eighth argument, the code will print out the result of each operation</li>
+</ul>
+<p>For example:</p>
+<p><code>./cachesim trace_files/lru data_files/data 4 1 4 0 0 verbose</code></p>
+<h2>Provided Traces</h2>
+<p>We&rsquo;ve provided some small traces to facilitate testing and debugging. Each trace should be run against the data file <code>data_files/data</code>, and you can use the verbose parameter to see exactly how your cache is behaving. You should test your cache&rsquo;s behavior for a variety of cache sizes, block sizes, associativities and write policies. We recommend creating more small traces to cover other scenarios.</p>
+<ul>
+    <li><code>basic</code> consist of 5 accesses to the same address (the first should miss, the rest should hit).</li>
+    <li><code>block</code> consists of accesses to sequential addresses; run this trace varying the block size of the cache (the first access to a block should miss, the rest should hit; so for a sufficiently large block size, all accesses but the first should be hits).</li>
+    <li><code>associativity</code> accesses two memory locations alternately. Depending on the cache configuration, this could result in all 4 accesses being misses, only the first two being misses, or only the first one being a miss.</li>
+    <li><code>lru</code> tests LRU eviction. If you run with a cache size of 4, a block size of 1 and an associativity of 4, the first four accesses should miss, the next one should hit (making 1 the LRU block), the next one should miss, and the last three should hit, indicating the LRU block got evicted.</li>
+    <li><code>write_back</code> tests write-back vs. write-through behavior. The number of memory writes will vary depending on that, and you should also check the data values to ensure dirty blocks are written back correctly.</li>
+    <li><code>write_allocate</code> tests write-allocate vs. write-around behavior, which will cause the second access to either be a hit or a miss.</li>
+</ul>
+<p>We&rsquo;ve also provided a large trace (<code>gcc-trace</code>) and a prefix of it (<code>gcc-trace.verbose</code>) to verify your simulator&rsquo;s behavior. Expected outputs for a variety of different cache configurations are provided in the <code>test_cases</code> directory in the files <code>gcc-trace.output</code> and <code>gcc-trace.verbose.output</code>. These files contain the commands to run each configuration, and you can then use <code>diff</code> to compare your output to the expected output.</p>
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

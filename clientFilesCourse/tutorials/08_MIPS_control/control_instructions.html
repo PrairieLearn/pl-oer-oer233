@@ -1,0 +1,194 @@
+<h1>Control Instructions</h1>
+<p>For simple programs, like the following, the Program Counter (<code>PC</code>) increments by 4 (<code>PC = PC+4</code>) for arithmetic/logical instructions to point to the address of the next instruction of the program stored in memory. For example, in the code below, the C program (left) should progress sequentially through the instructions, assigning first to <code>x</code>, then to <code>w</code>, and then to <code>y</code>. The equivalent MIPS assembly program (right) accomplishes this sequential behavior by storing each 32-bit machine code instruction in 4 consecutive memory addresses storing with (hypothetically) address <code>0x04000000</code>. <code>PC</code> would start with the address <code>0x04000000</code> stored in it to execute the <code>add</code> instruction. <code>PC</code> would increment by 4 to <code>0x04000004</code> so that it points to the <code>and</code> instruction next.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-3">
+            <pl-code language="c++">
+x = y + z;
+w = x & z;
+y = x ^ w;
+            </pl-code>
+        </div>
+        <div class="col-sm-9">
+            <pl-code language="bash">
+add  $5, $6, $7  # stored in inst memory addr 0x04000000
+and  $4, $5, $7  # stored in inst memory addr 0x04000004
+xor  $6, $5, $4  # stored in inst memory addr 0x04000008
+            </pl-code>
+        </div>
+    </div>
+</div>
+
+<p>This behavior is sufficient if we only want to implement arthmetic/logical instructions, but is insufficient to implement <span style="color:blue">control</span> structures such as conditionals (e.g., <code style="color:blue">if</code>) and loops (e.g., <code style="color:blue">for</code>). To make these control structures work, we need to change <code>PC</code> by either skipping instructions (i.e., incrementing <code>PC</code> by more than 4) or returning back to previous instructions (i.e., decrementing <code>PC</code>). Let's discuss four MIPS instructions that modify <code>PC</code> rather to create <span style="color:blue">control</span> structures.</p>
+
+<div class="alert alert-info" role="alert">
+You can tell an instruction is a control instruction because it assigns to <code>PC</code> (i.e., of the form <code>PC =</code>) rather than the register file (i.e., of the form <code>R[rd] =</code> or <code>R[rt] =</code>)
+</div>
+
+<h3>Conditional Branches</h3>
+<p>Conditional instructions Branch on Equal (<code>beq</code>) and Branch on Not Equal (<code>bne</code>) are used to implement conditional <span style="color:blue">control</span> structures such as <code style="color:blue">if</code> and the conditional portion of a <code style="color:blue">for (initialize; conditional; increment)</code> loop declaration. These control structures choose between two possible next instructions to execute.</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>beq</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>beq $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>if(R[rs] == R[rt])</code><br><code>&#xA0; PC=PC+4+BranchAddr</code><br><code>else</code><br><code>&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">4<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Not Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>bne</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>bne $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>if(R[rs] != R[rt])</code><br><code>&#xA0; PC=PC+4+BranchAddr</code><br><code>else</code><br><code>&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">5<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code>ZeroExtImm = { {16{1&apos;b0}}, inst[15:0] }</code></li>
+    <li><code>BranchAddr = { {14{immediate[15]}}, immediate, 2&#x2019;b0 }</code></li>
+</ol>
+
+<p>The MIPS reference guide tells us that both instructions are I-type instructions that treat the two registers as sources of data. The two branch read the data from two registers <code>R[rs]</code> and <code>R[rt]</code> and compare their values. For <code>beq</code>, if these two registers are equal (the condition is true) the instruction will branch (i.e., increment <code>PC</code> to a value other than <code>PC+4</code>). If these two registers are not equal (the condition is false), <code>beq</code> will do the default behavior (<code>PC=PC+4</code>). For <code>bne</code>, if these two registers are not equal (the condition is true), the instruction will branch (i.e., increment <code>PC</code> to a value other than <code>PC+4</code>). If these two registers are equal (the condition is false), <code>bne</code> will do the default behavior (<code>PC=PC+4</code>).</p>
+
+<p>Where we branch to when the conditional is true for both instructions is determined by <code>BranchAddr</code>, which is determined by the immediate field (footnote 4). <code>BranchAddr</code> is a sign-extended immediate field (i.e., the <code>14{immediate[15]}</code>) that has been shifted to the left by 2 (i.e., the <code>2'b0</code>). The immediate field is sign-extended so that it is treated like a signed number, so that we can increment or decrement <code>PC</code>. We shift the signed immediate field to the left by 2, because all instructions must be stored at addresses that are divisible by 4 in the instruction memory (<code><< 2 == *4</code>). In other words, multiplying the immediate field by 4 ensures that the instruction we branch to can be a valid instruction.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+add  $4, $6, $9  # inst mem addr 0x04000000
+beq  $4, $5, 2   # inst mem addr 0x04000004
+xor  $6, $7, $8  # inst mem addr 0x04000008
+add  $8, $8, 1   # inst mem addr 0x0400000C
+or   $4, $8, $9  # inst mem addr 0x04000010
+</pl-code>
+
+<p>If <code>R[5] == R[4]</code>, the next instruction to execute would be the <code>or</code> instruction. <code>PC = PC+4+(2*4) = PC+12</code>, which means <code>PC = 0x04000004+0xC = 0x04000010</code>.</p>
+<p>If <code>R[5] != R[4]</code>, the next instruction to execute would be the <code>xor</code> instruction, because <code>PC=PC+4</code>, which means <code>PC = 0x04000004+0x4 = 0x04000008</code>.</p>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+add  $4, $6, $9  # inst mem addr 0x04000000
+bne  $4, $5, -2  # inst mem addr 0x04000004
+xor  $6, $7, $8  # inst mem addr 0x04000008
+add  $8, $8, 1   # inst mem addr 0x0400000C
+or   $4, $8, $9  # inst mem addr 0x04000010
+</pl-code>
+
+<p>If <code>R[5] != R[4]</code>, the next instruction to execute would be the <code>add</code> instruction. <code>PC = PC+4+(-2*4) = PC-4</code>, which means <code>PC = 0x04000004-0x4 = 0x04000000</code>.</p>
+<p>If <code>R[5] == R[4]</code>, the next instruction to execute would be the <code>xor</code> instruction, because <code>PC=PC+4</code>, which means <code>PC = 0x04000004+0x4 = 0x04000008</code>.</p>
+        </div>
+    </div>
+</div>
+
+<h3>Unconditional Branches (a.k.a. Jumps)</h3>
+<p>Unconditional branch instructions Jump (<code>j</code>) and Jump Register (<code>jr</code>) can be used to implement unconditional <span style="color:blue">control</span> structures such as jumping over an <code>else</code> when an <code>if</code> is true, jumping back to the top of a loop after an iteration, or jumping back from a function (i.e., <code style="color:blue">return</code>).</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>j</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>j address</code> or <code>j label</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>PC=JumpAddr</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">J / (5)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">2<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump Register</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>jr</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>jr $rs</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>PC=R[rs]</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 08<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code>ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code>BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+    <li><code>JumpAddr = { PC+4[31:28], address, 2'b0 }</code></li>
+</ol>
+
+<h5>Jump (<code>j</code>)</h5>
+<p>The MIPS reference guide tells us that the <code>j</code> instruction is a J-type instruction. J-type instructions have only an opcode and an <span style="color:#00aa00">address</span> field.</p> 
+
+<p><pl-figure file_name="tutorials/08_MIPS_control/j-type.png" directory="clientFilesCourse"></pl-figure></p>
+
+<p>Where we jump is determined by <code>JumpAddr</code>, which is determined by the <span style="color:#00aa00">address</span> field (footnote 5). <code>JumpAddr</code> has 3 parts. <code>2'b0</code> shifts the <span style="color:#00aa00">address</span> field to the left by 2 so that whatever value is stored in address will always be a multiple of 4. <span style="color:#00aa00">address</span> primarily determines what address we go to next. <code>PC+4[31:28]</code> is a necessary evil given the limitations of our 32-bit machine encode width. All addresses are 32 bits, but a left-shifted <span style="color:#00aa00">address</span> field is only 28 bits. We need 4 more bits. Since most programs are small, it's likely that the 4 most-significant bits of <code>PC</code> will not change when we jump, so we constrain <code>j</code> instructions to keep the same 4 most-significant bits of <code>PC</code>.</p>
+
+<h5>Examples</h5>
+<div class="alert alert-info" role="alert">
+Notice how the 4 most significant-bits of the instruction memory addresses don't change in these examples!
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <pl-code language="bash">
+beq  $4, $5, 2   # inst mem addr 0x04000000
+xor  $6, $7, $8  # inst mem addr 0x04000004
+j    0x04000010  # inst mem addr 0x04000008
+add  $8, $8, 1   # inst mem addr 0x0400000C
+or   $4, $8, $9  # inst mem addr 0x04000010
+            </pl-code>
+<p>This is an example of an <code style="color:blue">if-else</code> conditional. <span style="color:blue">If</span> the <code>beq</code> is true, it will branch over the <code>xor</code> and <code>j</code> to the <code>add</code> instruction. <span style="color:blue">Else</span> when <code>beq</code> is false, the code will execute the <code>xor</code> instruction and then jump over the <code>add</code> to the <code>or</code>. We execute either the <code>xor</code> or the <code>add</code> but never both.</p>
+        </div>
+        <div class="col-sm-6">
+            <pl-code language="bash">
+bne  $4, $5, 2   # inst mem addr 0x04000000
+add  $4, $4, 1   # inst mem addr 0x04000004
+j    0x04000000  # inst mem addr 0x04000008
+or   $4, $8, $9  # inst mem addr 0x0400000C
+            </pl-code>
+<p>This is an example of a loop. <span style="color:blue">If</span> the <code>bne</code> is false, it executes the <code>add</code> and then jumps back to the <code>bne</code> to perform another iteration. The loop ends when <code>bne</code> is true, branching to the <code>or</code>.</p>
+        </div>
+    </div>
+</div>
+
+<h5>Jump Register (<code>jr</code>)</h5>
+<p>The MIPS reference guide tells us that the <code>jr</code> instruction is an R-type instruction, but we use only one register as a source (<code>$rs</code>). <code>jr</code> simply copies <code>R[rs]</code> into <code>PC</code>, which means that <code>R[rs]</code> must be a valid address in the instruction memory (i.e., divisible by 4).</p>
+
+<p>The main reason to use <code>jr</code> is to return from a function call. Function calls may exist very far away in memory or are dynamic (i.e., multiple places may call our function), so we store the address we want to return to in a register. We use <code>jr</code> to return to that location at the end of the function. We can't use <code>j</code> because it will always jump to the one location. <code>jr</code> can jump to a variable location.</p>
+
+<h5>Examples</h5>
+<p>You may have noticed that we typically give you the following starter code for questions in PrairieLearn. The last line is either <code>jr $31</code> or <code>jr $ra</code>. We call your code as a function from a main function that you can't see and the <code>jr $31</code> returns to the main function.</p> 
+
+<pl-code language="bash">
+.globl  mips_asm
+mips_asm:
+# Do not touch the code above
+# We use the above to call your code as a function
+# Write your MIPS assembly code below
+
+
+# Do not touch the code below
+# We use the code below to return from your code
+  jr   $31
+</pl-code>

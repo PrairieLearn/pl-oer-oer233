@@ -1,0 +1,39 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Adders">
+<iframe id="kmsembed-1_80fskhv1" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_80fskhv1/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+    <pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/adders.html" log-tag-warnings="false"></pl-template>
+    <pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/multibit_adder.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+	<p>Specify the outputs of the half adder circuit given the provided inputs.</p>
+</pl-question-panel>
+	<pl-overlay width="400" height="200">
+		<pl-background>
+			<pl-figure file-name="tutorials/03_ALU/half_adder_image.png" directory="clientFilesCourse" width="350"></pl-figure>
+		</pl-background>
+		<pl-location top=55 left=10>
+			{{params.a}}
+		</pl-location>
+		<pl-location top=115 left=10>
+			{{params.b}}
+		</pl-location>
+		<pl-location top=55 left=375>
+			<pl-string-embed answers-name="sum" ignore-case="true" remove-spaces="true" display="inline" size="25" show-help-text="false" placeholder="?"></pl-string-embed>
+		</pl-location>
+		<pl-location top=115 left=375>
+			<pl-string-embed answers-name="carry" ignore-case="true" remove-spaces="true" display="inline" size="25" show-help-text="false" placeholder="?"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+
+<pl-answer-panel>
+	<p>Want to watch <a href="https://www.youtube.com/watch?v={{params.video_hash}}" target="_blank">video demonstrating how to solve this kind of problem</a>?</p>
+</pl-answer-panel>

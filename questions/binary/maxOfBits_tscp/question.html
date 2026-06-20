@@ -1,0 +1,17 @@
+<pl-question-panel>
+    <p>
+        What is the decimal value of the largest magnitude <b>{{params.positive}} {{params.typer}}</b> binary number that can be represented using {{params.qValue}} bits? (Note: We are asking for the largest magnitude number, not the magnitude of that number.)
+    </p>
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+    <pl-integer-input answers-name="largest"></pl-integer-input>
+</pl-hide-in-panel>
+<pl-answer-panel>
+    <p>
+        The answer is = {{correct_answers.largest}}.
+    </p>
+
+    <p>
+        Want to watch a <a href="https://www.youtube.com/watch?v={{params.video}}" target="_blank">video demonstrating how to solve this kind of problem</a>?
+    </p>
+</pl-answer-panel>

@@ -1,0 +1,27 @@
+<h2>Cache Specs</h2>
+<pl-question-panel>
+<p>
+In this and the next question, we will explore why we use set associativity in caches. In this part, you will first explore how changing the set associativity of a cache will affect the functions mapping addresses to the cache.
+</p>
+
+<p>
+Let's explore what happens when we change the set associativity of a cache by again considering caches that could conceivably be used with a modern MIPS ISA. The MIPS ISA uses 32-bit addresses to support a main memory of up to 4GB in size. Suppose that we want a <strong>{{params.cache_size}}KB L1 cache with  {{params.block_size}}B cache blocks</strong>. Reminder: K = $2^{10}$, M = $2^{20}$, G = $2^{30}$.
+</p>
+</pl-question-panel>
+<div class="alert alert-danger" role="alert">
+In addition to determining the number of blocks in the cache, pay attention to the number of blocks in a set.
+</div>
+<p>Calculate the missing values in the equations below that you need to calculate the tag, index, and offset of an address for this cache if it was direct-mapped? Hint: You did this last class.</p>
+<p>Offset = Address % <pl-integer-input answers-name="blocks1" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Index = Address / <pl-integer-input answers-name="blocks11" display="inline" show-help-text="false" size="10"></pl-integer-input> % <pl-integer-input answers-name="num_sets1" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Tag = Address / <pl-integer-input answers-name="sets_and_blocks1" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+
+<p>Calculate the missing values in the equations below that you need to calculate the tag, index, and offset of an address for this cache if it was 2-way set associative? </p>
+<p>Offset = Address % <pl-integer-input answers-name="blocks2" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Index = Address / <pl-integer-input answers-name="blocks21" display="inline" show-help-text="false" size="10"></pl-integer-input> % <pl-integer-input answers-name="num_sets2" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Tag = Address / <pl-integer-input answers-name="sets_and_blocks2" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+
+<p>Calculate the missing values in the equations below that you need to calculate the tag, index, and offset of an address for this cache if it was 8-way set associative? </p>
+<p>Offset = Address % <pl-integer-input answers-name="blocks8" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Index = Address / <pl-integer-input answers-name="blocks81" display="inline" show-help-text="false" size="10"></pl-integer-input> % <pl-integer-input answers-name="num_sets8" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+<p>Tag = Address / <pl-integer-input answers-name="sets_and_blocks8" display="inline" show-help-text="false" size="10"></pl-integer-input></p>

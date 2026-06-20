@@ -1,0 +1,15 @@
+{
+    "uuid": "01010ea6-004f-410b-8e1b-6bd6527b89ac",
+    "title": "Loop Fission",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["glherman"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    }
+}

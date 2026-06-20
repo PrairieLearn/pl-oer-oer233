@@ -1,0 +1,16 @@
+{
+  "uuid": "549186ee-79e1-4086-94a0-91d5d9827689",
+  "title": "Recursive function",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": ["mips_autograder3/"],
+    "entrypoint": ["/grade/serverFilesCourse/mips_autograder3/run.sh"]
+  },
+  "tags": ["glherman"]
+}

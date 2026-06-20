@@ -1,0 +1,101 @@
+<pl-question-panel>
+<pl-figure file-name="datapath.png" directory="clientFilesQuestion"></pl-figure>
+<p>Consider a {{params.num_stages}}-stage pipeline like seen in class, with the following pipeline stages:</p>
+<ul>
+	<li><code>Fetch (f)</code></li>
+	<li><code>Decode (d)</code></li>
+	<li><code>Execute (e)</code></li>
+	<li><code>Memory (m)</code></li>
+	<li><code>Writeback (w)</code></li>
+</ul>
+
+<p>Fill out the table below, indicating which stage each instruction is in each clock cyle using the letters in parentheses above.</p>
+<p>This pipeline <b>{{params.forwarding}}</b>. </p>
+<p>When discussing flushing the pipeline, we say that a branch (conditional or unconditional (i.e., jump)) is "<b>resolved</b>" to indicate when we know for certain what the next instruction should have been. When a conditional branch (e.g., <code>beq</code> is resolved and is not taken (i.e., <code>PC = PC + 4</code>), then we do not need to flush. When a conditional branch is resolved and is taken, then we need to flush the stage number of the branch resolution minus 1 from the pipeline. For example, if a branch resolved in the writeback stage, the writeback stage is stage 5, so we would need to flush 5-1=4 stages. In other words, we would replace 4 incorrectly fetched instructions with 4 <code>nop</code> instructions.</p> 
+<p>Jumps (e.g., <code>j</code>, <code>jal</code>, and <code>jr</code>) are resolved in the decode stage.  Branches (e.g., <code>beq</code> or <code>bne</code>) are resolved in the execute stage; <strong>For this problem, assume that all branches are taken (i.e., mispredicted and result in flushes)</strong>. Flushed instructions are not shown in the table (neither in the list of instructions nor should they appear in your answer). Any instructions shown are the instructions that executed after the jump/branch resolved and should be fetched in the appropriate cycle. For example, if you flushed 4 stages for a branch, there should be four empty cycles to start the instruction after the branch.</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  {{{feedback.first_error}}}
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-submission-panel>
+
+<pl-answer-panel>
+<h4>Example Solution Videos</h4>
+<p>
+<iframe id="kmsembed-1_o1ljjgf1" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_o1ljjgf1/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>

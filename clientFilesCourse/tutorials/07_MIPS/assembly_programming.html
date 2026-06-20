@@ -1,0 +1,42 @@
+<h2>Translating C to MIPS assembly code</h2>
+<p>In the 1950s, Rear Admiral Grace Hopper proposed the idea of creatinng higher-level languages that used English words rather than writing code in machine code or assembly code. A key idea of high-level languages is that they are machine independent: can be written without knowledge of the underlying machine. She would go on to invent the first compiler and linker to make these languages possible and then invented the first widely used high-level programming language: COBOL. For all of these accomplishments, she is some times called the "Mother of Computer Science."</p>
+
+<p>You will learn how compilers work in part by becoming a human compiler: translating machine-independent languages (C/C++) to assembly code.</p>
+
+<p>To translate C to MIPS assembly, you must know how to read code precisely, understanding the order in which the code will execute operations. For example, consider the following C code</p>
+
+<pl-code language="C++">
+m += ~n & p - q;
+</pl-code>
+
+<p>To translate this C code to MIPS assembly, you need to know two things: 1) how to map variables to their allocated memory locations (e.g., register numbers) and 2) the order of precedence of the operators.</p>
+
+<h4>Memory allocation</h4>
+<p>With simple arithmetic/logical expressions like the above, a compiler would most likely register allocate the variables: Assign one variable to one register. To start, we will tell you to which register allocations to use. For example, we might tell you to allocate <code>m</code> to <code>$14</code>, <code>n</code> to <code>$15</code>, <code>p</code> to <code>$16</code>, and <code>q</code> to <code>$17</code>. We would also tell you that other registers, can be used as temporary storage variables since they are not currently allocated to other variables. For example, we might tell you that <code>$8</code>-<code>$13</code> can be used for temporary variables that do not appear in the C code.</p>
+
+<h4>Operator precedence</h4>
+<p>We will provide you with a operator precedence table to help you. Operators at the top of the table have the highest precedence (i.e., must be done before other operators) and operators at the bottom of the table have the lowest precedence. For operators with the same level of precedence, use the associativity to determine the order to execute them. For example, the expression <code>struct.array[i]->data</code> has three operators (<code>.</code>, <code>[]</code>, and <code>-></code>) that all have the same order of precedence, so we would execute them from left to right (<code>.</code>, <code>[]</code>, and <code>-></code>).</p>
+
+<p>In the C code example above, <code>~</code> has the highest precedence, <code>-</code> has the next highest precendence, <code>&amp;</code> has the next highest precedence, and <code>+=</code> has the lowest precedence.</p>
+
+<div class="alert alert-info" role="alert">
+Be careful! Some operators are "overloaded" (have more than one meaning). For example, a pointer dereference (e.g., <code>*ptr</code>) has higher precedence, and should not be confused with a multiplication <code>a*b</code>.
+</div>
+
+<h4>Example MIPS assembly code</h4>
+<p>With the information in the previous two subsections, we could derive the following MIPS assembly code for the C code above.</p>
+
+<pl-code language="ruby">
+# Translating C code: m += ~n & p - q;
+# m in $14
+# n in $15
+# p in $16
+# q in $17
+# $8-$13 can be used as temporary storage
+
+nor   $8, $15, $15   # bitwise complement n first, store result in a temporary variable to not mess up m, n, p, or q
+                     # NOT is not an instruction, so we use NOR instead (NOT(A OR A) == NOT A)
+sub   $9, $16, $17   # subtraction next, store result in a temporary variable to not mess up m, n, p, or q
+and   $8, $8, $9     # bitwise AND next, re-use temporary variable since we don't need ~n anymore
+add   $14, $8, $14   # assignment by sum next, overwrite the value of m
+</pl-code>

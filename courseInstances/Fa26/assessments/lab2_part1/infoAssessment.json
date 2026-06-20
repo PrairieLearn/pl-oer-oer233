@@ -1,0 +1,149 @@
+{
+  "uuid": "afb55420-5dc7-11eb-ae93-0242ac130002",
+  "type": "Exam",
+  "title": "Lab 2 Part 1 (Recommend waiting to start until you finish 03GA)",
+  "module": "Week2",
+  "set": "Lab",
+  "number": "02.1",
+  "multipleInstance": false,
+  "maxPoints": 20,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 105,
+      "startDate": "2026-09-01T00:00:00",
+      "endDate": "2026-09-03T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-03T23:59:59",
+      "endDate": "2026-09-04T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-09-04T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h4>Collaboration Policy Expectations</h4><p>You are expected to work together with your teammates on all parts of collaborative labs. You are expected to schedule time to work together synchronously on the lab as a group. By joining a team and adding your name to an assessment, you are certifying that the work submitted by your team has your approval and represents your efforts. You are responsible for whether all submissions are correct and ethically created. If you are concerned that a teammate did not contribute fairly or ethically to the completion of this lab, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "2.1.2 Building a random logic unit",
+      "questions": [
+        {
+          "id": "verilogCombiWorkspace/lu2verilog_single",
+          "points": [
+            10,
+            10,
+            8,
+            6,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Debug 8-bit comparator",
+      "questions": [
+        {
+          "id": "verilogCombiWorkspace/comparator8",
+          "points": [
+            10,
+            10,
+            8,
+            6,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

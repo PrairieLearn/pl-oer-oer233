@@ -1,0 +1,224 @@
+<pl-question-panel>
+<div style="text-align: center">
+    <pl-figure file-name="spimbot_logo.png" directory="clientFilesCourse" width="120px"
+        alt="spimbot logo"></pl-figure>
+</div>
+
+<style>
+    .custom-btn {
+        display: inline-block;
+        padding: 0.625rem 1.25rem;
+        background-color: #198754;
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 0.375rem;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .custom-btn:hover {
+        background-color: #157347;
+        color: #fff;
+    }
+    table {
+        border: 1px solid black;
+    }
+    table th, table td {
+        border: 1px solid black;
+        padding: 0px 5px;
+    }
+</style>
+
+<markdown>
+## Learning Objectives
+
+- Write some simple mips code to move a spimbot
+
+
+## 1 Warm up assignment
+
+**Goal: Within 300,000 cycles, move the bot exactly 20 pixels down (south) by requesting and acknowleding a timer interrupt.**
+
+We have **provided C code** that you may translate to MIPS Assembly to accomplish this, but you are welcome to use different velocities and stopping times as long as it completes the goal.
+
+We will leave the rest of the MMIO documentation for later labs, for now you just need these:
+
+<table>
+    <thead>
+        <tr>
+            <th>MMIO</th>
+            <th>Address</th>
+            <th>Acceptable Values</th>
+            <th>Read</th>
+            <th>Write</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>VELOCITY</code></td>
+            <td>0xffff0010</td>
+            <td>-10 to 10</td>
+            <td>Current velocity</td>
+            <td>Updates velocity of the SPIMBot</td>
+        </tr>
+        <tr>
+            <td><code>ANGLE</code></td>
+            <td>0xffff0014</td>
+            <td>-360 to 360</td>
+            <td>Current orientation</td>
+            <td>Updates angle of SPIMBot when <code>ANGLE_CONTROL</code> is written</td>
+        </tr>
+        <tr>
+            <td><code>ANGLE_CONTROL</code></td>
+            <td>0xffff0018</td>
+            <td>0 (relative)<br>1 (absolute)</td>
+            <td>N/A</td>
+            <td>Updates angle to last value written to <code>ANGLE</code></td>
+        </tr>
+        <tr>
+    <td><code>TIMER</code></td>
+        <td>0xffff001c</td>
+        <td>Anything</td>
+        <td>Number of elapsed cycles</td>
+        <td>Timer interrupt when elapsed cycles == write value</td>
+    </tr>
+    <tr>
+        <td><code>TIMER_ACK</code></td>
+        <td>0xffff006c</td>
+        <td>Anything</td>
+        <td>N/A</td>
+        <td>Acknowledge timer interrupt</td>
+    </tr>
+    </tbody>
+</table>
+
+Your bot's velocity is measured in units of **pixels/10,000 cycles**. This means that at maximum speed (±10), the bot moves at a speed of 1 pixel per 1000 cycles, or 1 tile (8 pixels) per 8000 cycles.
+
+### 1.1 C Code
+
+#### Onboarding Implementation (TODO)
+One way to complete this assignment is to translate the following code to MIPS Assembly.
+
+```c
+int main() {
+    // start moving bot
+    *VELOCITY      = 10;    // set velocity to 10
+    *ANGLE         = 90;    // set angle to 90
+    *ANGLE_CONTROL = 1;     // set control to absolute (meaning angle of 90 will point down)
+
+    // request timer
+    int current_time = *TIMER;               // check current value of timer
+    int time_to_stop = current_time + 20000; // time we desire to stop moving at (20000 cycles will move 20 pixels if at velocity 10)
+    *TIMER = time_to_stop;                   // timer will interrupt when elapsed cycles == write value
+    
+    // wait until timer interrupt
+    while (has_timer == 0) {
+        // We will be interrupted when we have reached [time_to_stop] cycles,
+        // so until then, we wait. 
+        // (During Lab Spimbot, you may want to do something useful during this time!)
+    }
+
+    has_timer = 0;  // reset timer flag to 0  
+    *VELOCITY = 0;  // stop moving bot
+}
+```
+
+#### Interrupt Code
+We have <u>already implemented</u> the following memory addresses and interrupt handler in MIPS in <code>onboarding.s</code>. Here's the C code for your reference:
+
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Interrupt Code">
+<pl-code language="c">
+const mem_addr TIMER_ACK =      0x.....;    // mem_addr is just a pointer (word sized)
+const mem_addr TIMER =          0x.....;    // mem_addr is just a pointer (word sized)
+const mem_addr ANGLE =          0x.....;    // mem_addr is just a pointer (word sized)
+const mem_addr ANGLE_CONTROL =  0x.....;    // mem_addr is just a pointer (word sized)
+const mem_addr VELOCITY =       0x.....;    // mem_addr is just a pointer (word sized)
+// ...
+//
+// Stuff to put into the data segment
+char has_timer = 0;    // has_timer: .byte 0
+void interrupt_handler() {
+    ...
+    // Timer interrupt part
+    *TIMER_ACK = 1; // ACK the interrupt
+    has_timer = 1;
+    // End interrupt part
+    ...
+}
+</pl-code>
+  </pl-hint>
+</pl-hidden-hints>
+
+
+
+### 1.2 Run QtSpimbot
+
+The structure of the `spimbot_release` folder:
+```
+spimbot_release
+├── bots
+│   ├── onboarding.s
+│   ├── part1.s
+│   └── part2.s
+├── docker-compose.yaml
+└── README.md
+```
+
+We've provided a starter code for you inside `bots/onboarding.s` with some helpful comments incase you are stuck.
+
+For the onboarding assignment, run the following command inside your **docker container's terminal**:
+<pl-code>
+QtSpimbot -onboarding -bot0 bots/onboarding.s
+</pl-code>
+
+### 1.3 Debugging
+
+Here are helpful flags that will speed up your developing process:
+
+| Argument | Description |
+|---|---|
+| `-drawcycles <num>` | Causes the map to be redrawn every num cycles. Default is 8192. <br> Lower values slow execution down, allowing movement to be observed much better |
+| `-debug` | Enable debug information printed to the command line (like when interrupts occurred / were acknowledged, etc.) |
+| `-run` | Immediately begins the execution of SPIMBot's program |
+
+<br>
+
+The `-drawcycles &ltnum&gt` and `-debug` flags are especially helpful for debugging. For example, the following command enables `debug` mode and makes bot appear to move slower:
+
+```sh
+QtSpimbot -onboarding -bot0 bots/onboarding.s -debug -drawcycles 200
+```
+
+### 1.4 Tips
+It may help to look at the timer example in GA13.
+
+---
+
+## Upload file
+
+Upload your edited `onboarding.s` file when you want to grade it.
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Where is my file?">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/upload_instructions.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<pl-file-upload file-names="onboarding.s"></pl-file-upload>
+
+</markdown>
+</pl-question-panel>
+
+<pl-submission-panel>
+    <pl-file-preview></pl-file-preview>
+
+    <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+    No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

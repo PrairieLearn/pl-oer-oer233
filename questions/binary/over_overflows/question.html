@@ -1,0 +1,226 @@
+<style>
+  .ans-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .ans-table th, .ans-table td {
+    vertical-align:middle;
+    padding: 0px 20px 0px 20px;
+    margin: 10px;
+  }
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Overflow">
+  <pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/overflow.html" log-tag-warnings="false"></pl-template>
+  <pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/overflow_examples.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Bitshifting">
+  <pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/bitshifting.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Perform the following mathematical operations. In the left column, assume that the numbers are represented as 4-bit unsigned binary numbers. In the right column, assume that the numbers are represented as 4-bit 2’s complement represented numbers. If the number of bits is different between the two operands, zero-extend or sign extend each operand as needed.  Indicate which mathematical operations result in overflow.
+</p>
+
+<div class="alert alert-info" role="alert">
+Remember: Bit shifting by one position can be mathematically interpreted as multiplying or dividing by two. For unsigned operations, right shift performs a logical right shift. For signed operations, right shift performs an arithmetic right shift.
+</div>
+
+<div class="alert alert-info" role="alert">
+Remember: We define overflow in this class as any operation that results in a mathematically non-sensical output. For example, $101/2 = 50$ makes mathematical sense if we allow rounding, but $101*2 = -50$ does not make mathematical sense.
+</div>
+
+</pl-question-panel>
+
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<table class="ans-table table-striped table-bordered">
+<tr>
+<th>Unsigned Binary</th>
+<th>2's Complement</th>
+</tr>
+<tr>
+	<td><CODE>0xd >> 1</CODE>
+		<pl-multiple-choice answers-name="u0" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><CODE>0xd >> 1</CODE>
+		<pl-multiple-choice answers-name="t0" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><CODE>0xd << 1</CODE>
+		<pl-multiple-choice answers-name="u1" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><CODE>0xd << 1</CODE>
+		<pl-multiple-choice answers-name="t1" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><CODE>0xd >> 5</CODE>
+		<pl-multiple-choice answers-name="u2" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><CODE>0xd >> 5</CODE>
+		<pl-multiple-choice answers-name="t2" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><CODE>0xd << 5</CODE>
+		<pl-multiple-choice answers-name="u3" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><CODE>0xd << 5</CODE>
+		<pl-multiple-choice answers-name="t3" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+</table>
+
+		</div>
+    <div class="col-sm-6">
+<table class="ans-table table-striped table-bordered">
+<tr>
+<th>Unsigned Binary</th>
+<th>2's Complement</th>
+</tr>
+<tr>
+	<td><PRE>  1 1 1 0</PRE>
+		<PRE>+ 0 0 1 1</PRE>
+
+		<pl-multiple-choice answers-name="u4" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>  1 1 1 0</PRE>
+		<PRE>+ 0 0 1 1</PRE>
+
+		<pl-multiple-choice answers-name="t4" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><PRE>  0 0 1 0</PRE>
+		<PRE>+ 0 1 1 0</PRE>
+
+		<pl-multiple-choice answers-name="u5" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>  0 0 1 0</PRE>
+		<PRE>+ 0 1 1 0</PRE>
+
+		<pl-multiple-choice answers-name="t5" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><PRE>  1 1 0 1</PRE>
+		<PRE>+ 1 0 1 1</PRE>
+
+		<pl-multiple-choice answers-name="u6" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>  1 1 0 1</PRE>
+		<PRE>+ 1 0 1 1</PRE>
+
+		<pl-multiple-choice answers-name="t6" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><PRE>      1 1</PRE>
+		<PRE>+ 1 0 0 1</PRE>
+
+		<pl-multiple-choice answers-name="u7" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>      1 1</PRE>
+		<PRE>+ 1 0 0 1</PRE>
+
+		<pl-multiple-choice answers-name="t7" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><PRE>  0 0 0 1</PRE>
+		<PRE>- 1 0 1 0</PRE>
+
+		<pl-multiple-choice answers-name="u8" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>  0 0 0 1</PRE>
+		<PRE>- 1 0 1 0</PRE>
+
+		<pl-multiple-choice answers-name="t8" weight="1" fixed-order="true">
+	 		<pl-answer correct="false">Overflow</pl-answer>
+	  		<pl-answer correct="true">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+<tr>
+	<td><PRE>  0 1 1 1</PRE>
+		<PRE>- 1 1 1 0</PRE>
+
+		<pl-multiple-choice answers-name="u9" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+	<td><PRE>  0 1 1 1</PRE>
+		<PRE>- 1 1 1 0</PRE>
+
+		<pl-multiple-choice answers-name="t9" weight="1" fixed-order="true">
+	 		<pl-answer correct="true">Overflow</pl-answer>
+	  		<pl-answer correct="false">No overflow</pl-answer>
+		</pl-multiple-choice>
+	</td>
+</tr>
+</table>
+
+    </div>
+  </div>
+</div>
+

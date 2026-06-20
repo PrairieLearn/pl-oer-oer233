@@ -1,0 +1,17 @@
+{
+    "uuid": "b2c2933c-f1e9-415d-8e23-25915a50f5c5",
+    "title": "C to MIPS (If conditionals)",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman"]
+}

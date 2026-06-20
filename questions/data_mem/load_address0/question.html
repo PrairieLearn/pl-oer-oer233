@@ -1,0 +1,77 @@
+<pl-question-panel>
+  <p>
+    For programmer convenience, the MIPS assembler provides <em>pseudo-instructions</em>.  These are instructions that aren't really implemented by the machine (i.e., cannot be translated into machine code), that the assember translates into sequences of real instructions.  One example is <code>load address</code>. The <code>la</code> pseudo-instruction writes into a register the address associated with a label. <code>la</code> works with labels from both the <code>.text</code> and <code>.data</code> segments
+  </p>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="More information on the la instruction">
+  <pl-code language="bash">
+    la   $2, array    # $2 = address associated with the label "array"
+  </pl-code>
+
+  <p>
+    We can't put a 32-bit address directly into a register (remember, our immediate field is only 16 bits), so the assembler must perform a series of real instructions to construct the 32-bit address. The assembler would replace the <code>la</code> instruction in the above example with the following code:
+  </p>
+  <pl-code language="bash">
+    lui  $1, upper_address      # where upper_address are the 16 most-significant bits in address
+    ori  $2, $1, lower_address  # where lower_address are the 16 least-significant bits in address
+  </pl-code>
+    </pl-hint>
+
+    <pl-hint hint-name="Why'd I get R[1] wrong?" show-after-submission="1">
+
+  <p>For example, if <code>array</code> points to address 0x04001234, <code>la $2, array</code> would become</p>
+  <pl-code language="bash">
+    lui  $1, 0x0400      # 16 most-significant bits
+    ori  $2, $1, 0x1234  # 16 least-significant bits
+  </pl-code>
+  
+  <p>So <code>R[1] = 0x04000000</code> and <code>R[2] = 0x04001234</code></p>
+  <p>
+    Notice that the assembler introduces <code>$1</code> as a temporary register to hold intermediate values. We will discuss more about this in future labs, but the takeaway for now is don't use <code>$1</code> in your code for now (The MIPS Debugger won't let you anyway).
+  </p>
+</pl-hint>
+</pl-hidden-hints>
+      <h4>Visualization of data memory</h4>
+      <p><code>array</code> is defined in the <code>.data</code> segment. We visualize <code>array</code> for you below.</p>
+<pl-figure file-name="data_memory_fig.png" width="250" alt="Visualization of array described in code"></pl-figure>
+
+  <p><b>What will be the final state of each register after this code executes?</b> You may add extra spaces as needed, they will be removed. </p>
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-7">
+      <pl-code language="bash">
+.data   # data segment begins at address 0x10010014
+array:  .word   511      1024      1
+# array is the starting address of an array of words 
+# that has 3 elements 511, 1024, and 1
+# Each word is 4 bytes (or 4 addresses) large
+# Therefore, 511 would start at address 0x10010014
+# 1024 would start at address 0x10010018
+# 1 would start at address 0x1001001c
+# See figure below 
+
+.text
+main:
+   la      $2, array   # See explanation above
+   # Seriously! See the explanation above
+   lw      $3, 0($2)   # load word
+   lb      $4, 0($2)   # load byte (signed)
+                       # sign-extend the byte to 32 bits
+   lbu     $5, 0($2)   # load byte (unsigned)
+                       # zero-extend the byte to 32 bits
+      </pl-code>
+    </div>
+    <div class="col-sm-5">
+      <pl-array-input
+        answers-name="reg"
+        index="[R[0], R[1], R[2], R[3], R[4], R[5]]"
+        column-names="[Register Name, State]"
+        prefill="0x00000000"
+        data-base="hex"
+        show-partial-score="true"
+      ></pl-array-input>
+    </div>
+  </div>
+</div>

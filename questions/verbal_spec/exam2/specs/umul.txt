@@ -1,0 +1,2 @@
+Design a circuit that multiplies two 2-bit unsigned binary number ('a' 
+and 'b') together to produce a 4-bit unsigned binary number (out).

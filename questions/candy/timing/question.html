@@ -1,0 +1,189 @@
+<script>$(() => WaveDrom.ProcessAll());</script>
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Sequential Circuit Timing">
+
+    <pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/sequential_timing.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>The state diagram and part of the sequential circuit of the candy FSM are shown below.</p>
+<pl-figure file-name="candy_fsm_circuit.png" directory="clientFilesQuestion" alt="The FSM has states 5 states: A/c', B/c', C/c', D/c, and E/c. Each state has 3 transitions.
+State A/c' has: d'n' which is a self loop, d'n which points to B/c', and dn' which points to C/c'.
+State B/c' has: d'n' which is a self loop, d'n which points to C/c', and dn' which points to D/c',
+State C/c' has: d'n' which is a self loop, d'n which points to D/c, and dn' which points to E/c.
+State D/c has: d'n' which points to A/c', d'n which points to B/c', and dn' which points to C/c'.
+E/c has d'n' which points to B/c', d'n which points to C/c', and dn' which points to D/c."></pl-figure>
+
+<p>
+    <a href="{{ options.client_files_course_url }}/alt_text/candy_fsm_circuit.html" target="_blank">Image description</a>
+</p>
+
+<p>Use the information in the above diagrams to complete the timing diagram for the candy FSM. Indicate the state of all five flip-flops and the circuit output after each positive clock edge (do not include anything that happens after the 9th clock edge). The candy FSM starts in state A (e.g., A = 1, B = 0, C = 0, D = 0, E = 0, candy = 0).</p>
+</pl-question-panel>
+
+<pl-hide-in-panel answer="true">
+<pl-overlay width="750" height="500" clip="false">
+  <pl-background>
+    <script type="WaveDrom">
+    {{{params.waveform}}}
+    </script>
+  </pl-background>
+  <pl-location left="120" top="155" halign="left">
+      <pl-string-input answers-name="A1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="120" top="215" halign="left">
+      <pl-string-input answers-name="B1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="120" top="275" halign="left">
+      <pl-string-input answers-name="C1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="120" top="335" halign="left">
+      <pl-string-input answers-name="D1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="120" top="395" halign="left">
+      <pl-string-input answers-name="E1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="120" top="455" halign="left">
+      <pl-string-input answers-name="candy1" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="155" halign="left">
+      <pl-string-input answers-name="A2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="215" halign="left">
+      <pl-string-input answers-name="B2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="275" halign="left">
+      <pl-string-input answers-name="C2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="335" halign="left">
+      <pl-string-input answers-name="D2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="395" halign="left">
+      <pl-string-input answers-name="E2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="200" top="455" halign="left">
+      <pl-string-input answers-name="candy2" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="155" halign="left">
+      <pl-string-input answers-name="A3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="215" halign="left">
+      <pl-string-input answers-name="B3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="275" halign="left">
+      <pl-string-input answers-name="C3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="335" halign="left">
+      <pl-string-input answers-name="D3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="395" halign="left">
+      <pl-string-input answers-name="E3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="280" top="455" halign="left">
+      <pl-string-input answers-name="candy3" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="155" halign="left">
+      <pl-string-input answers-name="A4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="215" halign="left">
+      <pl-string-input answers-name="B4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="275" halign="left">
+      <pl-string-input answers-name="C4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="335" halign="left">
+      <pl-string-input answers-name="D4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="395" halign="left">
+      <pl-string-input answers-name="E4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="360" top="455" halign="left">
+      <pl-string-input answers-name="candy4" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="155" halign="left">
+      <pl-string-input answers-name="A5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="215" halign="left">
+      <pl-string-input answers-name="B5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="275" halign="left">
+      <pl-string-input answers-name="C5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="335" halign="left">
+      <pl-string-input answers-name="D5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="395" halign="left">
+      <pl-string-input answers-name="E5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="440" top="455" halign="left">
+      <pl-string-input answers-name="candy5" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="155" halign="left">
+      <pl-string-input answers-name="A6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="215" halign="left">
+      <pl-string-input answers-name="B6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="275" halign="left">
+      <pl-string-input answers-name="C6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="335" halign="left">
+      <pl-string-input answers-name="D6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="395" halign="left">
+      <pl-string-input answers-name="E6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="520" top="455" halign="left">
+      <pl-string-input answers-name="candy6" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="155" halign="left">
+      <pl-string-input answers-name="A7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="215" halign="left">
+      <pl-string-input answers-name="B7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="275" halign="left">
+      <pl-string-input answers-name="C7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="335" halign="left">
+      <pl-string-input answers-name="D7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="395" halign="left">
+      <pl-string-input answers-name="E7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="600" top="455" halign="left">
+      <pl-string-input answers-name="candy7" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="155" halign="left">
+      <pl-string-input answers-name="A8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="215" halign="left">
+      <pl-string-input answers-name="B8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="275" halign="left">
+      <pl-string-input answers-name="C8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="335" halign="left">
+      <pl-string-input answers-name="D8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="395" halign="left">
+      <pl-string-input answers-name="E8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+  <pl-location left="680" top="455" halign="left">
+      <pl-string-input answers-name="candy8" display="inline" remove-spaces="true" size="1" show-help-text="false"></pl-string-input>
+  </pl-location>
+</pl-overlay>
+</pl-hide-in-panel>
+
+<pl-answer-panel>
+    <script type="WaveDrom">
+    {{{correct_answers.waveform}}}
+    </script>
+</pl-answer-panel>

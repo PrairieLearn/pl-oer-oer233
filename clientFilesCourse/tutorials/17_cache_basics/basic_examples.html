@@ -1,0 +1,143 @@
+<h3>Examples</h3>
+<p>The following examples illustrate the behavior of same cache with the same code but using different representations. In both cases, suppose we had a program that is traversing a <code>char</code> array.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+
+<h4>Hexadecimal representation</h4>
+<p>Suppose we had a system with 16-bit memory addresses and a 32B cache with 4B cache blocks. This would mean that the cache would have 32 [B]/4 [B/cache block] = 8 cache blocks.</p>
+<pl-cache-table 
+    answers-name="cache0"
+    set-bits = "3"
+    num-ways = "1"
+    block-bits = "2"
+    weight = "1"
+    display-base = "hex"
+    show-valid = "false"
+    show-data = "true"
+    is-material = "true"
+></pl-cache-table>
+
+<p>With this cache configuration, we would use the following hash functions to parse our addresses into tag, index, and offset.</p>
+<ul>
+    <li><code>Tag = address / 4  / 8</code></li>
+    <li><code>Index = address / 4 % 8</code></li>
+    <li><code>Offset = address % 4</code></li>
+</ul>
+
+<p>The program loads the first <code>char</code> with the instruction <code>lb 0x5DE9</code>. We can parse the address as</p>
+<ul>
+    <li>Tag = <code>0x5DE9 / 4 / 8</code> = <code>0x2ef</code></li>
+    <li>Index = <code>0x5DE9 / 4 % 8</code> = <code>2</code></li>
+    <li>Offset = <code>0x5DE9 % 4</code> = <code>1</code></li>
+</ul>
+
+<p>To check for a cache hit/miss, we go to the address's index <code>2</code> in the cache and check if the tag <code>0x2ef</code> is stored in that index. It is! We get a cache hit, because the tags match at the chosen index. Since we want to read only one Byte from the cache, we read the Byte at offset <code>1</code>, which is 216.</p>
+
+<p>The program loads the second <code>char</code> with the instruction <code>lb 0x5DEA</code>. We can parse the address as</p>
+<ul>
+    <li>Tag = <code>0x5DEA / 4 / 8</code> = <code>0x2ef</code></li>
+    <li>Index = <code>0x5DEA / 4 % 8</code> = <code>2</code></li>
+    <li>Offset = <code>0x5DEA % 4</code> = <code>2</code></li>
+</ul>
+
+<p>We go to the address's index <code>2</code> and check if the tag <code>0x2ef</code> is stored in that index. It is! We get a cache hit. We want read one Byte at offset <code>2</code>, which is 59.</p>
+
+<p>The program loads the third <code>char</code> with the instruction <code>lb 0x5DEB</code>. We can parse the address as</p>
+<ul>
+    <li>Tag = <code>0x5DEB / 4 / 8</code> = <code>0x2ef</code></li>
+    <li>Index = <code>0x5DEB / 4 % 8</code> = <code>2</code></li>
+    <li>Offset = <code>0x5DEB % 4</code> = <code>3</code></li>
+</ul>
+
+<p>We go to the address's index <code>2</code> and check if the tag <code>0x2ef</code> is stored in that index. It is! We get a cache hit. We want read one Byte at offset <code>3</code>, which is 229.</p>
+
+<p>The program loads the fourth <code>char</code> with the instruction <code>lb 0x5DEC</code>. We can parse the address as</p>
+<ul>
+    <li>Tag = <code>0x5DEC / 4 / 8</code> = <code>0x2ef</code></li>
+    <li>Index = <code>0x5DEC / 4 % 8</code> = <code>3</code></li>
+    <li>Offset = <code>0x5DEC % 4</code> = <code>0</code></li>
+</ul>
+
+<p>We go to the address's index <code>3</code> and check if the tag <code>0x2ef</code> is stored in that index. It isn't! We get a cache miss, because the tags don't match at the chosen index. We replace the cache block at index <code>3</code>, updating the tag and the data stored at the address.</p>
+
+<pl-cache-table 
+    answers-name="cache0f"
+    set-bits = "3"
+    num-ways = "1"
+    block-bits = "2"
+    weight = "1"
+    display-base = "hex"
+    show-valid = "false"
+    show-data = "true"
+    is-material = "true"
+></pl-cache-table>
+
+<p>Now that the cache tag and data are updated, we read the Byte at offset <code>0</code>, which is 91.</p>
+
+    </div>
+    <div class="col-sm-6">
+
+<h4>Binary bit representation</h4>
+<p>Here is the same system with 16-bit memory addresses and a 32B cache with 4B cache blocks. This would mean that the cache would have 32 [B]/4 [B/cache block] = 8 cache blocks.</p>
+<pl-cache-table 
+    answers-name="cache0"
+    set-bits = "3"
+    num-ways = "1"
+    block-bits = "2"
+    weight = "1"
+    display-base = "bin"
+    show-valid = "false"
+    show-data = "true"
+    is-material = "true"
+></pl-cache-table>
+
+<p>With this cache configuration, we would parse the address using the following number of bits for tag, index, and offset.</p>
+<ul>
+    <li><code>Offset = log_2(4) = 2 least-significant bits</code></li>
+    <li><code>Index = log_2(8) = 3 next least-significant bits</code></li>
+    <li><code>Tag = 16 - 2 - 3 = 11 most-significant bits</code></li>
+</ul>
+
+<p>The program loads the first <code>char</code> with the instruction <<code>lb 0b0101110111101001</code>. We can parse the address as</p>
+
+<p><code>01011101111  010  01</code></p>
+
+<p>To check for a cache hit/miss, we go to the address's index <code>010</code> in the cache and check if the tag <code>01011101111</code> is stored in that index. It is! We get a cache hit, because the tags match at the chosen index. Since we want to read only one Byte from the cache, we read the Byte at offset <code>01</code>, which is 216.</p>
+
+
+<p>The program loads the second <code>char</code> with the instruction <code>lb 0b0101110111101010</code>. We can parse the address as</p>
+
+<p><code>01011101111  010  10</code></p>
+
+<p>We go to the address's index <code>010</code> in the cache and check if the tag <code>01011101111</code> is stored in that index. It is! We get a cache hit. We read one Byte at offset <code>10</code>, which is 59.</p>
+
+<p>The program loads the third <code>char</code> with the instruction <code>lb 0b0101110111101011</code>. We can parse the address as</p>
+
+<p><code>01011101111  010  11</code></p>
+
+<p>We go to the address's index <code>010</code> in the cache and check if the tag <code>01011101111</code> is stored in that index. It is! We get a cache hit. We read one Byte at offset <code>11</code>, which is 229.</p>
+
+<p>The program loads the third <code>char</code> with the instruction <code>lb 0b0101110111101100</code>. We can parse the address as</p>
+
+<p><code>01011101111  011  00</code></p>
+
+<p>We go to the address's index <code>011</code> and check if the tag <code>01011101111</code> is stored in that index. It isn't! We get a cache miss, because the tags don't match at the chosen index. We replace the cache block at index <code>011</code>, updating the tag and the data stored at the address.</p>
+
+<pl-cache-table 
+    answers-name="cache1f"
+    set-bits = "3"
+    num-ways = "1"
+    block-bits = "2"
+    weight = "1"
+    display-base = "hex"
+    show-valid = "false"
+    show-data = "true"
+    is-material = "true"
+></pl-cache-table>
+
+<p>Now that the cache tag and data are updated, we read the Byte at offset <code>0</code>, which is 91.</p>
+    </div>
+  </div>
+</div>

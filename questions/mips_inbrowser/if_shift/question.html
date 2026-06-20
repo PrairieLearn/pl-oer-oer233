@@ -1,0 +1,42 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Assembly Programming">
+<pl-template directory="clientFilesCourse" file-name="tutorials/08_MIPS_control/programming_examples.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+
+  <p>
+    Translate the C code below to MIPS assembly. The variable <code>x</code> is stored in register <code>$4</code>. You may use registers <code>$5-$25</code> as temporary registers and you may use <code>$0</code> for the value 0. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+
+  <pl-code language="c++">
+      if (x != 0) {
+        x = x << 5;
+      }
+      x |= 1;
+  </pl-code>
+
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm: 
+# Do not touch the code above
+# Write your code below
+
+{{{params.solution}}}
+
+# Do not touch the code below
+# Write your code above
+   jr    $31
+
+  </pl-file-editor>
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

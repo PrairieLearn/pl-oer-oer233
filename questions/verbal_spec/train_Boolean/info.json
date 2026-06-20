@@ -1,0 +1,9 @@
+{
+  "uuid": "6e1836ae-f32a-4006-95dd-53724b2f9c75",
+  "title": "Modular Design (Train)",
+  "type": "v3",
+  "topic": "Combinational Logic",
+  "tags": ["expression", "truth tables", "glherman", "mkhan259"],
+  "template": "digital_logic",
+  "singleVariant": true
+}

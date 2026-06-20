@@ -1,0 +1,242 @@
+<pl-question-panel>
+<markdown>
+## Learning Objectives
+
+- Use memory-mapped I/O to send outputs and receive inputs in software
+- Handle interrupts in software
+
+## Run QtSpimbot
+For this lab (and lab Spimbot), you will need to develop your code locally. Please refer to Preflight 13 for setup directions.
+
+<div class="alert alert-warning" role="alert">
+  Please remember to run <code>git pull</code> before you start this lab to make sure you have the latest starter files.
+</div>
+
+For part 2 run the following command:
+```sh
+QtSpimbot -bot0 bots/part2.s -part2 -randompuzzle -randommap
+```
+**For Lab 9, do not run with the `-bot1` flag**
+
+(Feel free to leave off `-randompuzzle` and `-randommap` while debugging, but we will test your code using random puzzles and maps)
+
+## Instructions
+<div class="alert alert-danger" role="alert">
+  You are <u>HIGHLY RECOMMENDED</u> to review <strong>Preflight 13 Text and Videos</strong> and GA13 before starting, especially to see examples of using MMIO and writing interrupt handlers.
+  We also highly recommend you read the Spimbot documentation in its entirety. It won't be for naught either — you'll be using what you learn now in the final lab of the semester, Lab Spimbot.
+</div>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="Spimbot Documentation">
+      <pl-template directory="clientFilesCourse" file-name="spimbot/spimbot_documentation_sp26.html" log-tag-warnings="false"></pl-template>
+    </pl-hint>
+  </pl-hidden-hints>
+
+### Puzzle Solving
+    
+In this part, we add two additional components: puzzle solving and bunny hopping. 
+Unlike in part1, you no longer start with a huge amount of carrots, so you need to solve puzzles to get energy. 
+So, for this part of the lab you will do everything you did in the previous part of the lab but with a couple of caveats: 
+- SPIMbot starts with **10 carrots**
+- Bunnies will hop away from you.
+
+We will be using the same Lights Out puzzles that you solved in Labs 6 and 7 as the puzzles for this lab. 
+We are providing solutions to Labs 6 and 7 (i.e., working MIPS versions of those functions). 
+When you solve a puzzle correctly you will get 1 carrot.
+
+Puzzles can be found and solved in global data memory. 
+In `part2.s`, you will need to allocate space for `struct LightsOuts puzzle` and `unsigned char solution[MAX_GRIDSIZE * MAX_GRIDSIZE]` (see the pseudocode and Appendix B for reference).
+
+To request a puzzle to solve, write the base address of `puzzle` to the **REQUEST_PUZZLE** memory-mapped I/O address (i.e., `*REQUEST_PUZZLE = &amp;puzzle;`). When a puzzle is ready (i.e., fully stored in data memory), the I/O device will raise a puzzle interrupt.
+
+### Bunny Move Interrupt
+
+SPIMbot can use the `BUNNY_MOVE` interrupt to detect when a bunny has hopped to a different location.
+
+The bunny move interrupt will fire whenever a bunny hops to a new location. Note that the `BunniesInfo` struct will not be updated automatically when a bunny moves, and will only be updated whenever you write its address to `SEARCH_BUNNIES`. Therefore, after a bunny move interrupt has fired, you will have to use `SEARCH_BUNNIES` memory mapped I/O address to find out exactly which bunny triggered the interrupt.
+
+To address the bunnies hopping, we can just add one additional check to the searching algorithm we gave you in part 1 (as always, feel free to implement another way).
+
+- Scan for bunnies and pick a bunny to catch
+- **When choosing a bunny, check that they will not hop in the next 100,000 cycles**
+- Move SPIMbot horizontally in order to match the chosen bunny's x coordinate
+- Repeat step 2 until you reach the bunny's x coordinate
+- Move SPIMbot vertically in order to match the chosen bunny's y coordinate
+- Repeat step 4 until you reach the bunny's y coordinate
+- Stop SPIMbot when it is directly above the tile
+- Catch the bunny with `CATCH_BUNNY`
+
+Note: 100,000 cycles is a suggestion, play around with the number and see what gives you the best performance.
+
+It is highly recommended that you write pseudo code before writing MIPS so you can consider various edge cases before diving into the nitty-gritty details of assembly. During office hours, we may ask to see your pseudo code before helping you.
+
+
+### Objectives
+
+In Part 2, the bot starts with 10 carrots and needs to solve at least 1 puzzle, while completing the objectives for Part 1.  All objectives are:
+
+- Capture one bunny (5 points)
+- Put a bunny in the playpen (5 points)
+- Capture 100 Zetners of bunnies and put them in the playpen (10 points)
+- Request a puzzle (10 points)
+- Acknowledge that you have received a puzzle (10 points)
+- Solve a puzzle (40 points)
+
+Other information:
+- MAXIMUM POSSIBLE POINTS: 80
+- Time Limit: 10,000,000 cycles
+
+**Reminders: We are now using `-randommap` and `-randompuzzle`, so SPIMBot, bunnies, and the playpen may all start in different locations. Bunnies will not hop out of playpens, so don't worry about locking them.**
+
+
+Below is C++ to give you a concrete idea of one way to solve this part of the lab.  This is far from optimized, but is reasonably straighforward.
+  
+```cpp
+#define MAX_GRIDSIZE 16
+
+const mem_addr REQUEST_PUZZLE = 0x.....; // mem_addr is just a pointer (word sized)
+const mem_addr SUBMIT_SOLUTION = 0x.....; // mem_addr is just a pointer (word sized)
+const mem_addr REQUEST_PUZZLE_ACK = 0x.....; // mem_addr is just a pointer (word sized)
+
+// Stuff to put into the data segment
+struct LightsOuts puzzle;                           // Lights Out puzzle we need to solve
+unsigned char solution[MAX_GRIDSIZE * MAX_GRIDSIZE] // sol to Lights Out puzzle
+
+void interrupt_handler() {
+  ...
+  // Puzzle interrupt
+  *REQUEST_PUZZLE_ACK = (int)1; // ACK the interrupt
+  puzzle_received = true;
+  ...
+}
+
+int num_puzzles_requested = 0;
+
+int request_puzzle() {
+    puzzle_received = false;
+    *REQUEST_PUZZLE = &puzzle;                                 // Use MMIO to request a puzzle
+    int puzzle_num = num_puzzles_requested;
+    num_puzzles_requested++;
+
+    while (puzzle_received == 0) {
+      // At some point in time, we will be interrupted
+      // and we will receive the puzzle, but we don't know when.
+      // The interrupt will write the board data into `puzzle`.
+    }
+
+    return puzzle_num;
+  }
+
+bool solve_puzzle(int puzzle_num) {
+  zero_board(puzzle.num_rows, puzzle.num_cols, &solution);   // clear previous sol
+
+  bool got_sol = solve(&puzzle, &solution, 0, 0);            // solve the lightsout board
+  *CURRENT_PUZZLE = puzzle_num;                              
+  *SUBMIT_SOLUTION = &solution;                              // submitting your solution
+  
+  bool correct = *MMIO_STATUS == 0;                          // non-0 return means incorrect solution
+  return got_sol && correct;      
+}
+
+void main() {
+  enable_interrupts();  
+  int puzzle_num = request_puzzle();
+  solve_puzzle(puzzle_num);  
+  part1_code();
+}
+```
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Hints (please read if you are stuck)">
+<div class="alert alert-warning" role="alert">
+A puzzle may be unsolvable. You may want to solve multiple times to ensure you get carrots!
+
+For example: intead of the simple request and then solve, we can solve 2 puzzles before we start moving our bot in `main()`
+
+```c++
+for (int i = 0; i < 2; i++) {
+  int puzzle_num = request_puzzle();
+  solve_puzzle(puzzle_num);
+}
+```
+</div>
+The main things that your code will need to do are as follows:
+
+1. Allocate space for a `LightsOuts` puzzle in `.data`
+2. Allocate space for a solution `unsigned char` array in `.data`
+3. Allocate space for a `puzzle_received` variable in `.data`
+4. Allocate space for a `num_puzzles_requested` variable in `.data`
+5. Enable puzzle interrupts as part of enabling interrupts
+6. Write the interrupt handler to set the `puzzle_received` variable and acknowledge the interrupt (write to
+`REQUEST_PUZZLE_ACK`)
+7. Implement `request_puzzle`:
+    - Reset `puzzle_received` to 0
+    - Write the puzzle address to `REQUEST_PUZZLE`
+    - Save and increment `num_puzzles_requested`
+    - Wait on the `puzzle_received` variable (the system will write the puzzle data and fire an interrupt after a delay)
+    - Return the puzzle number
+8. Implement `solve_puzzle`:
+    - Zero the solution board
+    - Use the `solve` function on the received puzzle
+    - Set `CURRENT_PUZZLE` to the puzzle number
+    - Write the solution address to `SUBMIT_SOLUTION`
+
+  </pl-hint>
+</pl-hidden-hints>
+
+### Debugging
+
+Below is an example of how to print things out from your program. This, along with the debug messages that QtSpimbot writes to the terminal (which you can see with `-debug`, please refer to [section 5.1](#cl-args) in the spimbot documentataion Useful Command Line Arguments), can be very useful for debugging your code.
+
+```sh
+# example printing function that takes two arguments ($a0, $a1) 
+# and prints them with a space between and then a return.	
+print_xy:
+  # this syscall takes $a0 as an argument of what INT to print
+  li	$v0, PRINT_INT
+        syscall
+
+  li	$a0, 32		#space
+  li	$v0, PRINT_CHAR
+        syscall
+
+  move	$a0, $a1
+  li	$v0, PRINT_INT
+        syscall
+  
+  li	$a0, 13		#return
+  li	$v0, PRINT_CHAR
+        syscall
+  
+  jr	$ra
+```
+
+### Checking Your Solution
+
+You can check your solution on the terminal in `http://localhost:3000/` (your docker session's terminal). After running Spimbot, you should see your score and our test cases for feedback in the terminal. 
+
+<pl-figure directory="clientFilesCourse" width="600" file-name="spimbot/images/example-solution-std_out.png"></pl-figure>
+
+---
+
+<h1>Upload file</h1>
+<pl-hidden-hints>
+  <pl-hint hint-name="Where is my file?">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/upload_instructions.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+Upload your edited <code>part2.s</code> file when you want to grade it
+<pl-file-upload file-names="part2.s"></pl-file-upload>
+</markdown>
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

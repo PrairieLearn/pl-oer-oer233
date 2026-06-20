@@ -1,0 +1,26 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<p><iframe id="kmsembed-1_ai5sfqrp" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_ai5sfqrp/uiConfId/26883701/st/0" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+<iframe id="kmsembed-1_a8dpikwr" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_a8dpikwr/uiConfId/26883701" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+</p>
+
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+
+<p>All caches provide support for temporal locality by copying data from the large, slow main memory to a smaller, faster cache. When things are working well, we can access the same data multiple times from our cache and get fast performance on each access after the first because of cache hits. In programs with lots of data where performance matters, the small size of our cache can create a problem as multiple pieces of data might map to the same cache block index. When these mapping collisions happen, data might get replaced in the cache before it can be re-used. We call this problem thrashing.</p><p>We solve the problem of thrashing and thus generally improve a cache's support for temporal locality by adding associativity to the cache. Associativity in this context means that multiple cache blocks are treated as interchangeable: multiple cache blocks in a set share the same index but will store different tags. A 1-way set associative cache means that only 1 block is associated with an index (this is the direct-mapped cache we previously discussed), a fully associative cache means that all cache blocks share the same index, and a n-way set associative cache means that n blocks share the same index.</p><p>For n-way set associative caches, where n&gt;1, we need a mechanism to decide which block in a set to replace on a cache miss. Because we want to maximize temporal locality, we replace the Least-Recently Used (LRU) cache block in a set. We keep track of which block in a set is the LRU using a finite-state machine.</p>
+
+<ul>
+  <li><strong>Tag</strong>: <code>ADDR / # of Bytes in cache block / # of sets</code></li>
+  <li><strong>Index</strong>: <code>ADDR / # of Bytes in cache block % # of sets</code></li>
+  <li><strong>Offset</strong>: <code>ADDR % # of Bytes in cache block</code></li>
+  <li>For n-way set associative cache: <code># of sets = Size of cache / # Bytes per block / n</code></li>
+</ul>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/cache_examples/thrashing.html" log-tag-warnings="false"></pl-template>
+
+<p>Sorry we don't have more text for this section ready yet.</p>
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

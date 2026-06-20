@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 60 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-990,-210)">
+        <g transform="matrix(1,-0,-0,1,990,210)">
+            <use xlink:href="#_Image1" x="8.734" y="0" width="42.667px" height="10px" transform="matrix(0.992256,0,0,1,0,0)"/>
+        </g>
+    </g>
+    <defs>
+        <image id="_Image1" width="43px" height="10px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAKCAYAAAAtradTAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAMElEQVQ4je3OQQkAMQADwaUK17+Z3KsSAj3IKBiAAFHzIjX3ePiRZVuWbVm2ZdmWD03dm1lHvnLCAAAAAElFTkSuQmCC"/>
+    </defs>
+</svg>

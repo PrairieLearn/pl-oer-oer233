@@ -1,0 +1,89 @@
+<h4>0. Video Guide on how to setup Spimbot locally</h4>
+
+<p>credit: Peter Lu</p>
+
+<iframe id="kmsembed-1_r4ff9574" style="max-width: 100%;" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_vbvj5niy/" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="CS233 macOS Spimbot Setup"></iframe>
+
+<p>Please see the text version below for clarifications and commands.</p>
+
+<hr >
+
+<h4>1. Downloading Spimbot Starter files</h4>
+
+<p>
+  The link to download the docker spimbot release is here:
+  <a
+    href="https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip">https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip</a>
+</p>
+<p><b>helpful tip: </b>use <code>cd</code> to navigate to a directory where you would like to host all the spimbot
+  files. By default you
+  will find all your spimbot related files under <code>~/spimbot_release</code> if you do not use cd.</p>
+<p>
+  You may wish to <code>git clone</code> the repo, e.g. with
+  <pl-code>git clone https://github.com/cs233/spimbot_release</pl-code>
+
+  then <code>cd</code> into the directory using:
+  <pl-code>cd spimbot_release</pl-code>
+</p>
+
+<p>
+  In the future, it would be best practice if you could run <code>git pull origin master</code> before starting each lab to make sure that you are using the
+  latest starting files. 
+</p>
+
+<div class="alert alert-warning" role="alert">
+  <p>
+    Once you've downloaded the spimbot release and unziped it (e.g. by <code>unzip spimbot_release.zip -d .</code>)
+    The <code>spimbot_release</code> directory is where you'll be working on for Spimbot related labs.
+  </p>
+  <p> The structure of the folder:
+  <pl-code>
+  spimbot_release
+  ├── bots
+  │   ├── onboarding.s
+  │   ├── part1.s
+  │   └── part2.s
+  ├── docker-compose.yaml
+  └── README.md
+  </pl-code>
+  </p>
+  <p>
+    In that folder, there is <code>docker-compose.yaml</code> used for running the docker container. Pay attention
+    to the <code>bots/</code> folder: we've provided templates for each part of the lab. You can
+    work on these files locally, using whatever editor you prefer.
+  </p>
+</div>
+<div class="alert alert-danger" role="alert">
+  <b>Make sure to keep the files in this folder</b> - when you run the docker container in the
+  next step, it will place this folder inside of your container.
+</div>
+
+<h4>2. Open Spimbot</h4>
+
+<p> Every time you want to test your code, you will have to have Docker Desktop open. Open the application before doing
+  anything. Docker Desktop may take about a minute before it's ready to use, so wait a moment before continuing. </p>
+
+<p> Once you open Terminal, change directories to your spimbot folder. You'll need to run: </p>
+
+<pl-code>
+  docker compose pull
+  docker compose up -d
+</pl-code>
+
+
+<p>You will see the following output: </p>
+
+<pl-code>
+  [+] Running 1/1
+  ✔ Container webtop-spimbot Started
+</pl-code>
+
+<p>The docker container is now accessible at <a href="http://localhost:3000">localhost:3000</a></p>
+
+<p>
+  Note: The first time you run this, it will have to download the docker image, which will take a few minutes.
+</p>
+<p>
+  This container will have a terminal window open for you to use, and a <code>shared</code> folder will appear on the
+  desktop. This folder is synced automatically with the <code>spimbot_release</code> folder you've previously opened.
+</p>

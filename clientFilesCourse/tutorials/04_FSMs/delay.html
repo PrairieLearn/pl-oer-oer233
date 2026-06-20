@@ -1,0 +1,49 @@
+<h2>Propagation Delay</h2>
+<p>Real circuits cannot change their values from 0 to 1 or 1 to 0 instantly, because...physics. The output of the circuit will change in response to a change in the inputs after a short time delay called the propagation delay. Processors have complicated circuits where a change in the input will propagate through many different pathways to change an output. Each of these pathways may have a different delay. In this class, we only concerned about the worst-case path delay from input to output because that delay determines how fast our processors can run.</p>
+
+<p>We calculate the worst-case path delay through a circuit by finding the maximum value of propagation delay before the input to each gate and then adding the propagation delay of that gate on its output. The number inside each gate indicates the worst-case propagation delay for that gate.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-overlay width="350" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/04_FSMs/delay_ex1.png" width="350" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="195" top="50"><span style="color:red;"><strong>7</strong></span></pl-location>
+  <pl-location left="205" top="82"><span style="color:red;"><strong>4</strong></span></pl-location>
+  <pl-location left="255" top="67"><span style="color:red;"><strong>10</strong></span></pl-location>
+  <pl-location left="315" top="30"><span style="color:red;"><strong>13</strong></span></pl-location>
+</pl-overlay>
+<ul>
+	<li>0 propagation delay into the NOT gate, 0+7 = 7 delay after the NOT gate</li>
+	<li>0 propagation delay into the bottom AND gate, 0+4 = 4 delay after the AND gate</li>
+	<li>max(7,4) = 7 propagation delay into the OR gate, 7+3 = 10 delay after the OR gate</li>
+	<li>max(10,0) = 10 propagation delay into the right AND gate, 10+3 = 13 delay after the AND gate</li>
+</ul>
+    </div>
+    <div class="col-sm-6">
+<pl-overlay width="350" height="150" clip="false">
+  <pl-background>
+        <pl-figure file-name="tutorials/04_FSMs/delay_ex2.png" width="350" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+  </pl-background>
+  <pl-location left="210" top="5"><span style="color:red;"><strong>2</strong></span></pl-location>
+  <pl-location left="210" top="70"><span style="color:red;"><strong>4</strong></span></pl-location>
+  <pl-location left="172" top="120"><span style="color:red;"><strong>5</strong></span></pl-location>
+  <pl-location left="230" top="123"><span style="color:red;"><strong>12</strong></span></pl-location>
+  <pl-location left="270" top="100"><span style="color:red;"><strong>14</strong></span></pl-location>
+  <pl-location left="270" top="30"><span style="color:red;"><strong>7</strong></span></pl-location>
+  <pl-location left="325" top="60"><span style="color:red;"><strong>17</strong></span></pl-location>
+</pl-overlay>
+<ul>
+	<li>0 propagation delay into the top NOT gate, 0+2 = 2 delay after the NOT gate</li>
+	<li>0 propagation delay into the middle NOT gate, 0+4 = 4 delay after the NOT gate</li>
+	<li>0 propagation delay into the bottom NOT gate, 0+5 = 5 delay after the NOT gate</li>
+	<li>max(2,0) = 2 propagation delay into the top AND gate, 2+5 = 7 delay after the AND gate</li>
+	<li>max(0,5) = 5 propagation delay into the bottom AND gate, 5+7 = 12 delay after the AND gate</li>
+	<li>max(4,12) = 12 propagation delay into the middle AND gate, 12+2 = 14 delay after the AND gate</li>
+	<li>max(7,14) = 14 propagation delay into the OR gate, 14+3 = 17 delay after the OR gate</li>
+</ul>
+    </div>
+  </div>
+</div>

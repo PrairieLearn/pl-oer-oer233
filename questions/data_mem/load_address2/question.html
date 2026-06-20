@@ -1,0 +1,73 @@
+<pl-question-panel>
+<h3>This exercise will help you understand the test cases for Lab 5.2 if you are still struggling with it</h3>
+  <p>What will be the final state of each register after this code executes? You may add extra spaces as needed, they will be removed.</p>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="Why'd I get R[1] wrong?" show-after-submission="1">
+
+  <p>For example, if <code>array</code> points to address 0x04001234, <code>la $2, array</code> would become</p>
+  <pl-code language="bash">
+    lui  $1, 0x0400      # 16 most-significant bits
+    ori  $2, $1, 0x1234  # 16 least-significant bits
+  </pl-code>
+  
+  <p>So <code>R[1] = 0x04000000</code> and <code>R[2] = 0x04001234</code></p>
+  <p>
+    Notice that the assembler introduces <code>$1</code> as a temporary register to hold intermediate values. We will discuss more about this in future labs, but the takeaway for now is don't use <code>$1</code> in your code for now (The MIPS Debugger won't let you anyway).
+  </p>
+</pl-hint>
+<pl-hint hint-name="Why'd we get R[8] wrong?" show-after-submission="1">
+  <p><code>slt</code> treats numbers as represented in 32-bit 2's complement represention. How would you determine if a number is positive or negative?</p>
+</pl-hint>
+<pl-hint hint-name="Why'd we get R[4]-R[7] wrong?" show-after-submission="1">
+<p>Remember that data memory is Little Endian!</p>
+</pl-hint>
+<pl-hint hint-name="Why'd we get R[13] wrong?" show-after-submission="1">
+<p>The <code>sw</code> and <code>sb</code> instructions both write to the data memory. Which addresses do they write to? What address do the <code>lw</code> instructions read from?</p>
+</pl-hint>
+<pl-hint hint-name="We're still really stuck on R[13]" show-after-submission="2">
+<p>The <code>sw</code> instruction overwrites addresses 0x10010000 - 0x10010003. <code>sb</code> overwrites 0x10010002 (0x10010000 + 2). <code>lw</code> reads from address 0x100010000 - 0x10010003. Notice that <code>sb</code> overwrites only one byte that <code>lw</code> reads from. Don't forget about Little Endian ordering.</p>
+</pl-hint>
+</pl-hidden-hints>
+
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-7">
+      <pl-code language="bash">
+.data   # data segment begins at address 0x10010000
+array:  .word   1   255   1024  0xcafe0233
+
+.text
+main:
+   la    $2, array       
+   lw    $3, 12($2)  
+   slt   $8, $3, $0  # treats as signed integers
+   slt   $9, $2, $0  
+   slt   $10, $0, $2 
+   slt   $11, $2, $3 
+
+   lbu   $4, 12($2)  
+   lbu   $5, 13($2)  
+   lbu   $6, 14($2)  
+   lbu   $7, 15($2)  
+
+   sw    $0, 0($2) 
+   lw    $12, 0($2)  
+   sb    $4, 2($2) 
+   lw    $13, 0($2)
+        </pl-code>
+    </div>
+    <div class="col-sm-5">
+      <pl-array-input
+        answers-name="reg"
+        index="[R[0], R[1], R[2], R[3], R[4], R[5], R[6], R[7], R[8], R[9], R[10], R[11], R[12], R[13]]"
+        column-names="[Register Name, State]"
+        prefill="0x00000000"
+        data-base="hex"
+        show-partial-score="true"
+      ></pl-array-input>
+
+    </div>
+  </div>
+</div>

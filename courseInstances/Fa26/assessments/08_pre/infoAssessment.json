@@ -1,0 +1,95 @@
+{
+  "uuid": "e6be33a2-17b3-41d4-9334-f115600ed2d7",
+  "type": "Homework",
+  "title": "MIPS control instructions",
+  "module": "Week4",
+  "set": "PRE",
+  "number": "08",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-13T00:00:00",
+      "endDate": "2026-09-16T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-16T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/08readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Control Instruction Datapaths",
+      "questions": [
+        {
+          "id": "MIPSdatapath/find_component_control",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/08/datapath_MIPS_control",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/08/mipsBits_Branches",
+          "points": 4,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Branches",
+      "questions": [
+        {
+          "id": "mips_short/bne_or_beq",
+          "points": 5,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Branches",
+      "questions": [
+        {
+          "id": "mips_inbrowser/conditional",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/conditional2",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        }
+      ]
+    }
+  ]
+}

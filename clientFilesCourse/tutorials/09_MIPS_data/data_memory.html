@@ -1,0 +1,246 @@
+<h1>Storing Data in the Data Memory</h1>
+
+<h3>Data Memory Facts</h3>
+<table class="table-striped table-bordered table-condensed" style="margin: 0 auto;">
+    <tr>
+        <th>Register File</th><th>Data Memory</th>
+    </tr>
+    <tr>
+        <td>5-bit <span style="color:#00aa00">address</span></td><td>32-bit <span style="color:#00aa00">address</span></td>
+    </tr>
+    <tr>
+        <td>2<sup>5</sup> (32) addresses (registers)</td><td>2<sup>32</sup> (4,294,967,296) addresses (Bytes)</td>
+    </tr>
+    <tr>
+        <td>Each address stores 32 bits of <span style="color:red">data</span></td><td>Each address stores 8 bits (1 Byte) of <span style="color:red">data</span></td>
+    </tr>
+    <tr>
+        <td>Stores total of 1KB of <span style="color:red">data</span></td><td>Stores total of 4GB of <span style="color:red">data</span></td>
+    </tr>
+    <tr>
+        <td>2 read ports, 1 write port</td><td>1 read port, 1 write port with shared <span style="color:#00aa00">address</span> input</td>
+    </tr>
+</table>
+
+<p>We schematically draw the data memory in this class as the following. It has one 32-bit <span style="color:#00aa00;">address</span> input (<code style="color:#00aa00">addr[31:0]</code>). The <span style="color:#00aa00;">address</span> input indicates both where to write <span style="color:red;">data</span> (<code style="color:red;">data_in[31:0]</code>) when enabled, and where <span style="color:red;">data</span> (<code style="color:red;">data_out[31:0]</code> was read from in the data memory. There are two write enable inputs <code style="color:blue;">word_we</code> and <code style="color:blue;">byte_we</code> that enable writing data of different bit widths to the data memory. We explain why later in the "Storing Data in the Data Memory" sub-section.</p>
+<pl-figure file-name="tutorials/09_MIPS_data/data memory.png" directory="clientFilesCourse"></pl-figure>
+
+<h3>Why Use a Data Memory</h3>
+<p>We use a data memory to store large amounts of data and to create variables with different levels of scope. In contrast, the register file is typically used for temporary variables with limited scope. Examples:
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <pl-code language="c++">
+int sum_array(int array[], int N) {
+    int sum = 0;
+
+    for (int i = 0; i < N; i++){
+        sum += array[i];
+    }
+    return sum;
+}
+            </pl-code>
+<p><code>array</code> is a potentially large array with N elements, where N could easily exceed the 32 registers of the register file. It needs to be allocated/stored in the data memory. Also, <code>array</code> is likely used in another function, so the scope of <code>array</code> transcends the function <code>inc_array</code>. In contrast <code>sum</code> is a small, local, temporary variable, so it should be allocated/stored in the register file. No other function knows that <code>sum</code> exists and <code>sum</code> can be overwritten without consequence once the function call is done (<code>sum</code> could be stored in a different variable by the callee function if it wants to keep the value from <code>sum</code>).</p>
+        </div>
+        <div class="col-sm-6">
+            <pl-code language="c++">
+void make_upper(char string[]) {
+    int i = 0;
+    while (string[i] != 0) {
+        if (string[i] > 96 && string [i] < 123)
+            string[i] -= 32;
+        i++;
+    }
+    return;
+}
+            </pl-code>
+<p><code>string</code> is a potentially large array with an unknown number of elements and could easily exceed the 1KB of the register file. It needs to be allocated/stored in the data memory. Also, <code>string</code> is likely used in another function, so the scope of <code>string</code> transcends the function <code>inc_array</code>. In contrast <code>i</code> is a small, local, temporary variable, so it should be allocated/stored in the register file. No other function knows that <code>i</code> exists and <code>i</code> can be overwritten without consequence once the function call is done.</p>
+        </div>
+    </div>
+</div>
+
+<h3>Storing Data in the Data Memory</h3>
+<p>Different data types have different sizes.</p> 
+<table class="table-striped table-bordered table-condensed" style="margin: 0 auto;">
+    <tr>
+        <th>Data Size</th><th>Data Type(s)</th><th>Alignment</th>
+    </tr>
+    <tr>
+        <td>1 Byte (8 bits)</td><td><code>char</code>, <code>bool</code></td><td>Can start at any address</td>
+    </tr>
+    <tr>
+        <td>2 Bytes (16 bits)<br>1 Half Word</td><td><code>short</code></td><td>Must start at an address that is evenly divisible by 2 (i.e., addr % 2 == 0)</td>
+    </tr>
+    <tr>
+        <td>4 Bytes (32 bits)<br>1 Word<</td><td><code>int</code>, <code>float</code></td><td>Must start at an address that is evenly divisible by 4 (i.e., addr % 4 == 0)</td>
+    </tr>
+    <tr>
+        <td>8 Bytes (64 bits)<br>1 Double Word</td><td><code>long</code>, <code>double</code></td><td>Must start at an address that is evenly divisible by 8 (i.e., addr % 8 == 0)</td>
+    </tr>
+</table>
+
+<p>Because each data memory address stores only 1 Byte, data types that are larger than 1 Byte are stored across multiple addresses using a Little Endian ordering. MIPS requires that the address where data is stored in memory (i.e., the first or smallest address in Little Endian ordering) "aligns" with its data size.</p>
+
+<p>The data memory will correspondingly have different mechanisms for storing or reading different types of data. For example, it could have a <code>byte_we</code> that would be 1 when storing 1 Byte and a separet <code>word_we</code> that would be 1 when storing 4 Bytes (or 1 word).</p>
+
+<h3>Storing Arrays in the Data Memory</h3>
+<p>Arrays store many variables of the same type contiguously in memory: each element is stored immediately after the previous element of the array. Arrays are allocated to data memory using base+offset indexing. In other words, <code>int array[10];</code> tells us two things: 1) <code>array</code> is a pointer to the starting address of the array in data memory (i.e., the base) and 2) space is allocated in the data memory for 10 <code>int</code> (4*10 = 40 addresses) are contiguously allocated to <code>array</code>. The address for each element of <code>array</code> can be determined by multiplying the array index (i.e., the number in the <code>[]</code> by its data size (i.e., the offset) and adding to the base pointer.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <pl-code language="c++">
+int A[5] = {9, 0xcafe0233, 0x1625, 3, 22};
+            </pl-code>
+<p>
+<p>Because of its data type, <code>A</code> could be allocated starting at any address that is divisible 4. <code>A</code> would be stored across 5*4 = 20 addresses. If the starting address of <code>A</code> was <code>0x70000000</code>, <code>A[3]</code> would be at address <code>0x70000000 + 3*4 = 0x7000000C</code>. A visualization of the array is below. The ... above and below the arrays indicates that the data memory extends beyond just the elements of the array.</p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xfe</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xca</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000000C</td><td class="memory-data">0x03</td><td rowspan="4" style="vertical-align: middle;">A[3]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000000D</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000000E</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000000F</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000010</td><td class="memory-data">0x16</td><td rowspan="4" style="vertical-align: middle;">A[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000011</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000012</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000013</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm-6">
+            <pl-code language="c++">
+short S[7] = {1, 0xABCD, 0xEF, 5, 10, 4, 3};
+            </pl-code>
+<p>Because of its data type, <code>S</code> could be allocated starting at any address that is divisible 2. <code>S</code> would be stored across 7*2 = 14 addresses. If the starting address of <code>S</code> was <code>0x70000096</code>, <code>S[4]</code> would be at address <code>0x70000096 + 4*2 = 0x7000009E</code>. A visualization of the array is below. The ... above and below the arrays indicates that the data memory extends beyond just the elements of the array.</p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>S[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000096</td><td class="memory-data">0x01</td><td rowspan="2" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000097</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000098</td><td class="memory-data">0xCD</td><td rowspan="2" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000099</td><td class="memory-data">0xAB</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009A</td><td class="memory-data">0xEF</td><td rowspan="2" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000009C</td><td class="memory-data">0x05</td><td rowspan="2" style="vertical-align: middle;">A[3]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000009D</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009E</td><td class="memory-data">0x0A</td><td rowspan="2" style="vertical-align: middle;">A[4]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000009F</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x700000A0</td><td class="memory-data">0x04</td><td rowspan="2" style="vertical-align: middle;">A[5]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x700000A1</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x700000A2</td><td class="memory-data">0x03</td><td rowspan="2" style="vertical-align: middle;">A[6]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x700000A3</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info" role="alert">
+Notice how the Byte addressibility of the data memory compresses the storage space of smaller data types. Data memory is optimized to store <code>char</code> data. 
+</div>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }

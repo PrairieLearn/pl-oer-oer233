@@ -1,0 +1,75 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Videos">
+<iframe id="kmsembed-1_3zyzpai1" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_3zyzpai1/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-hint>
+
+<pl-hint hint-name="MMIO">
+<pl-template directory="clientFilesCourse" file-name="tutorials/13_interrupts/MMIO.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+  <pl-figure file-name="SPIMbotCoordinates.png" directory="clientFilesQuestion" width="350px" alt="A coordinate map for spimbot in a Square map. Top left corner is x equals 0 and y equals 0. X coordinate increases when Bot goes left, Y coordinate increases when Bot goes down. For spimbot's absolute angle, 0 degrees is left, 90 degree is down, 180 degree is right and 270 degree is up"></pl-figure>
+  <table class="register-table" border = "1">
+    <tr>
+      <th>What</th>
+      <th>How</th>
+    </tr>
+    <tr>
+      <td>get SPIMbot's current x/y-coordinate</td>
+      <td><code>lw</code> from <code>0xffff0020</code> (x)<br> <code>lw</code> from <code>0xffff0024</code> (y)</td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's angle (absolute)</td>
+      <td><code>sw</code> the angle to <code>0xffff0014</code><br><code>sw</code> 1 to <code>0xffff0018</code></td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's angle (relative)</td>
+      <td><code>sw</code> the angle to <code>0xffff0014</code> <br> <code>sw</code> 0 to <code>0xffff0018</code></td>
+    </tr>
+    <tr>
+      <td>set SPIMbot's velocity</td>
+      <td><code>sw</code> a number between -10 and 10 to <code>0xffff0010</code></td>
+    </tr>
+    <tr>
+      <td>read the current time</td>
+      <td><code>lw</code> from <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>request a timer interrupt</td>
+      <td><code>sw</code> the desired (future) time to <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>acknowledge a bonk interrupt</td>
+      <td><code>sw</code> any value to <code>0xffff0060</code></td>
+    </tr>
+    <tr>
+      <td>acknowledge a timer interrupt</td>
+      <td><code>sw</code> any value to <code>0xffff006c</code></td>
+    </tr>
+  </table>
+
+{{{params.code}}}
+  <p>
+    Using the table and the principles of memory-mapped IO, choose the code snippet below that would make SPIMbot <b>{{params.action}}</b>.
+  </p>
+
+</pl-question-panel>
+
+
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer {{{params.a}}}>Option a</pl-answer>
+  <pl-answer {{{params.b}}}>Option b</pl-answer>
+  <pl-answer {{{params.c}}}>Option c</pl-answer>
+  <pl-answer {{{params.d}}}>Option d</pl-answer>
+</pl-multiple-choice>
+<style>
+  .register-table {
+    width: 100%;
+  }
+</style>

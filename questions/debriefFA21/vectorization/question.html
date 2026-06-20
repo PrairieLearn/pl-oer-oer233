@@ -1,0 +1,52 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>Consider the following code snippet below. As written, the code cannot be vectorized.</p>
+
+<pl-code language="cpp">
+unsigned sum_array(unsigned *array, int length) {
+  int total = 0;
+  for (int i = 0 ; i < length ; ++ i) {
+    total += array[i];
+  }
+  return total;
+}
+</pl-code>
+
+<p>We can transform the code to the following. This version of the code can be vectorized.</p>
+<pl-code language="cpp">
+unsigned sum_array2(unsigned *array, int length) {
+  unsigned total, i;
+  unsigned temp[4] = {0, 0, 0, 0};
+  for (i = 0 ; i < length & ~0x3 ; i += 4) {
+    temp[0] += array[i];
+    temp[1] += array[i+1];
+    temp[2] += array[i+2];
+    temp[3] += array[i+3];
+  }
+  total = temp[0] + temp[1] + temp[2] + temp[3];
+  for ( ; i < length ; ++ i) {
+    total += array[i];
+  }
+  return total;
+}
+</pl-code>
+
+<p>Why can the first code not be vectorized while the second code can be vectorized?</p>
+
+<p>Compare this example to the first three code segments that you analyzed for this GA. How are these examples similar? Hint: In the pre-flight, we mentioned that WAR and WAW dependencies are "name dependencies" because they are dependencies in name only and can be removed if we change the name of variables.</p>
+
+
+
+</pl-question-panel>
+
+<p><pl-file-editor
+    file-name="explanation-name.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>

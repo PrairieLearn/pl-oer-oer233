@@ -1,0 +1,171 @@
+{
+  "uuid": "2cb6a505-1418-419e-a31a-4b7f8a2dc4b2",
+  "type": "Homework",
+  "title": "Boolean Functions and Bitwise Operations (In-Class Group Activity)",
+  "module": "Week1",
+  "set": "GA",
+  "number": "01",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-08-25T09:00:00",
+      "endDate": "2026-08-26T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-08-26T23:59:59",
+      "endDate": "2026-09-02T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-09-02T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Welcome to CS 233</h2><p>We're so excited to have you in the course! This semester you will be working in teams in PrairieLearn. Take some time to introduce yourselves. We hope that this teamwork will help provide you with peers and friends that can help you learn the material better and make the class more fun! All members of your team will share the same grade for this assessment. If you don't know anyone in the course, use these first couple weeks to try and find potential team members. You will have the opportunity to work in a team for Lab 1 immediately and you will eventually have the option to pick your team for GROUP assessments.</p><p>To help teams work together better, we recommend assigning team roles for all members. There are three team roles: manager, recorder, and reflector. You are expected to participate in each of these roles at least once this semester after we've assigned more permanent teams, and teams are encouraged to rotate these roles each week.</p><ul><li>Manager: Responsible for coordinating efforts of the team and making sure that all team members are contributing. For example, if a team member is silent for a while, it is the manager's role to check in on the team member. The manager is responsible for indicating who took on each role at the end of a GROUP exercise.</li><li>Recorder: The recorder is responsible for being the main \"driver,\" entering answers into PrairieLearn. For example, we would encourage the recorder to have PrairieLearn open and sharing their screen with other team members.</li><li>Reflector: The reflector is responsible for making sure that all team members understand what's going on. For example, the reflector might ask whether each team member understands the problem before moving on to the next problem. The recorder is responsible for making sure debrief problems are answered thoughtfully. The reflector is responsible for completing a short survey at the end of each GROUP assessment, which includes some questions that tell us about how the team performed as a group and how we might try to improve each GROUP assessment.</li></ul><p><h2>Learning Objectives</b></h2><p>By the end of this exercise, we hope that you will be better equipped to 1) Convert between the various representations of Boolean functions that we use in the course: Boolean algebra, truth tables, circuit diagrams, and verilog and 2) Create and use re-useable modules in Verilog to build more complex circuits. As a reminder, the four representations of Boolean functions are interchangeable, and it is in your best interest to be able to switch between them easily. <strong>Verilog: odd_even3</strong> is particularly good prep for Lab 1.</p><p>You are strongly encouraged to work with your team all at the same time. We recommend having only one person have the assessment open at a time and having that person share their screen with all teammates. This approach can help keep everyone on the same page and help everyone double check each other's work to avoid silly mistakes.</p><h4>Queue</h4><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "advanceScorePerc": 50,
+      "title": "Warm-up Problems",
+      "questions": [
+        {
+          "id": "matrix_multiply/motivation",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Bitwise Operations",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "bitwise/one_time_pad",
+          "points": 15
+        },
+        {
+          "id": "debriefFA21/oneTimePadDebrief",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "bitwise/OPS_compare",
+          "points": 15
+        },
+        {
+          "id": "debriefFA21/bitwiseDebrief",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Verilog Test Benches and Re-using Modules",
+      "questions": [
+        {
+          "id": "verilogCombiWorkspace/blackbox",
+          "points": 5
+        },
+        {
+          "id": "verilogCombiWorkspace/blackbox2",
+          "points": 5
+        },
+        {
+          "id": "verilogCombiWorkspace/xor3_truth_table",
+          "points": 10
+        },
+        {
+          "id": "verilogCombiWorkspace/xor3",
+          "points": 20
+        },
+        {
+          "id": "debriefFA23/xor3_debrief",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief01",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canView": [
+            "Reflector"
+          ],
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

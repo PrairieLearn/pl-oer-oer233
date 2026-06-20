@@ -1,0 +1,30 @@
+<script>$(() => WaveDrom.ProcessAll());</script>
+<pl-question-panel>
+<p>
+  The finite state machine below keeps track of whether the number of 1's that
+  have been received on its input 'i' is an odd number. The output 'o' is
+  initialized as 0, but should be 1 after receiving an odd number of 1's from
+  the input. The FSM starts at state A. Resets asynchronously go back to state A.
+</p>
+<pl-figure file-name="odd_counter_fsm.PNG" alt="The odd counter FSM has two states, A and B. A has output o=0 and B has output o=1. For both states, the transition i goes to the other state while the transition i' is a self-loop."></pl-figure>
+
+<p>
+  Complete the timing diagram below by using the FSM diagram above to determine the current state (represented by a single letter) and output value (1 or 0) of the FSM every clock cycle.
+</p>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="signals"
+    label="FSM waveform"
+    hscale="2"
+    feedback="row"
+    input-mode="toggle"
+    signals-param="signals">
+</pl-waveform>
+
+
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_q7vgck7u">Example Solution Video</a></p>
+</pl-answer-panel>

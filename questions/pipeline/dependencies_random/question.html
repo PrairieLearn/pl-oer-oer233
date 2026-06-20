@@ -1,0 +1,47 @@
+<pl-question-panel>
+
+    <p>Suppose we have the following chunk of code. 
+        
+        Identify all of the true data dependencies by drawing a line from the producer to the consumer.</p>
+    
+    </pl-question-panel>
+    
+    <p>
+    <pl-drawing answers-name="graph" gradable="true" grid-size="0" hide-answer-panel="false" width="300" height="300">
+    
+        <pl-drawing-answer draw-error-box="true">
+            {{{params.dependency_lines_html}}}
+    
+
+    
+        </pl-drawing-answer>
+    
+        <pl-drawing-initial>
+                <pl-text x1="40" y1="40" label="{{params.inst0}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="40" label="{{params.reg0}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="100" label="{{params.inst1}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="100" label="{{params.reg1}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="160" label="{{params.inst2}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="160" label="{{params.reg2}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="220" label="{{params.inst3}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="220" label="{{params.reg3}}" latex="false" font-size="30"></pl-text>
+    
+    
+        </pl-drawing-initial>
+    
+    
+    
+        <pl-controls>
+          <pl-controls-group>
+              <pl-drawing-button type="pl-controlled-line"></pl-drawing-button>
+          </pl-controls-group>
+          <pl-controls-group>
+              <pl-drawing-button type="delete"></pl-drawing-button>
+          </pl-controls-group>
+      </pl-controls>
+    
+    </pl-drawing>
+    </p>

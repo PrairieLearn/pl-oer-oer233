@@ -1,0 +1,46 @@
+<pl-question-panel>
+<pl-code language="c++">
+int mips_asm(int arg0, int arg1){
+  if (arg0 > 5) {
+    arg1 = 5;
+  } else if (arg1 < 10) {  
+    return arg1; 
+  } else {
+    arg1 *= 2;
+  }
+  return arg0 * arg0 * arg1;
+}
+</pl-code>
+
+<h2>Input/Output Table</h2>
+<p>Create an input/output table for the <code>mips_asm</code> function. Identify three distinct test cases that cover different aspects of the behavior of the <code>mips_asm</code> function. For each test case, you will provide: (1) a pair of inputs and (2) the expected output for those inputs. Please also provide a descriptive name for your test case.
+</p>
+</pl-question-panel>
+<table class="table table-striped table-bordered table-condensed" style="margin:0 auto">
+  <thead>
+  <tr>
+  <th style="text-align: center;">Test cases</th>
+  <th style="text-align: center;">Inputs</th>
+  <th style="text-align: center;">Output</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;"><pl-string-embed answers-name="name1" display="inline" size="200" correct-answer="0" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="arg0_1" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg0=" show-help-text="false"></pl-string-embed> <pl-string-embed answers-name="arg1_1" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg1=" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="return1" display="inline" remove-spaces="true" size="35" correct-answer="0" show-help-text="false"></pl-string-embed> </code></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;"><pl-string-embed answers-name="name2" display="inline" size="200" correct-answer="0" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="arg0_2" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg0=" show-help-text="false"></pl-string-embed> <pl-string-embed answers-name="arg1_2" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg1=" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="return2" display="inline" remove-spaces="true" size="35" correct-answer="0" show-help-text="false"></pl-string-embed> </code></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;"><pl-string-embed answers-name="name3" display="inline" size="200" correct-answer="0" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="arg0_3" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg0=" show-help-text="false"></pl-string-embed> <pl-string-embed answers-name="arg1_3" display="inline" remove-spaces="true" size="35" correct-answer="0" label="arg1=" show-help-text="false"></pl-string-embed></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="return3" display="inline" remove-spaces="true" size="35" correct-answer="0" show-help-text="false"></pl-string-embed> </code></td>
+  </tr>
+ </tbody>
+</table>
+
+<pl-submission-panel><ul>{{{params.feedback}}}</ul></pl-submission-panel>

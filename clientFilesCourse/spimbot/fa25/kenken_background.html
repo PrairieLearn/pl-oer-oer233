@@ -1,0 +1,32 @@
+<p>The functions covered in labs 6, 7, and 9 will be useful in a future lab called Lab Spimbot. In Lab Spimbot, you will be solving KenKen puzzles to gain resources for your spimbot.  The following video gives a brief introduction to KenKen.  </p>
+
+<iframe id="kmsembed-1_0r3wpqhg" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_0r3wpqhg/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="KenKen Example"></iframe>
+
+<!--<pl-figure file-name="kenken_example_cells.png" directory="clientFilesCourse" width="500"></pl-figure>-->
+
+<p>A KenKen puzzles has the following concepts:</p>
+<ol>
+<li>The size of grid determines the range of numbers used.  An NxN grid uses the numbers from 1 to N.</li>
+<li>In every column and in every row, each number can only be used once.</li>
+<li>A KenKen consists of a collection of "cages", the dark lines that group cells together.  Every cage specifies an "operation" and a "target" value.  The numbers in the cells in a given cage must be able to be sequenced in some order to produce the target value.  For example, a "2-" cage in a 4x4 must either contain the numbers (1,3) or (2,4) because 3-1 and 4-2 equal 2.  A 3-celled "6+" cage can contain (1,2,3) or (1,1,4) if forms an L-shape (so the 1s can be in different columns and rows).
+</ol>
+
+<p>The program uses bit masks (called "domains" to represent the
+possible states for each square of the KenKen puzzle. As each square
+can be any one of (for example) 4 values (numbers 1-4), we will use 4
+bits in the bit masks to represent which of the values each square can
+be. For example, if the value stored for a square is 0x14 where bits
+2, 4 are set, then this square can be the values 2 and 4 and not the
+values 1 and 3.</p>
+
+<p>We'll store puzzles using a series of data structures (shown
+below).  The puzzle_t data structure knows the dimension of the puzzle
+("size") and has a pointer to a (single dimension) array of cell_t
+data structures.  The index into this array for the cell in the ith
+row and jth column is "size * i + j". </p>
+
+<p>Each cell_t data structure has its bitmask (domain) and a pointer
+to its associated cage.  The cage data structure (shared among all of
+the cells in that cage) holds the operation and target value, along
+with a pointer to an array of indices into the "grid" and the length of
+that array (num_cell). </p>

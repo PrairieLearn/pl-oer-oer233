@@ -1,0 +1,36 @@
+<pl-question-panel>
+  <p>
+    Below is a C struct that needs to be loaded into memory start at address 0.
+     <strong>Assume a machine where <code>char</code> are 1 byte, <code>short</code> are 2 bytes, <code>int</code>, <code>float</code>, and pointers are 4 bytes, and <code>double</code> and <code>long long</code> are 8 bytes.</strong>  For more details, see: <a href="http://en.wikipedia.org/wiki/C_data_types" target="_blank"> C data type reference</a> (this reference not available in the CBTF).
+  </p>
+  <p>
+      <strong>Format: </strong> Each blank in the table is a 1 Byte block. Fill in variable name such as <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>. For arrays such as <code>int a[4]</code>, fill in all elements as <code>a[0] a[1] a[2] a[3]</code>. For padding, enter P. For any unused space, enter X.
+  </p>
+</pl-question-panel>
+<div class="container">
+  <!--    <p>-->
+  <!--    {{{params.answers_test}}}-->
+  <!--</p>-->
+    <pl-code language="c">{{params.struct}}</pl-code>
+      <table class="table table-striped table-bordered table-condensed register-table" style="width:auto;  margin: 0 auto">
+        {{{params.table}}}
+      </table>
+</div>
+<style>
+  .register-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 2px 5px 2px 2px;
+    margin: 0px;
+  }
+</style>
+
+<pl-answer-panel>
+    <h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_rzrtc2ee" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_rzrtc2ee/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>

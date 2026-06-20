@@ -1,0 +1,39 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+  <p>
+    The C code below is a simple mathematical recursion.
+  </p>
+
+<pl-code language="c++">
+int recur(int n){
+  if (n == 0)
+    return 1;
+  
+  return 2 * recur(n - 1) + 5;  
+}</pl-code>
+
+<h2>Predict the bug</h2>
+<markdown>
+A student has implemented the `recur` C function in MIPS assembly and tries the following test cases
+  - `recur(0)` returns 1 when 1 was expected
+  - `recur(1)` returns 19 when 7 was expected
+  - `recur(2)` returns 43 when 19 was expected
+  - `recur(3)` returns 91 when 43 was expected
+
+Help the student hypothesize about what might be causing the bug in their MIPS implementation. Discuss with your group and generate as many testable hypotheses as possible for why those test cases incorrectly modify the array. A testable hypothesis (e.g., "used the condition less than 5 (`blt $a0, 5, elseif`) instead of less than or equal to 5 (`ble $a0, 5, elseif`)") is something that could be inserted into an if/then statement like the following.
+</markdown>
+ 
+<pl-code language="text">If the student used the condition less than 5 (blt $a0, 5, elseif) 
+instead of less than or equal to 5 (ble $a0, 5, elseif), 
+then they might always end up returning -5.</pl-code>
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>

@@ -1,0 +1,22 @@
+{
+   "uuid": "521c9a6f-21b5-5132-b851-abd3dbd22501",
+   "title": "extractMessage",
+   "topic": "Bit Shift",
+   "type": "v3",
+      "singleVariant": true,
+      "gradingMethod": "External",
+      "externalGradingOptions": {
+        "enabled": true,
+        "image": "jonatanschroeder/cgrader",
+        "timeout": 600,
+        "entrypoint": "python3 /grade/tests/test.py"
+    },
+    "workspaceOptions": {
+        "image": "cs233illinois/workspace-vscode-wave",
+        "port": 8080,
+        "home": "/home/coder/workspace",
+        "gradedFiles": [
+            "extractMessage.cpp"
+        ]
+    }
+}

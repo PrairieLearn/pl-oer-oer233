@@ -1,0 +1,149 @@
+{
+  "uuid": "6c12a4d4-9917-4d57-a27c-02cd3cbda452",
+  "type": "Exam",
+  "title": "Lab 10 Part 1",
+  "module": "Week10",
+  "set": "Lab",
+  "number": "10.1",
+  "multipleInstance": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "maxPoints": 20,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 105,
+      "startDate": "2026-10-22T00:00:00",
+      "endDate": "2026-10-29T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-29T23:59:59",
+      "endDate": "2026-10-30T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-10-30T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>\n<h4>Workspaces</h4>\n<p>We provide the old workspace and a new workspace version of the lab. They are the same otherwise. The new workspace is running on a newer version of Linux and has a new waveform viewer that allows you to see more than 8 waveforms. The new workspace has necessitated some changes to the graders, so we are releasing both workspaces in case we discover issues with the grader. You are welcome to use either workspace. If you use the new workspace, let us know how it went!</p>\n<p>You need to complete only one version of the problem to get full points.</p>\n<h4>Collaboration Policy Expectations</h4>\n<p>You are expected to work together with your teammates on all parts of collaborative labs. You are expected to schedule time to work together synchronously on the lab as a group. By joining a team and adding your name to an assessment, you are certifying that the work submitted by your team has your approval and represents your efforts. You are responsible for whether all submissions are correct and ethically created. If you are concerned that a teammate did not contribute fairly or ethically to the completion of this lab, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>",
+  "zones": [
+    {
+      "title": "10.1.1 Pipelined Adding Machine (Old workspace)",
+      "questions": [
+        {
+          "id": "lab10/part1",
+          "points": [
+            20,
+            20,
+            16,
+            12,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10.1.1 Pipelined Adding Machine (New workspace)",
+      "questions": [
+        {
+          "id": "lab10/part1_vaporview",
+          "points": [
+            20,
+            20,
+            16,
+            12,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

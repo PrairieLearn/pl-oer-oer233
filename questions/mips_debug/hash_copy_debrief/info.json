@@ -1,0 +1,9 @@
+{
+  "uuid": "e039a849-43f8-49d8-a830-87fbb7cbf8c9",
+  "title": "Debrief on the bug",
+  "type": "v3",
+  "topic": "MIPS assembly",
+  "tags": ["glherman"],
+  "gradingMethod": "Manual",
+  "singleVariant": true
+}

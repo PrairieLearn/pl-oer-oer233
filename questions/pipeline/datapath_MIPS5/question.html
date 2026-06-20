@@ -1,0 +1,195 @@
+<pl-question-panel>
+<div class="alert alert-danger" role="alert">
+<b> ASSUMPTIONS </b>
+<ol>
+  <li>Each register contains its number plus 100. Example: R[8] == 108, R[29] == 129 </li>
+  <li>Every data memory location contains 99. Example: M[8] == 99, M[29] == 99 </li>
+  <li>X indicates values that do not need to be determined (e.g., Values from pipeline stages that are not yet being used by the program).</li>
+  <li>??? indicates values that cannot be easily determined (e.g., Imm16 for R-type instructions)</li>
+</ol>
+</div>
+
+<p>
+Using the assumptions above about the contents of each register and each memory address, determine the contents of the 5-stage pipeline for the following program during its <b>5th</b> clock cyle of execution.
+</p>
+<pl-code language="bash">
+    1000: lw  $8, 4($28)
+    1004: sub $2, $4, $5
+    1008: and $9, $10, $11
+    1012: or  $16, $17, $18
+    1016: add $13, $14, $0
+</pl-code>
+
+
+<p><b>CYCLE 5: Datapath</b></p>
+<div class="alert alert-danger" role="alert">
+<p>Fill data signals in DECIMAL.</p>
+<p>Remember! Some parts of the register file are in the decode stage while other parts of the register file are in the write back stage!</p>
+</div>
+</pl-question-panel>
+<pl-overlay width="800" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="MIPS_datapath_pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+
+    <pl-location left="60" top="130">
+        $$1016$$
+    </pl-location>
+
+<!-- Instruction Decode -->
+    <pl-location left="170" top="50" halign="left">
+      <pl-string-embed answers-name="id_ra1" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+    <pl-location left="170" top="80" halign="left">
+      <pl-string-embed answers-name="id_ra2" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+<!--     <pl-location left="230" top="290" halign="left">
+      <pl-string-input answers-name="id_imm" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size=1 display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="240" top="285">
+        $$???$$
+    </pl-location>
+    <pl-location left="210" top="320" halign="left">
+      <pl-string-embed answers-name="id_rd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="210" top="350" halign="left">
+      <pl-string-embed answers-name="id_rt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="50" halign="left">
+      <pl-string-embed answers-name="id_rd1" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="100" halign="left">
+      <pl-string-embed answers-name="id_rd2" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+
+<!-- Execute -->
+    <pl-location left="425" top="50" halign="left">
+      <pl-string-embed answers-name="ex_alu_a" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="475" top="100" halign="left">
+      <pl-string-embed answers-name="ex_alu_b_0" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="530" top="90" halign="left">
+      <pl-string-embed answers-name="ex_alu_r" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+<!--     <pl-location left="425" top="270" halign="left">
+      <pl-string-input answers-name="ex_alu_b_1" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="1" display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="430" top="280">
+        $$???$$
+    </pl-location>
+    <pl-location left="425" top="320" halign="left">
+      <pl-string-embed answers-name="ex_rd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>    
+    <pl-location left="425" top="350" halign="left">
+      <pl-string-embed answers-name="ex_rt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="510" top="340" halign="left">
+      <pl-string-embed answers-name="ex_rdst" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+<!-- Memory -->
+    <pl-location left="580" top="70" halign="left">
+      <pl-string-embed answers-name="mem_a" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="575" top="230" halign="left">
+      <pl-string-embed answers-name="mem_wd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="580" top="340" halign="left">
+      <pl-string-embed answers-name="mem_rdst" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+<!-- Write Back -->
+    <pl-location left="190" top="120" halign="left">
+      <pl-string-embed answers-name="wb_wa" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="200" top="150" halign="left">
+      <pl-string-embed answers-name="wb_wd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="695" top="290" halign="left">
+      <pl-string-embed answers-name="wb_mem_0" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="695" top="225" halign="left">
+      <pl-string-embed answers-name="wb_mem_1" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="760" top="260" halign="left">
+      <pl-string-embed answers-name="wb_mem_r" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="720" top="360" halign="left">
+      <pl-string-embed answers-name="wb_reg" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+
+<pl-question-panel>
+<p><b>Cycle 5: Control Signals (Signals that are colored)</b></p>
+<div class="alert alert-danger" role="alert">
+Fill control signals in BINARY
+</div>
+</pl-question-panel>
+<pl-overlay width="800" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="MIPS_datapath_pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+
+    <pl-location left="60" top="130">
+        $$1016$$
+    </pl-location>
+
+    <pl-location left="275" top="265" halign="left">
+      <pl-string-embed answers-name="regWrite" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="445" top="215" halign="left">
+      <pl-string-embed answers-name="aluSrc" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="495" top="200" halign="left">
+      <pl-string-embed answers-name="aluOP" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="470" top="410" halign="left">
+      <pl-string-embed answers-name="regDst" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="690" top="10" halign="left">
+      <pl-string-embed answers-name="memWrite" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="650" top="55" halign="left">
+      <pl-string-embed answers-name="memRead" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="720" top="140" halign="left">
+      <pl-string-embed answers-name="memToReg" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</table>
+</pl-question-panel>
+

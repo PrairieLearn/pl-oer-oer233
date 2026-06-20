@@ -1,0 +1,17 @@
+A B sum overflow
+inputs = 00  00  outputs = 00  0
+inputs = 00  01  outputs = 01  0
+inputs = 00  10  outputs = 10  0
+inputs = 00  11  outputs = 11  0
+inputs = 01  00  outputs = 01  0
+inputs = 01  01  outputs = 10  1
+inputs = 01  10  outputs = 11  0
+inputs = 01  11  outputs = 00  0
+inputs = 10  00  outputs = 10  0
+inputs = 10  01  outputs = 11  0
+inputs = 10  10  outputs = 00  1
+inputs = 10  11  outputs = 01  1
+inputs = 11  00  outputs = 11  0
+inputs = 11  01  outputs = 00  0
+inputs = 11  10  outputs = 01  1
+inputs = 11  11  outputs = 10  0

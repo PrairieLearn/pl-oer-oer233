@@ -1,0 +1,95 @@
+<pl-question-panel>
+<pl-figure file-name="datapath.png" directory="clientFilesQuestion"></pl-figure>
+<p>Consider the 6-stage pipeline shown above, with the following pipeline stages  (i.e., assume that we can write to, and read from, the register file in the same clock cycle):</p>
+<ul>
+	<li><code>Fetch (f)</code></li>
+	<li><code>Decode (d)</code></li>
+	<li><code>Execute (e)</code></li>
+	<li><code>Memory 1 (m)</code></li>
+  <li><code>Memory 2 (n)</code></li>
+	<li><code>Writeback (w)</code></li>
+</ul>
+
+<p>In real processors, data memory reads/writes are much much slower than register reads/writes and the ALU. Consequently, in real processors, we often end up splitting memory accesses over multiple pipeline stages. Don't worry too much about how this is done.</p>
+<p>When splitting the data memory over two stages, the data that comes out of the ALU can be stored in a pipeline register between the Memory 1 and Memory 2 stages (see the small box below the data memory). We can forward the output of the ALU from this pipeline register just like we can from any other pipeline register, but we can't forward from the output of the data memory until it's output is stored in the MEM2/WB stage pipeline register.</p>
+<p>Fill out the table below, indicating which stage each instruction is in each clock cyle using the letters in parentheses above</p>
+<p>This pipeline <b>{{params.forwarding}}</b>.</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  {{{feedback.first_error}}}
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-submission-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>

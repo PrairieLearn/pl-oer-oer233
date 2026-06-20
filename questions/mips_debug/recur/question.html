@@ -1,0 +1,84 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    The C code below is a simple mathematical recursion. Debug the MIPS code that tries to implement the C code.
+  </p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Using the debugger for recursion">
+<markdown>
+When debugging recursive functions, you can use the debugger to check that you are performing the expected number of recursions. Set breakpoints at function calls and return statements to see if you are returning the way you expect.
+</markdown>
+  </pl-hint>
+</pl-hidden-hints>
+
+  <pl-code language=c++>
+int recur(int n){
+  if (n == 0)
+    return 1;
+  
+  return 2 * recur(n - 1) + 5;  
+}</pl-code>
+</div><!-- end instructions -->
+
+<div id="recur">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="recur.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# Test case 0
+test0_n:  .word 0
+
+.text
+.globl  recur
+recur:
+    sub     $sp, $sp, 4     # allocate stack
+    sw      $ra, 0($sp)     # save $ra on stack
+
+    bne     $a0, $0, skip_if
+    li      $v0, 1
+    jr      $ra
+skip_if:
+
+    sub     $a0, $a0, 1
+    jal     recur
+    mul     $v0, $v0, 2
+    add     $v0, $v0, 5
+    
+    lw      $ra, 0($sp)
+    add     $sp, $sp, 4
+    
+    jr      $ra
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="recur" show-data-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="recur"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#recur .card .card-footer');
+  });
+</script>

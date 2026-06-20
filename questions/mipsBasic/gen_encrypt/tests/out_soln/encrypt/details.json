@@ -1,0 +1,40 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/encrypt",
+    "example": false,
+    "function_name": "encrypt",
+    "question_name": "mips_asm",
+    "s_name": "question_4_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "length": 10,
+            "name": "test0",
+            "seed": 13
+        },
+        {
+            "length": 5,
+            "name": "test1",
+            "seed": 42
+        },
+        {
+            "length": 1,
+            "name": "test2",
+            "seed": 1
+        },
+        {
+            "length": 20,
+            "name": "test3",
+            "seed": 43
+        },
+        {
+            "length": 16,
+            "name": "test4",
+            "seed": 16
+        }
+    ]
+}

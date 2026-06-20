@@ -1,0 +1,120 @@
+<style>
+  table div.form-check span.badge-danger {
+    display: None;
+  }
+  table div.form-check span.badge-success {
+    display: None;
+  }
+</style>
+
+<pl-question-panel>
+  <p>
+    For a <strong>{{params.size}}</strong>KB <strong>{{params.asso}}</strong>-way set associative cache with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the
+    following code snippet. The cache uses a Least Recently Used replacement policy. <i>Note: The memory is byte
+      addressable as always and data is stored in row-major order. Assume that the cache is initially empty.</i>
+  </p>
+  <p>
+    You may also assume that expressions in C code get evaluated in the order from left to right - e.g.
+    <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.
+  </p>
+  <p><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</p>
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Only data structures <code>all_pokemon</code> is stored in memory, and all other variables are register allocated.
+    <code>all_pokemon</code> is stored
+    starting at address <code>{{params.addrall_pokemon}}</code>.
+  </p>
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<pl-hide-in-panel answer="true">
+      <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  <b>Part(a) </b>Assuming that IF 1 is true for the first 80 times and IF2 is true for the first 17 times, compute the
+  number of accesses and misses
+  for <code>all_pokemon</code>.
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <th width=50%>Number of Accesses</th>
+      <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+      <td>
+        <pl-number-input label="all_pokemon:" show-placeholder=false rtol=0.02 answers-name="num_accessesall_pokemon">
+        </pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="all_pokemon:" show-placeholder=false rtol=0.02 answers-name="num_missesall_pokemon">
+        </pl-number-input>
+      </td>
+    </tr>
+  </table>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(b) </b> How would the number of misses change if:
+  <p> <b>(i)</b> <code>level</code> was of type <code>{{params.type0}}</code>. <br>
+    <table class="table table-bordered table-striped table-condensed">
+      <tr>
+        <th>Number of Misses</th>
+      </tr>
+      <!-- modify variable names after changing C code -->
+      <tr>
+        <td>
+          <pl-number-input label="all_pokemon:" show-placeholder=false rtol=0.02 answers-name="new_num_misses1">
+          </pl-number-input>
+        </td>
+      </tr>
+    </table>
+  </p>
+  <p> <b>(ii)</b> <code>hp</code> was of type <code>{{params.type1}}</code>. <br>
+    <table class="table table-bordered table-striped table-condensed">
+      <tr>
+        <th>Number of Misses</th>
+      </tr>
+      <!-- modify variable names after changing C code -->
+      <tr>
+        <td>
+          <pl-number-input label="all_pokemon:" show-placeholder=false rtol=0.02 answers-name="new_num_misses2">
+          </pl-number-input>
+        </td>
+      </tr>
+    </table>
+  </p>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(c) </b>For the original code, consider now how the behavior of the code changes if the compiler didn’t
+  register allocate <code>hp_needed</code>,
+  and instead left it in memory at address <code>{{params.addrhp_needed}}</code> and it has to be loaded each iteration of the loop.
+  Compute the number of misses, assuming both the IF statements are always true.
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <td>
+        <pl-number-input label="Total # of Misses:" show-placeholder=false rtol=0.02 answers-name="new_num_misses3">
+        </pl-number-input>
+      </td>
+    </tr>
+  </table>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</pl-hide-in-panel>
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

@@ -1,0 +1,106 @@
+<pl-question-panel>
+
+    <style>
+        .arrayContainer {
+            background-color: rgb(245, 245, 255);
+            border: 1px solid rgba(86, 61, 124, .2);
+            border-radius: 5px;
+        }
+
+        .draggableElement {
+            background-color: rgb(220, 230, 255);
+            border: 1px solid rgba(86, 61, 124, .2);
+            border-radius: 5px;
+            z-index: 2;
+        }
+        .input {
+            z-index: 1;
+        }
+    </style>
+    <input hidden id="client_answer_input" name="cache">
+
+    <div style="display: none" id="array_blocks">{{params.array_specs.array_blocks}}</div>
+    <div style="display: none" id="cache_specs">{{params.cache_specs}}</div>
+
+    Assume that you are given a cache with the following specifications.
+
+    <ul>
+        <li>The cache is {{params.cache_specs_rendering.associativity_display}}</li>
+        <li>There are {{params.cache_specs_rendering.num_sets}} sets in the cache.</li>
+        <li>The number of bytes per cache block is {{params.cache_specs_rendering.block_width}}</li>
+        <li>The cache starts out initially empty</li>
+        <li>The LRU unit of the cache will initially fill each set from left to right (way 0 as least recently used, way n as most recently used)</li>
+    </ul>
+    
+    <br>
+    The following code will be run on a proceesor using the above cache.
+    <pre>
+    int magic = 0;
+    for (int i = 0; i < {{params.array_specs.N}}; i += {{params.array_specs.step_size}}) {
+        magic += {{params.array_specs.name}}[i] * 2 + 1;
+    } </pre>
+    <ul>
+        <li>Assume that <code>magic</code> is stored in a register.</li>
+        <li>Assume that <code>{{params.array_specs.name}}</code> is an array of <code>{{params.array_specs.data_type}}s</code> which are of size {{params.array_specs.data_size}} bytes</li>
+        <li>Entering in <code>{{params.array_specs.name}}[0] - {{params.array_specs.name}}[7]</code> into a cache block means that <code>myArray[0]</code> through <code>myArray[7]</code> is located in that cache block</li>
+        <li>Assume that <code>myArray[0]</code> is aligned with set 0</li>
+    </ul>
+    <br>
+
+    <b>Show what data will be in the cache after the code is run</b> (i.e., if a memory block of the array will be present in the cache after the code is executed,
+    drag it into its corresponding final position in the cache).
+
+    <hr>
+
+    <div class="container">
+        <div class="row">
+            <div class="col" id="array_blocks_list"></div>
+            <div class="col-7" id="cache_input_table"></div>
+        </div>
+        
+    </div>
+    <script src="{{ options.client_files_question_url }}/cache_container.js"></script>
+    <script src="{{ options.client_files_question_url }}/array_blocks_draggable.js"></script>
+    <script src="{{ options.client_files_question_url }}/lodash.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script>
+        $(function () {
+            var arrayBlocks = JSON.parse($("#array_blocks").text());
+            var cacheSpecs = JSON.parse($("#cache_specs").text());
+
+            var arrayBlocksList = new ArrayBlocksDraggable($("#array_blocks_list"), arrayBlocks); 
+            var cacheContainerTable = new CacheContainerTable($("#cache_input_table"), $("#client_answer_input"), cacheSpecs);
+            arrayBlocksList.render();
+            cacheContainerTable.render();
+
+            var correctAnswerTable = $("#correct_answer_table");
+            var submittedAnswerTable = $("#submitted_answer_table");
+            if (correctAnswerTable.length !== 0) {
+                var correctAnswers = JSON.parse(correctAnswerTable.text());
+                correctAnswerTable.empty();
+                var temp = new CacheContainerTable(correctAnswerTable, null, cacheSpecs);
+                temp.render(correctAnswers)
+                $("#cache_input_table").remove();
+            }
+            if (submittedAnswerTable.length !== 0) {
+                var submittedAnswers = JSON.parse(submittedAnswerTable.text() || "{}");
+                submittedAnswerTable.empty();
+                var temp = new CacheContainerTable(submittedAnswerTable, null, cacheSpecs);
+                temp.render(submittedAnswers)
+            }
+
+        });
+    </script>
+</pl-question-panel>
+
+<pl-submission-panel>
+    <div class="col" id="submitted_answer_table">{{submitted_answers.cache}}</div>
+</pl-submission-panel>
+
+<pl-answer-panel>
+    <div class="col" id="correct_answer_table">{{correct_answers.cache}}</div>
+    <h4>Example Solution Video</h4>
+    <p>
+        <iframe id="kmsembed-1_jlnexjup" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_jlnexjup/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+    </p>
+</pl-answer-panel>

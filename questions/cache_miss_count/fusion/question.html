@@ -1,0 +1,92 @@
+<pl-question-panel>
+<p>
+  For a <strong>{{params.size}}</strong>, {{params.cachetype}} cache with <strong>{{params.bsize}}</strong>-byte blocks, consider the
+  following code snippets, where the variables used in the code are declared as the following.
+</p>
+
+<pl-code language="cpp">
+  {{params.code_dec}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+<p>
+  Only array <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored
+  starting at address <code>{{params.addrA}}</code>. The cache uses a Least
+  Recently Used replacement policy. <i>Note: The memory is byte addressable as always and data is
+  stored in row-major order. Assume that the cache is initially empty.</i>
+</p>
+
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  <b>Part(a) </b>Calculate the number of accesses and misses for array <code>A</code> for this original code.
+
+<pl-code language="cpp">
+  {{params.code0}}
+</pl-code>
+
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <th width=50%>Number of Accesses</th>
+      <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.05 answers-name="0num_accessesA"></pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.05 answers-name="0num_missesA"></pl-number-input>
+      </td>
+    </tr>
+  </table>
+</p>
+
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <!-- modify variable names after changing C code -->
+  <b>Part(b) </b>Calculate the number of accesses and misses for array A for this code after loop fusion is applied.
+
+<pl-code language="cpp">
+  {{params.code1}}
+</pl-code>
+
+  <table class="table table-bordered table-striped table-condensed">
+    <tr>
+      <th width=50%>Number of Accesses</th>
+      <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.05 answers-name="1num_accessesA"></pl-number-input>
+      </td>
+      <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.05 answers-name="1num_missesA"></pl-number-input>
+      </td>
+    </tr>
+  </table>
+
+<!--  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesC"> -->
+</p>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+
+</pl-hide-in-panel>
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_y4kbdt85" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_y4kbdt85/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-submission-panel>

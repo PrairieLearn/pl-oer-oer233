@@ -1,0 +1,20 @@
+{
+    "uuid": "81530292-aec3-47d2-8d81-cd038d1bace8",
+    "title": "Intialize values in binary tree",
+    "topic": "MIPS Assembly",
+    "tags": [
+        "jbbaile2",
+        "generated"
+    ],
+    "type": "v3",
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+    }
+}

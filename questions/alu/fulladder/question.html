@@ -1,0 +1,27 @@
+<pl-question-panel>
+	<p>Specify the outputs of the full adder circuit given the provided inputs.</p>
+</pl-question-panel>
+	<pl-overlay width="400" height="400">
+		<pl-background>
+			<pl-figure file-name="tutorials/03_ALU/full_adder_image_ab.png" directory="clientFilesCourse" width="350"></pl-figure>
+		</pl-background>
+		<pl-location top=5 left=175>
+			{{params.a}}
+		</pl-location>
+		<pl-location top=5 left=248>
+			{{params.b}}
+		</pl-location>
+		<pl-location top=190 left=385>
+			{{params.c}}
+		</pl-location>
+		<pl-location top=375 left=205>
+			<pl-string-embed answers-name="sum" ignore-case="true" remove-spaces="true" display="inline" size="25" show-help-text="false" placeholder="?"></pl-string-embed>
+		</pl-location>
+		<pl-location top=190 left=15>
+			<pl-string-embed answers-name="carry" ignore-case="true" remove-spaces="true" display="inline" size="25" show-help-text="false" placeholder="?"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+
+<pl-answer-panel>
+	<p>Want to watch <a href="https://www.youtube.com/watch?v={{params.video_hash}}" target="_blank">video demonstrating how to solve this kind of problem</a>?</p>
+</pl-answer-panel>

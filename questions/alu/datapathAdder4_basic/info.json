@@ -1,0 +1,8 @@
+{
+  "uuid": "cbc7a61c-e9cf-4d92-aafd-3fd38fc72bd7",
+  "title": "4-bit Adder Datapath",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": ["adder", "datapath", "zilles"],
+  "clientFiles": ["client.js", "question.html", "answer.html", "adder4.png"]
+}

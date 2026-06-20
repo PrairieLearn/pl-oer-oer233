@@ -1,0 +1,17 @@
+<pl-question-panel>
+    <p> {{params.prompt}} </p>
+    <p> What is the speedup of {{params.relative}}? </p>
+    <p>
+        <i>Your answer should be a decimal number, within 2% of the true answer.</i>
+    </p>
+</pl-question-panel>
+
+<!-- Enforce decimal number input, and hide correct answer for consistent formatting -->
+<pl-number-input answers-name="ans_speedup" label="$speedup =$" rtol="0.02" allow-fractions="false" show-correct-answer="false"></pl-number-input>
+
+<pl-answer-panel>
+    <p>$speedup = {{correct_answers.ans_speedup}}$</p>
+    <p>{{feedback.explanation}}</p>
+    {{feedback.latency}}
+</pl-answer-panel>
+

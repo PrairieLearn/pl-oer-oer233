@@ -1,0 +1,15 @@
+<pl-question-panel>
+<p>Intel’s Itanium (IA-64) ISA is designed to facilitate executing multiple instructions per cycle.  If an Itanium processor achieves an average CPI of .3 (3 instructions per cycle), how much faster is it than a Pentium 4 (which uses the x86 ISA) with an average CPI of 1?
+</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="acc" weight="1">
+  <pl-answer correct="false">Itanium is three times faster than the Pentium 4</pl-answer>
+  <pl-answer correct="true">Not enough information</pl-answer>
+  <pl-answer correct="false">Itanium is one third as fast as the Pentium 4</pl-answer>
+</pl-multiple-choice>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+If we change the ISA, we have no information about the relative number of dynamic instructions the two processors will have because they will be compiling to different assembly code. Thus, we are missing a critical point of comparison in our Iron Law of Computing.
+</div>
+</pl-submission-panel>

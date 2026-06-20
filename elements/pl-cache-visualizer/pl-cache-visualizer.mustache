@@ -1,0 +1,39 @@
+<!-- javascript -->
+<script>
+    // start CacheVis when data is available
+    $(function () {
+        let cachevis = new PLCacheVis("{{uuid}}", {{{options}}}, {{{json}}})
+    });
+</script>
+
+<!-- Cache Visualizer -->
+<div id="cachevis-{{uuid}}" class="SVG card" style="display: block;">
+    <div class="card-header d-flex align-items-center cachevis-header">
+        <div class="mr-auto">
+            Cache Visualizer
+        </div>
+        <button type="button"
+            class="accessHistoryBtn expand-icon-container btn btn-outline-secondary btn-sm collapsed" data-toggle="collapse"
+            data-target="#accessHistoryCard-{{uuid}}">
+            <i class="fa fa-angle-up fa-fw ml-1 expand-icon"></i>
+        </button>
+    </div>
+    <div class="collapse card accessHistoryCard" id="accessHistoryCard-{{uuid}}">
+        <div class="card-body accessHistory">No History Yet.</div>
+    </div>
+    <!-- Our d3.js visualization will appear in #chart -->
+    <div id="chart-{{uuid}}"></div>
+    <div class="card-footer d-flex">
+        <div>Current Access: <code class="curAccess">N/A</code></div>
+        <div class="ml-auto">
+            <a tabindex="-1" class="autoplay-btn btn btn-success btn-sm" role="button"
+                style="display: inline-block;">Start Autoplay</a>
+            <a tabindex="-1" class="autoplay-stop btn btn-info btn-sm" role="button"
+                style="display: none;">Stop Autoplay</a>
+            <a tabindex="-1" class="next-access btn btn-outline-primary btn-sm" role="button"
+                style="display: inline-block;">Next Access</a>
+            <a tabindex="-1" class="reset-data btn btn-outline-secondary btn-sm" role="button"
+                style="display: inline-block;">Reset Data</a>
+        </div>
+    </div>
+</div>

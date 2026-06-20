@@ -1,0 +1,23 @@
+<pl-question-panel>
+  <p>Floating point numbers are represented in binary according to standard IEEE-754. For 32 bit floating point numbers, the standard divides the 32 bits into 3 fields.</p>
+  <ol>
+  <li> Sign bit: 0 for positive numbers, 1 for negative numbers.</li>
+  <li> Exponent field: An 8-bit field which contains the exponent of the number. The exponent is encoded as an 8-bit unsigned number. You must subtract 127 from the exponent field value to get the correct exponent.</li>
+  <li> Fraction field: A 23-bit field which contains the fraction part of the number.</li>
+  </ol>
+  
+  <p> The fields are in the order listed above i.e. sign bit is the most significant bit followed by 8-bit exponent and the 23 least significant bits are fraction. </p>
+  
+  <p>For example: $+1.000 \times 2^3$ (000 is the fraction field, 3 is the exponent) encodes the number 8 in IEEE floating point binary. The exponent moves the radix point to the right by 3 positions. The exponent is stored as 130 (3 +127) in the exponent field.</p>
+
+  <p> A floating point number has the binary representation ${{params.hex}}$. Find the sign of the number and the exponent of the number (Hint: if your answer for the exponent is more than 8 bits, it's wrong).</p>
+</pl-question-panel>
+
+
+
+<pl-multiple-choice answers-name="acc" weight="1" inline="true" fixed-order="true">
+  <pl-answer correct={{correct_answers.positive}}>Positive</pl-answer>
+  <pl-answer correct={{correct_answers.negative}}>Negative</pl-answer>
+</pl-multiple-choice>
+<br>
+<pl-integer-input label ="Exponent" answers-name="exponent"></pl-integer-input>

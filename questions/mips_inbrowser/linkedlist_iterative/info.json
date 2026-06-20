@@ -1,0 +1,20 @@
+{
+    "uuid": "3dc3502a-2b49-4e7e-9552-847a8bcde74f",
+    "title": "LinkedList Increment - Iterative",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": [
+        "rs20"
+    ]
+}

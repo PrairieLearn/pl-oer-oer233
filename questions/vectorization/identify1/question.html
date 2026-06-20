@@ -1,0 +1,94 @@
+<pl-question-panel>
+
+    <p>Unrolling loops help us to easily identify data dependencies in code. For the following loop, we've unrolled the first three iterations for you. </p>
+        
+        <ol>
+            <li> Draw a line between each data dependency that exists (you won't be able to distinguish each type of dependency with your lines). If a specific instance of use of a variable or element of an array has multiple different types of dependencies, draw a line for each type. If a specific instance of use of a variable or element of an array has multiple dependencies of the same type, draw a line for only the first occurence of that type of dependency. </li>
+
+            <li> Determine whether those dependencies include RAW, WAR, or WAW dependencies.</li>
+        </ol>
+    
+    </pl-question-panel>
+
+    <pl-code language="c++">
+    for (i = 0; i < n; i++) {
+        a[i] = b[i] + 1;        // S1
+        c[i] = a[i] + 2;        // S2
+    }</pl-code>
+    
+    <pl-drawing answers-name="graph" gradable="true" grid-size="0"  hide-answer-panel="false" width="650" height="200">
+
+    
+        <pl-drawing-answer draw-error-box="true">
+            <pl-graph-line origin='{"x": 40, "y": 40}'
+                            end-points='[{"x": 50, "y": -50}, {"x": 100, "y": -83}]'
+                            offset-tol-x="12"
+                            offset-tol-y="10">
+            </pl-graph-line>
+            <pl-graph-line origin='{"x": 40, "y": 40}'
+                            end-points='[{"x": 250, "y": -50}, {"x": 300, "y": -83}]'
+                            offset-tol-x="12"
+                            offset-tol-y="10">
+            </pl-graph-line>
+            <pl-graph-line origin='{"x": 40, "y": 40}'
+                            end-points='[{"x": 450, "y": -50}, {"x": 500, "y": -83}]'
+                            offset-tol-x="12"
+                            offset-tol-y="10">
+            </pl-graph-line>
+    
+
+    
+        </pl-drawing-answer>
+    
+        <pl-drawing-initial>
+                <pl-text x1="95" y1="40" label="i = 0" latex="false" font-size="20"></pl-text>
+                <pl-text x1="40" y1="75" label="S1: a[0] = b[0] + 1" latex="false" font-size="20"></pl-text>
+                <pl-text x1="40" y1="110" label="S2: c[0] = a[0] + 2" latex="false" font-size="20"></pl-text>
+
+
+                <pl-text x1="295" y1="40" label="i = 1" latex="false" font-size="20"></pl-text>
+                <pl-text x1="240" y1="75" label="S1: a[1] = b[1] + 1" latex="false" font-size="20"></pl-text>
+                <pl-text x1="240" y1="110" label="S2: c[1] = a[1] + 2" latex="false" font-size="20"></pl-text>
+
+                <pl-text x1="495" y1="40" label="i = 2" latex="false" font-size="20"></pl-text>
+                <pl-text x1="440" y1="75" label="S1: a[2] = b[2] + 1" latex="false" font-size="20"></pl-text>
+                <pl-text x1="440" y1="110" label="S2: c[2] = a[2] + 2" latex="false" font-size="20"></pl-text>
+    
+    
+        </pl-drawing-initial>
+    
+    
+    
+        <pl-controls>
+          <pl-controls-group>
+              <pl-drawing-button type="pl-controlled-line"></pl-drawing-button>
+          </pl-controls-group>
+          <pl-controls-group>
+              <pl-drawing-button type="delete"></pl-drawing-button>
+          </pl-controls-group>
+      </pl-controls>
+    
+    </pl-drawing>
+
+<p>
+<pl-checkbox answers-name="vpos" weight="1" fixed-order="true">
+    <pl-answer correct="true">RAW</pl-answer>
+    <pl-answer>               WAR</pl-answer>
+    <pl-answer>               WAW</pl-answer>
+</pl-checkbox>
+</p>
+
+<p>Can this code be vectorized?</p>
+<div class="alert alert-danger" role="alert">
+Remember, vectorization/parallelism changes the execution order of our code. One way we can tell if code is vectorizable is to consider whether we can execute several iterations of S1 before we execute several iterations of S2 without changing the order of dependent instructions. More generally, if the code can be re-ordered and multiple iterations of S1 or S2 can be executed without changing the order of depedent instructions, then the code can be vectorized.
+</div>
+<pl-multiple-choice answers-name="vect" weight="1" fixed-order="true">
+    <pl-answer correct="true">Yes</pl-answer>
+    <pl-answer>No</pl-answer>
+</pl-multiple-choice>
+</p>
+
+<pl-submission-panel>
+    <p>Yes, this code can be vectorized. To see why, we can examine how we might re-order 4 iterations of the code. In the vectorized version, we would essentially execute four iterations of S1 simultaneously and then four iterations of S2 simultaneously. Notice that the true dependencies stay true dependencies, so this code executes appropriately after vectorization.</p>
+    <pl-figure file-name="dependency_graphs.png" directory="clientFilesQuestion"></pl-figure>
+</pl-submission-panel>

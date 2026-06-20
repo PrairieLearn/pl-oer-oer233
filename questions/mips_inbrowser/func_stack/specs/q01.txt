@@ -1,0 +1,6 @@
+int caller_callee(int *x) {
+  int temp1 = mystery(x[0]);
+  int temp2 = mystery(x[1]);
+
+  return temp1 + temp2;
+}

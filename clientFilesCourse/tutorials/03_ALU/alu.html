@@ -1,0 +1,163 @@
+<h2>Arithmetic Logic Unit (ALU)</h2>
+<p>The computational muscle of the computer is the Arithmetic Logic Unit (ALU). The ALU combines several smaller modules - Full Adders, XOR gates, MUXes, and Logic Units - to create a circuit that lets us choose between a set of basic arithmetic operations (addition and subtraction) and bitwise logical operations (AND, OR, NOR, XOR). We will design a 1-bit ALU and then chain those ALUs together to create N-bit ALUs.</p>
+
+<h4>Arithmetic Unit</h4>
+<p>Below is a 4-bit arithmetic unit that can perform 4-bit addition and subtraction. <code>Sub</code> is a control signal that makes the circuit perform addition when it is 0 and subtraction when it is 1. When <code>Sub==0</code>, the XOR gates do not complement the <code>B<sub>i</sub></code> signals, so the adders perform <code>A+B</code>. When <code>Sub==1</code>, the XOR gates bitwise complement the <code>B<sub>i</sub></code> signals, so that the adders perform <code>A+~B</code>. Also, the <code>Sub</code> signal is an input to the least-significant <code>c<sub>in</sub></code>, which adds 1 when <code>Sub==1</code>. Together, when <code>Sub==1</code> the adders perform <code>A+~B+1 = A+(~B+1) = A-B</code>.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/arithmetic_unit.png"></pl-figure>
+
+<p>We can take just the full adder and the XOR gate (green-dotted box) to make a 1-bit ALU.</p>
+
+<h4>1-bit Arithmetic Logic Unit</h4>
+<p>To construct a 1-bit ALU, we combine a 1-bit arithmetic and a 1-bit logic unit by using a 2:1 MUX. This is but one example of a 1-bit ALU. There are many different possibilities, but this is the one we will use in this class. This 1-bit ALU uses a 1-bit logic unit with the following behavior table.</p>
+
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">c[1:0]</th>
+            <th style="color:Red">o</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>00</td>
+            <td>a AND b</td>
+        </tr>
+        <tr>
+            <td>01</td>
+            <td>a OR b</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>a NOR b</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>a XOR b</td>
+        </tr>
+    </tbody>
+</table>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/1bit_alu.png"></pl-figure>
+
+<p>By combining the arithmetic unit with the logic unit using a MUX, the behavior table of this 1-bit ALU would be the following. Notice that each 1-bit ALU does not perform subtraction on its own, but performs <code>a<sub>i</sub></code> plus the complement of <code>b<sub>i</sub></code>. Without the extra "+1", the subtraction is incomplete. The "+1" only happens at the N-bit ALU level.</p>
+
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">control[2:0]</th>
+            <th style="color:Red">out<sub>i</sub></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>000</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>001</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>010</td>
+            <td>a<sub>i</sub> + b<sub>i</sub></td>
+        </tr>
+        <tr>
+            <td>011</td>
+            <td>a<sub>i</sub> + ~b<sub>i</sub></td>
+        </tr>
+        <tr>
+            <td>100</td>
+            <td>a<sub>i</sub> AND b<sub>i</sub></td>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>a<sub>i</sub> OR b<sub>i</sub></td>
+        </tr>
+        <tr>
+            <td>110</td>
+            <td>a<sub>i</sub> NOR b<sub>i</sub></td>
+        </tr>
+        <tr>
+            <td>111</td>
+            <td>a<sub>i</sub> XOR b<sub>i</sub></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>In this behavior table, undefined means that any behavior that the circuit does is okay. It DOES NOT mean that the circuit has an uncertain output. If you trace the circuit carefully, you will see that <code>control==000</code> also implements addition and <code>control=001</code> also implements subtraction. This redundancy is okay because we left that behavior as undefined.</p>
+
+<h4>N-bit ALU</h4>
+<p>We construct N-bit ALUs by chaining together N 1-bit ALUs. The image below shows a 32-bit ALU. Notice how each 1-bit ALU receives different bits from buses <code>A[31:0]</code> and <code>B[31:0]</code> but every 1-bit ALU receives the same <code>control</code> signal. By giving each 1-bit ALU the same control signal, every 1-bit ALU acts as part of a whole performing the same operation.</p>
+
+<p>Notice how <code>control[0]</code> is sent to the <code>c<sub>in</sub></code> of the least-significant bit just like what we did with the <code>Sub</code> signal in the arithmetic unit. When <code>c<sub>in</sub>==1</code>, it provides the "+1" in <code>A + (~B + 1)</code> to implement subtraction. <code>c<sub>in</sub></code> is <code>Sub</code> for the Arithmetic Unit portion of the ALU.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu.png"></pl-figure>
+
+<p>Rather than draw all 32, 1-bit ALUs, we draw an ALU with the following shape with buses.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu_schematic.png" width=150></pl-figure>
+
+<p>In this example, the 32-bit ALU has the following behavior table.</p>
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">control[2:0]</th>
+            <th style="color:Red">out</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>000</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>001</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>010</td>
+            <td>A + B</td>
+        </tr>
+        <tr>
+            <td>011</td>
+            <td>A - B</td>
+        </tr>
+        <tr>
+            <td>100</td>
+            <td>A AND B</td>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>A OR B</td>
+        </tr>
+        <tr>
+            <td>110</td>
+            <td>A NOR B</td>
+        </tr>
+        <tr>
+            <td>111</td>
+            <td>A XOR B</td>
+        </tr>
+    </tbody>
+</table>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

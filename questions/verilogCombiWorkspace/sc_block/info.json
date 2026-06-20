@@ -1,0 +1,24 @@
+{
+    "uuid": "e8307f15-bf7d-4926-bdbc-b95e7cd4d383",
+    "title": "Verilog Modules (SC Block)",
+    "topic": "Verilog",
+    "tags": ["glherman", "workspace"],
+    "type": "v3",
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-verilog",
+        "serverFilesCourse": ["verilog_autograder_scblock/"],
+        "entrypoint": "grade/serverFilesCourse/verilog_autograder_scblock/run.sh",
+        "timeout": 30
+    },
+    "workspaceOptions": {
+        "image": "cs233illinois/workspace-vscode-wave",
+        "port": 8080,
+        "home": "/home/coder/workspace",
+        "gradedFiles": [
+            "sc2_block.v"
+        ]
+    }
+}

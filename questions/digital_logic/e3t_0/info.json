@@ -1,0 +1,8 @@
+{
+  "uuid": "9b5f1798-6583-4e87-86a8-30d68a8c0b62",
+  "title": "Combinational Logic: Expressions to Truth Tables (3 variables, level 0)",
+  "type": "v3",
+  "topic": "Combinational Logic",
+  "tags": ["expression", "truth tables"],
+  "template": "digital_logic_e2t_0"
+}

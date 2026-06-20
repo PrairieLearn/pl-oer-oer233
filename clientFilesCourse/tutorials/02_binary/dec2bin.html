@@ -1,0 +1,51 @@
+<h2>Decimal (base 10) to Binary (base 2) Conversion</h2>
+<p>Because the exponents of the weights in positional notations increment as you move to the left, division by the base shifts all symbols to the right one position relative to the radix point.</p>
+<table style="border-collapse: collapse; width: 100%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 24.9737%; text-align: center;">Example 1:</td>
+            <td style="width: 24.9737%; text-align: center;">\((1023.4)_{10} / (10)_{10} = (102.34)_{10}\)</td>
+            <td style="width: 49.9475%; text-align: center;">\((1011.01)_2 / 2 = (101.101)_2\)</td>
+        </tr>
+        <tr>
+            <td style="width: 24.9737%; text-align: center;">Example 2:</td>
+            <td style="width: 24.9737%; text-align: center;">\((815)_{10} / (10)_{10} = (81.5)_{10}\)</td>
+            <td style="width: 49.9475%; text-align: center;">\((11101)_2 / 2 = (1110.1)_2\)</td>
+        </tr>
+    </tbody>
+</table>
+<p>Because the least-significant position has an exponent of 0, if we perform the modulus operation with the base, we can determine the value in the 1's place of a positional notation.</p>
+<table style="border-collapse: collapse; width: 100%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 24.9737%; text-align: center;">Example 1:</td>
+            <td style="width: 24.9737%; text-align: center;">\((1023)_{10} \mod{10} = 3\)</td>
+            <td style="width: 49.9475%; text-align: center;">
+                <p>\((1011)_2 \mod{2} = 1\)</p>
+                <p>\((11)_{10} \mod{2} = 1\)</p>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 24.9737%; text-align: center;">Example 2:</td>
+            <td style="width: 24.9737%; text-align: center;">\((5918)_{10} \mod{10} = 8\)</td>
+            <td style="width: 49.9475%; text-align: center;">
+                <p>\((1100)_2 \mod{2} = 0\)</p>
+                <p>\((12)_{10} \mod{2} = 0\)</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<p>We can combine these two facts to make an algorithm to convert a number represented in decimal into binary representation.</p>
+<ol>
+    <li>Perform \(\mod{2}\) on the current decimal number and record the result. This step masks the least significant bit.</li>
+    <li>Divide the decimal number by 2 and round down to get your new current decimal number. This step strips the least significant bit off.</li>
+    <li>If current decimal number != 0, repeat starting at 1, else go to 4</li>
+    <li>Collect the remainders from your modulus operations from the end to the beginning to construct the binary representation of the number.</li>
+</ol>
+<p>After your loop is done, collect the remainders from your modulus operations from the end to the beginning to construct the binary representation of the number. For example, the illustration below shows how to convert the number 179 in decimal to binary.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/dec2bin.png" width="500"></pl-figure>
+
+<p>We can perform a similar conversion from decimal to hexadecimal using \(\mod{16}\) and division by 16.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/dec2hex.png" width="500"></pl-figure>

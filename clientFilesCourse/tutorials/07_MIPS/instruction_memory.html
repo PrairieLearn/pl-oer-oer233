@@ -1,0 +1,203 @@
+<h2>Controlling the Arithmetic Machine</h2>
+<p>Rather than create a hardware finite state machine to control the arithmetic machine datapath, we store machine code instructions inside an instruction memory and use a Program Counter (<code>PC</code>) finite state machine to control the order of instructions we read from the instruction memory. Software or programs "live" inside the instruction memory.</p>
+
+<h2>Instruction Memory</h2>
+
+<p>Machine code instructions are stored inside the instruction memory. The instruction memory is conceptually similar to a register file (a memory array with addresses), except that it is much bigger (and more expensive). The instruction memory is a 2<sup>32</sup>x8 memory (4 GB of storage versus the 1KB of the register file).</p>
+
+<p>Since machine code instructions are 32 bits large but each address of the instruction memory can store only 8 bits, each machine code instruction is stored across four addresses in the instruction memory. Machine code instructions are stored using Little Endian ordering.</p>
+
+<h3>Endianness</h3>
+<p>When a piece of data is bigger than the addressibility (i.e., amount of data stored in each address) of the memory device storing it, we use endianness to decide how to break-up the piece of data over several addresses.</p>
+
+<h5>Little Endian</h5>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>In Little Endian, we divide the size of the data (e.g., 32 bits) to be stored by the size of the addressibility (e.g., 8 bits) to determine how many chunks the data will be stored in (e.g., 32/8 = 4, 8-bit chunks). The "little end" or the chunk containing the least-significant bits are stored in the first memory address and the remaining chunks are stored in consecutive memory addresses in ascending significance order. For example, the MIPS assembly program</p>
+
+<pre style="background-color: #f0f0f0; border:1px" class="rounded">
+  <span style="color:#0000ff">nor</span><span style="color: #bbbbbb">    </span><span style="color: #00aa00">$22</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$16</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$18</span>
+  <span style="color:#0000ff">andi</span><span style="color: #bbbbbb">   </span><span style="color: #00aa00">$25</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$9</span>,<span style="color: #bbbbbb"> </span><span style="color:#ff0000">0x4ccd</span>
+</pre>
+
+<p>would have the machine encoding</p>
+<pl-code language="text">
+0000 0010 0001 0010 1011 0000 0010 0111
+0011 0001 0011 1001 0100 1100 1100 1101
+</pl-code>
+<p>which in hex would</p>
+<pl-code language="text">
+0x0212b027
+0x31391ccd
+</pl-code>
+    </div>
+    <div class="col-sm-3">
+<table class="table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:#00aa00;">Address</th>
+            <th style="color:Red;">Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="color:#006600; border-top: 5px solid black; border-left: 5px solid black;">0x00000000</td>
+            <td style="color:Red; border-top: 5px solid black; border-right: 5px solid black;">0x27</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000001</td>
+            <td style="color:Red; border-right: 5px solid black;">0xb0</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000002</td>
+            <td style="color:Red; border-right: 5px solid black;">0x12</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-bottom: 5px solid black; border-left: 5px solid black;">0x00000003</td>
+            <td style="color:Red; border-bottom: 5px solid black; border-right: 5px solid black;">0x02</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000004</td>
+            <td style="color:Red; border-right: 5px solid black;">0xcd</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000005</td>
+            <td style="color:Red; border-right: 5px solid black;">0x1c</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000006</td>
+            <td style="color:Red; border-right: 5px solid black;">0x39</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-bottom: 5px solid black; border-left: 5px solid black;">0x00000007</td>
+            <td style="color:Red; border-right: 5px solid black; border-bottom: 5px solid black;">0x31</td>
+        </tr>
+        <tr>
+            <td style="color:#006600;">0x00000008</td>
+            <td style="color:Red;">0x??</td>
+        </tr>
+        <tr>
+            <td style="color:#006600;">...</td>
+            <td style="color:Red;">...</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+<h5>Big Endian</h5>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>In Big Endian, we divide the size of the data (e.g., 32 bits) to be stored by the size of the addressibility (e.g., 8 bits) to determine how many chunks the data will be stored in (e.g., 32/8 = 4, 8-bit chunks). The "big end" or the chunk containing the most-significant bits are stored in the first memory address and the remaining chunks are stored in consecutive memory addresses in descending significance order. For example, the MIPS assembly program</p>
+<pre style="background-color: #f0f0f0; border:1px" class="rounded">
+  <span style="color:#0000ff">nor</span><span style="color: #bbbbbb">    </span><span style="color: #00aa00">$22</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$16</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$18</span>
+  <span style="color:#0000ff">andi</span><span style="color: #bbbbbb">   </span><span style="color: #00aa00">$25</span>,<span style="color: #bbbbbb"> </span><span style="color: #00aa00">$9</span>,<span style="color: #bbbbbb"> </span><span style="color:#ff0000">0x4ccd</span>
+</pre>
+<p>would have the machine encoding</p>
+<pl-code language="text">
+0000 0010 0001 0010 1011 0000 0010 0111
+0011 0001 0011 1001 0100 1100 1100 1101
+</pl-code>
+<p>which in hex would</p>
+<pl-code language="text">
+0x0212b027
+0x31391ccd
+</pl-code>
+    </div>
+    <div class="col-sm-3">
+<table class="table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:#00aa00;">Address</th>
+            <th style="color:Red;">Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="color:#006600; border-top: 5px solid black; border-left: 5px solid black;">0x00000000</td>
+            <td style="color:Red; border-top: 5px solid black; border-right: 5px solid black;">0x02</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000001</td>
+            <td style="color:Red; border-right: 5px solid black;">0x12</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000002</td>
+            <td style="color:Red; border-right: 5px solid black;">0xb0</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-bottom: 5px solid black; border-left: 5px solid black;">0x00000003</td>
+            <td style="color:Red; border-bottom: 5px solid black; border-right: 5px solid black;">0x27</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000004</td>
+            <td style="color:Red; border-right: 5px solid black;">0x31</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000005</td>
+            <td style="color:Red; border-right: 5px solid black;">0x39</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-left: 5px solid black;">0x00000006</td>
+            <td style="color:Red; border-right: 5px solid black;">0x1c</td>
+        </tr>
+        <tr>
+            <td style="color:#006600; border-bottom: 5px solid black; border-left: 5px solid black;">0x00000007</td>
+            <td style="color:Red; border-right: 5px solid black; border-bottom: 5px solid black;">0xcd</td>
+        </tr>
+        <tr>
+            <td style="color:#006600;">0x00000008</td>
+            <td style="color:Red;">0x??</td>
+        </tr>
+        <tr>
+            <td style="color:#006600;">...</td>
+            <td style="color:Red;">...</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+<h3>Word Alignment</h3>
+<p>A chunk of 8 bits is called a Byte. A chunk of 32 bits or 4 Bytes is called a "word". The MIPS instruction memory requires "word alignment", which means that every word must start at an address that is divisible by 4. Since machine code instructions are words, they must start at addresses that are divisible by 4. In the Endianness examples, notice how the instructions start at address that are evenly divisible by 4 (i.e., 0 % 4 = 0, 4 % 4 = 0).</p>
+
+<h3>Program Counter <code>PC</code></h3>
+<p>Because instructions are each word sized and must be word aligned, we know that every instruction starts 4 addresses after the previous instruction. For example, the following program might be stored at the following addresses.</p>
+<table class="truth-table">
+    <tbody>
+        <tr>
+            <td style="color:#00aa00; text-align: left;">Address</td>
+            <td style="color:#ff0000; text-align: left;">&nbsp;&nbsp;Instruction</td>
+        </tr>
+        <tr>
+            <td style="color:#009900; text-align: left;">0x00400034</td>
+            <td style="text-align: left"><code style="color:#0000ff">&nbsp;&nbsp;mul&nbsp;&nbsp;&nbsp;&nbsp;</code><code style="color:#00aa00">$14</code>, <code style="color:#00aa00">$13</code>, <code style="color:#00aa00">$20</code></td>
+        </tr>
+        <tr>
+            <td style="color:#009900; text-align: left;">0x00400038</td>
+            <td style="text-align: left"><code style="color:#0000ff">&nbsp;&nbsp;addi&nbsp;&nbsp;&nbsp;</code><code style="color:#00aa00">$14</code>, <code style="color:#00aa00">$14</code>, <code style="color:#ff0000">4</code></td>
+        </tr>
+        <tr>
+            <td style="color:#009900; text-align: left;">0x0040003c</td>
+            <td style="text-align: left"><code style="color:#0000ff">&nbsp;&nbsp;sub&nbsp;&nbsp;&nbsp;&nbsp;</code><code style="color:#00aa00">$15</code>, <code style="color:#00aa00">$14</code>, <code style="color:#00aa00">$15</code></td>
+        </tr>
+        <tr>
+            <td style="color:#009900; text-align: left;">0x00400040</td>
+            <td style="text-align: left"><code style="color:#0000ff">&nbsp;&nbsp;xor&nbsp;&nbsp;&nbsp;&nbsp;</code><code style="color:#00aa00">$12</code>, <code style="color:#00aa00">$15</code>, <code style="color:#00aa00">$8</code></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>To run a simple program like above, we simply need a variable that counts by 4 every clock cycle so that it points to a new instruction every clock cycle. We call this counter our Program Counter or <code>PC</code>. If you look at the MIPS reference under the "Operation (In Verilog)" column, you will see that every arithmetic and logic instruction also has <code>PC=PC+4</code>, indicating that the program counter must increment to the next instruction after the instruction.</p>
+
+<pl-figure file-name="tutorials/07_MIPS/full_arith_machine.png" directory="clientFilesCourse"></pl-figure>
+
+<p><code>PC</code> is a stand-alone register (see the top-left of the figure). It is not part of a register file. The state of <code>PC</code> is sent through a special ALU hardwired to always add 4 so that <code>PC</code> can increment by 4 after each instruction and point to the next instruction in memory.</p>
+
+<p>The state of <code>PC</code> is also connected to the <span style="color:#00aa00">address</span> input of the instruction memory so that it can point to the instruction that should be executed. The output of the read port of the instruction memory (i.e., the machine code instruction we want to execute) is then sent to the MIPS instruction decoder and arithmetic machine to be executed.</p>
+
+<p>The <code>PC</code> register, +4 adder, instruction memory, and MIPS instruction decoder together play the role of a control FSM like what we had you design for the multiplication circuit and for Lab 3. In other words, these components are a software programmable FSM.</p>

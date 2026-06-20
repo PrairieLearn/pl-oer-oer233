@@ -1,0 +1,73 @@
+<pl-question-panel>
+<h2>Encoders</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>Encoders are a common tool in digital circuits used to compress and simplify information. For example, a simple physical calculator may use an encoder to translate key presses into binary numbers to indicate which key was pressed. A 4-function calculator might have 16 keys (i.e., <code>0-9</code>, <code>C</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>=</code>), meaning we would need to design 16-input circuits to process key presses. Creating 16-input truth tables is not fun, so we can make our lives easier by encoding which key is pressed as a 4-bit unsigned binary number (e.g., button <code>0</code> might be encoded as 0000 and button <code>=</code> might be encoded as 1111). We would also want a bit to indicate whether any button was pressed, which we will call the <code>Valid</code> bit.</p>
+<pl-figure directory="clientFilesQuestion" file-name="4 func calc.png" width="200"></pl-figure>
+
+<h2>4-to-2 Binary Encoder with Valid bit</h2>
+<p>Rather than have you implement a gigantic 16-to-4 binary encoder with Valid bit, you will build a simpler 4-to-2 binary encoder with a Valid bit to illustrate the main point. A standard 4-to-2 Binary encoder with Valid bit has </p>
+<ul>
+    <li>4 inputs <code>I3</code>,<code>I2</code>,<code>I1</code>,<code>I0</code></li>
+    <li>3 outputs <code>O<sub>1</sub></code>, <code>O<sub>0</sub></code>, and <code>Valid</code>.</li>
+</ul> 
+
+<p>The number after <code>I</code> in the inputs represents a decimal number. If an input's value is 1, the output should be the 2-bit unsigned binary encoding of that decimal number (i.e., If <code>I2</code>==1, then the binary encoding should be 10). If more than one input's value is 1, then the binary encoding should be 00. Similarly, if no input's value is 1, then the binary encoding should be 00. The number subscript after <code>O</code> indicates the binary bit positions when interpreting <code>O</code> as an 2-bit unsigned binary number (i.e., <code>O<sub>1</sub></code> is a higher bit position than <code>O<sub>0</sub></code>). Valid should be 1 if and only if exactly one input has the value 1.</p>
+
+<p>We have provided a truth table for you to use as scratch work. You may ask course staff if you have the correct truth table before writing your Verilog code.</p>
+
+<h2>Instructions</h2>
+<p>In the workspace below, you will implement a 4-to-2 encoder. You will need to write your own test bench.</p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Error Cheat Sheet">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/verilog_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Example Bug Finding Using Waveform Viewer">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/waveform_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Waveform Viewer Primer">
+    <pl-template directory="clientFilesCourse" file-name="waveform_viewer.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+<h2>Compiling, Running and Testing</h2>
+<p>We provide a partial test bench. Add test cases to your test bench to help you debug the code. You can compile your code with the test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o encoder_exe encoder.v encoder_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'encoder_exe' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./encoder_exe
+</pl-code>
+
+<p>Alternatively, you can use the <code>Makefile</code> to do this all for you with the following command:</p>
+
+<pl-code language="text">
+     make encoder
+</pl-code>
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

@@ -1,0 +1,12 @@
+{
+  "uuid": "56b192ef-643b-4d9c-a6ae-7fd7c8ad3618",
+  "title": "Debugging an arithmetic machine with a waveform",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace"
+  }
+}

@@ -1,0 +1,73 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    Translate the C code below to MIPS assembly. Use coding conventions to determine which registers should be used for each variable. You may use <code>t</code> temporary variable registers (i.e., <code>$t0-$t9</code>) as needed as well. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+  <p>
+    Implement the <code>swap</code> function
+  </p>
+  <pl-code language="c++">
+    void swap({{params.datatype}}* xp, {{params.datatype}}* yp) {
+        {{params.datatype}} temp = *xp;
+        *xp = *yp;
+        *yp = temp;
+    }
+  </pl-code>
+
+<div class="alert alert-danger" role="alert">
+Remember, anytime you see a dereference operation, you need to have a load or store instruction to match. If you don't see a dereference, you probably don't need a load or store.
+</div>
+<p>We provide example test cases in the <code>.data</code> segment in the file below. You can modify the test cases if you want to test your code more.</p>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="swap.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# First Test Case
+test0_xptr:  .word 33
+test0_yptr:  .word 44
+
+# Second Test Case
+test1_xptr:  .word 1
+test1_yptr:  .word 2
+
+.text
+.globl  swap
+swap: 
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

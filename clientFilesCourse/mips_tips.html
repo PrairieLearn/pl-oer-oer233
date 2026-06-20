@@ -1,0 +1,84 @@
+<h1>MIPS Tips and Debugging Common MIPS Error Messages</h1>
+<h2>Random MIPS tips</h2>
+<ul>
+    <li>We recommend always using the r-type version of arithmetic and logical instructions (i.e., using<span>&nbsp;</span><code>add</code><span>&nbsp;</span>or<span>&nbsp;</span><code>and</code><span>&nbsp;</span>instead of<span>&nbsp;</span><code>addi</code><span>&nbsp;</span>or<span>&nbsp;</span><code>andi</code>) when writing code that will be assembled. The assembler will turn<span>&nbsp;</span><code>add $5, $6, 8</code><span>&nbsp;</span>into<span>&nbsp;</span><code>addi $5, $6, 8</code><span>&nbsp;</span>for you, but the assembler will send a syntax error if you type<span>&nbsp;</span><code>addi $5, $6, $8</code></li>
+    <li>For multiplication use<span>&nbsp;</span><code>mul $rd, $rs, $rt</code><span>&nbsp;</span>or<span>&nbsp;</span><code>mul $rt, $rs, imm</code></li>
+    <li>For division use<span>&nbsp;</span><code>div $rd, $rs, $rt</code><span>&nbsp;</span>or<span>&nbsp;</span><code>div $rt, $rs, imm</code></li>
+    <li>If multiplying or dividing by a power of 2, you can<span>&nbsp;</span><code>sll</code><span>&nbsp;</span>or<span>&nbsp;</span><code>sra</code><span>&nbsp;</span>respectively for faster execution.</li>
+    <li>Give labels meaningful names! For example, if you have nested loops, your can name your labels<span>&nbsp;</span><code>outer_for:</code><span>&nbsp;</span>and<span>&nbsp;</span><code>inner_for:</code>, whereas if you two separate loops, you can name your labels<span>&nbsp;</span><code>for1:</code><span>&nbsp;</span>and<span>&nbsp;</span><code>for2:</code></li>
+</ul>
+
+<h2>Debugging common MIPS error messages</h2>
+<pl-code language="bash">
+Command './spim -f &lt;file names&gt;' timed out after 5 seconds
+</pl-code>
+
+<ul>
+    <li>This error means that your code is taking more than 5 seconds to run</li>
+    <li>You probably have an infinite loop or infinite recursion</li>
+</ul>
+<pl-code language="bash">
+Exception occurred at PC=&lt;address&gt;
+  Arithmetic overflow
+</pl-code>
+
+<ul>
+    <li>This error means that your code has an overflow error</li>
+    <li>You probably have an infinite loop or infinite recursion</li>
+    <li>Another likely mistake is that you are adding pointers rather than dereferencing pointers before adding them together.</li>
+</ul>
+
+<pl-code language="bash">
+Attempt to execute non-instruction at &lt;address&gt;
+</pl-code>
+
+<ul>
+    <li>This error means that your code tried to execute some arbitrary bits that are not actually an instruction</li>
+    <li>Most likely means you forgot a <code>jr $ra</code> or you have a control pathway that does not end in a <code>jr $ra</code></li>
+    <li>Can also be caused by branching to a label that is data rather than an instruction</li>
+</ul>
+<pl-code language="bash">
+Unaligned address in inst/data fetch at &lt;address&gt;
+</pl-code>
+<ul>
+    <li>This error means that you either corrupted your program counter or tried to perform a lw or sw on an address that was not divisible by 4</li>
+</ul>
+<p>Example that would likely create this error</p>
+<pl-code language="bash">
+add  $a0, $a0, 1
+lw   $t0, 0($a0)
+</pl-code>
+
+<ul>
+    <li>Did you use a lw or sw instead of lbu or sb for a char?</li>
+    <li>Did you calculate the offset for your array correctly?</li>
+    <li>Did you call a function and forget to save and restore your pointers to your data appropriately?</li>
+</ul>
+
+<pl-code language="bash">
+Bad address in data/stack read: &lt;address&gt;
+</pl-code>
+
+<ul>
+    <li>This error means that you tried to read from a garbage address using a lw, sw, lbu, or sb.</li>
+    <li>Did you properly save and restore registers before/after a function call?</li>
+    <li>Did you calculate your base+offset addressing correctly?</li>
+    <li>Did you use a non-pointer as a pointer?</li>
+</ul>
+
+<pl-code language="bash">
+Instruction references undefined symbol at &lt;address&gt;
+</pl-code>
+
+<ul>
+    <li>This error means that there is a symbol (usually a label in a branch or jump instruction) that is not defined.</li>
+    <li>Read the rest of the error message to see what label is referenced in the offending instruction and then make sure that that reference is defined in your code.</li>
+</ul>
+
+<pl-code language="bash">
+Command './spim -f out_soln/mips_asm/main_0.s mips_asm.s' returned non-zero exit status 1
+</pl-code>
+
+<ul>
+    <li>This error means that there is an error in mips_asm.s that causes the program to not return properly. Check how you are managing your stack and whether you are overwriting $ra without restoring it properly.</li>
+</ul>

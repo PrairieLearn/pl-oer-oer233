@@ -1,0 +1,40 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="c++">
+int mips_asm(int arg0, int arg1){
+  if (arg0 > 5) {
+    arg1 = 5;
+  } else if (arg1 < 10) {  
+    return arg1; 
+  } else {
+    arg1 *= 2;
+  }
+  return arg0 * arg0 * arg1;
+}
+</pl-code>
+
+
+<h2>Predict the bug</h2>
+<markdown>
+A student tries the following test cases
+  - `arg0 = 1` and `arg1 = 1` returns -5
+  - `arg0 = 1` and `arg1 = 20` returns 40
+  - `arg0 = 3` and `arg1 = 3` returns -5
+  - `arg0 = 10` and `arg1 = 1` returns 500
+
+Help the student hypothesize about what might be causing the bug in their MIPS implementation of the C code. Discuss with your group and generate as many testable hypotheses as possible for the sources of the errors. A testable hypothesis (e.g., "used the condition less than 5 (`blt $a0, 5, elseif`) instead of less than or equal to 5 (`ble $a0, 5, elseif`)") is something that could be inserted into an if/then statement like the following.
+</markdown>
+ 
+<pl-code language="text">If the student used the condition less than 5 (blt $a0, 5, elseif) 
+instead of less than or equal to 5 (ble $a0, 5, elseif), 
+then they might always end up returning -5.</pl-code>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

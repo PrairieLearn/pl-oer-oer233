@@ -1,0 +1,10 @@
+{
+  "uuid": "d69368fe-2d20-4b43-b9fb-7a3534817b6e",
+  "title": "FSM (Odd Counter) timing diagram question",
+  "type": "v3",
+  "topic": "State",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"]
+}

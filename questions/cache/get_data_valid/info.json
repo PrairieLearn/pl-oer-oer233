@@ -1,0 +1,7 @@
+{
+    "uuid": "b9c52dfc-4f87-421d-8ad1-b67232b5c6b9",
+    "title": "Read from multi-byte cache blocks w/ valid bit",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["glherman"]
+}

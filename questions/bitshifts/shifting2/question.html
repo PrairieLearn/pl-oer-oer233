@@ -1,0 +1,17 @@
+<pl-question-panel>
+<p>The variable type <code>uint32_t</code> is a stricter form of <code>unsigned int</code> that explicitly forces C to use a 32-bit unsigned binary encoding (some compilers may use 64-bit encodings or other lengths for <code>unsigned int</code>).</p>
+    <pl-code language="c++">
+    uint32_t x = {{params.x}};
+
+    uint32_t y = {{params.exp}};</pl-code>
+
+    <p>
+    What is the value of <code>y</code>?
+    </p>
+</pl-question-panel>
+<pl-string-input answers-name="answerActual" label="y =" remove-leading-trailing="true" remove-spaces="true" placeholder="0x"></pl-string-input>
+<pl-answer-panel>
+  <p style="margin-top:10px">
+  Want to watch a <a href="https://www.youtube.com/watch?v=cBOfoZYsmhg>" target="_blank">video demonstrating how to solve this kind of problem</a>?
+  </p>
+</pl-answer-panel>

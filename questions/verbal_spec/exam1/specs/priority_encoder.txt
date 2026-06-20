@@ -1,0 +1,12 @@
+A priority encoder is a circuit (or algorithm) that compresses multiple binary 
+inputs into a smaller number of outputs. The output of a priority encoder 
+is the binary representation of the most significant input bit.  For example, 
+for a 4-to-2 encoder, if only the 'a1' input is set (i.e., inputs 'a0', 'a2', 
+and 'a3' are zero), then the 2-bit output is a binary representation of the number one.
+
+If multiple input bits are set, then the output is set to the value of the 
+most significant one.  For example, if both 'a0' and 'a3' are set, then 'out' 
+is set to the binary representation for the number three.
+
+The 1-bit 'valid' output indicates that at least one input bit is set so that the 
+'out' signal correctly represents the priority of highest priority set input bit.

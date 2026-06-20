@@ -1,0 +1,29 @@
+<ul>
+    <li><strong>Page</strong>: A block of data that is moved as a unit (like a cache block) from the disk to memory. Often several KB in size.</li>
+    <li><strong>Virtual address</strong>: The address that the user's assembly code thinks it is accessing.</li>
+    <li><strong>Physical address</strong>: The actual address in memory that is accessed by the user program.</li>
+    <li><strong>Virtual Page Number (VPN)</strong>: The n most-significant bits of the virtual address (analogous to a tag in the cache) interpreted as a n-bit unsigned binary number</li>
+        <ul>
+            <li>n = number of bits in virtual address - log<sub>2</sub>(size of page in Bytes)</li>
+            <li>Number of Virtual Pages = 2<sup>n</sup></li>
+            <li>Virtual Page Number = Virtual Address / Page Size in Bytes</li>
+        </ul>
+    <li><strong>Page offset</strong>: The o least-significant bits in the virtual address AND the physical address (analogous to the block offset in a cache) interpreted as a n-bit unsigned binary number</li>
+        <ul>
+            <li>o = log<sub>2</sub>(size of page in Bytes)</li>
+            <li>Size of page in Bytes = 2<sup>o</sup></li>
+            <li>Page Offset = Virtual Address % Page Size in Bytes = Physical Address % Page Size in Bytes</li>
+        </ul>
+    <li><strong>Physical Page Number (PPN)</strong>: The n most-significant bits of the physical address (analogous to a tag in the cache) interpreted as a n-bit unsigned binary number</li>
+        <ul>
+            <li>n = number of bits in physical address - log<sub>2</sub>(size of page in Bytes)</li>
+            <li>Number of Physical Pages = 2<sup>n</sup></li>
+            <li>Physical Page Number = Phyisical Address / Page Size in Bytes</li>
+        </ul>
+    <li><strong>Page Table</strong>: A data structure in main memory that is indexed by the VPN and stores a PPN for each VPN.</li>
+    <li><strong>Page Table Base Register (PTBR)</strong>: A special register that stores the base pointer that points to the starting address of that process's page table.</li>
+    <li><strong>Translation Lookaside Buffer (TLB)</strong>: A fully associative cache that stores the PPN for the most recently accessed pages indexed by the page table. The VPN is used as a tag for the TLB.</li>
+    <li><strong>Page Fault</strong>: An event that occurs when a valid PPN is not found in the page table for a VPN.</li>
+    <li><strong>Monolithic Page Table</strong>: A page table that is stored as a single large array in memory.</li>
+    <li><strong>Multi-Level Page Table</strong>: A page table that is decomposed from a single large array into a series of smaller linked arrays, where smaller arrays are allocated only as needed.</li>
+</ul>

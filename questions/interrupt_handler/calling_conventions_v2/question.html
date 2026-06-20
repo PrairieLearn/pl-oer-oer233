@@ -1,0 +1,166 @@
+<pl-question-panel>
+<p>Interrupts are events that demand the processor's attention and must be handled without affecting any active programs.  Since interrupts can happen at any time, there is no way for the active programs to prepare for the interrupt (e.g., by saving registers that the interrupt might overwrite).  Therefore, the interrupt handler must return all registers back to their original states (ignoring normal function calling conventions), except for the <code>$k</code> registers. The interrupt handler is not being "called" by the active program---it is interrupting the active program. To make this convention work, user programs should never use <code>$k0</code> and <code>$k1</code> since they should be used exclusively by the interrupt handler.</p>
+
+<p>Consider the following C pseudo-code for the interrupt handler:</p>
+
+<pl-code language="c++">
+void interrupt_handler() {
+  // save assembler temporary (so we don't accidentally overwrite it)
+  // save $a0, $a1 registers (so we have some registers to work with)
+
+  int cause_register = get_cause_register();  // read a coprocessor register
+  if (((cause_register >> 2) & 0x1f) != 0) {
+    // handle exception
+    return; 
+  }
+
+  // otherwise it was an interrupt
+  while (1) {
+    cause_register = get_cause_register();  // it could have changed
+    if (cause_register == 0) {
+      break;  // no more unhandled interrupts
+    }
+    if (cause_register & 0x1000) {  // bonk interrupt (we ran into a wall)
+      // handle bonk interrupt
+      acknowledge_bonk_interrupt();
+      continue;
+    }
+    if (cause_register & 0x8000) {  // handle other interrupt
+      // ...
+    } 
+  }
+  // restore $a0, $a1, assembler temporary
+  return_from_exception();
+}
+</pl-code>
+
+<div id="question-prompt">
+<h2>Questions (Use the MIPS code at the bottom of the page!)</h2>
+
+<p>Following are a series of questions about the MIPS code at the bottom of the page. The MIPS code is an implementation of the C pseudocode above for the MIPS interrupt handler. A few things to about the MIPS code. First, there is both a user program that begins with <code>.text</code> and a kernal (or Operating System) program that begins with <code>.ktext</code>. The user program is an example of a program that you might write. The kernel program is an example of an interrupt handler that you might use for SPIMbot labs. Figuring out how the interrupt handler works now will save you a lot of time later when you need to program the SPIMbot.</p>
+
+<p>There is also a <code>.kdata</code> segment. This segment allocates space in data memory for global variables that only the kernel can access. There are also two other assembler directives <code>.set noat</code> and <code>.set at</code>. These assembler directives turn off and turn on protection for the <code>$at</code> register, respectively. By default, you are not allowed to access the <code>$at</code> register directly for reading or writing. These directives let you turn off those protections temporarily.</p>
+
+<div class="alert alert-danger" role="alert">
+The interrupt handler must return <strong>ALL</strong> registers back to their original states (ignoring normal function calling conventions), except for the <code>$k</code> registers. The following questions ask you to explore these non-normative calling conventions a bit more.
+</div>
+</div><!-- end question-prompt -->
+
+<h2>vv Click this button!! vv</h2>
+<div style="margin-bottom: 1rem;">
+  <pl-split-view left-ids="question-prompt question-list" right-ids="interrupt-code"></pl-split-view>
+</div>
+<h2>^^ Click this button!! ^^</h2>
+
+</pl-question-panel>
+
+<div id="question-list">
+<h4>Q1: Saving Registers</h4>
+<pl-question-panel>
+<p>For normal function calls, we save callee-save registers by immediately allocating some stack in the data memory and then storing registers we want to preserve into that allocated space. For example,</p>
+
+<pl-code language="bash">
+sub  $sp, $sp, 4
+sw   $s0, 0($sp)
+</pl-code>
+
+<p>The interrupt handler does something similar, treating the <code>$a0</code> and <code>$a1</code> registers as callee-save registers. Focus on the lines shortly after the <code>interrupt_handler</code> label, especially lines 68-70 to see what we mean.
+</p>
+
+<p>Where does the interrupt handler save these registers?</p>
+</pl-question-panel> 
+
+<pl-multiple-choice answers-name="q1" weight="1" fixed-order="true">
+  <pl-answer correct="false">the stack</pl-answer>
+  <pl-answer correct="false">the heap</pl-answer>
+  <pl-answer correct="false">caller-save registers</pl-answer>
+  <pl-answer correct="false">callee-save registers</pl-answer>
+  <pl-answer correct="true">the kernel global variables</pl-answer>
+</pl-multiple-choice>
+
+<pl-submission-panel>
+<p><code>chunkIH:</code> is in the <code>.kdata</code> segment, which is where kernel global variables are stored. The following lines copy the original values of <code>$a0</code> and <code>$a1</code> to the kernel global segment just like you would store an <code>$s</code> register to the stack. In this sense, <code>ChunkIH</code> is acting like a pseudo-stack and <code>$k0</code> is acting like a pseudo-stack-pointer. Notice how we also restored <code>$a0</code> and <code>$a1</code> using <code>lw</code> at the end of the interrupt handler.</p>
+<pl-code language="bash">
+  la      $k0, chunkIH             # Set $k0 to point to chunkIH in kernel data segment
+  sw      $a0, 0($k0)              # Get some free registers                  
+  sw      $a1, 4($k0)              # by storing them to a global variable     
+</pl-code>
+
+<p>One more thing to note, we allocated space for the global variables using <code>chunkIH:.space 8      # space for two registers</code>. If you want to store more registers in the global variables, you will need to increase the amount of space that is allocated, just like you would with a stack. In this instance, we allocated 8 bytes because we are storing 2 registers, each with 4 bytes into the global variables (# of registers * 4).</p>
+</pl-submission-panel>
+
+<h4>Q2: Saving Register <code>$at</code></h4>
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Reminder about MMIO">
+<pl-template directory="clientFilesCourse" file-name="tutorials/13_interrupts/MMIO.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Reminder about load address">
+<pl-template directory="clientFilesCourse" file-name="tutorials/10_MIPS_functions/globals.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>The first thing the interrupt handler does is copy <code>$at</code> to a <code>k</code> register. The <code>$at</code> register is the assembler temporary and is used to assemble pseudoinstructions into real instructions. Consequently, it is really easy to overwrite the <code>$at</code> register without realizing it. Consider the following sequence of instructions from the instruction handler. Which instructions would overwrite the <code>$at</code> register?
+</p>
+</pl-question-panel>
+<pl-checkbox answers-name="q2" weight="1" fixed-order="true">
+  <pl-answer><code>li  $v0, 4  # Unhandled interrupt types</code></pl-answer>
+  <pl-answer correct="true"><code>la  $a0, unhandled_str</code></pl-answer>
+  <pl-answer><code>j  done</code></pl-answer>
+  <pl-answer correct="true"><code>sw  $a1, 0xffff0060($zero)  # acknowledge interrupt</code></pl-answer>
+  <pl-answer><code>li  $t1, 1  # prep 1 to change bonk flag</code></pl-answer>
+  <pl-answer correct="true"><code>sw  $a0, 0xffff0014 ($zero)  # ???</code></pl-answer>
+  <pl-answer><code>li  $t1, 1  # prep 1 to change timer flag</code></pl-answer>
+  <pl-answer correct="true"><code>sw  $a1, 0xffff0018 ($zero)  # ???</code></pl-answer>
+</pl-checkbox>
+
+<pl-submission-panel>
+<p><code>li</code> takes a 16-bit immediate field. 1 and 4 can be represented with 16 bits, so no <code>$at</code> use would be needed. In contrast, for the <code>sw</code> instruction, the offset (i.e., immediate field) is a 32-bit value, which cannot be represented with the 16-bit immediate field. Consequently, the <code>sw</code> instructions would be need to use the <code>$at</code> register to construct the 32-bit offset from 0. For example, <code>sw  $a1, 0xffff0060($zero)</code> would become
+</p>
+<pl-code language="bash">
+lui  $at, 0xffff
+sw   $a1, 0x0060($at)
+</pl-code>
+</pl-submission-panel>
+
+<h4>Q3: Calling Convention Violations</h4>
+<pl-question-panel>
+<p>The interrupt handler as written violates convention by overwriting some registers without properly restoring them. Which registers are being improperly overwritten?</p>
+</pl-question-panel>
+
+<pl-checkbox answers-name="q3" weight="1" fixed-order="true">
+  <pl-answer correct="true"><code>$t0</code></pl-answer>
+  <pl-answer correct="true"><code>$t1</code></pl-answer>
+  <pl-answer><code>$t4</code></pl-answer>
+  <pl-answer><code>$t5</code></pl-answer>
+  <pl-answer><code>$t6</code></pl-answer>
+  <pl-answer><code>$a0</code></pl-answer>
+  <pl-answer><code>$a1</code></pl-answer>
+  <pl-answer correct="true"><code>$v0</code></pl-answer>
+  <pl-answer><code>$at</code></pl-answer>
+  <pl-answer><code>$k1</code></pl-answer>
+  <pl-answer><code>$k0</code></pl-answer>
+</pl-checkbox>
+
+<pl-submission-panel>
+<p><code>$t0</code> is inappropriately overwritten by lines like <code>la  $t0, has_bonked</code>, <code>$t1</code> is inappropriately overwritten by lines like <code>li  $t1, 1</code>, and <code>$v0</code> is inappropriately overwritten by lines like <code>li $v0, 4</code>. The original values of these registers are never restored, so that violates the kernel's specific calling conventions.</p>
+<p>In this case, the registers  <code>$t4</code>, <code>$t5</code>, and <code>$t6</code> are used only by the user. Because this implementation of the interrupt handler does not use these registers, the registers are not improperly overwritten.</p>
+<p><code>$k0</code> and <code>$k1</code> are allowed to be modified, so no worries there.</p>
+<p><code>$a0</code>, <code>$a1</code>, and <code>$at</code> are modified by the kernel but their original values are restored before the kernel returns control to the user, so everything is good there.</p>
+</pl-submission-panel>
+</div><!-- end question-list -->
+
+<pl-question-panel>
+<div id="interrupt-code">
+<pl-code language="bash" source-file-name="interrupt_handler.s" show-line-numbers="true"></pl-code>
+</div>
+</pl-question-panel>
+
+<style>
+  .register-table {
+    width: 100%;
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,79 @@
+<h2>Pseudoinstructions</h2>
+<p>Instructions that you can use when writing assembly code but are not real instructions. These instructions will be converted into real instructions by the assembler. These instructions do not have opcodes or instruction formats because they cannot be translated directly into machine code.</p>
+<table style="border-collapse: collapse; width: 85.926%; height: 304px;" border="1" cellspacing="0" cellpadding="0">
+    <caption>List of MIPS Pseudoinstructions for CS 233</caption>
+    <tbody>
+        <tr style="height: 52px;">
+            <th scope="col">Name</th>
+            <th scope="col">Mnemonic</th>
+            <th scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch on Equal (Immediate)</td>
+            <td><code class="mips">beq</code></td>
+            <td><code class="mips">beq $rs, imm, label</code></td>
+            <td><code class="mips">if(R[rs] == SignExtImm)</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Less Than</td>
+            <td><code class="mips">blt</code></td>
+            <td><code class="mips">blt $rs, $rt, label</code><br>OR<br><code class="mips">blt $rs, imm, label</code></td>
+            <td><code class="mips">if(R[rs] &lt; R[rt])</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+8</code><br>OR<br><code class="mips">if(R[rs] &lt; SignExtImm)</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Greater Than</td>
+            <td><code class="mips">bgt</code></td>
+            <td><code class="mips">bgt $rs, $rt, label</code><br>OR<br><code class="mips">bgt $rs, imm, label</code></td>
+            <td><code class="mips">if(R[rs] &gt; R[rt])</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+8</code><br>OR<br><code class="mips">if(R[rs] &gt; SignExtImm)</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Less Than or Equal</td>
+            <td><code class="mips">ble</code></td>
+            <td><code class="mips">ble $rs, $rt, label</code><br>OR<br><code class="mips">ble $rs, imm, label</code></td>
+            <td><code class="mips">if(R[rs] &lt;= R[rt])</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+8</code><br>OR<br><code class="mips">if(R[rs] &lt;= SignExtImm)</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Greater Than or Equal</td>
+            <td><code class="mips">bge</code></td>
+            <td><code class="mips">bge $rs, $rt, label</code><br>OR<br><code class="mips">bge $rs, imm, label</code></td>
+            <td><code class="mips">if(R[rs] &gt;= R[rt])</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+8</code><br>OR<br><code class="mips">if(R[rs] &gt;= SignExtImm)</code><br><code class="mips">&#xA0; PC=label</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Load Immediate</td>
+            <td><code class="mips">li</code></td>
+            <td><code class="mips">li $rt, imm</code></td>
+            <td><code class="mips">R[rt]=immediate;</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Move</td>
+            <td><code class="mips">move</code></td>
+            <td><code class="mips">move $rd, $rs</code></td>
+            <td><code class="mips">R[rd]=R[rs];</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Not</td>
+            <td><code class="mips">not</code></td>
+            <td><code class="mips">not $rd, $rs</code></td>
+            <td><code class="mips">R[rd]=~R[rs]</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Multiply</td>
+            <td><code class="mips">mul</code></td>
+            <td><code class="mips">mul $rd, $rs, $rt</code><br>OR<br><code class="mips">mul $rt, $rs, imm</code></td>
+            <td><code class="mips">R[rd]=R[rs]*R[rt];</code> <code class="mips">PC=PC+4</code><br>OR<br><code class="mips">R[rt]=R[rs]*SignExtImm;</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Divide (Integer division)</td>
+            <td><code class="mips">div</code></td>
+            <td><code class="mips">div $rd, $rs, $rt</code><br>OR<br><code class="mips">div $rt, $rs, imm</code></td>
+            <td><code class="mips">R[rd]=R[rs]/R[rt];</code> <code class="mips">PC=PC+4</code><br>OR<br><code class="mips">R[rt]=R[rs]/SignExtImm;</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Remainder (Modulus)</td>
+            <td><code class="mips">rem</code></td>
+            <td><code class="mips">rem $rd, $rs, $rt</code><br>OR<br><code class="mips">rem $rt, $rs, imm</code></td>
+            <td><code class="mips">R[rd]=R[rs]%R[rt];</code> <code class="mips">PC=PC+4</code><br>OR<br><code class="mips">R[rt]=R[rs]%SignExtImm;</code> <code class="mips">PC=PC+4</code></td>
+        </tr>
+    </tbody>
+</table>

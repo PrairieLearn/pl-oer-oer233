@@ -1,0 +1,27 @@
+{
+    "prefetch_supported" : false,
+    "variables" : {
+        "A" : {"index":0, "offset":0},
+        "B" : {"index":0, "offset":0}
+    },
+    "functionName": "optimize_me",
+    "cases": 1,
+    "prefetch_delay" : 32,
+    "scoring" : {
+        "checkbox": [{
+            "fission": false,
+            "fusion": false,
+            "inversion": false,
+            "tiling": true
+        }],
+        "basis" : "misses",
+        "limits" : [    { "threshold": 2100000, "score" : 1},
+                        { "threshold": 2250000, "score" : 0.9},
+                        { "threshold": 2500000, "score" : 0.8},
+                        { "threshold": 3000000, "score" : 0.7},
+                        { "threshold": 3500000, "score" : 0.5},
+                        { "threshold": 4000000, "score" : 0.3},
+                        { "threshold": 4999999, "score" : 0.25}
+            ]
+    }
+}

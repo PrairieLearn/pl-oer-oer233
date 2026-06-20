@@ -1,0 +1,24 @@
+<pl-question-panel>
+	<p>What is the output value of the multiplexer shown with {{params.port_width}}-bit wide ports.</p>
+</pl-question-panel>
+	<pl-overlay width=275 height=250>
+		<pl-background>
+			<pl-figure file-name="mux2.png" directory="clientFilesCourse" width="200"></pl-figure>
+		</pl-background>
+		<pl-location top=60 left=25>
+			{{params.a}}
+		</pl-location>
+		<pl-location top=155 left=25>
+			{{params.b}}
+		</pl-location>
+		<pl-location top=235 left=155>
+			{{params.select}}
+		</pl-location>
+		<pl-location top=107 left=235>
+			<pl-string-embed answers-name="output" ignore-case="true" remove-spaces="true" display="inline" size="50" show-help-text="false"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+
+<pl-answer-panel>
+<p>Because the selection input is {{params.select}}, we select the input I{{params.select}} data input, so the output is {{correct_answers.output}}</p>
+</pl-answer-panel>

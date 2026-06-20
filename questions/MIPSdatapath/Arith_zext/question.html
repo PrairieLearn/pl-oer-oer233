@@ -1,0 +1,63 @@
+<p> 
+Please enter the control signal values and register specifiers <b>in binary</b> in the highlighted boxes, for the following instruction:
+<code>{{params.inst}}</code>
+</p>
+<pl-overlay width="700" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_zext.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="200" top="12" halign="left">
+      <pl-string-embed answers-name="rs" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="45"></pl-string-embed>
+    </pl-location>
+    <pl-location left="200" top="43" halign="left">
+      <pl-string-embed answers-name="rt" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="45"></pl-string-embed>
+    </pl-location>
+    <pl-location left="200" top="76" halign="left">
+      <pl-string-embed answers-name="rdest" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="45"></pl-string-embed>
+    </pl-location>
+    <pl-location left="166" top="152" halign="left">
+      <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15"></pl-string-embed>
+    </pl-location>
+    <pl-location left="225" top="135" halign="left">
+      <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15"></pl-string-embed>
+    </pl-location>
+    <pl-location left="470" top="243" halign="left">
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20"></pl-string-embed>
+    </pl-location>
+    <pl-location left="568" top="230" halign="left">
+      <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</div>
+
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/arith_machine_zext.html" target="_blank">Image description</a>
+</p>

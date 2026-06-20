@@ -1,0 +1,15 @@
+{
+  "uuid": "1d948718-5a4e-4775-aa56-5d2a3c2f58d4",
+  "title": "Functions and Arrays 1 (C to MIPS)",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": ["mips_autograder2/"],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder2/run.sh"
+  },
+  "tags": ["glherman"]
+}

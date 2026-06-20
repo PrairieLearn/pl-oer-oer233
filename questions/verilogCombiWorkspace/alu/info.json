@@ -1,0 +1,24 @@
+{
+  "uuid": "5fbad8da-b03c-4251-bd8a-efbf51d616b4",
+  "title": "Building the 32-bit ALU in Verilog",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_alu/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_alu/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "alu1.v", "alu32.v"
+    ]
+  }
+}

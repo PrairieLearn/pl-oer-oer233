@@ -1,0 +1,23 @@
+<pl-question-panel>
+<p>{{{params.given}}}</p>
+
+<p>Determine the missing values in the equations below that you need to calculate the tag, index, and offset of an address for this cache configuration</p>
+
+</pl-question-panel>
+
+<p>Offset = Address % <pl-integer-input answers-name="block_size2" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+
+<p>Index = Address / <pl-integer-input answers-name="block_size" display="inline" show-help-text="false" size="10"></pl-integer-input> % <pl-integer-input answers-name="num_sets" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+
+<p>Tag = Address / <pl-integer-input answers-name="sets_and_blocks" display="inline" show-help-text="false" size="10"></pl-integer-input></p>
+
+<pl-answer-panel>
+<h4>Component formulas</h4>
+<p>Tag = Address / (Number of sets * Bytes per block)</p>
+<p>Index = Address / Bytes per block % Number of sets<br>The index cyclically maps addresses to block indices, so the modulus cycles through the number of blocks</p>
+<p>Offset = Address % Bytes per block</p>
+<p>Number of sets = Total cache size / Set associativity / Bytes per block = Number of blocks / Set associativity</p>
+<p>Bytes per block = Total cache size / Number of blocks</p>
+<h4>Formula Solutions</h4>
+{{{params.feedback}}}
+</pl-answer-panel>

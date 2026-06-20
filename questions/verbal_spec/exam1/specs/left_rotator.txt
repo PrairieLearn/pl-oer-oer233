@@ -1,0 +1,7 @@
+Design a circuit that generates its 3-bit output 'out' by rotating (also known as 
+barrel shifting) its 3-bit input 'in' left by a number of positions 
+specified by the control input 'rotate'.  A rotate is like a shift, except that 
+the bits that are shifted off the end are shifted back in the other side.  
+For example, the result of rotating the 8-bit number 11100010 left 4 positions 
+is 00101110.  (Note that rotating an n-bit number left 'k' positions is the same 
+as rotating it right 'n-k' positions.)

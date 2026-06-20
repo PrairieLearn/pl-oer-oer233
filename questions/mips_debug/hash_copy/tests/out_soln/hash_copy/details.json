@@ -1,0 +1,22 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/hash_copy",
+    "example": false,
+    "function_name": "hash_copy",
+    "question_name": "hash_copy",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "len": 5
+        },
+        {
+            "name": "test1",
+            "len": 0
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+<pl-question-panel>
+  <p>
+    For a <strong>{{params.size}}</strong>B <strong>{{params.asso}}</strong>-way set associative cache (K = 2<sup>10</sup>) with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the following code snippet.  
+  </p>
+  <p>
+    Assumptions:
+  <p>
+<ul>
+  <li>The cache uses a Least Recently Used replacement policy.</li>
+  <li>The memory is byte addressable</li>
+  <li>The cache is initially empty.</li>
+  <li>Expressions in C code get evaluated in the order from left to right - e.g., <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.</li>
+  <li><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</li>
+</ul>
+
+
+<p></p>
+
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Only data structure <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored starting at address <code>{{params.addrA}}</code>.
+  </p>
+
+<div class="alert alert-info" role="alert">
+<p>You MUST pay attention to the size (in Bytes) of your stride length relative to the size of your cache block. A generalized approach for thinking about this and similar problems is available in the Assessment Overview.</p>
+<pl-hidden-hints>
+	<pl-hint hint-name="Recommended Steps for Solving this Problem">
+		<pl-template file-name="cache_miss_tips.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+<pl-hidden-hints>
+	<pl-hint hint-name="Cache Formulas">
+		<pl-template file-name="set_associative_formulas.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+
+</div>
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  Suppose STRIDE = <strong>{{params.stride0}}</strong>. Calculate the approximate miss rate for array <code>A</code>.
+  <tt>
+    <pl-multiple-choice answers-name="rate0" weight="1">
+      <pl-answer correct="true">${{params.rate00}}$</pl-answer>
+      <pl-answer correct="false">${{params.rate01}}$</pl-answer>
+      <pl-answer correct="false">${{params.rate02}}$</pl-answer>
+      <pl-answer correct="false">${{params.rate03}}$</pl-answer>
+    </pl-multiple-choice>
+  </tt>
+</p>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->

@@ -1,0 +1,24 @@
+<pl-question-panel>
+
+  <p>Complete the function to produce the pattern using the input $z$.</p>
+  <p>
+  uint32_t z = 0b{{params.inputPattern}};
+  </p>
+  <pp>
+  uint32_t output = 0b{{params.desired_pattern}};
+  </p>
+
+  <pl-file-editor file-name="submission.cpp" ace-mode="ace/mode/c_cpp" >
+    {{params.code_sub}}
+  </pl-file-editor>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+
+  <p>
+    Want to watch a <a href="https://www.youtube.com/watch?v=6sQvcb9StRM" target="_blank">video demonstrating how to solve this kind of problem</a>?
+  </p>
+</pl-submission-panel>

@@ -1,0 +1,31 @@
+Try annotating the MIPS datapath to add the following instructions to the MIPS datapath we have created so far. We will review these instruction in class.
+
+Remember our three step process for
+1) Use verilog to find your state/data sources (current state) and destinations (next state)
+2) Route your data through the component that can perform your desired state manipulations
+3) Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict. 
+
+Instruction: Shift Left Logical 
+Assembly format: sll rd, rt, shamt
+Instruction format: R
+Verilog: R[rd] = R[rt] << shamt
+
+Instruction: Or Immediate
+Assembly format: ori  rt, rs, imm
+Instruction format: I
+Verilog: R[rt] = R[rs]|ZeroExtImm
+
+Instruction: Load Upper Immediate
+Assembly format: lui rt, imm
+Instruction format: I
+Verilog: R[rt] = {imm, 16’b0}
+
+Instruction: Set if Less Than
+Assembly format: slt rd, rs, rt
+Instruction format: R
+Verilog: R[rd] = (R[rs]<R[rt]) ? 1 : 0
+
+Instruction: Negate
+Instruction format: R
+Assembly format: neg  rd, rt
+Verilog: R[rd] = -R[rt]

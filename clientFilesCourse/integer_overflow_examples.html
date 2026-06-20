@@ -1,0 +1,137 @@
+<link rel="stylesheet" href="assets/css/poole.css">
+<link rel="stylesheet" href="assets/css/syntax.css">
+<link rel="stylesheet" href="assets/css/hyde.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<h2>Integer Overflow Examples</h2>
+<p>Because we use fixed-width binary (N-bit) representations in computers, there is a limited range of numbers that any N-bit representation can encode. This limitation means that any N-bit arithmetic operation is actually performing a form of modular arithmetic instead of normal arithmetic. For example, if adding two N-bit unsigned binary numbers, \(X\) and \(Y\), then we are actually performing \((X + Y) \mod{2^N}\).&nbsp;</p>
+<p>Because our computer circuits perform modular arithmetic, the actual results of our circuits may not match the expected results of the arithmetic operation we had hoped to perform. <strong>We call this mismatch overflow. </strong>Alternatively, we can say that overflow occurs when an arithmetic operation goes outside the range of numbers that the N-bit representation can represent.</p>
+<p>Let's compare two 4-bit unsigned binary additions: one that results in overflow and one that does not.</p>
+<table class="table table-striped table-bordered table-condensed" style="width: 97.7413%; height: 412px;">
+    <thead>
+        <tr style="height: 51px;">
+            <th style="text-align: center; width: 34.1871%; height: 51px;">4-bit unsigned binary addition (No Overflow)</th>
+            <th style="text-align: center; width: 30.9809%; height: 51px;">Steps</th>
+            <th style="text-align: center; width: 34.7271%; height: 51px;">4-bit unsigned binary addition (Overflow)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="height: 101px;">
+            <td style="text-align: center; width: 34.1871%; height: 101px;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 4 \\ \underline{+ \phantom{99} 7} \\ \end{array} \end{equation*}\)</td>
+            <td style="text-align: center; width: 30.9809%; height: 101px;"></td>
+            <td style="text-align: center; width: 34.7271%; height: 101px;">\(\begin{equation*} \begin{array}{c} \phantom{ + 999} 8\\ \underline{+ \phantom{99} 10} \\ \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr style="height: 101px;">
+            <td style="text-align: center; width: 34.1871%; height: 101px;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 4 \\ \underline{+ \phantom{99} 7} \\ \phantom{ + 99} 11\end{array} \end{equation*}\)</td>
+            <td style="text-align: center; width: 30.9809%; height: 101px;">Step 1: Perform regular addition</td>
+            <td style="text-align: center; width: 34.7271%; height: 101px;">\(\begin{equation*} \begin{array}{c} \phantom{ + 999&nbsp; } 8\\ \underline{+ \phantom{99} 10} \\ \phantom{ + 99} 18 \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr style="height: 29px;">
+            <td style="text-align: center; width: 34.1871%; height: 29px;">\((4+7) \mod{2^4} \\ = 11 \mod{16} \\ = 11\)</td>
+            <td style="text-align: center; width: 30.9809%; height: 29px;">Step 2: Perform modular addition</td>
+            <td style="text-align: center; width: 34.7271%; height: 29px;">\((8+10) \mod{2^4} \\ = 18 \mod{16} \\ = 2\)</td>
+        </tr>
+        <tr style="height: 101px;">
+            <td style="text-align: center; width: 34.1871%; height: 101px;">\(11 = 11\)</td>
+            <td style="text-align: center; width: 30.9809%; height: 101px;">Step 3: Compare results of the regular addition and modular addition. If they match, then no overflow. If they don't match, then overflow happened.</td>
+            <td style="text-align: center; width: 34.7271%; height: 101px;">\(18 \neq 2\)</td>
+        </tr>
+        <tr style="height: 29px;">
+            <td style="text-align: center; width: 34.1871%; height: 29px;">No overflow has occurred</td>
+            <td style="text-align: center; width: 30.9809%; height: 29px;"></td>
+            <td style="text-align: center; width: 34.7271%; height: 29px;">Overflow has occurred</td>
+        </tr>
+    </tbody>
+</table>
+<p>The following provide a few methods for determining whether n-bit additions result in overflow.</p>
+<h3 id="method-1---range-checking">Method 1 - Range checking</h3>
+<table class="table table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th style="text-align: center;">4-bit unsigned binary</th>
+            <th style="text-align: center;">Steps</th>
+            <th style="text-align: center;">4-bit 2&rsquo;s complement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 0101 \\ \underline{+ \phantom{99} 0011} \\ \end{array} \end{equation*}\)</td>
+            <td style="text-align: center;"></td>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 0101 \\ \underline{+ \phantom{99} 0011} \\ \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">4-bit unsigned binary can represent from 0 to \(2^n-1\). 4-bit binary can represent 0 to \(2^4-1\), which is 0 to 15.</td>
+            <td style="text-align: center;">Step 1: Determine the representational range of the n-bit binary representation</td>
+            <td style="text-align: center;">4-bit 2&rsquo;s complement can represent from \(-2^{n-1}\) to \(2^{n-1}-1\). 4-bit 2&rsquo;s complement can represent \(-2^{4-1}\) to \(2^{4-1}-1\), which is -8 to 7.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(0 \times 8 + 1 \times 4 + 0 \times 2 + 1 \times 1 = 5 \\ 0 \times 8 + 0 \times 4 + 1 \times 2 + 1 \times 1 = 3\)</td>
+            <td style="text-align: center;">Step 2: Convert the addends to their decimal equivalent</td>
+            <td style="text-align: center;">\(0 \times -8 + 1 \times 4 + 0 \times 2 + 1 \times 1 = 5 \\ 0 \times -8 + 0 \times 4 + 1 \times 2 + 1 \times 1 = 3\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 5 \\ \underline{+ \phantom{99} 3} \\ \phantom{ + 99 } 8 \\ \end{array} \end{equation*}\)</td>
+            <td style="text-align: center;">Step 3: Perform the decimal addition</td>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 5 \\ \underline{+ \phantom{99} 3} \\ \phantom{ + 99 } 8 \\ \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(0 \leq 8 \leq 15\)</td>
+            <td style="text-align: center;">Step 4: Determine whether decimal result lies within n-bit representational range</td>
+            <td style="text-align: center;">\(-8 \leq 8 \nleq 7\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">8 is in the representational range, no overflow has occurred</td>
+            <td style="text-align: center;"></td>
+            <td style="text-align: center;">8 is NOT in the representational range, overflow has occurred</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="method-2---arithmetic-outcome-checking">Method 2 - Arithmetic outcome checking</h3>
+<table class="table table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th style="text-align: center;">4 bit unsigned binary</th>
+            <th style="text-align: center;">Steps</th>
+            <th style="text-align: center;">4 bit 2&rsquo;s complement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 1101 \\ \underline{+ \phantom{99} 1100} \\ \end{array} \end{equation*}\)</td>
+            <td style="text-align: center;"></td>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + 99 } 1101 \\ \underline{+ \phantom{99} 1100} \\ \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(1 \times 8 + 1 \times 4 + 0 \times 2 + 1 \times 1 = 13 \\ 1 \times 8 + 1 \times 4 + 0 \times 2 + 0 \times 1 = 12\)</td>
+            <td style="text-align: center;">Step 1: Convert binary representation to decimal</td>
+            <td style="text-align: center;">\(1 \times -8 + 1 \times 4 + 0 \times 2 + 1 \times 1 = -3 \\ 1 \times -8 + 1 \times 4 + 0 \times 2 + 0 \times 1 = -4\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(13 + 12 = 25\)</td>
+            <td style="text-align: center;">Step 2: Determine the expected arithmetic output</td>
+            <td style="text-align: center;">\(-3 + -4 = -7\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + } 1100 \\ \phantom{ + 99 } 1101 \\ \underline{+ \phantom{99} 1100} \\ \phantom{ + 99 } 1001 \\ \end{array} \end{equation*}\)</td>
+            <td style="text-align: center;">Step 3: Compute actual output of binary arithmetic operation, remember that the representation is constrained to n bits.</td>
+            <td style="text-align: center;">\(\begin{equation*} \begin{array}{c} \phantom{ + } 1100 \\ \phantom{ + 99 } 1101 \\ \underline{+ \phantom{99} 1100} \\ \phantom{ + 99 } 1001 \\ \end{array} \end{equation*}\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(1 \times 8 + 0 \times 4 + 0 \times 2 + 1 \times 1 = 9\)</td>
+            <td style="text-align: center;">Step 4: Convert binary representation to decimal</td>
+            <td style="text-align: center;">\(1 \times -8 + 0 \times 4 + 0 \times 2 + 1 \times 1 = -7\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">\(9 \neq 25\)</td>
+            <td style="text-align: center;">Step 5: Compare actual binary output with expected decimal, to determine whether overflow happened</td>
+            <td style="text-align: center;">\(-7 = -7\)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">Overflow has occurred</td>
+            <td style="text-align: center;"></td>
+            <td style="text-align: center;">No overflow has occurred</td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,83 @@
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="How to Create a Test Case in MIPS">
+<h2>Storing Data in the Data Segment</h2>
+<p>Suppose you had the following array <code>A</code> and integer <code>len</code>.</p>
+<pl-code language="c++">
+int A[3] = {9, 0xCAFE0233, 0x1625};
+int len = 3;
+</pl-code>
+
+<p>We could store this array in the data memory in MIPS assembly using the following code</p>
+<pl-code language="bash">
+.data
+.globl A
+A: .word 9 0xCAFE0233 0x1625
+.globl len
+len: .word 3
+</pl-code>
+
+<ul>
+<li>An assembler directive is a part of your assembly code that doesn't run on the processor but is for the assembler so it knows how to turn your assembly code into machine code.</li>
+<li><code>.data</code> is an assembler directive that indicates that the following code is data to be stored in the data memory and not assembly code.</li>
+<li><code>.globl</code> is an assembler directive that indicates that the following label should be made available to other files. This lets us access your test case from the grader test files. You won't need <code>.globl</code> unless we are grading your test cases.</li>
+<li><code>A:</code> creates a label that we can use to reference the array <code>A</code> later.</li>
+<li><code>len:</code> creates a label that we can use to reference the variable <code>len</code>.</li>
+<li><code>.word</code> is an assembler directive indicates that each number or symbol after it should be allocated a word of data (i.e., 4 Bytes).</li>
+<li>Separate each 4B-sized piece of data in the array by a space.</li>
+</ul>
+
+<p>You can check that the data has been stored in memory by switching to <code>Column View</code> or <code>Full View</code> in the MIPS Debugger. You can see the values of the test cases in the first row the Data Segment panel after you press Sync.</p>
+<pl-figure file-name="data_segment.png" directory="clientFilesQuestion"></pl-figure>
+</pl-hint>
+</pl-hidden-hints>
+
+<h2>Instructions</h2>
+<div id="instructions">
+  <p>
+    Translate the following test case into MIPS assembly. We provide labels and the <code>.word</code> assembler directive for your test cases. <b>DO NOT MODIFY THEM!</b> Only add values after the <code>.word</code> directive The pointer <code>array</code> is the base pointer to an array of length <code>len</code> (i.e., your code should look roughly like the MIPS code above).
+  </p>
+  <pl-code language="c++">
+int array[] = { {{params.array}} };
+int len = {{params.len}};</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="sum_array.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.globl array
+array: .word
+.globl len
+len: .word
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true show-stack-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+
+  <h4>Expected Output</h4>
+  <p>The grader should print the value of <code>len</code> and then the values of <code>array</code>.</p>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

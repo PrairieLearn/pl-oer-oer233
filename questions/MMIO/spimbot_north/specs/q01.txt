@@ -1,0 +1,28 @@
+<h4>Option (a)</h4>
+  <pl-code language="bash">
+li  $a0, 270
+sw  $a0, 0xffff0014 ($zero)
+li  $t0, 0
+sw  $t0, 0xffff0018 ($zero)
+  </pl-code>
+<h4>Option (b)</h4>
+  <pl-code language="bash">
+li  $a0, 270
+sw  $a0, 0xffff0014 ($zero)
+li  $t0, 1
+sw  $t0, 0xffff0018 ($zero)
+  </pl-code>
+<h4>Option (c)</h4>
+  <pl-code language="bash">
+li  $a0, 90
+sw  $a0, 0xffff0014 ($zero)
+li  $t0, 0
+sw  $t0, 0xffff0018 ($zero)
+  </pl-code>
+<h4>Option (d)</h4>
+  <pl-code language="bash">
+li  $a0, 90
+sw  $a0, 0xffff0014 ($zero)
+li  $t0, 1
+sw  $t0, 0xffff0018 ($zero)
+  </pl-code>

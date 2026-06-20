@@ -1,0 +1,27 @@
+{
+   "uuid": "3e2bb6f3-c301-2017-846e-ca1fb7c78bf1",
+   "title": "Cache Simulator",
+   "topic": "Cache",
+   "type": "v3",
+      "singleVariant": true,
+      "gradingMethod": "External",
+      "externalGradingOptions": {
+         "enabled": true,
+         "image": "cs233illinois/ubuntu20:c",
+         "serverFilesCourse": ["C_autograder"],
+         "timeout": 600,
+         "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
+    },
+    "workspaceOptions": {
+        "image": "prairielearn/workspace-cs233-vscode-spim",
+        "port": 8080,
+        "home": "/home/coder",
+        "args": "--auth none",
+        "syncIgnore": [
+            ".local/share/code-server"
+        ],
+        "gradedFiles": [
+            "cacheblock.cpp", "cacheconfig.cpp", "cachesimulator.cpp", "utils.cpp"
+        ]
+    }
+}

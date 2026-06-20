@@ -1,0 +1,44 @@
+<pl-question-panel>
+    <p>
+        Consider the following process:
+        <ol>
+            <li>a washer that can wash a load of laundry in {{params.wash}} minutes</li>
+            <li>a drier that can dry a load of laundry in {{params.dry}} minutes</li>
+            <li>a single person that can fold a load of laundry in {{params.fold}} minutes</li>
+        </ol>
+    </p>
+</pl-question-panel>
+
+<div>
+    <pl-question-panel>
+        <p>
+            How long (in {{params.units}}) does it take to get a single {{params.latency}} (i.e., what is the latency of the system)?
+        </p>
+    </pl-question-panel>
+    <p>
+        <pl-hide-in-panel answer="true">
+            <pl-number-input answers-name="latency" rtol="1e-1" atol="1e-8"></pl-number-input>
+        </pl-hide-in-panel>
+    </p>
+</div>
+<div>
+    <p>
+        <pl-question-panel>
+            If you had many {{params.unit_name}} to process, how long (in {{params.units}}) would it take to get each done in the limit (i.e., how long is the rate limiting step)?
+        </pl-question-panel>
+    </p>
+    <p>
+        <pl-hide-in-panel answer="true">
+            <pl-number-input answers-name="throughput_inverse" rtol="1e-1" atol="1e-8"></pl-number-input>
+        </pl-hide-in-panel>
+    </p>
+</div>
+
+<pl-answer-panel>
+    <p> 
+        Computing the time to complete a single load can be done by merely summing the times of all of the components of the process (e.g., {{params.wash}} + {{params.dry}} + {{params.fold}} = {{correct_answers.latency}}).
+    </p>
+    <p>
+        To compute the time per load when we are doing lots of loads we want to find the <i>rate limiting step</i> (i.e., the step that takes the longest time), which in this case is {{correct_answers.throughput_inverse}} minutes.
+    </p>
+</pl-answer-panel>

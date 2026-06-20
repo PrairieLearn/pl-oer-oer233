@@ -1,0 +1,35 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_x6cqkl85" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_x6cqkl85/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe><iframe id="kmsembed-1_ijxolmg7" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_ijxolmg7/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe><iframe id="kmsembed-1_chin7y5y" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_chin7y5y/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+<p>Registers are arrays of flip-flops, Register files are arrays of registers! Each flip-flop stores 1 bit. Each register stores N bits of <span style="color:#ff0000;">data</span> to store variables such as a <code>char</code> or <code>int</code>. A register file comprises many registers (lots of <span style="color:#ff0000;">data</span>), so that we can store multiple variables. For example, if we want to execute the line of code <code>x = y + z;</code>, we would need at least three registers in our register file (one for each variable) and we could perform the addition using our ALU. We describe register files as having a 2<sup>k</sup> x N structure, where k is the number of <span style="color:#00aa00;">address</span> bits we use to index 2<sup>k</sup> registers and N is the number of bits stored by each register.</p>
+
+<p>We use <span style="color:#00aa00;">addresses</span> or register numbers to indicate which variables we want to read from or write to. For example, <code>x</code> might be register <span style="color:#00aa00;">2</span>, <code>y</code> might be register <span style="color:#00aa00;">5</span>, and <code>z</code> might be register <span style="color:#00aa00;">6</span> (these assignments can be fairly arbitrary).</p>
+
+<p>When writing to a variable (i.e., a register), <span style="color:#00aa00;">addresses</span> tell a binary decoder <span style="color:#00aa00;">where</span> we want to write. The binary decoder sends a <span style="color:#0000ff;">write enable</span> control signal to each register to control <span style="color:#0000ff;">whether</span> each register gets written to. Continuing our <code>x = y + z</code> example, register <span style="color:#00aa00;">2</span> would receive a <span style="color:#0000ff;">1</span> telling it to write, but registers <span style="color:#00aa00;">5</span> and <span style="color:#00aa00;">6</span> would receive a <span style="color:#0000ff;">0</span>, telling them not to write. Most computer architectures use registers with only one write port, because programming languages assign to only one variable at a time. The binary decoder sends a <span style="color:#0000ff;">1</span> to exactly one register at a time and a <span style="color:#0000ff;">0</span> to all other registers. In this example, the binary decoder would receive the N-bit unsigned representation of <span style="color:#00aa00;">2</span> as its <span style="color:#00aa00;">address</span> input.</p>
+
+<p>Sometimes, we may not want to write to any variable. For example, with the C code <code>if (x == y)</code>. A global <span style="color:#0000ff;">write enable</span> signal can disable the default behavior of the binary decoder. When this global <span style="color:#0000ff;">write enable==0</span>, no register gets written to (they all receive a <span style="color:#0000ff;">0</span> telling them not to write). When this global <span style="color:#0000ff;">write enable==1</span>, then we get the default behavior described earlier).
+
+<p>If we have 2<sup>k</sup> registers, we would use a k-to-2<sup>k</sup> binary decoder with enable for the write port of our register file. <strong>Registers can be written to only on the positive clock edge, because they are made from D flip-flops!</strong></p>
+
+<p>To determine <span style="color:#00aa00;">where</span> we read from, we send <span style="color:#00aa00;">addresses</span> to multiplexers. For each read port of our register file we would need a 2<sup>K</sup>-to-1, N-bit wide multiplexers. Returning to our <code>x = y + z</code> example, we would want to read from registers <span style="color:#00aa00;">5</span> and <span style="color:#00aa00;">6</span>. One read port would receive the N-bit unsigned representation of 5 as its <span style="color:#00aa00;">address</span> and the other read port would receive the N-bit unsigned representation of 6 as its <span style="color:#00aa00;">address</span>.</p>
+
+<p><strong>We are always reading from registers. If the address we are reading from changes, the <span style="color:#ff0000;">data</span> from our read port will change immediately to match ignoring the clock, because multiplexers are not clocked!</strong></p>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/binary_decoder.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/DFF_enable.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/DFF_reset.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/registers.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/register_file.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/register_ports.html" log-tag-warnings="false"></pl-template>
+
+<p>Supplemental Optional Reading: Mano &amp; Kime 4th Ed. 5.1, 5.2, 5.3, and 3.7</p> 
+
+
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

@@ -1,0 +1,24 @@
+{
+  "uuid": "b07c95f6-c0bb-48c4-8c9c-02f2305b98e3",
+  "title": "FSM to Verilog",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder2/"],
+    "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+    "gradedFiles": [
+        "odd_counter.v"
+    ]
+  }
+}

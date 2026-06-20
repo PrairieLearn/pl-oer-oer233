@@ -1,0 +1,34 @@
+<pl-question-panel>
+  <pl-figure file-name="bucket.jpg" directory="clientFilesQuestion" width="350px"></pl-figure>
+
+<p>It's Unofficial and some of your neighbors have gotten a bit too rowdy...typical. Your apartment is now on fire and the fire department can’t come. You have 20 buckets and 20 friends over and can get water from the adjacent apartment building. Do you care more about the latency or throughput of dumping buckets of water on the fire?
+</p>
+
+<pl-multiple-choice answers-name="LvT" weight="1" fixed-order="true">
+  <pl-answer correct="false">Latency</pl-answer>
+  <pl-answer correct="true">Throughput</pl-answer>
+</pl-multiple-choice>
+
+<p>Why? All answers will receive full credit. We may anonymously share some of the more thoughtful and insightful comments.</p>
+</pl-question-panel>
+<p><pl-file-editor
+  file-name="Explanation.txt"
+  ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+  <p>Thanks for answering and taking the time to thoughtfully consider this situation</p>
+
+  <p>This ones tough, we could easily see compelling arguments for both options. Compelling arguments we've heard. If the fire is small, latency might be more important because if you get that bucket quickly, the fire won't grow and maybe might even get put out. If the fire is already large, then a single bucket is not enough, se we need lots of buckets of water to put out the fire, making throughput more important.</p>
+</div>
+</pl-submission-panel>
+<style>
+  .register-table {
+    width: 100%;
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+  }
+</style>

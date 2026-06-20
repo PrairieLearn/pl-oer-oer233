@@ -1,0 +1,8 @@
+  if (value1 + 1 == value0) {
+    value1 += 2;
+  } else if (value1 < 0) {  
+    value0 = 4;
+  } else {
+    value0 *= 3;      // Use mul $rt, $rs, imm or mul $rd, $rs, $rt for multiplication
+  }
+  out = value0 - value1;

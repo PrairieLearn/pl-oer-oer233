@@ -1,0 +1,88 @@
+<script>$(() => WaveDrom.ProcessAll());</script>
+<pl-question-panel>
+<p>The following datapath and FSM are designed with the goal of implementing a multiplication algorithm using specialized hardware circuit</p>
+<p>The datapath of the multiplier datapath introduced during the prelecture is shown below. Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide. Register <span style="color:#ff0000;">B</span> is 4-bits wide. The contents of registers <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> should be interpreted as 4-bit and 8-bit unsigned binary numbers, respectively. <span style="color:#ff0000;">X</span> is zero-extended to 8-bits (the 4'b0) before going into the multiplexer (zero-extended because <span style="color:#ff0000;">A</span> is an unsigned binary number).</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<ul>
+  <li><span style="color:#0000ff;">LA</span> controls the enable signal of register <span style="color:#ff0000;">A</span></li>
+  <li><span style="color:#0000ff;">LB</span> controls the enable signal of register <span style="color:#ff0000;">B</span></li>
+  <li><span style="color:#0000ff;">LP</span> controls the enable signal of register <span style="color:#ff0000;">P</span></li>
+  <li><span style="color:#0000ff;">SA</span> controls the multiplexers before the <span style="color:#ff0000;">data</span> input of register <span style="color:#ff0000;">A</span></li>
+  <li><span style="color:#0000ff;">SB</span> controls the multiplexers before the <span style="color:#ff0000;">data</span> input of register <span style="color:#ff0000;">B</span></li>
+  <li><span style="color:#0000ff;">OP</span> controls the ALU. The ALU outputs 0 when <span style="color:#0000ff;">OP</span> is 0 and <span style="color:#ff0000;">A</span> + <span style="color:#ff0000;">P</span> when <span style="color:#0000ff;">OP</span> is 1 (Note: this is a different ALU than the one you built earlier in lab)</li>
+  <li><span style="color:#0000ff;">Done (D)</span> sends information back to the calling hardware. <span style="color:#0000ff;">D</span> is 1 when the multiplication operation is completed and 0 otherwise.</li>
+</ul>
+  </div>
+  <div class="col-sm-6">
+<pl-figure file-name="mult_datapath.png" directory="clientFilesQuestion" alt="Multiplier circuit datapath"></pl-figure>
+  </div>
+  </div>
+</div>
+
+<h2>FSM Serial Implementation</h2>
+<p>The FSM below is implemented 
+<pl-code language="c++">
+int shift_add_multiply(unsigned short X, unsigned short Y) {
+   unsigned int A = (unsigned int) X;
+   unsigned short B = Y;
+   unsigned int P = 0;
+
+   while (B != 0) {
+      if ((B & 1) == 1) {
+         P = P + A;
+      }
+      B = B >> 1;
+      A = A << 1;
+   }
+   return P;
+}
+</pl-code>
+<p>The FSM implements the C code one line at a time. The control signals support the following behaviors.</p>
+<ul>
+  <li>When the <span style="color:#0000ff;">Start</span> signal is 0 (i.e., <span style="color:#0000ff;">S</span> = 0), the FSM should wait, initializing A to X. When <span style="color:#0000ff;">S</span> = 1, it should begin executing the code.</li>
+  <li><span style="color:#0000ff;">B</span> indicates whether the least significant bit of register <span style="color:#ff0000;">B</span> is 1 (i.e., <code>B[0]==1</code>).</li>
+  <li><span style="color:#0000ff;">Z</span> indicates whether register <span style="color:#ff0000;">B</span> is 0 (i.e., <code>B==0</code>).</li>
+</ul>
+
+<p>Use the timing diagram to trace the multiplication of 9*5. Enter numeric values for A, B, and P as hex strings with the appropriate number of bits (i.e., make sure to include the 0x prefix and make sure that A and P have 8 bits). Enter states as the single letters shown in the state diagram (e.g., 'W', 'B', 'P', 'D', 'L', 'R', 'A', 'I').</p>
+<pl-figure file-name="serial-multiplier.png" directory="clientFilesQuestion" alt="FSM of serial multiplier"></pl-figure>
+</pl-question-panel>
+
+<div class="alert alert-warning" role="alert">
+  You may leave entries blank before pressing Save & Grade if you want to check your answers as you go. We STRONGLY recommend that you fully solve one clock period at a time before progressing.
+</div>
+
+<pl-overlay width="800" height="600" clip="false">
+  <pl-background>
+    <script type="WaveDrom">
+    {{{params.waveform}}}
+    </script>
+  </pl-background>
+  <pl-location left="137" top="185" halign="left">
+      <pl-string-embed answers-name="A1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="137" top="215" halign="left">
+      <pl-string-embed answers-name="B1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="137" top="245" halign="left">
+      <pl-string-embed answers-name="P1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="137" top="305" halign="left">
+      <pl-string-embed answers-name="State1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="217" top="185" halign="left">
+      <pl-string-embed answers-name="A2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="217" top="215" halign="left">
+      <pl-string-embed answers-name="B2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="217" top="245" halign="left">
+      <pl-string-embed answers-name="P2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+  <pl-location left="217" top="305" halign="left">
+      <pl-string-embed answers-name="State2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
+  </pl-location>
+</pl-overlay>

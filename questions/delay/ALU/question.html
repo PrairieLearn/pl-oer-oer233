@@ -1,0 +1,42 @@
+<pl-question-panel>
+    <p>
+        The worst-case path delay is critically important for determining how fast the clock can run in a computer architecture.</p>
+    <p>
+        Compute the worst-case path delay from <b>{{{params.from}}}</b> of the 1-bit ALU to <b>{{{params.to}}}</b> of the 1-bit ALU.
+    </p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-8">
+            <pl-figure file-name="1bitaluinternals.png" directory="clientFilesCourse" alt="A 1-bit ALU with inputs A, B, carryin, and control (3-bit). The full adder takes A, B XOR control[0], and carryin as inputs and outputs Sum and Cout. Logic unit takes A, B, control[0], and control[1] as inputs and outputs Out. A mux takes Sum and out as inputs, control[2] as the control signal, and outputs out. The ALU also outputs Cout."></pl-figure>
+        </div>
+        <div class="col-sm-4">
+    <table class="table-bordered table-striped table-condensed" style="margin: 0 auto;">
+        <tr> <th>Component</th>  <th>Input</th> <th>Output</th> <th>Max. Delay</th>       </tr>
+        <tr> <th>XOR</th>        <td>a,b</td>   <td>out</td>    <td>{{params.xor}}</td>   </tr>
+        <tr> <th>Full Adder</th> <td>x,y</td>   <td>Sum</td>    <td>{{params.FA_AB_sum}}  </td> </tr>
+        <tr> <th>Full Adder</th> <td>c<sub>in</sub></td>   <td>Sum</td>    <td>{{params.FA_cin_sum}} </td> </tr>
+        <tr> <th>Full Adder</th> <td>x,y</td>   <td>Cout</td>   <td>{{params.FA_AB_cout}} </td> </tr>
+        <tr> <th>Full Adder</th> <td>c<sub>in</sub></td>   <td>c<sub>out</sub></td>   <td>{{params.FA_cin_cout}}</td> </tr>
+        <tr> <th>Logic Unit</th> <td>x,y</td>   <td>out</td>    <td>{{params.LU_AB_out}}  </td> </tr>
+        <tr> <th>Logic Unit</th> <td>c[1:0]</td>     <td>out</td>    <td>{{params.LU_R_out}}   </td> </tr>
+        <tr> <th>Mux</th>        <td>I<sub>0</sub>,I<sub>1</sub></td>   <td>out</td>    <td>{{params.mux_AB_out}} </td> </tr>
+        <tr> <th>Mux</th>        <td>Select</td>     <td>out</td>    <td>{{params.mux_R_out}}  </td> </tr>
+        </tr>
+    </table>
+        </div>
+    </div>
+</div>
+
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+    <pl-integer-input answers-name="maxdelay" label="maximum delay"></pl-integer-input>
+</pl-hide-in-panel>
+<pl-answer-panel>
+    <p>
+        The maximum delay is {{correct_answers.maxdelay}}.  
+    </p>
+    
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_w5558y0u">Example Solution Video</a></p>
+</pl-answer-panel>

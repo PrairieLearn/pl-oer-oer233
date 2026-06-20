@@ -1,0 +1,38 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/solve",
+    "example": false,
+    "function_name": "solve",
+    "question_name": "solve",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "value": 5
+        },
+        {
+            "name": "test1",
+            "value": 5
+        },
+        {
+            "name": "test2",
+            "value": 5
+        },
+        {
+            "name": "test3",
+            "value": 5
+        },
+        {
+            "name": "test4",
+            "value": 5
+        },
+        {
+            "name": "test5",
+            "value": 5
+        }
+    ]
+}

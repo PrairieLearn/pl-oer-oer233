@@ -1,0 +1,8 @@
+{
+  "uuid": "05f479f6-db16-4ca6-b528-bd3c4e6d00cb",
+  "title": "Register File Description to Components",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": ["ports", "registerFile", "zilles"],
+  "dependencies": { "clientFilesQuestionStyles": ["registerFile_d2c.css"] }
+}

@@ -1,0 +1,14 @@
+<pl-question-panel>
+  <p>Consider the MIPS assembly program below. The first instruction starts at address <code>{{params.start_addr}}</code> in the instruction memory.</p>
+
+  <pl-code language="bash">{{params.instructions}}</pl-code>
+
+  <p>{{params.description}}</p>
+  <p>Where is the <code>{{{params.prompt}}}</code> instruction located in the instruction memory? Enter your answer with the "0x" prefix.</p>
+  <i>Reminder: Sequential lines of code are executed by “incrementing” the Program Counter</i>
+  <p></p>
+</pl-question-panel>
+
+<pl-string-input answers_name="ans" placeholder="0x" remove-leading-trailing=True ignore-case="true"></pl-string-input>
+
+<pl-answer-panel><p>The <code>{{{params.prompt}}}</code> instruction is {{params.inst_index}} instruction(s) from the beginning of the program. Because each instruction in the program is stored across 4 addresses (32-bit instructions are stored with 8 bits at each address), we add {{params.inst_index}} * 4 to the starting address to find the address of the instruction {{correct_answers.ans}}.</p></pl-answer-panel>

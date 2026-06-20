@@ -1,0 +1,8 @@
+  if (arg1 + 1 == arg0) {
+    arg1 += 2;
+  } else if (arg1 < 0) {  
+    return arg0;
+  } else {
+    arg0 *= 3;
+  }
+  return arg0 - arg1;

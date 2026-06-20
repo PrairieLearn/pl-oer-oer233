@@ -1,0 +1,52 @@
+<pl-question-panel>
+<h2>How to Create Test Benches!</h2>
+<pl-hidden-hints>
+  <pl-hint hint-name="Test Bench Video">
+      <iframe style="width: 25vh;" src="https://www.youtube.com/embed/TtqZ-DwUYk4" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  </pl-hint>
+  <pl-hint hint-name="Verilog Reference Guide">
+      <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>In the pre-flight and in past courses, we tested your code for you. You are advanced enough coders that you need to learn how to test your own code. Verilog is a great place to learn that because the number of possible test cases you need is fairly limited and well defined.</p>
+
+<p>For example, consider the following example Verilog test bench. It has two input variables. Because the inputs are binary, there are exactly $2^2$ possible test cases. This type of analysis indicates the number of input combinations needed to be tested to achieve exhaustive testing, a software testing technique.</p>
+
+<pl-code directory="clientFilesCourse" source-file-name="tutorials/01_gates/example_tb.v" language="Verilog"></pl-code>
+
+<p>In this question, we're asking you to write a Verilog test module (<code>blackbox_tb.v</code>) that covers all test cases of a circuit by determining the truth table of a provided “black box” module.   Below you will download your personal <code>blackbox.v</code>.  This Verilog module was designed to be not easily analyzed by visual inspection and the files are randomized so each student gets a different one.  You should write a test bench that allows you to discover the truth table for this module and fill in the truth table below.</p>
+
+<p>You can compile your code with the provided black box file with the following command:</p>
+
+<pl-code>
+iverilog -Wall -o blackbox blackbox.v blackbox_tb.v
+</pl-code>
+
+<p>which will generate an executable called <code>blackbox</code> which can then be executed by the following command:</p>
+
+<pl-code>
+./blackbox
+</pl-code>
+
+<p>Running the executable will create a printout to the terminal that essentially draws a truth table of what your <code>blackbox</code> circuit actually does.</p>
+
+  <h4>Workspace</h4>
+
+<p>This question uses workspaces. You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut Ctrl+Shift+C or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal.</p>
+
+
+  <pl-workspace></pl-workspace>
+
+<hr>
+
+<h4><code>Blackbox</code> truth table</h4>
+<p><p>Complete the following truth table by marking whether the input combinations result in the output being 0 or 1.</p></p>
+</pl-question-panel>
+
+<pl-truth-table
+    answers-name="truth"
+    input-name="[{{ params.variable1 }}, {{ params.variable2 }}, {{ params.variable3 }}]"
+    output-name="out"
+    show-cell-score="false">
+</pl-truth-table>

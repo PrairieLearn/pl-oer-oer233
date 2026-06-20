@@ -1,0 +1,109 @@
+<h1>Other Useful Instructions</h1>
+<p>The Set-if-Less-Than (<code>slt</code> and <code>slti</code>) and Load Upper Immediate (<code>lui</code>) instructions are some useful instructions that help make the <span style="color:blue;">control</span> instructions more powerful.</p>
+
+<h3>Set-if-Less-Than (<code>slt</code> and <code>slti</code>)</h3>
+<p>Set if Less Than <code>slt</code> and Set if Less Than Immediate <code>slti</code> enable comparisons such as <code>if (x < y)</code> or <code>if (x > 0)</code>, respectively, when used in tandem with <code>beq</code> or <code>bne</code>.</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">slt</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">slt $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rd]=(R[rs]&lt;R[rt]) ? 1 : 0;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 2a<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than Immediate</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">slti</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">slti $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]=(R[rs]&lt;SignExtImm) ? 1 : 0;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">a<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+</ol>
+
+<p><code>slt</code> is an R-type instruction, comparing two registers, while <code>slti</code> is an I-type instruction, comparing a register with an immediate. Both instructions are expressed in the MIPS reference guide using the ternary operator (<code>? 1 : 0</code>), which indicates that the value 1 is assigned to the destination register when the condition in parentheses is true and the value 0 is assigned when the condition is false.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+slt  $1, $5, $6
+beq  $1, $0, 4
+</pl-code>
+
+<p>This code checks if <code>R[5]&lt;R[6]</code>. If true <code>R[1]=1</code>. <code>beq</code> then branches depending on whether <code>R[1]==R[0]</code> (i.e., <code>R[1]==0</code>). If this second conditional is true, that means that the previous comparison was false and we take the branch to skip 4 instructions. These two instructions together create a "Branch on Greater Than or Equal" sequence (i.e., if <code>R[5]&ge;R[6]</code>, branch).</p>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+slt  $1, $5, $6
+bne  $1, $0, 4
+</pl-code>
+
+<p>This code checks if <code>R[5]&lt;R[6]</code>. If true <code>R[1]=1</code>. <code>bne</code> then branches depending on whether <code>R[1]!=R[0]</code> (i.e., <code>R[1]!=0</code>). If this second conditional is true, that means that the previous comparison was also true and we take the branch to skip 4 instructions. These two instructions together create a "Branch on Less Than" sequence (i.e., if <code>R[5]&lt;R[6]</code>, branch).</p>
+        </div>
+    </div>
+</div>
+
+<h3>Load Upper Immediate</h3>
+<p>If we want to construct a 32-bit constant value, there is no direct way to do that yet. We can use arithmetic or bitwise logical instructions to easily a value to the 16 least-significant bits (or the lower bits). For example, <code>addi $4, $0, 0x1543</code> would assign <code>$4</code> the value <code>0x00001543</code>. Load Upper Immediate (<code>lui</code>) provides a way to directly assign a constant value to the 16 most-significant bits (or the upper bits) of a register. 32-bit constants can be useful for constructing 32-bit addresses (e.g., for using with <code>jr</code>) or for just creating large magnitude integers for mathematics.</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Upper Imm</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">lui</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">lui $rt, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]={imm, 16'b0};</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I</td>
+            <td style="width: 5%; vertical-align: middle;">f<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+
+<p><code>lui</code> is an I-type instruction that assigns the 16-bit immediate value to the 16 most-significant bits and 16 bits of 0 to the 16 least-significant bits of <code>rt</code> (i.e., <code>R[rt] = {imm, 16'b0}</code>). The <code>{ }</code> notation is wire concatenation, bundling the two 16-bit signals into 1, 32-bit signal.</p>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+lui  $1, 0x1001
+</pl-code>
+
+<p>This code constructs the 32-bit constant <code>0x10010000</code> and assigns it to <code>R[1]</code> (i.e., <code>R[1] = 0x10010000</code>).</p>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+lui  $1, 0xcafe
+ori  $4, $1, 0x0233
+</pl-code>
+
+<p>This code first assigns <code>0xcafe0000</code> to <code>R[1]</code> (i.e., <code>R[1] = 0xcafe0000</code>). It then appends <code>0x0233</code> and assigns to <code>R[4]</code> (i.e., <code>R[4] = 0xcafe0233</code>), creating an a complex 32-bit constant.</p>
+        </div>
+    </div>
+</div>

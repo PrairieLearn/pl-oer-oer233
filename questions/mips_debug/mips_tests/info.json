@@ -1,0 +1,17 @@
+{
+    "uuid": "58d41019-2334-4e90-8be4-85ff025ef369",
+    "title": "Write Tests Cases in MIPS",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman"]
+}

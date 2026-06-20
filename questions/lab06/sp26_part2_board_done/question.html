@@ -1,0 +1,160 @@
+<pl-question-panel>
+<h1>THIS LAB MUST BE DONE INDIVIDUALLY</h1>
+<p>
+By individually, we mean that you should not be looking at anyone else's code while you complete this lab.
+You are welcome to discuss high level strategies or to ask clarifying questions about what the C code does,
+but you should not be discussing specific MIPS instructions.
+</p>
+
+<markdown>
+## Learning Objectives
+
+This lab involves writing MIPS procedures. Specifically, the concepts involved are:
+
+1. Arrays, pointers, and structures in MIPS  
+2. MIPS control flow (conditionals, loops, etc.)  
+3. MIPS function calling conventions
+
+## Instructions
+For Lab 6.2, you will be writing two functions. The first function, `board_done`, is very similar to what you did in Lab 6.1. The second function, `toggle_light`, requires you to toggle a light and any of its neighbors (if in the grid). The `board`/puzzle grid is the exact same style as the `solution` grid from Lab 6.1; a 2D array of chars.
+</markdown>
+
+<div id="instructions">
+
+<pl-hidden-hints>
+  <pl-hint hint-name="The Puzzle: Lights Out">
+<markdown>
+- The Grid: A matrix of lights that are either ON or OFF
+- The Goal: Turn all of the lights off
+- The Catch: Whenever you toggle a light, it’s horizontal and vertical neighbors also get toggled. For example, if I toggle a light at position (2, 2), the lights at positions (1, 2), (3, 2), (2, 1), and (2,3) get toggled as well.
+
+To make the process easier, we have broken down the solution into modular functions that you can use. Your task over the next few weeks will be to write these functions in MIPS assembly.
+
+Your first task is simple but vital: **zeroing out the solution grid**. Think of this as "clearing the whiteboard" before you start your work. In later labs, you will be given a `puzzle` grid (the problem) and a `solution` grid (where you record your moves). You must initialize the `solution` Grid to all zeros to ensure no "garbage" values from previous runs interfere with your logic. **Note**: You are not toggling neighbors here; you are simply setting every memory address in the solution array to 0.
+
+The solution grid is a 2D array of chars with the same dimensions as the puzzle. Each element in the solution grid corresponds with one light in the puzzle. Later, when you start solving the puzzle, you will store the moves you make in the solution array. When checking your solution, we will apply the various actions that you took to the puzzle grid to see if all the lights get turned off. A cell with value “0” corresponds to no action, and a cell with value “1” corresponds to a toggle (we will toggle the state of the corresponding light in the puzzle).
+</markdown>
+  </pl-hint>
+  <pl-hint hint-name="2D arrays">
+<markdown>
+The `puzzle` and `solution` grids are 2D arrays but memory is laid out in 1D. So the question is how is the array laid out in memory. To understand how this works, let's work through an example.
+
+Let us start with a simple grid, say a `3 x 3` grid. Each tile in the grid stores a value. Thus, the grid matrix will be encoded as:
+
+$$
+\begin{bmatrix}
+0 & 1 & 1 \\
+0 & 0 & 1 \\
+0 & 0 & 0 \\
+\end{bmatrix}
+$$
+
+The rows go from top to bottom, starting with index 0. The columns go from left to right, starting with index 0. To identify a single cell, you might typically `grid[row][col]`, where `row` is the row index and `col` is the column index. In the example above, `grid[0][1]` stores `1` as do `grid[0][2]` and `grid[1][2]`, while the rest store `0`. 
+
+### Mapping 2D to 1D
+
+In the above `grid` example, the `grid` could be declared in C as a 2D array `int grid[3][3]`, where the first number is the row count and the second number is the column count. Fundamentally, a 2D array is just like a 1D array, but with some fancy indexing. The reason for this is that, in C, a 2D array is laid out in memory in **row-major ordering** as if it was a 1D array. This means that the elements in one row are adjacent to each other, and the next row will start right after the previous row. For our example, it will look like this in memory:
+
+$$
+\fbox{0}\fbox{1}\fbox{1}
+\fbox{0}\fbox{0}\fbox{1}
+\fbox{0}\fbox{0}\fbox{0}
+$$
+
+In essence, `int grid[3][3]` is equivalent to `int grid[3*3]` or `int grid[9]`. So to access an element in a 2D array, we can generically write the formula of `array[row][col]` as `array[row * NUM_COLUMNS + col]`. We use this latter approach for this and later labs. 
+</markdown>
+  </pl-hint>
+  <pl-hint hint-name="Testing / Debugging Tips">
+<ul>
+  <li>
+    This question provides a local test case in the <code>.data</code> segment of <code>board_done.s</code>.
+    You may change the bytes locally to try different boards in the debugger.
+  </li>
+  <li>
+    Do not rename the labels <code>num_rows</code>, <code>num_cols</code>, or <code>board</code>.
+    The debugger harness expects these labels to exist.
+  </li>
+  <li>
+    Array pointers passed in registers (e.g. <code>$a2</code>) store addresses, not array contents.
+  </li>
+  <li>We have defined the <code>MAX_GRIDSIZE</code> to be 16, meaning that each array can be at most <code>char[MAX_GRIDSIZE*MAX_GRIDSIZE]</code> or 256 Bytes in maximum size. You do not need to test whether your code can handle larger grid sizes.</li>
+</ul>
+</pl-hint>
+</pl-hidden-hints>
+
+<pl-code language="c++">
+#define MAX_GRIDSIZE 16
+
+bool board_done(int num_rows, int num_cols, unsigned char* board) {
+    for (int row = 0; row < num_rows; row++) {
+        for (int col = 0; col < num_cols; col++) {
+            if (board[row * num_cols + col] != 0) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+</pl-code>
+
+</div><!-- end instructions -->
+
+
+<div id="board_done">
+  <pl-file-editor
+    file-name="board_done.s"
+    ace-mode="ace/mode/tcl"
+    max-lines="75"
+  >
+.data
+.align 2
+# Test case parameters
+num_rows: .word 3
+num_cols: .word 4
+
+# Board data: 3x4 board
+board:
+  .byte 0 0 0 
+  .byte 0 0 0 
+  .byte 0 0 0 
+  .byte 0 0 0   # all zeros -> expect return 1
+
+.text
+.globl board_done
+board_done:
+{{{params.solution}}}
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="board_done" show-data-panel="true">
+  <h2>MIPS Debugger</h2>
+  <p>
+    Use the <b>Sync Code</b> button to load your assembly code into the debugger.
+    Your code will be loaded alongside a provided <code>main.s</code> harness.
+  </p>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h2>Expected Output</h2>
+  <p>Expected output for the provided test cases. Each line prints the expected return value.</p>
+<pl-code>
+{{params.test0}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="board_done"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+$(document).ready(() => {
+  $('#split-button').prependTo('#board_done .card .card-footer');
+});
+</script>

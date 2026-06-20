@@ -1,0 +1,40 @@
+{
+    "all": false,
+    "cbtf": false,
+    "cross": false,
+    "directory": "out_soln/total_tree",
+    "example": true,
+    "function_name": "total_tree",
+    "question_name": "mips_asm",
+    "s_name": "question_5_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "depth": 4,
+            "name": "test0",
+            "seed": 786
+        },
+        {
+            "depth": 2,
+            "name": "test1",
+            "seed": 919
+        },
+        {
+            "depth": 2,
+            "name": "test2",
+            "seed": 905
+        },
+        {
+            "depth": 2,
+            "name": "test3",
+            "seed": 622
+        },
+        {
+            "depth": 2,
+            "name": "test4",
+            "seed": 759
+        }
+    ]
+}

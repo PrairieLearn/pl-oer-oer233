@@ -1,0 +1,58 @@
+<style>
+  table label > span.badge-danger { display: None; }
+  table label > span.badge-success { display: None; }
+</style>
+
+
+<pl-question-panel>
+
+<p>In this question, you will analyze the following code snippet and identify the transformations that can be applied to improve the cache performance of the code.</p>
+<pl-hidden-hints>
+	<pl-hint hint-name="Cache Conscious Code Cheat Sheet">
+		<pl-template file-name="cache_conscious_code.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+<p>The system has a <strong>{{params.sizeName}}</strong>, <strong>{{params.assoName}}</strong> cache with <strong>{{params.bsize}}B</strong> blocks.</p>
+
+<p>Software pre-fetching is supported in the system. A cache miss incurs a penalty of approximately <strong>100</strong> clock cycles.</p>
+
+<p>The signature for pre-fetch is: <br>
+    <code>void builtin_prefetch(const void *addr)</code><br>
+    where addr is the address of the memory to prefetch.
+</p>
+<div class="alert alert-danger" role="alert">
+<p>
+Prefetching prefetches an address (and the cache block that that address is in), not the entire element of an array. If you do <code>builtin_prefetch(&drill_sites[j+prefetch_amount].location);</code>, you would be prefetching <code>drill_sites[j+prefetch_amount].location[0]</code> (and whatever else happens to be in its cache block), not all of <code>drill_sites[j+prefetch_amount].location</code>. It's not guaranteed that all of <code>drill_sites[j+prefetch_amount].location</code> fits inside the same cache block.</p>
+</div>
+
+<p>Variable definitions (variables are initialized elsewhere):
+<pl-code language="cpp">
+{{params.def}}
+</pl-code>
+The given code snippet:
+<pl-code language="cpp">
+{{params.code}}
+</pl-code></p>
+
+<p>Rewrite the given code snippet to optimize the cache performance of the code.</p>
+
+<div class="alert alert-danger" role="alert">
+<p>Recommended questions to ask yourself.</p>
+<ul>
+    <li><code>j</code> is the iterator for your innermost loop. What is the stride length in <strong>Bytes</strong> of the data structure incremented by <code>j</code>? Is that a good stride length or a bad stride length?</li>
+    <li>If <code>i</code> was the innermost iterator, what would be the stride in <strong>Bytes</strong> of the data structures incremented by <code>i</code>? Is that a good stride length or a bad stride length?</li>
+    <li>You want your innermost loop to have a small stride length (e.g., row traversal == good, col traversal == bad). How can you optimize the stride length of the code?</li>
+</ul>
+</div>
+
+<p>Scoring in this part depends on the performance improvement. The range of improvement that can be achieved vary for each question.</p>
+<pl-file-editor file-name="submission.cpp" ace-mode="ace/mode/c_cpp" >
+{{params.code_sub}}
+</pl-file-editor>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

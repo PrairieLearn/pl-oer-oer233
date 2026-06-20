@@ -1,0 +1,92 @@
+<pl-question-panel>
+<h1 class="unnumbered">Instructions</h1>
+<p>We provide an implementation of the arithmetic machine datapath in <code>arith_machine.v</code>. You will add two new instructions to the datapath: Branch on Less than or Equal to Zero <code>blez</code> and Branch on Greater Than Zero <code>bgtz</code>. A proposed datapath for implementing these instructions is shown below.</p>
+
+<pl-figure file-name="mod_bz.png"></pl-figure>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Less than or Equal to Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">blez</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">blez $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] <= 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">6<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Greater Than Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">bgtz</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">bgtz $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] > 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">7<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code class="mips">BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+</ol>
+
+<p>To help you prepare for the datapath modification question on the next quiz, this question will mimic the format of the upcoming quiz. You will need to modify the provided datapath to add components as needed and indicate the desired control signals for the datapath in the new instruction portion of the MIPS instruction decoder.</p>
+
+<h4>Provided files that you should not modify</h4>
+<ul>
+    <li><code>mips_defines.v</code>: definition of various MIPS related instruction fields.</li>
+    <li><code>rom.v</code>: holds the instruction memory.</li>
+    <li><code>alu32.v</code>: provides an ALU.</li>
+    <li><code>mux_lib.v</code>: the same mux library from Lab3.</li>
+    <li><code>rf.v</code>: a 2<sup>5</sup> x 32b MIPS register file.</li>
+    <li><code>arith_machine_tb.v</code>: A basic test bench. More details in the Compiling, Running, and Testing section.</li>
+    <li><code>decoder.v</code>: A correct implementation of the MIPS instruction decoder for the original arithmetic machine.</li>
+</ul>
+
+<h4>Provided files that you may modify</h4>
+<ul>
+    <li><code>test.s</code>: A MIPS program to test your modified arithmetic machine &ndash; more details in the Compiling, Running, and Testing section. We provide a sufficient program to test your modified datapath, but you may need to modify this program to debug your circuit. This file contains comments indicating the value each register should contain after execution.</li>
+    <li><code>arith_machine.v</code>: This file contains the module <code>arith_machine</code>, which implements the datapath for the arithmetic machine. You need to modify the datapath to implement the <code>blez</code> and <code>bgtz</code> instructions. It also contains the module <code>new_mips_decode</code>, which you need to modify so that the new instructions get properly decoded. <strong>GRADED</strong></li>
+</ul>
+
+<div class="alert alert-info" role="alert">
+The Verilog for <code>BranchAddr</code> is partially provided for you in the specification above.
+</div>
+
+<h1>Compiling, Running, and Testing</h1>
+<p>Once you want to check if your implementation is correct, run the provided Makefile with the command <code>make arith_machine</code>. The make file will</p>
+<ol>
+    <li>Assemble <code>test.s</code> into machine code using <code>spim-vasm</code></li>
+    <li>Store the machine code in the instruction memory</li>
+    <li>Compile your Verilog code and the test bench</li>
+    <li>Run the machine code on the arithmetic machine you coded in Verilog.</li>
+</ol>
+<p><code>arith_machine_tb.v</code> is a simple test bench that initializes your arithmetic machine and then prints the contents of the register file when the program in <code>test_alu.s</code> finishes running.</p>
+
+<p><code>test.s</code> is the substantive part of the test bench. You do not need modify the assembly program in <code>test.s</code>, but you may modify it to help you test/debug your circuit. Use the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> to help you make sure that the formatting of the instructions you write match the specification.</p>
+
+<h3>Things to think about when debugging.</h3>
+<ul>
+    <li>If you run <code>make arith_machine</code>, the program will stop if it receives an instruction that cannot be properly decoded (an exception). The <code>except</code> flag will be 1 for those instructions. For example, if you run <code>make arith_machine</code> immediately, the first two instructions will run but then the program will stop with <code>except==1</code>.</li>
+    <li>We recommend testing and debugging your decoder first. Some of the more useful signals to add to your waveform for debugging the decoder are the <code>negative</code>, <code>zero</code>, <code>blez</code>, <code>bgtz</code>, and <code>branch</code> signals from the <code>decode</code> module and the <code>data</code> output from the <code>im</code> module.</li>
+    <li>After you've debugged your decoder, you can focus on making sure that your datapath is correct. You will want to focus on making sure that <code>PC</code> is updating correctly, so trace backwards from the <code>PC</code> if you have errors in the datapath.</li>
+</ul>
+
+<h1> Workspace </h1>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Each failing test case results in a loss of 25% credit
+</div>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

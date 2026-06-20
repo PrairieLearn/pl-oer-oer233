@@ -1,0 +1,30 @@
+<pl-question-panel>
+<p>Consider the following code running on the 5-stage pipeline discussed in lecture. {{params.branch_prediction}}. Branches are resolved in the execute stage. Jumps are resolved in the decode stage. <code>beq</code> branches are <b>not</b> taken <b>{{params.branch_percent}}</b> percent of the time. This means that you may have fractional cycles. If the code says <code>ble</code>, <code>blt</code>, <code>bgt</code>, or <code>bge</code> then use the code to determine whether those branches are taken. You may treat these pseudoinstructions as if they were real instructions.</p>
+<pl-code language="bash">
+{{params.code}}
+</pl-code>
+<p>If the 5-stage pipeline <b>{{params.forward}}</b>, determine how many cycles the code spends executing the entire code on average. Note: We say "on average" because the <code>beq</code> branches are random, so we cannot guarantee exactly how many dynamic instructions will be run or how many cycles are spent stalling, or flushing every execution of the code segment.</p>
+</pl-question-panel>
+
+<p>Number of cycles the code spends filling the pipeline = <pl-number-input answers_name="fill" weight="1"></pl-number-input> cycles</p>
+<p>Number of dynamic instructions the code executes = <pl-number-input answers_name="instructions" weight="3"></pl-number-input> cycles</p>
+<p>Average number of cycles the code spends stalling = <pl-number-input answers_name="stalls" weight="3"></pl-number-input> cycles</p>
+<p>Average number of cycles the code spends flushing = <pl-number-input answers_name="flushes" weight="3"></pl-number-input> cycles</p>
+
+<pl-answer-panel>
+<p>The code spends 4 cycles filling the pipeline</p>
+<PRE>{{params.i_count}}</PRE>
+<PRE>{{params.s_count}}</PRE>
+<PRE>{{params.f_count}}</PRE>
+
+<p><a href="https://mediaspace.illinois.edu/media/t/1_vxka9i0t">Example solution</a></p>
+<iframe id="kmsembed-1_vxka9i0t" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_vxka9i0t/uiConfId/26883701/pbc/178650472" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+<!-- <p>{{params.p_i}} = preface_instructions</p>
+<p>{{params.l_i}} = loop_instructions</p>
+<p>{{params.b_i}} = body_instructions</p>
+<p>{{params.p_s}} = preface_stalls</p>
+<p>{{params.l_s}} = loop_stalls</p>
+<p>{{params.b_s}} = body_stalls</p>
+<p>{{params.l_f}} = loop_flushes</p>
+<p>{{params.b_f}} = body_flushes</p> -->

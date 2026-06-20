@@ -1,0 +1,2 @@
+Reading from an int array requires a load word.
+Writing to an int array requires a store word.

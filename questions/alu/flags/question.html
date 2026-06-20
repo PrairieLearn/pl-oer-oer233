@@ -1,0 +1,167 @@
+<style>
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+</style>
+
+<pl-question-panel>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
+<p>Above is a partial schematic for creating a 32-bit ALU from 32, 1-bit ALUs. Notice how different bits of <span style="color:#ff0000;">data</span> from <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span> are sent to each 1-bit ALU but the same <span style="color:#0000ff;">control</span> input is sent to every 1-bit ALU. This difference is a common pattern you should look for in circuits. For this problem, you will think about how to create the Boolean logic for the three flags (negative, zero, and overflow) of the 32-bit ALU. Remember, the flags are based on how we <b>interpret</b> the bits coming from our ALU. You can use the answers from this exercise in your lab.
+</p>
+
+<h3>Negative Flag</h3>
+The negative flag <b>interprets</b> the output of the ALU as if it were a 32-bit, 2's complement represented number. The negative flag should be 1 when the output should be interpreted as a negative number and 0 when the output should be interpreted as a positive number or zero. Which signal should we use to create the negative flag?
+</pl-question-panel>
+
+Negative Flag = 
+<pl-multiple-choice answers-name="neg" weight="1">
+	<pl-answer correct="false">c_out[30]</pl-answer>
+	<pl-answer correct="false">out[30]</pl-answer>
+	<pl-answer correct="false">c_out[31]</pl-answer>
+	<pl-answer correct="true">out[31]</pl-answer>
+	<pl-answer correct="false">control[0]</pl-answer>
+</pl-multiple-choice>
+
+<pl-question-panel>
+<h3>Zero Flag</h3>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
+The zero flag <b>interprets</b> the output of the ALU as if it were a 32-bit, 2's complement represented number or a 32-bit unsigned binary number. The zero flag should be 1 when the output should be interpreted as 0 and 0 otherwise. Suppose we had a 2-bit ALU. Fill out the truth table for the zero flag for a 2-bit ALU.
+</pl-question-panel>
+
+<br>
+
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">out[1:0]</th>
+  <th style="width: 66%; text-align: center;">zero</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">00</td>
+  <td style="text-align: center;"><pl-string-input answers-name="zero0" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">01</td>
+  <td style="text-align: center;"><pl-string-input answers-name="zero1" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">10</td>
+  <td style="text-align: center;"><pl-string-input answers-name="zero2" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">11</td>
+  <td style="text-align: center;"><pl-string-input answers-name="zero3" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  </tbody>
+</table>
+
+<pl-question-panel>
+Which Boolean function describes the truth table you made? You will be able to use this same function (except with 32 inputs) to build the flag for your 32-bit ALU.
+</pl-question-panel>
+
+2-bit Zero Flag = 
+<pl-multiple-choice answers-name="zero_func" weight="1">
+	<pl-answer correct="false">out[1] AND out[0]</pl-answer>
+	<pl-answer correct="false">out[1] OR out[0]</pl-answer>
+	<pl-answer correct="false">out[1] NAND out[0]</pl-answer>
+	<pl-answer correct="true">out[1] NOR out[0]</pl-answer>
+	<pl-answer correct="false">out[1] XOR out[0]</pl-answer>
+</pl-multiple-choice>
+
+<pl-question-panel>
+<h3>Overflow Flag</h3>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
+The overflow flag <b>interprets</b> the output of the ALU as if it were the result of 32-bit 2's complement addition or subtraction. The overflow flag should be 1 when overflow occurred, else it should be 0. To help you think about this more concretely, remember that overflow means that the interpretation of the mathematical operation is incorrect. There are two cases that we see in n-bit 2's complement addition.
+<ul>
+	<li>adding two positive numbers yields a negative number</li>
+	<li>adding two negative numbers yields a positive number</li>
+</ul>
+
+<p>To evaluate the two conditions above, we need to consider only the operations we perform on the most-significant bits of our 32-bit ALU, because those bits tell us about the sign of our addends and sum.</p>
+
+<p>If we zoom in on the inputs and outputs of our most-significant 1-bit ALU, we have eight possibilites. Complete the final column of the truth table to indicate which rows would result in overflow.</p>
+
+<div class="alert alert-danger" role="alert">
+Hint: When filling out the table, focus only on the bits that tell you whether your addends and sum are positive or negative 
+</div>
+
+</pl-question-panel>
+
+<br>
+
+<table class="table table-striped table-bordered table-condensed" style="width:100%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 33%; text-align: center;">A[31] B[31] c_out[30]</th>
+  <th style="width: 33%; text-align: center;">c_out[31] out[31]</th>
+  <th style="width: 33%; text-align: center;">Overflow</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">0  0  0</td>
+  <td style="text-align: center;">0  0</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow0" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">0  0  1</td>
+  <td style="text-align: center;">0  1</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow1" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">0  1  0</td>
+  <td style="text-align: center;">0  1</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow2" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">0  1  1</td>
+  <td style="text-align: center;">1  0</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow3" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">1  0  0</td>
+  <td style="text-align: center;">0  1</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow4" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">1  0  1</td>
+  <td style="text-align: center;">1  0</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow5" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">1  1  0</td>
+  <td style="text-align: center;">1  0</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow6" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">1  1  1</td>
+  <td style="text-align: center;">1  1</td>
+  <td style="text-align: center;"><pl-string-input answers-name="overflow7" display="inline" remove-spaces="true" size="4" show-help-text="false"></pl-string-input></td>
+  </tr>
+  </tbody>
+</table>
+
+<pl-question-panel>
+Which Boolean function describes the truth table you made? You will be able to use this same function (except with 32 inputs) to build the flag for your 32-bit ALU.
+</pl-question-panel>
+
+Overflow Flag = 
+<pl-multiple-choice answers-name="overflow_func" weight="1">
+	<pl-answer correct="false">c_out[31] NOR c_out[30]</pl-answer>
+	<pl-answer correct="false">c_out[31] AND c_out[30]</pl-answer>
+	<pl-answer correct="false">c_out[31] OR c_out[30]</pl-answer>
+	<pl-answer correct="true">c_out[31] XOR c_out[30]</pl-answer>
+	<pl-answer correct="false">c_out[31] NAND c_out[30]</pl-answer>
+</pl-multiple-choice>
+
+<pl-answer-panel>
+<h3>Summary you will need for lab</h3>
+<p>negative = out[31]</p>
+<p>zero = (out[31] + out[30] + ... + out[1] + out[0])'</p>
+<p>overflow = c_out[31] XOR c_out[30]</p>
+<p>One last important side note. Because of how we implemented our overflow flag, the overflow flag will be 1 even when we are not performing 2's complement addition. We'll talk about why this is okay later.</p>
+</pl-answer-panel>
+<br>

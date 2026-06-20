@@ -1,0 +1,1 @@
+Reading from a dereferenced int pointer requires a load word.

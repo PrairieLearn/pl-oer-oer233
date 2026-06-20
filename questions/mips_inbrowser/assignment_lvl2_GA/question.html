@@ -1,0 +1,120 @@
+<pl-question-panel>
+<!--  <h4>For testing locally</h4>
+
+  <p>
+    Download a zip file containing your problem:
+    <pl-file-download file_name="mips_assignment.zip" directory="clientFilesQuestion" label="mips_assignment.zip"></pl-file-download>
+  </p>
+
+  <p>
+    More instructions can be found in the <code>prompt.txt</code> file in the extracted zip. Don't forget to use <code>unzip</code> to extract the zipfile.
+  </p>
+
+  <p>
+    If running on EWS: In order to get <code>QtSpim</code>, run the following command
+  </p>
+
+  <pre>module load QtSpim</pre>
+-->
+
+<div class="alert alert-danger" role="alert">
+    A variant of this question with debugger will appear on a future quiz. You are encouraged to familiarize yourself with how the debugger works. Instructions for using the debugger will not appear during the quiz.
+    </div>
+</pl-question-panel>
+
+<div id="instructions">
+  <h4>Specification</h4>
+
+  <p>
+    Translate the C code below to MIPS assembly. We tell you which registers each variable is assigned to. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>.
+  </p>
+  <p>
+    Implement the following C code in MIPS assembly. The following variables are allocated to the following registers. Do not modify these registers unless the code explicitly says to modify them. You can use registers <code>$8-$11</code> as extra temporary registers. You may also use register <code>$0</code> as a zero-value argument. When we grade your code, we will check that variables <code>m</code>, <code>n</code>, <code>p</code>, and <code>q</code> (in that order) have been changed only according to what changes the C code says should have happened.
+  </p>
+<pl-hidden-hints>
+<pl-hint hint-name="C Operator Precedence">
+<pl-template directory="clientFilesCourse" file-name="C_precedence_table.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+  <ul>
+    <li><code>int m</code>: <code>$12</code></li>
+    <li><code>int n</code>: <code>$13</code></li>
+    <li><code>int p</code>: <code>$14</code></li>
+    <li><code>int q</code>: <code>$15</code></li>
+  </ul>
+
+<h4>C Code</h4>
+<pl-code language="c++">
+{{{params.c_code}}}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm:
+# Do not touch the code above
+# We use the above to call your code as a function
+# Write your MIPS assembly code below
+
+
+# Do not touch the code below
+# We use the code below to return from your code
+  jr   $ra
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the first two test cases: each row is a test case. Test case rows print the variables <code>m</code>, <code>n</code>, <code>p</code>, and <code>q</code> in that order. You can check your code with the debugger before submitting.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+
+<pl-mips-debugger editor-id="mips_asm" default-view="column">
+<h2>Instructions for using the MIPS debugger</h2>
+<ol>
+  <li>Enter your code into the text editor above.</li>
+  <li>Below the <code>Column View</code>, press <code>Sync Code</code> to copy your code into the debugger. The debugger will load some code to get the processor running, so the code you wrote will appear about 10 lines down in the <code>Text Segment</code> panel. If you check the <code>Source code</code> checkbox, you will see line numbers that correspond to the line numbers from the text editor above. A main file will be loaded beneath the code you wrote. The main file will begin with two <code>nop</code> instructions to help you see where your code stops and our main file starts.</li>
+  <li>After loading your code, you can set a breakpoint in the debugger by clicking on a line of code in the <code>Text Segment</code>. If you press <code>Play</code>, your program will pause its execution at the breakpoint. You can then press <code>Continue</code> or <code>Step</code> to continue the execution of your program. The <code>Step</code> button will cause the debugger to execute one instruction while the <Code>Play</Code> or <code>Continue</code> button will cause all remaining instructions to execute.</li>
+  <li>Press <code>Play</code> or repeatedly press <code>Step</code> to start executing your code.</li>
+  <li>If you pressed <code>Play</code>, the final values of variables <code>m</code>, <code>n</code>, <code>p</code>, and <code>q</code> for two test cases will be displayed in the <code>Output</code> panel. If you are repeatedly pressing <code>Step</code>, you can watch how the value of variables <code>m</code>, <code>n</code>, <code>p</code>, and <code>q</code> change as the code executes.</li>
+  <li>You can press the <code>Reset</code> button to restart the program without loading new MIPS code or losing your breakpoints. If you edit your code, press <code>Sync Code</code>.</li>
+</ol>
+<p>To learn more about the debugger, use the <i class="fa fa-question-circle"></i> (Help) button.</p>
+</pl-mips-debugger>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+<p>No specific solution is provided for these questions. The most common mistakes to avoid include</p>
+<ul>
+  <li>Not following precedence. Remember, some operators (like <code>*</code>) are overloaded, so make sure you are reading the correct interpretation (e.g., multiplication instead of dereference) </li>
+  <li>Overwriting more than one of the given variables <code>m</code>, <code>n</code>, <code>p</code>, or <code>q</code>. Only one of these variables should be overwritten. Use <code>$8-$11</code> as temporary variables if you need.</li>
+</ul>
+  <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_xp6cduy3">Example Solution Video</a></p>
+  <iframe id="kmsembed-1_xp6cduy3" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_xp6cduy3/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

@@ -1,0 +1,29 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Video and Tutorial">
+      <iframe id="kmsembed-1_68jwm84l" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_68jwm84l/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/binary.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/dec2bin.html" log-tag-warnings="false"></pl-template>
+
+<h2>N-bit unsigned binary numbers</h2>
+<p>In computers, we use N-bit unsigned binary, which means a binary number must have exactly N bits. If the number the above algorithm above produces has less than N bits, you need to add enough zeros in front to make the number have N bits. For example, if you had a 12-bit unsigned binary number in the above example, you would need to add 4 zeros in front to create 000010110011. Similarly, the number 0 in 12-bit unsigned binary is 000000000000 not 0. In this class, you must use the exact number of bits in your answers when given an N-bit binary number.</p>
+  </pl-hint>
+ </pl-hidden-hints>
+<p>
+Convert the decimal value {{params.convert_from_value}} to {{params.num_digits}}-bit Unsigned Binary representation.
+</p>
+</pl-question-panel>
+<pl-string-input answers-name="conversion_answer" label="0b" ignore-case=true remove-leading-trailing=true remove-spaces=true></pl-string-input>
+
+<pl-answer-panel>
+<p>The answer is = {{correct_answers.conversion_answer}}.</p>
+
+<p>Want to watch a <a href="https://www.youtube.com/watch?v=H5Nw8zafNKc">video demonstrating how to solve this kind of problem</a>?</p>
+</pl-answer-panel>

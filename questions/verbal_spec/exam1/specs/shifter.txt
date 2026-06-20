@@ -1,0 +1,6 @@
+Design a circuit that generates its 3-bit output 'out' by logically shifting 
+its unsigned 3-bit input left by an amount specified by a 2-bit signed (two's 
+complement) 'shift amount'.  Recall that a logical shift, always shifts in 
+zeroes.  A positive shift amount indicates a left shift, while a negative shift 
+amount indicates a right shift.  For example, 3'b111 shifted by 1 would result 
+in 3'b110, shifted by 0 would yield 3'b111, and shifted by -2 would yield 3'b001.

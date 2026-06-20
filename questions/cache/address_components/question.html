@@ -1,0 +1,26 @@
+<pl-question-panel>
+  <pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+<p>
+  {{params.prompt}}
+</p>
+<p>
+  <i>Assume 32-bit addresses</i>
+</p>
+</pl-question-panel>
+
+<table class="table table-bordered">
+  <tr>
+    <td><B>Tag</B></td>
+    <td><B>Index</B></td>
+    <td><B>Block Offset</B></td> 
+  </tr>
+  <tr>
+    <td><pl-integer-input answers-name="tag" show-help-text="false"></pl-integer-input></td>
+    <td><pl-integer-input answers-name="index" show-help-text="false"></pl-integer-input></td>
+    <td><pl-integer-input answers-name="offset" show-help-text="false"></pl-integer-input></td> 
+  </tr>
+</table>

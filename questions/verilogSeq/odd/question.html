@@ -1,0 +1,62 @@
+<pl-question-panel>
+<h4>Example Verilog Code for FSMs</h4>
+<p>Here is an extended example of the Verilog code template that we encourage you to follow in this problem (<pl-file-download file-name="fsm_coding_example.html" directory="clientFilesCourse" force-download="false" label="Example Verilog Code for FSMs"></pl-file-download>).</p>
+
+  <h4>Instructions</h4>
+
+<pl-code>
+WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
+
+1. primitive gates: and, or, not, xor, nor, nand   (as many inputs as you want)
+2. assign statements using the &, |, ~, !, ^, ==, and != operators and parentheses
+3. bus selection (e.g., x[1]) and concatenation (e.g., { x[1], y[2] })
+4. Verilog constants (e.g., 2'b10, 6'h37)
+5. wires
+</pl-code>
+
+<h4>Specification</h4>
+<p>
+  This question is a template/example question to help you learn the basic structure for Verilog code that we recommend for building your finite state machine circuits. We have provided most of the code for you in the workspace. Read the comments to understand why we wrote the code the way we did. There are two mistakes in the code (on lines 22 and 23) that you will need to fix. To fix them, you will need to remember that the next state Boolean expression should represent ALL arrows entering a state. For example, the next state expression for Even should be $\textrm{Even}_{\textrm{next}} = \textrm{Even}*i' + \textrm{Odd}*i$.
+</p>
+
+  <pl-figure file-name="odd_counter_fsm.png" alt="The FSM has two states, Even and Odd. Even outputs 0 and Odd outputs 1. For each state, an input i transitions to the other state and the input NOT i is a self-loop."></pl-figure>
+
+  <p> 
+    Above is a state diagram for an "Odd Counter" FSM. The finite state machine keeps track of whether the number of 1's that have been received on its input 'i' is an odd number. The FSM is initialized to the Even state (because 0 is even), so output 'o' is initialized as 0. The output 'o' should be 1 after receiving an odd number of 1's from the input. Resets <b>synchronously</b> (i.e., on a positive clock edge) re-initialize the FSM to go back to state Even. We will discuss resets more next class.
+  </p>
+
+<div class="alert alert-danger" role="alert">
+Read the comments in the workspace for information on how to implement the FSM in Verilog. You will need to edit two lines (22 and 23) to correct the implementation of the FSM. See resource linked above for examples if you are uncertain of what to do.
+</div>
+
+<h4> Workspace </h4>
+
+  <pl-workspace></pl-workspace>
+
+<h4>Instructions for testing your circuit</h4>
+  
+<p>We provide a test bench that partially tests your code. Consider adding more test cases. You can compile your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o odd_counter odd_counter.v odd_counter_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'odd_counter' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./odd_counter
+</pl-code>  
+</pl-question-panel>
+
+
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+
+  Note: The first cycle will have an undefined output because the reset is synchronous. We don't what state the system is until after the reset takes effect.
+</pl-answer-panel>

@@ -1,0 +1,196 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Instruction Decoding">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/instruction_decoding.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions_explainer.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<pl-figure file-name="arith_machine_zext.png" directory="clientFilesCourse"></pl-figure>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/arith_machine_zext.html" target="_blank">Image description</a>
+</p>
+
+<p>
+	The figure above shows the arithmetic machine. Notice the MIPS instruction decoder at the bottom of the image. The instruction decoder receives two inputs <tt>opcode</tt> and <tt>func</tt>. These two inputs are taken from the machine language encoding of our instructions. Use the MIPS green sheet to find the opcode and func codes for the following instructions.
+	<pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>
+</p>
+<p>
+	We decode these inputs to create our 4 <span style="color:#0000ff;">control</span> signals: <span style="color:#0000ff;"><tt>alu_op</tt></span>, <span style="color:#0000ff;"><tt>rd_src</tt></span>, <span style="color:#0000ff;"><tt>alu_src2</tt></span>, and <span style="color:#0000ff;"><tt>wr_enable</tt></span>. These control signals can change the behavior of the rest of the datapath to implement many different instructions.
+</p>
+<p>
+	Complete the table below indicating the opcode, func code, and the value of each <span style="color:#0000ff;">control</span> signal. Make sure that you enter the correct number of bits for each entry (i.e., if a signal has takes three bits, you must indicate the value of all three bits in your answer. Do not include 0b prefix and do not use hex.). In some cases, there will not be a func code. For those instructions, enter xxxxxx. </p>
+<div class="alert alert-danger" role="alert">
+    This table is giving you the answers to Lab 4 Part 1! You will just need to transfer the correct answer in this table to Verilog.
+    </div>
+    
+<div class="alert alert-warning" role="alert">
+  Friendly tip: We use sign extension for arithmetic operations because sign extension is a mathematically meaningful operation (keeps the value of the number the same). For logical operations, we use zero extension because we are not treating the immediate value as a number but as logical information.
+</div>
+</pl-question-panel>
+
+<table class="table table-striped table-bordered table-condensed tt-table" style="width:auto;  margin: 0 auto">
+<thead>
+  <tr>
+    <th>inst</th>
+    <th>opcode</th>
+    <th>func</th>
+    <th><span style="color:#0000ff;">alu_op</span></th>
+    <th><span style="color:#0000ff;">rd_src</span></th>
+    <th><span style="color:#0000ff;">alu_src2</span></th>
+    <th><span style="color:#0000ff;">wr_enable</span></th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><tt>add</tt></td>
+    <td><pl-string-embed answers-name="add_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="add_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="add_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="add_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="add_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="add_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>sub</tt></td>
+    <td><pl-string-embed answers-name="sub_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="sub_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="sub_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="sub_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="sub_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="sub_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>and</tt></td>
+    <td><pl-string-embed answers-name="and_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="and_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="and_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="and_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="and_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="and_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>or</tt></td>
+    <td><pl-string-embed answers-name="or_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="or_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="or_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="or_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="or_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="or_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>nor</tt></td>
+    <td><pl-string-embed answers-name="nor_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="nor_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="nor_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="nor_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="nor_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="nor_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>xor</tt></td>
+    <td><pl-string-embed answers-name="xor_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xor_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xor_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xor_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xor_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xor_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>addi</tt></td>
+    <td><pl-string-embed answers-name="addi_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="addi_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="addi_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="addi_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="addi_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="addi_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>andi</tt></td>
+    <td><pl-string-embed answers-name="andi_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="andi_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="andi_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="andi_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="andi_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="andi_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>ori</tt></td>
+    <td><pl-string-embed answers-name="ori_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="ori_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="ori_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="ori_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="ori_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="ori_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td><tt>xori</tt></td>
+    <td><pl-string-embed answers-name="xori_op" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xori_func" display="inline" remove-leading-trailing="true" placeholder="??????" size="60" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xori_alu_op" display="inline" remove-leading-trailing="true" placeholder="???" size="45" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xori_rd_src" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xori_alu_src2" display="inline" remove-leading-trailing="true" placeholder="??" size="30" show-help-text="false"></pl-string-embed></td>
+    <td><pl-string-embed answers-name="xori_wr_enable" display="inline" remove-leading-trailing="true" placeholder="?" size="15" show-help-text="false"></pl-string-embed></td>
+  </tr>
+</tbody>
+</table>
+
+
+<pl-question-panel>
+<p>
+	The control signals for the ALU are provided below.
+</p>
+  <table style="width:auto; margin: 0 auto" class="table table-bordered">
+    <tr>
+      <th><span style="color:#0000ff;">alu_op</span></th>
+      <td>3'b000</td>
+      <td>3'b001</td>
+      <td>3'b010</td>
+      <td>3'b011</td>
+      <td>3'b100</td>
+      <td>3'b101</td>
+      <td>3'b110</td>
+      <td>3'b111</td>
+    </tr>
+    <tr>
+      <th>Operation</th>
+      <td>undefined</td>
+      <td>undefined</td>
+      <td>ADD</td>
+      <td>SUB</td>
+      <td>AND</td>
+      <td>OR</td>
+      <td>NOR</td>
+      <td>XOR</td>
+    </tr>
+  </table>
+</pl-question-panel>
+
+<style>
+  .tt-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto
+  }
+  .tt-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .tt-table th, .tt-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

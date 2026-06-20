@@ -1,0 +1,61 @@
+<pl-question-panel>
+<p>Now that you know about the data memory, we can teach you how to create your own test cases for MIPS assembly programming. We will use the following C code as an example to help you start thinking about how to test/debug your own code.</p>
+<pl-code language="c++">
+int sum_array(int* array, int len) {
+  int sum = 0;
+  for (int i = 0; i < len; i++){
+    sum += array[i];
+  }
+  return sum;
+}
+</pl-code>
+
+<h2>Input/Output Table</h2>
+<p>Creating an input/output table is a handy way to document what you think each test case should do so that you can double check your code after you run it. Complete the input-output table for the <code>sum_array</code> function.</p>
+</pl-question-panel>
+<table class="table table-striped table-bordered table-condensed" style="margin:0 auto">
+  <thead>
+  <tr>
+  <th style="text-align: center;">Test cases</th>
+  <th style="text-align: center;">Input</th>
+  <th style="text-align: center;">Output</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td style="text-align: center;">1) Positive Array</td>
+  <td style="text-align: center;"><code>array = {1,2,3}</code><br><code>len = 3</code></td>
+  <td style="text-align: center;">6</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">2) Empty Array</td>
+  <td style="text-align: center;"><code>array = {}</code><br><code>len = 0</code></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="iotable-2" display="inline" remove-spaces="true" size="20" correct-answer="0" show-help-text="false" allow-blank="true" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">3) Mixed Sign Array</td>
+  <td style="text-align: center;"><code>array = {-2, 5, -1}</code><br><code>len = 3</code></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="iotable-3" display="inline" remove-spaces="true" size="20" correct-answer="2" show-help-text="false" allow-blank="true" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">4) All Zero Array</td>
+  <td style="text-align: center;"><code>array = {</code><pl-string-embed answers-name="iotable-4a" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="0"></pl-string-embed>, <pl-string-embed answers-name="iotable-4b" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="0"></pl-string-embed>, <pl-string-embed answers-name="iotable-4c" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="0"></pl-string-embed><code>}</code><br><code>len = 3</code></td>
+  <td style="text-align: center;">0</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">5) One Element Array</td>
+  <td style="text-align: center;"><code>array = {7}</code><br><code>len = <pl-string-embed answers-name="iotable-5" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="1"></pl-string-embed></code></td>
+  <td style="text-align: center;">7</td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">6) Zero Sum Array</td>
+  <td style="text-align: center;"><code>array = {3, -3}</code><br><code>len = 2</code></td>
+  <td style="text-align: center;"><pl-string-embed answers-name="iotable-6" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="0"></pl-string-embed></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;">7) Array Length and <code>len</code> Mismatch</td>
+  <td style="text-align: center;"><code>array = {0, 1, 3}</code><br><code>len = <pl-string-embed answers-name="iotable-7" display="inline" remove-spaces="true" size="20" show-help-text="false" allow-blank="true" qpanel-badges="true" correct-answer="2"></pl-string-embed></code></td>
+  <td style="text-align: center;">1</td>
+  </tr>
+  </tbody>
+</table>

@@ -1,0 +1,93 @@
+#include <stdio.h>
+#include "definitionsWithoutGlobals.h"
+#include "cachesim.h"
+
+unsigned int SIZE;
+unsigned int BSIZE;
+unsigned int ASSO;
+unsigned int PREFETCH_DELAY;
+
+extern int AQuestion[N][N];
+extern int BQuestion[N][N];
+extern int AAnswer[N][N];
+extern int BAnswer[N][N];
+extern int ASubmission[N][N];
+extern int BSubmission[N][N];
+
+void initA(int caseNum);
+void initB(int caseNum);
+bool compare();
+
+void transposeQuestion() ;
+void transposeAnswer() ;
+void transposeSubmission() ;
+
+
+CacheSimulator simulator;
+unsigned long AQuestionAddressOffset;
+unsigned long AAnswerAddressOffset;
+unsigned long ASubmissionAddressOffset;
+unsigned long BQuestionAddressOffset;
+unsigned long BAnswerAddressOffset;
+unsigned long BSubmissionAddressOffset;
+
+int main(int argc, char *argv[]){
+   sscanf(argv[1], "%d", &SIZE);
+   sscanf(argv[2], "%d", &BSIZE);
+   sscanf(argv[3], "%d", &ASSO);
+   sscanf(argv[4], "%d", &PREFETCH_DELAY);
+
+   printf("{\n");
+   for (int i = 0; i < 1; i++){
+       printf("    \"case%d\": {\n",i);
+       // initializations
+       initA(i);
+       initB(i);
+
+       // copies for answer and submission
+
+       // initializing simulator
+       auto cache_config = CacheConfig(SIZE, BSIZE, ASSO, 64);
+       auto cache = Cache(cache_config);
+       simulator.initialize(&cache);
+
+       AQuestionAddressOffset = ((extract_index((unsigned long) AQuestion, cache_config) * BSIZE) + extract_block_offset((unsigned long) AQuestion, cache_config)) - ((0 * BSIZE) + 0);
+       AAnswerAddressOffset = ((extract_index((unsigned long) AAnswer, cache_config) * BSIZE) + extract_block_offset((unsigned long) AAnswer, cache_config)) - ((0 * BSIZE) + 0);
+       ASubmissionAddressOffset = ((extract_index((unsigned long) ASubmission, cache_config) * BSIZE) + extract_block_offset((unsigned long) ASubmission, cache_config)) - ((0 * BSIZE) + 0);
+       BQuestionAddressOffset = ((extract_index((unsigned long) BQuestion, cache_config) * BSIZE) + extract_block_offset((unsigned long) BQuestion, cache_config)) - ((0 * BSIZE) + 0);
+       BAnswerAddressOffset = ((extract_index((unsigned long) BAnswer, cache_config) * BSIZE) + extract_block_offset((unsigned long) BAnswer, cache_config)) - ((0 * BSIZE) + 0);
+       BSubmissionAddressOffset = ((extract_index((unsigned long) BSubmission, cache_config) * BSIZE) + extract_block_offset((unsigned long) BSubmission, cache_config)) - ((0 * BSIZE) + 0);
+       // Code Execution
+       transposeQuestion();
+       printf("        \"Question\": {\n");
+       printf("            \"Accesses\": %lu,\n", simulator.get_accesses());
+       printf("            \"Hits\": %lu\n", simulator.get_hits());
+       printf("        },\n");
+       printf("        \"Answer\": {\n");
+       printf("            \"Accesses\": 1,\n");
+       printf("            \"Hits\": 0\n");
+       printf("        },\n");
+       simulator.reset();
+       transposeSubmission();
+       printf("        \"Submission\": {\n");
+       printf("            \"Accesses\": %lu,\n", simulator.get_accesses());
+       printf("            \"Hits\": %lu\n", simulator.get_hits());
+       printf("        },\n");
+       simulator.reset();
+
+       // Compare Results
+       if (!compare()){
+           printf("        \"match\": false\n");
+       }
+       else{
+           printf("        \"match\": true\n");
+       }
+       printf("    },\n");
+
+       // Calling destructors
+
+   }
+   printf("    \"cases\": 1\n");
+   printf("}\n");
+   return 0;
+}

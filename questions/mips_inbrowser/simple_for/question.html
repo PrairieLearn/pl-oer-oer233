@@ -1,0 +1,68 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    Translate the C code below to MIPS assembly. The variable <code>x</code> is stored in register <code>$4</code>, <code>sum</code> is stored in register <code>$5</code>, and <code>ii</code> is stored in <code>$6</code>. You may use registers <code>$7-$25</code> as temporary registers and you may use <code>$0</code> for the value 0. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+<div class="alert alert-danger" role="alert">
+There are implicit unconditional jumps in this C code. If your assembly does not have any jump instructions (<code>j</code>), you missed something important about the C code.
+</div>
+
+  <pl-code language="c++">
+  sum = 0;
+
+  for (int ii = 0 ; ii != x ; ii ++) {
+    sum += ii;
+  }
+  </pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm: 
+# Do not touch the code above
+# Write your code below
+
+{{{params.solution}}}
+
+# Do not touch the code below
+# Write your code above
+   jr    $ra
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first four test cases. Test cases print the expected values of <code>x</code>, <code>sum</code>, and <code>ii</code> after your code runs. You can check your code with the debugger before submitting.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+{{params.test2}}
+{{params.test3}}
+</pl-code>
+</div>
+
+<pl-mips-debugger editor-id="mips_asm">
+</pl-mips-debugger>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

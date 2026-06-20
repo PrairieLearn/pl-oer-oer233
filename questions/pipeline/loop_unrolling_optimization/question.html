@@ -1,0 +1,68 @@
+<pl-question-panel>
+<p>In the previous question, we analyzed the performance of naive assembly code for the following C code:</p>
+<pl-code language="c++">
+int pow = 1; // pow = in^^N
+for (int i = 0 ; i < N ; i ++) {
+  pow *= in;
+} 
+</pl-code>
+
+<p>Loop unrolling is a technique where we execute multiple iterations of a loop inside one iteration so that we reduce the number of cycles wasted because of pipline flushes. For example, if we knew that the value of N (<code>$a1</code>) was always going to be even, we could rewrite the C code like the following.</p>
+
+<pl-code language="c++">
+int pow = 1; // pow = in^^N
+for (int i = 0 ; i < N ; i += 2) {
+  pow *= in;
+  pow *= in;
+} 
+</pl-code>
+
+<p>Re-write the assembly code to incorporate loop unrolling to make it run faster. See if you can optimize the code above and beyond the optimizations shown in the C code. Are there some other redundancies you can further optimize?</p>
+
+<p><pl-file-editor
+  file-name="improve.s" 
+  ace-mode="ace/mode/tcl"
+  
+  >
+# Original assembly program below
+  li $t0, 0           # i = 0
+  li $t1, 1           # pow = 1
+  bge $t0, $a1, loop_done
+loop: 
+  mul $t1, $t1, $a0   # pow *= in
+  add $t0, $t0, 1
+  blt $t0, $a1, loop
+loop_done:
+  </pl-file-editor></p>
+
+<p>Compute the number of cycles your new loop will take given the same conditions as the previous question (i.e., has forwarding, <code>N = 10</code>). The answer to this question will vary depending on how you re-write the code.</p>
+<pl-integer-input answers-name="improved_cycles" label="Total Cycles ="></pl-integer-input>
+</pl-question-panel>
+
+<pl-submission-panel>
+<p>
+  Example solutions for improving program
+</p>
+ <pl-code language="bash">
+{{params.naive}}
+ </pl-code>
+
+<p>Example of first 2 iterations</p>
+<pl-overlay width="700" height="350" clip="false">
+    <pl-background>
+      <pl-figure file-name="loop_unroll_naive.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+</pl-overlay>
+
+ <pl-code language="bash">
+{{params.smart}}
+ </pl-code>
+
+<p>Example of first 2 iterations</p>
+<pl-overlay width="700" height="350" clip="false">
+    <pl-background>
+      <pl-figure file-name="loop_unroll_smart.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+</pl-overlay>
+
+</pl-submission-panel>

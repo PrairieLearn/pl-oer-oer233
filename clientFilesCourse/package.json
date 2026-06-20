@@ -1,0 +1,9 @@
+{
+    "name": "pl-cs233",
+    "description": "PrairieLearn CS233 Library",
+    "version": "0.0.1",
+    "private": true,
+    "dependencies": {
+        "pegjs": ""
+    }
+}

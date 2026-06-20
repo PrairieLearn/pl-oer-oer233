@@ -1,0 +1,67 @@
+<pl-question-panel>
+    <p>
+        You are in charge of keeping Champaign-Urbana's roads safe for the winter, and you've decided to build an FSM to help you decide what to do. Each morning, you input into your FSM the current day's weather encoded as a 2-bit unsigned binary:
+    </p>
+    <ul>
+        <li>Dry (encoded as a=0, b=0)</li>
+        <li>Raining (encoded as a=0, b=1)</li>
+        <li>Snowing (encoded as a=1, b=0), and</li>
+        <li>Frigid (encoded as a=1, b=1)</li>
+    </ul>
+    Your FSM should tell you what road treatment to apply that day encoded as a 2-bit unsigned binary <code>xy</code>:<br />
+    <ul>
+        <li>Nothing (<code>xy</code> = 00)</li>
+        <li>Salt (<code>xy</code> = 01)</li>
+        <li>Sand (<code>xy</code> = 10)</li>
+    </ul>
+    Your rules for deciding what treatment to apply are the following:
+    <ul>
+        <li>Rain washes away both salt and sand, so if it is raining today, don't bother putting out a road treatment today.</li>
+        <li>
+            The day <i>after</i> the rain (<i>i.e.</i>, it rained yesterday, but is not raining today), put out a treatment. If it snowed more recently (including today) than it was frigid, put out salt. If it was frigid more recently
+            (including today) than it snowed, put out sand.
+        </li>
+        <li>If it didn't rain yesterday, it is snowing today, and you didn't salt yesterday, then you should salt today.</li>
+    </ul>
+    <p>Initialize your FSM given that yesterday it snowed and you salted.</p>
+    <hr />
+    <p>For example, if it rained yesterday you observe the sequence of days:</p>
+    <table>
+        <tr>
+            <td><b>IN: </b></td>
+            <td>Rain</td>
+            <td></td>
+            <td>Frigid</td>
+            <td></td>
+            <td>Dry</td>
+            <td></td>
+            <td>Rain</td>
+            <td></td>
+            <td>Dry</td>
+            <td></td>
+            <td>Snow</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><b>OUT: </b></td>
+            <td></td>
+            <td>Nothing</td>
+            <td></td>
+            <td>Sand</td>
+            <td></td>
+            <td>Nothing</td>
+            <td></td>
+            <td>Nothing</td>
+            <td></td>
+            <td>Sand</td>
+            <td></td>
+            <td>Salt</td>
+        </tr>
+    </table>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="ab" outputs="xy"></pl-fsm-builder-new>
+
+<pl-answer-panel>
+<pl-figure file-name="sol.png" directory="clientFilesQuestion"></pl-figure>
+</pl-answer-panel>

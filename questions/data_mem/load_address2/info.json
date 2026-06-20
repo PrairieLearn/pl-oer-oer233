@@ -1,0 +1,9 @@
+{
+  "uuid": "013bb9c1-b72d-42aa-8d6d-4316e8a8448d",
+  "title": "Load word vs. Load byte",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "tags": ["glherman"],
+  "singleVariant": true
+}

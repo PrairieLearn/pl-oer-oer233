@@ -1,0 +1,10 @@
+    if (length == 0) {
+        return 0;
+    }
+    int sum = 0;
+    for (int i = 0 ; i < length ; i ++) { 
+        sum += *(A[i]);
+    }
+    // Use div $rd, $rs, $rt for divide
+    int average = sum / length;
+    return average;

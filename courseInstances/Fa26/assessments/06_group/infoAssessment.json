@@ -1,0 +1,176 @@
+{
+  "uuid": "efee9c8c-accd-4d4b-a55e-850c65d14b7d",
+  "type": "Homework",
+  "title": "Datapaths and Control",
+  "module": "Week3",
+  "set": "GA",
+  "number": "06",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-10T09:00:00",
+      "endDate": "2026-09-11T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-11T23:59:59",
+      "endDate": "2026-09-18T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-09-18T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objectives</h2><p>For this exercise, you will compare two candidate implementations of a control finite state machine (FSM) by completing timing diagrams of their expected behavior. Focus on understanding how control signals affect the circuits they control rather than trying to deeply understand the multiplication datapath and control FSM. Control signals and timing considerations will be quite important when we discuss pipelines. This GA will also help prepare you for the lab by helping you think about how to debug your FSMs if they are not behaving you might expect.</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Warm-up: Multiplication algorithm timing diagram",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "datapath/mult_timing_prep2",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 5
+        }
+      ]
+    },
+    {
+      "title": "Multiplier Debrief",
+      "questions": [
+        {
+          "id": "debriefFA23/debrief06",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Multiplier control FSM serial implementation",
+      "questions": [
+        {
+          "advanceScorePerc": 80,
+          "id": "datapath/mult_timing_serial0",
+          "points": 5
+        },
+        {
+          "advanceScorePerc": 80,
+          "id": "datapath/mult_timing_serial",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "title": "Multiplier control FSM serial debrief",
+      "questions": [
+        {
+          "id": "debriefSP26/debrief06a",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Multiplier control FSM parallel implementation",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "datapath/mult_timing1",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "title": "Multiplier parallel debrief",
+      "questions": [
+        {
+          "id": "debriefSP26/debrief06b",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "More FSM practice (prep for Quiz 2)",
+      "questions": [
+        {
+          "id": "fsm_new/twice_in_a_row",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "title": "Reflector Survey",
+      "questions": [
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canView": [
+            "Reflector"
+          ],
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

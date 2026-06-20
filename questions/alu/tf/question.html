@@ -1,0 +1,20 @@
+<pl-question-panel>
+    <p>
+        {{params.statement}}
+    </p>
+</pl-question-panel>
+
+<!-- hide default answer to maintain formatting similar to v2 -->
+<pl-hide-in-panel answer="true">
+    <!-- variables given in the 'correct' key to preserve the order -->
+    <pl-multiple-choice answers-name="answer" weight="1" hide-letter-keys="true" fixed-order="true">
+            <pl-answer correct="{{params.answer_t}}">True</pl-answer>
+            <pl-answer correct="{{params.answer_f}}">False</pl-answer>
+    </pl-multiple-choice>
+</pl-hide-in-panel>
+
+<!-- styled to maintain consistency with v2 -->
+<pl-answer-panel>
+    <p>Correct Answer: <b style="text-transform: capitalize;">{{params.feedback_answer}}</b></p>
+    <p>{{params.feedback}}</p>
+</pl-answer-panel>

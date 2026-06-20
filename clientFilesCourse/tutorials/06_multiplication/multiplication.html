@@ -1,0 +1,128 @@
+<h2>Binary Multiplication</h2>
+
+<p>Binary multiplication is performed with the same algorithm as decimal multiplication. To multiply A x B, start with the least-significant digit/bit of B and multiply that digit/bit from B with all A. Then repeat that process, but changing the bit of B and moving the product of the multiplication to the next most-significant bit position. After doing all the smaller multiplications, add the products together to get the final product (P).</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+    	<p style="text-align:center;"><strong>Decimal Multiplication</strong></p>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234 (A)</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;1021 (B)</u></tt><br>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234</tt><br>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;2468</tt><br>
+<tt>&nbsp;&nbsp;&nbsp;0000</tt><br>
+<tt><u>+ 1234&nbsp;&nbsp;&nbsp;</u></tt><br>
+<tt>&nbsp;&nbsp;1259914</tt>
+    </div>
+    <div class="col-sm-6">
+    	<p style="text-align:center;"><strong>Binary Multiplication</strong></p>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1101 (A=13)</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;1010 (B=10)</u></tt><br>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0000</tt><br>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;1101</tt><br>
+<tt>&nbsp;&nbsp;&nbsp;0000</tt><br>
+<tt><u>+ 1101&nbsp;&nbsp;&nbsp;</u></tt><br>
+<tt>&nbsp;10000010 (P=130)</tt>
+    </div>
+  </div>
+</div>
+
+<h4>A bit shifting and adding algorithm for binary multiplication</h4>
+<p>The binary multiplication algorithm can be reconceived as a series of bit shifts and additions. Each iteration of the algorithm essentially  shifts A to the left by 1 bit. Likewise, if we focus on extracting only the least-significant bit of B, we can get the same behavior as the above algorithm by shifting B to the right by 1 bit every iteration. Notes about the algorithm:</p>
+<ol>
+<li>Initialize P<sup>+</sup>=0. If A and B are both originally N bits (e.g., 4), then the product P can be up to 2N bits wide (e.g., 8), so P must be 8 bits wide.</li>
+<li>Since we will shift A to the left each iteration, we need to zero extend it to 2N bits so that we don't lose the most significant bits when we bit shift (we want to lose the least-significant bits of B).</li>
+<li>If B == 0, stop</li>
+<li>Bit-mask B to see only its least-significant bit, and then multiply the masked B with A. Add that partial product to P.</li>
+<li>Shift A to the left by one bit, Shift B to the right by one bit, then return to step 3.</li>
+</ol>
+
+<h4>Examples</h4>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+    	<p style="text-align:center;"><strong>4-bit Binary Shift-Add Multiplication</strong></p>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1101 (A=13)</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;1010 (B=10)</u></tt><br><hr>
+<p>Initialize P = 0 (in 8 bits), zero-extend A to 8 bits</p>
+<tt>&nbsp;00001101</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;1010</u></tt><br><hr>
+<p>Mask B to see only the least-significant bit</p>
+<tt>&nbsp;00001101</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0</u></tt><br>
+<tt>&nbsp;00000000</tt><br>
+<p>Add product to P => P = 0 + 0</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;00011010</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;0101</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;00011010</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;00011010</tt><br>
+<p>Add product to P => P = 0 + 26</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;00110100</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;0010</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;00110100</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0</u></tt><br>
+<tt>&nbsp;00000000</tt><br>
+<p>Add product to P => P = 26 + 0</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;01101000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;0001</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;01101000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;01101000</tt><br>
+<p>Add product to P => P = 26 + 104</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;11010000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;0000</u></tt><hr>
+<p>B is 0, so we can stop</p>
+<p>P = 130</p>
+    </div>
+    <div class="col-sm-6">
+    	<p style="text-align:center;"><strong>5-bit Binary Shift-Add Multiplication</strong></p>
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11110 (A=30)</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;01111 (B=15)</u></tt><br><hr>
+<p>Initialize P = 0 (in 10 bits), zero-extend A to 10 bits</p>
+<tt>&nbsp;0000011110</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01111</u></tt><br><hr>
+<p>Mask B to see only the least-significant bit</p>
+<tt>&nbsp;0000011110</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;0000011110</tt><br>
+<p>Add product to P => P = 0 + 30</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;0000111100</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00111</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;0000111100</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;0000111100</tt><br>
+<p>Add product to P => P = 30 + 60</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;0001111000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00011</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;0001111000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;0001111000</tt><br>
+<p>Add product to P => P = 90 + 120</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;0011110000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00001</u></tt><hr>
+<p>Mask B to see only the least significant bit</p>
+<tt>&nbsp;0011110000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</u></tt><br>
+<tt>&nbsp;0011110000</tt><br>
+<p>Add product to P => P = 210 + 240</p><hr>
+<p>Shift A to the left (<code>A <<= 1</code>)<br>Shift B to the right (<code>B >>= 1)</code></p>
+<tt>&nbsp;0111100000</tt><br>
+<tt><u>x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00000</u></tt><hr>
+<p>B is 0, so we can stop</p>
+<p>P = 450</p>
+    </div>
+  </div>
+</div>

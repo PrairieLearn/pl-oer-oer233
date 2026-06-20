@@ -1,0 +1,26 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/double ",
+    "example": false,
+    "function_name": "double ",
+    "question_name": "double ",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "value": 5
+        },
+        {
+            "name": "test0",
+            "value": 9
+        },
+        {
+            "name": "test0",
+            "value": 20
+        }
+    ]
+}

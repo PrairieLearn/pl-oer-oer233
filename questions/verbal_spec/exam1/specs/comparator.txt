@@ -1,0 +1,6 @@
+Design a circuit that compares two two-bit unsigned inputs 
+(first and second) using the following rules:
+
+- If the two inputs are equal, then the output is 00
+- If the first input is greater, then the output is 01
+- If the second input is greater, then the output is 10

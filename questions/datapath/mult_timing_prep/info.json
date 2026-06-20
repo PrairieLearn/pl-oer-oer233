@@ -1,0 +1,10 @@
+{
+  "uuid": "e4361109-48f3-4915-a433-26d4d48dbd71",
+  "title": "Multiplier timing diagram - Prep (recommend doing this problem until you can solve it reliably before moving on)",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"]
+}

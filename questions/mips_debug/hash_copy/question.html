@@ -1,0 +1,117 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    The C code below copies a small array to a larger hash table. Debug the MIPS code that tries to implement the C code.
+  </p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Using the debugger">
+<pl-figure file-name="debugger_explanation.png" directory="clientFilesQuestion"></pl-figure>
+<markdown>
+The debugger is particularly helpful when finding bugs with writing/reading from data memory.
+
+First, we recommend clicking the "source code" check box so that you can see your original code. The line numbers in the source code view correspond to the line numbers in your editor.
+
+You can click on specific lines, which will bold them, to create breakpoints. Breakpoints let you pause the execution of the program at strategic points (e.g., the start of a function, the start/end of a loop, at a function call) so that you can inspect the values in the data memory and/or registers. Use these to help you more quickly identify your bugs.
+
+The "Data Segment" panel will show you the test cases we provide and arrays/other data in the data memory will be visible in this panel. Only the stack will not be visible in this panel (it's in the User Stack panel). 
+
+For example, when you first start your function, you could use a breakpoint at the start of the function to find out that pointer to `src` is address `0x10010000` and the pointer to `dst` is address `0x10010010`. In the data segment, you can see that the test case values 1, 2, and 25 (0x19) start at address in `0x1001000` in the Data Segment of the debugger. Likewise, `dst` starts at address `0x10010010` in the Data Segment. You can see the undesired values `0xDEADBEEF` in the data memory, which corresponds to `-559038737` in the output. You can determine from this that the wrong data is being written to `dst`. Now, the question is WHY?
+</markdown>
+  </pl-hint>
+</pl-hidden-hints>
+
+  <pl-code language=c++>
+void hash_copy(int *src, int slen, int *dst) {
+    for (int i = 0; i < slen; i++) {
+        int index = hash(src[i]);
+        dst[index] = src[i];
+    }
+}</pl-code>
+</div><!-- end instructions -->
+
+<div id="hash_copy">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="hash_copy.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# Test case 0
+test0_src:  .word 1 2 25      # you may modify
+test0_slen: .word 3           # you may modify
+test0_dst:  .space 76         # don't modify this
+
+.text
+.globl  hash_copy
+hash_copy: 
+  sub   $sp, $sp, 20          # allocate stack
+  sw    $ra, 0($sp)           # save return address
+  # save s registers for later
+  sw    $s0, 4($sp)           
+  sw    $s1, 8($sp)
+  sw    $s2, 12($sp)
+  sw    $s3, 16($sp)
+
+  # move arguments to $s registers
+  move  $s0, $a0              
+  move  $s1, $a1
+  move  $s2, $a2
+
+  li    $s3, 0                # i = 0
+hc_for:
+  bge   $s3, $s1, hc_return   # i < n
+  mul   $t0, $s3, 4           # i * 4 for int
+  add   $t0, $t0, $s0         # &src[i]
+  lw    $t1, 0($t0)           # src[i]
+
+  # hash(src[i])
+  move  $a0, $t1
+  jal   hash                  # index in $v0
+
+  mul   $t0, $v0, 4           # index * 4
+  add   $t0, $t0, $s2         # &dst[index]
+  sw    $t1, 0($t0)           # dst[index] = src[i]
+  add   $s3, $s3, 1           # i++
+  j     hc_for
+
+hc_return:
+  lw    $ra, 0($sp)           # restore return address
+  # restore s registers
+  lw    $s0, 4($sp)
+  lw    $s1, 8($sp)
+  lw    $s2, 12($sp)
+  lw    $s3, 16($sp)
+  add   $sp, $sp, 20          # deallocate stack
+  jr    $ra                   # return
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="hash_copy" show-data-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="hash_copy"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#hash_copy .card .card-footer');
+  });
+</script>

@@ -1,0 +1,5 @@
+Design a circuit that takes three one-bit inputs and outputs two one-bit 
+signals, where the outputs are defined by:
+
+- output "one" is true when exactly one input is true
+- output "two" is true when exactly two inputs are true

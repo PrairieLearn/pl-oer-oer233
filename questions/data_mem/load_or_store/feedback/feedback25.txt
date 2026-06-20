@@ -1,0 +1,2 @@
+Dereferencing a pointer to an int (i.e., the *p) requires a load word.
+Writing to an array of int (i.e., the x[]) requires a store word.

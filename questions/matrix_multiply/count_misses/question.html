@@ -1,0 +1,203 @@
+<style>
+table div.form-check span.badge-danger {
+    display: None;
+}
+table div.form-check span.badge-success {
+    display: None;
+}
+</style>
+
+<pl-question-panel>
+<p>
+    Consider again the situation where we are performing matrix multiplication as part of an Instagram filter on a 1080x1080 pixel image. Analyze the situation where the following matrix multiplication code is run on a  ${{params.size}}$, 4-way set-associative cache with ${{params.bsize}}$-byte blocks on a
+    machine with ${{params.addrbits}}$-bit address space. <i>Note: The memory is byte
+    addressable as always and data is stored in row-major order. Assume that the cache is initially empty.</i>
+</p>
+<p>
+    You may also assume that expressions in C code get evaluated in the order from left to right - e.g.
+    <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.
+</p>
+
+<pl-code language="cpp">{{params.code}}</pl-code>
+<!-- modify variable names after changing C code -->
+<p>
+    Only data structures <code>A</code>, <code>B</code>, and <code>C</code> are stored in memory, and all other variables are register allocated. <code>A</code> is stored
+    starting at address <code>{{params.addrA}}</code>, <code>B</code> is stored starting at address <code>{{params.addrB}}</code>, and <code>C</code> is stored starting at address <code>{{params.addrC}}</code>.
+</p>
+<p>
+<b>Grading Scheme for Number of Accesses and Number of Misses:</b> <br>
+Answers within 2% tolerance will get full credit. <br>
+Answers within 5% tolerance will get 98% credit. <br>
+Answers within 10% tolerance will get 90% credit. <br>
+Answers within 20% tolerance will get 66% credit. <br>
+Answers within 30% tolerance will get 33% credit. <br>
+</p>
+</pl-question-panel>
+<!--─── PART A ─────────────────────────────────────────────────────────────────────-->
+<p>
+<b>Part(a) </b>Write down the first 7 addresses accessed and if each access is a cache HIT or MISS. For Hit/Miss, partial credit will be added to your final score but Hit/Miss for an address will appear 0% till you get full points on Part (a). <b>[20% points]</b>
+<table class="table table-striped table-bordered table-condensed" summary="">
+    <tbody>
+    <tr>
+        <th>Address</th>
+        <th>Hit/Miss</th>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr0"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection0" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit0}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss0}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr1"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection1" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit1}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss1}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr2"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection2" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit2}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss2}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr3"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection3" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit3}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss3}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr4"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection4" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit4}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss4}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr5"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection5" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit5}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss5}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true remove-spaces=true answers-name="addr6"></pl-string-input>
+        </td>
+        <td>
+        <pl-multiple-choice answers-name="selection6" fixed-order="true" inline="true">
+            <pl-answer correct={{params.hit6}}>Hit</pl-answer>
+            <pl-answer correct={{params.miss6}}>Miss</pl-answer>
+        </pl-multiple-choice>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+<b>Part(b) </b>Calculate the number of accesses and misses for arrays <code>A</code>, <code>B</code> and <code>C</code>. <b>[50% points]</b>
+<table class="table table-bordered table-striped table-condensed">
+    <tr>
+    <th width=50%>Number of Accesses</th>
+    <th width=50%>Number of Misses</th>
+    </tr>
+    <!-- modify variable names after changing C code -->
+    <tr>
+    <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.02 answers-name="num_accessesA"></pl-number-input>
+    </td>
+    <td>
+        <pl-number-input label="Array A:" show-placeholder=false rtol=0.02 answers-name="num_missesA"></pl-number-input>
+    </td>
+    </tr>
+    <tr>
+    <td>
+        <pl-number-input label="Array B:" show-placeholder=false rtol=0.02 answers-name="num_accessesB"></pl-number-input>
+    </td>
+    <td>
+        <pl-number-input label="Array B:" show-placeholder=false rtol=0.02 answers-name="num_missesB"></pl-number-input>
+    </td>
+    </tr>
+    <tr>
+    <td>
+        <pl-number-input label="Array C:" show-placeholder=false rtol=0.02 answers-name="num_accessesC"></pl-number-input>
+    </td>
+    <td>
+        <pl-number-input label="Array C:" show-placeholder=false rtol=0.02 answers-name="num_missesC"></pl-number-input>
+    </td>
+    </tr>
+</table>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+<p>
+<!-- modify variable names after changing C code -->
+<div class="alert alert-danger" role="alert">
+Hint: Your miss rate for this tiled code should be DRAMATICALLY different from the miss rates you had in the previous code and the previous problems.
+</div>
+<p><b>Part(c) </b>Below is C code that implements multi-dimensional tiling for the matrix multiplication. </p>
+<b>[20% points]</b>
+<pl-code language="cpp">{{params.c_code_new}}</pl-code><p>
+<p>Determine the total number of misses for traversing the first set of tiles of the matrix (i.e., when <code>i=0</code>,<code>j=0</code>, and <code>k=0</code>). The red textbox below provides a walkthrough to the correct answer.</p>
+<p><pl-integer-input label="Total # of Misses for first set of tiles:" answers-name="new_num_misses">
+ </pl-integer-input></p>
+</p>
+</p>
+<div class="alert alert-danger" role="alert">
+<p>Some questions to ask yourselves</p>
+<ul>
+    <li>What criteria did we tell you to use when choosing your tile size?</li>
+    <li>Why did we use that criteria? How does that criteria improve cache performance?</li>
+    <li>Based on why we chose our tile size, what does that tell you about the total number of misses that we will get for a tile?</li>
+</ul>
+<p>Other questions to consider. You can leave the answers blank to the questions in this giant red box and you do not need to answer them as they are worth 0 points. If you get these four sub-questions completely correct, you will be one step away (just analyze the units) from answering the question above.</p>
+<ul>
+    <li>We are using 2D tiling here, so each dimension of each tile is 8 elements. How many elements are in each tile? <pl-integer-input label="Total # of elements per tile:" answers-name="num_elem" weight="0" allow-blank="true" display="inline" correct-answer="64"></pl-integer-input></li>
+    <li>How many cache blocks does each tile fill?<pl-integer-input label="Total # of cache blocks filled per tile:" answers-name="num_blocks" weight="0" allow-blank="true" display="inline" correct-answer="16"></pl-integer-input></li>
+    <li>How many misses will you get per cache block that your tiles fill?<pl-integer-input label="Total # of misses per cache block filled:" answers-name="num_misses_block" weight="0" allow-blank="true" display="inline" correct-answer="1"></pl-integer-input></li>
+    <li>How many tiles are being accessed at a time in the inner-most loop? Hint: You have one tile per data structure.<pl-integer-input label="Total # of tiles being accessed at a time:" answers-name="num_tiles" weight="0" allow-blank="true" display="inline" correct-answer="3"></pl-integer-input></li>
+</ul>
+</div>
+
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART D ───────────────────────────────────────────────────────────────────── -->
+<p>
+<!-- modify variable names after changing C code -->
+<b>Part(d) </b>Our matrix is 1080x1080 and our tile size is 8x8, meaning that we can fit 1080/8=135 tiles in each dimension of each matrix. In other words, we can think of each matrix as a 135x135 tile matrix. Consequently, we will traverse a set of tiles on the 3 inner loops $135^3 = 2,460,375$ times! Using your answer from Part c and the number of tile traversals that we just calculated, estimate the total number of misses for the tiled code.
+<b>[10% points]</b>
+<p>
+    <pl-integer-input label="Total # of Misses:" answers-name="new_num_misses1">
+    </pl-integer-input>
+</p>
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->

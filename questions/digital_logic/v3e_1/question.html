@@ -1,0 +1,18 @@
+<pl-question-panel>
+    <p>
+        Write a Boolean expression for the following Verilog code:
+    </p>
+
+    <pl-code language="verilog">{{params.verilog_code}}</pl-code>
+
+    <p><i>Your answer should use only the following symbols: xyz+*'()</i></p>
+</pl-question-panel>
+    <pl-string-input answers-name="expression" label="f(x,y,z)="></pl-string-input>
+
+<pl-answer-panel>
+    <p><b>{{feedback.msg}}</b></p>
+
+    <p>
+        One solution is: <b>{{correct_answers.expression}}</b>. (Many equivalent solutions are possible.)
+    </p>
+</pl-answer-panel>

@@ -1,0 +1,209 @@
+<h3>Stalling</h3>
+
+<p>We can also resolve data hazards by stalling the pipeline (in addition to or separately from forwarding). When the correct value that is needed for a computation has either not been generated or cannot be forwarded when the value is needed in the pipeline, then we can stall the pipeline. We can stall the pipeline by dynamically inserting <code>nop</code> instructions into the program when unresolvable data hazards are detected (a <code>nop</code> is an instruction that performs "no operation" and does not change the value of any registers). For example, suppose we had the following code running on a pipeline with no forwarding (this is the same code as the data forwarding example).</p>
+
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
+add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
+add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) but won't because of a data hazard
+add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
+</pl-code>
+
+<p><b>Cycle 1</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is getting fetched from the instruction memory.</li>
+</ul>
+
+<p><b>Cycle 2</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the decode stage and the value 21 is correctly read from both read ports of the register file.</li>
+	<li><code>add $t2, $t1, $t1</code> is getting fetched.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle2_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 2"></pl-figure>
+
+<p><b>Cycle 3</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the execute stage and the value 42 is correctly calculated by the ALU (21+21).</li>
+	<li><code>add $t2, $t1, $t1</code> is in the decode stage and the value 21 is correctly read from both read ports of the register file.</li>
+	<li><code>add $t3, $t2, $t1</code> is getting fetched.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle3_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 3"></pl-figure>
+
+<p><b>Cycle 4</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the memory stage and the correct value 42 is passed along.</li>
+	<li><code>add $t2, $t1, $t1</code> is in the execute stage and the value 42 is correctly calculated by the ALU (21+21).</li>
+	<li><code>add $t3, $t2, $t1</code> is in the decode stage and the value 22 is incorrectly read from <code>$t2</code> because 42 has not yet been written back to <code>$t2</code>. The value 21 is correctly read from <code>$t1</code> because there is no dependency.</li>
+	<li><code>add $t0, $t0, $t0</code> is getting fetched.</li>
+</ul>
+
+<p>We can detect this data hazard by recognizing that the <code>$rs</code> in the decode stage matches <code>$rd</code> in the execute stage. This hazard means that we need to stall the third instruction in the decode stage until the correct value is available in the register file. We will stall the pipeline by adding a <code>nop</code> instruction into the program, by telling the program counter (PC) and the IF/ID registers to not update and changing the ID/EXE register into a <code>nop</code> (see next cycle for what happens).</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle4_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 4"></pl-figure>
+
+<p><b>Cycle 5</b></p>
+<p>In the fifth cycle, our program now has five instructions because we injected a <code>nop</code> into the code.</p>
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
+add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
+nop                # 1 cycle stall to help resolve the data hazard
+add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) but won't because of a data hazard
+add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
+</pl-code>
+
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the writeback stage and the correct value 42 is written to <code>$t0</code>.</li>
+	<li><code>add $t2, $t1, $t1</code> is in the memory stage and the value 42 is passed along.</li>
+	<li><code>nop</code> is in the execute stage, meaning the stage is effectively doing nothing (i.e., the register file and memory will not be told to write any value)</li>
+	<li><code>add $t3, $t2, $t1</code> is in the decode stage and the value 22 is incorrectly read from <code>$t2</code> because 42 has not yet been written back to <code>$t2</code>. The value 21 is correctly read from <code>$t1</code> because there is no dependency.</li>
+	<li><code>add $t0, $t0, $t0</code> is getting fetched again.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle5_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 5"></pl-figure>
+
+<p>We can detect the data hazard again by recognizing that the <code>$rs</code> in the decode stage matches <code>$rd</code> in the memory stage. This hazard means that we need to stall the now fourth instruction in the decode stage again until the correct value is available in the register file. We will stall the pipeline by adding a <code>nop</code> instruction into the program, by telling the program counter (PC) and the IF/ID registers to not update and changing the ID/EXE register into a <code>nop</code> (see next cycle for what happens).</p>
+
+<p><b>Cycle 6</b></p>
+<p>In the sixth cycle, our program now has six instructions because we injected another <code>nop</code> into the code.</p>
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
+add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
+nop                # 1 cycle stall to help resolve the data hazard
+nop                # 1 cycle stall to help resolve the data hazard
+add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) because data dependency now resolves in time
+add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
+</pl-code>
+
+<ul>
+	<li><code>add $t2, $t1, $t1</code> is in the writeback stage and the correct value 42 is written to <code>$t2</code>.</li>
+	<li><code>nop</code> is in the memory stage, meaning the stage is effectively doing nothing (i.e., the register file and memory will not be told to write any value)</li>
+	<li><code>nop</code> is in the execute stage, meaning the stage is effectively doing nothing (i.e., the register file and memory will not be told to write any value)</li>
+	<li><code>add $t3, $t2, $t1</code> is in the decode stage and the value 42 is finally correctly read from <code>$t2</code>. The value 21 is correctly read from <code>$t1</code> because there is no dependency.</li>
+	<li><code>add $t0, $t0, $t0</code> is getting fetched again.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle6_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 6"></pl-figure>
+
+<p>The data hazard has now resolved as the correct value for <code>$t2</code> has been stored in the register file.</p>
+
+<p><b>Cycle 7</b></p>
+<ul>
+	<li><code>nop</code> is in the writeback stage.</li>
+	<li><code>nop</code> is in the memory stage.</li>
+	<li><code>add $t3, $t2, $t1</code> is in the execute stage stage and the value 63 is correctly calculated.</li>
+	<li><code>add $t0, $t0, $t0</code> is in the decode stage and the value 42 is correctly read from the register file.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle7_stall.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 7"></pl-figure>
+
+<p>Notice that our 4-instruction program took 6 cycles to execute because we had to inject 2 <code>nop</code> instructions into the program. As shorthand, <b>we say that this program had to stall 2 cycles</b> (i.e., the number of stalled cycles is the number of <code>nop</code> instructions).</p>
+
+<h3>Table View of Program Execution</h3>
+<p>When tracking stalls (and later flushes) it can be helpful to visualize the execution of the program using a simplified table presentation. The table below indicates which stage of the pipeline each instruction is in for each cycle of the program. We use a single letter to indicate each stage: Fetch (f), Decode (d), Execute (e), Memory (m), and Writeback (w). <code>nop</code> instructions are not shown but are implicitly included in the stages missing in each cycle. There is a 1:1 match between this table and the figures/bulleted lists above. For example in Cycle 6, <code>add $t2, $t1, $t1</code> is in the Writeback stage, <code>add $t3, $t2, $t1</code> is in the Decode stage, <code>add $t0, $t0, $t0</code> is in the Fetch stage, but the <code>nop</code> are not shown and are in the missing Execute and Memory stages for Cycle 6. In this table view, you can see that this 4-instruction program takes 10 cycles to complete.</p>
+
+<!--<pl-figure file-name="tutorials/15_stalls_flushes/execution_table_no_forwarding.png" directory="clientFilesCourse" alt="Summary table of execution of the example program"></pl-figure>-->
+
+<table class="table table-condensed table-striped table-bordered" style="width: auto;" id="instructions" alt="The first column lists a set of instructions. Each following column is a clock cycle. Each cell indicates which stage of the pipeline each instruction is in for each clock cycle.">
+<tbody>
+	<tr>
+		<td><b>Instructions</b></td><td><b>1</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td><b>6</b></td><td><b>7</b></td><td><b>8</b></td><td><b>9</b></td><td><b>10</b></td><td><b>11</b></td><td><b>12</b></td>
+	</tr>
+	<tr>
+		<td><code>add $t0, $t1, $t1</code></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>add $t2, $t1, $t1</code></td><td></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>add $t3, $t2, $t1</code></td><td></td><td></td><td>f</td><td>d</td><td>d</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>add $t0, $t0, $t0</code></td><td></td><td></td><td></td><td>f</td><td>f</td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td>
+	</tr>
+</tbody>
+</table>
+
+<h3>Stalling and Forwarding</h3>
+
+<p>Even when using fowarding, we may still need to stall the pipeline. This can happen if it the data we need to forward is not available until late in the pipeline. For example, the <code>lw</code> instruction does not get the data it needs to forward until the very end of the Memory stage, meaning we can't forward until the <code>lw</code> instruction is in the Writeback stage. Consider the following program: we will start in the 3rd cycle to save time.</p>
+
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, 40   # Should write 140 to $t0 (100+40)
+lw  $t2, 20($t0)   # Should write 42 to $t2 (R[$t2]=M[160]) 
+add $t3, $t3, $t2  # Should write 65 to $t3 (23+42)
+</pl-code>
+
+<p><b>Cycle 3</b></p>
+<ul>
+	<li><code>add $t0, $t1, 40</code> is in the execute stage and the value 140 is correctly calculated by the ALU (100+40).</li>
+	<li><code>lw  $t2, 20($t0)</code> is in the decode stage and the value 99 is incorrectly read from <code>$rs</code>. of the register file. The value 22 is correctly read from <code>$rt</code> because there is no dependency.</li>
+	<li><code>add $t3, $t3, $t2</code> is getting fetched.</li>
+</ul>
+
+<p>Because we can forward the value of <code>$t2</code> in the next clock cycle, we don't need to stall the pipeline.</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle3_stall_forward.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 3"></pl-figure>
+
+
+<p><b>Cycle 4</b></p>
+<ul>
+	<li><code>add $t0, $t1, 40</code> is in the memory stage and the value 140 is forwarded to <code>lw</code> and passed along.</li>
+	<li><code>lw  $t2, 20($t0)</code> is in the execute stage and the incorrect value 99 is overridden by the forwarded value 140 from the memory stage. The correct value 160 is calculated by the ALU.</li>
+	<li><code>add $t3, $t3, $t2</code> is in the decode stage. The correct value is read from <code>$t3</code> but the incorrect value 22 is read from <code>$t2</code>.</li>
+</ul>
+
+<p>Because the correct value 42 for the <code>$t2</code> dependency has not yet been read from the data memory, we need to stall the pipeline by keeping the <code>add $t3, $t3, $t2</code> instruction in the decode stage and injecting a <code>nop</code> into the program (see next clock cycle).</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle4_stall_forward.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 4"></pl-figure>
+
+<p><b>Cycle 5</b></p>
+<p>In the fifth cycle, our program now has four instructions because we injected a <code>nop</code> into the code.</p>
+
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, 40   # Should write 140 to $t0 (100+40)
+lw  $t2, 20($t0)   # Should write 42 to $t2 (R[$t2]=M[160]) 
+nop                # 1 cycle stall to help resolve the data hazard
+add $t3, $t3, $t2  # Should write 65 to $t3 (23+42)
+</pl-code>
+
+<ul>
+	<li><code>add $t0, $t1, 40</code> is in the writeback stage and the value 140 is written to <code>$t0</code>.</li>
+	<li><code>lw  $t2, 20($t0)</code> is in the memory stage and value 42 is read from the data memory. The value 42 will be available for forwarding the next clock cycle.</li>
+	<li><code>nop</code> is in the execute stage, meaning the stage is effectively doing nothing (i.e., the register file and memory will not be told to write any value).</li>
+	<li><code>add $t3, $t3, $t2</code> is in the decode stage again. The correct value is read from <code>$t3</code> but the incorrect value 22 is read from <code>$t2</code>.</li>
+</ul>
+
+<p>Because the correct value 42 will be available in the pipeline the next clock cycle, we can advance <code>add $t3, $t3, $t2</code> to the execute stage.</p>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle5_stall_forward.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 5"></pl-figure>
+
+<p><b>Cycle 6</b></p>
+<ul>
+	<li><code>lw  $t2, 20($t0)</code> is in the writeback stage and forwards the value 42 to the execute stage and writes it to the register file.</li>
+	<li><code>nop</code> is in the memory stage, meaning the stage is effectively doing nothing (i.e., the register file and memory will not be told to write any value).</li>
+	<li><code>add $t3, $t3, $t2</code> is in the execute stage. The correct value 42 is forwarded from the writeback stage to override the incorrect value 22 from the register file. The ALU calculates the expected value 65.</li>
+</ul>
+
+<pl-figure file-name="tutorials/15_stalls_flushes/cycle6_stall_forward.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 6"></pl-figure>
+
+<h3>Table View</h3>
+
+<p>The table view of this program is illustrated below.</p>
+<table class="table table-condensed table-striped table-bordered" style="width: auto;" id="instructions" alt="The first column lists a set of instructions. Each following column is a clock cycle. Each cell indicates which stage of the pipeline each instruction is in for each clock cycle.">
+<tbody>
+	<tr>
+		<td><b>Instructions</b></td><td><b>1</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td><b>6</b></td><td><b>7</b></td><td><b>8</b></td><td><b>9</b></td><td><b>10</b></td><td><b>11</b></td><td><b>12</b></td>
+	</tr>
+	<tr>
+		<td><code>add $t0, $t1, 40</code></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>lw  $t2, 20($t0)</code></td><td></td><td>f</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td>
+	</tr>
+	<tr>
+		<td><code>add $t3, $t3, $t2</code></td><td></td><td></td><td>f</td><td>d</td><td>d</td><td>e</td><td>m</td><td>w</td><td></td><td></td><td></td><td></td>
+	</tr>
+</tbody>
+</table>

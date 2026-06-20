@@ -1,0 +1,75 @@
+.absolute-text {
+    z-index: 101; 
+    position: absolute; 
+}
+.binary-input {
+    z-index: 101; 
+    position: absolute; 
+    width: 14px;
+}
+.fivebit-input {
+    z-index: 101; 
+    position: absolute; 
+    width: 45px;
+}
+.eightdigit-input {
+    z-index: 101; 
+    position: absolute; 
+    width: 90px;
+}
+.threebit-input {
+    z-index: 101; 
+    position: absolute; 
+    width: 30px;
+}
+.twobit-input {
+    z-index: 101; 
+    position: absolute; 
+    width: 22px;
+}
+.thirtytwobit-input {
+    width: 320px;
+}
+.glowing-border {
+    border: 2px solid #ff0000;
+    outline: none;
+    box-shadow: 0 0 10px #ff0000;
+}
+.feedback-box {
+    border-radius: 25px;
+    border: 2px solid #ff0000;
+    padding: 20px; 
+    margin: 0 0 20px 0;
+}
+.plainpre {
+    border: none;
+    padding: 0px;
+    margin: 0px 0px 0px 8px;
+    outline: none;
+    background-color: #ffffff;
+}
+.narrow {
+    width: 100%;
+}
+.pipeline-input {
+    height: 100%;
+    width: 100%;
+    border: none;
+    padding: 0px 0px 0px 5px;
+    margin: 0px;
+}
+table#pipeline td {
+    padding: 0px 0px 0px 5px;
+    margin: 0px;
+}
+table#pipeline span {
+    padding: 0px 0px 0px 5px;
+    margin: 0px;
+}
+.pipeline-label {
+    height: 100%;
+    width: 100%;
+    border: none;
+    padding: 0px;
+    margin: 0px;
+}

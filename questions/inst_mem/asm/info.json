@@ -1,0 +1,8 @@
+{
+  "uuid": "64523207-0dd0-4db6-9eb2-f3144ecf3587",
+  "title": "Assembly to Instruction Memory",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": ["glherman"],
+  "singleVariant": true
+}

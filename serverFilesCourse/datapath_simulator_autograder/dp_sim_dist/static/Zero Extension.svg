@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 140 101" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-945,-515)">
+        <g id="Shape-17" transform="matrix(1,0,0,1,179.998,120)">
+            <rect x="770" y="400" width="130" height="90" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+        <g id="Sign-Extender-1" transform="matrix(1,0,0,1,970.407,540)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">Zero Extender</text>
+        </g>
+        <g id="Shape-18" transform="matrix(1,0,0,1,179.998,120)">
+            <path d="M773.002,439.989C773.002,438.331 771.659,436.988 770.001,436.988C768.344,436.988 767,438.331 767,439.989C767,441.646 768.344,442.99 770.001,442.99C771.659,442.99 773.002,441.646 773.002,439.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="_16-bit-input" serif:id="16-bit-input" transform="matrix(1,0,0,1,959.124,564)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">16-bit input</text>
+        </g>
+        <g id="Shape-19" transform="matrix(1,0,0,1,179.998,120)">
+            <path d="M903.002,469.989C903.002,468.331 901.659,466.988 900.001,466.988C898.344,466.988 897,468.331 897,469.989C897,471.646 898.344,472.99 900.001,472.99C901.659,472.99 903.002,471.646 903.002,469.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="_32-bit-output" serif:id="32-bit-output" transform="matrix(1,0,0,1,993.04,594)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">32-bit output</text>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,31 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+  <p>
+    In this problem, you are given a MIPS instruction and the values that are stored in registers. The original state of the registers are prefilled for you and the original states can be found again after you make an edit if you delete the entire contents of a textbox. Please enter the values <b>in hexadecimal</b> (include 0x prefix and all 8 hex digits) of the register file contents after the instruction below executes.
+  </p>
+</pl-question-panel>
+  <pl-code language="tasm">
+    {{{params.inst0}}}
+    {{{params.inst1}}}
+    {{{params.inst2}}}
+  </pl-code>
+
+  <pl-array-input
+    answers-name="rfinal"
+    index="[R[0], R[1], R[2], R[3], R[4], R[5], R[6], R[7]]"
+    column-names="[Register Name, State]"
+    prefill="{{params.rinit}}"
+    placeholder="{{{params.rinit}}}"
+    data-base="hex"
+    show-partial-score="true"
+    partial-credit="false"
+  ></pl-array-input>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_shbiqbxz">Example Solution Video</a></p>
+</pl-answer-panel>

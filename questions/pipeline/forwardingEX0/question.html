@@ -1,0 +1,44 @@
+<pl-question-panel>
+    <p>Determine the values of each forwarding MUX when the following instructions are in the indicated stages. Enter MUX control signals as binary numbers with the appropriate number of bits.  If the output of the forwarding MUX does not matter, choose input 0.</p>
+</pl-question-panel>
+
+<div class="alert alert-danger" role="alert">
+<p>Reminders:</p>
+<ul>
+<li>Instructions farther to the right are being executed before instructions to the left. For example, the following code is on the pipeline.</li>
+<pl-code language="bash">
+sub $1, $2, $3
+or $10, $3, $6
+add $2, $10, $1
+</pl-code>
+<li>Look for dependencies (a write to a register followed by a read from that register)</li>
+<li>Only dependencies need to be forwarded but not all dependencies need to be forwarded</li>
+<li>It might be helpful to write out the program that's being executed like you might normally expect to see it</li>
+</ul>
+</div>
+<h4>Q1</h4>
+<pl-overlay width="800" height="375" clip="false">
+    <pl-background>
+      <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+
+    <pl-location left="360" top="20">
+        <code>add $2, $10, $1</code>
+    </pl-location>
+    <pl-location left="555" top="20">
+        <code>or $10, $3, $6</code>
+    </pl-location>
+    <pl-location left="650" top="20" halign="left">
+        <code>sub $1, $2, $3</code>
+    </pl-location>
+
+    <pl-location left="355" top="72" halign="left">
+      <pl-binary-input answers-name="forwardA0" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="356" top="175" halign="left">
+      <pl-binary-input answers-name="forwardB0" placeholder="??" display ="inline"></pl-binary-input>
+    </pl-location>
+    <pl-location left="550" top="195" halign="left">
+      <pl-binary-input answers-name="forwardC0" placeholder="?" display ="inline"></pl-binary-input>
+    </pl-location>
+</pl-overlay>

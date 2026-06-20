@@ -1,0 +1,2 @@
+Design a circuit that counts the number of inputs set to 1, and outputs 
+the total as a 3-bit unsigned number.

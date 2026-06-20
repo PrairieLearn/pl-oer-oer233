@@ -1,0 +1,33 @@
+<pl-question-panel>
+	<p>What is the output value of the multiplexer shown with {{params.port_width}}-bit wide ports.</p>
+</pl-question-panel>
+	<pl-overlay width=275 height=310>
+		<pl-background>
+			<pl-figure file-name="mux4_flipped.png" directory="clientFilesCourse" width=150></pl-figure>
+		</pl-background>
+		<pl-location top=40 left=25>
+			{{params.a}}
+		</pl-location>
+		<pl-location top=110 left=25>
+			{{params.b}}
+		</pl-location>
+		<pl-location top=180 left=25>
+			{{params.c}}
+		</pl-location>
+		<pl-location top=250 left=25>
+			{{params.d}}
+		</pl-location>
+		<pl-location top=290 left=165>
+			{{params.select0}}
+		</pl-location>
+		<pl-location top=300 left=145>
+			{{params.select1}}
+		</pl-location>
+		<pl-location top=145 left=225>
+			<pl-string-embed answers-name="output" ignore-case="true" remove-spaces="true" display="inline" size="75" show-help-text="false"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+	<br>
+<pl-answer-panel>
+<p>S1S0 = {{params.select1}}{{params.select0}}, which is {{params.decimal}} in 2-bit unsigned binary. Therefore, we select the input I{{params.decimal}} data input to send to the output, so the output is {{correct_answers.output}}</p>
+</pl-answer-panel>

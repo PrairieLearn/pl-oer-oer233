@@ -1,0 +1,12 @@
+{
+    "controller": "pl-cache-visualizer.py",
+    "dependencies": {
+        "elementScripts": [
+            "pl-cache-visualizer.js",
+            "d3.v5.min.js"
+        ],
+        "elementStyles": [
+            "pl-cache-visualizer.css"
+        ]
+    }
+}

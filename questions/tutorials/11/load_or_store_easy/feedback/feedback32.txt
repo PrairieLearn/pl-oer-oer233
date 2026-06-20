@@ -1,0 +1,1 @@
+Reading from a local char does not require a load byte.

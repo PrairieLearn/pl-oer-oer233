@@ -1,0 +1,207 @@
+<pl-question-panel>
+<h1>THIS LAB MUST BE DONE INDIVIDUALLY</h1>
+<p>By individually, we mean that you should not be looking at anyone else's code while you complete this lab. You are welcome to discuss high level strategies or to ask clarifying questions about what the C code does, but you should not be discussing specific MIPS instructions.</p>
+
+<markdown>
+## Learning Objectives
+
+This lab involves writing MIPS procedures. Specifically, the concepts involved are:
+
+1. Arrays, pointers, and structures in MIPS
+2. MIPS control flow (conditionals, loops, etc.)
+3. MIPS function calling conventions
+
+## Instructions
+Implement the `toggle_light` function.
+</markdown>
+
+<div id="instructions">
+
+<pl-hidden-hints>
+  <pl-hint hint-name="The Puzzle: Lights Out">
+<markdown>
+- The Grid: A matrix of lights that are either ON or OFF
+- The Goal: Turn all of the lights off
+- The Catch: Whenever you toggle a light, it’s horizontal and vertical neighbors also get toggled. For example, if I toggle a light at position (2, 2), the lights at positions (1, 2), (3, 2), (2, 1), and (2,3) get toggled as well.
+
+To make the process easier, we have broken down the solution into modular functions that you can use. Your task over the next few weeks will be to write these functions in MIPS assembly.
+
+Your first task is simple but vital: **zeroing out the solution grid**. Think of this as "clearing the whiteboard" before you start your work. In later labs, you will be given a `puzzle` grid (the problem) and a `solution` grid (where you record your moves). You must initialize the `solution` Grid to all zeros to ensure no "garbage" values from previous runs interfere with your logic. **Note**: You are not toggling neighbors here; you are simply setting every memory address in the solution array to 0.
+
+The solution grid is a 2D array of chars with the same dimensions as the puzzle. Each element in the solution grid corresponds with one light in the puzzle. Later, when you start solving the puzzle, you will store the moves you make in the solution array. When checking your solution, we will apply the various actions that you took to the puzzle grid to see if all the lights get turned off. A cell with value “0” corresponds to no action, and a cell with value “1” corresponds to a toggle (we will toggle the state of the corresponding light in the puzzle).
+</markdown>
+  </pl-hint>
+  <pl-hint hint-name="The Puzzle (Part 2): num_colors and action_num">
+<markdown>
+One new thing you will have to deal with in this lab is the `num_colors` variable. `num_colors` represents the number of colors a light on the grid can have, with the OFF state also being counted as a color. For example, if `num_colors = 2`, your light can either be **OFF** or **ON**. If `num_colors = 3`, your light can **OFF**, **COLOR1**, or **COLOR2**. Toggling the light in this case would simply progress the color of the light. For example, **OFF** would become **COLOR1**, **COLOR1** would become **COLOR2**, and **COLOR2** would become **OFF**. Don’t worry, `num_colors` is limited to `2` or `3` for the puzzles we will use.
+
+In the context of this puzzle, `action_num` is the value that determines how much the state of a light changes during a toggle.
+
+Think of it as the “step count” of your move:
+
+Standard Toggle: If `action_num` is `1`, you move the light forward by one color (e.g., from **OFF** to **COLOR1**).
+Multi-Step Toggle: If `action_num` is `2`, you skip ahead two steps (e.g., from **OFF** directly to **COLOR2**).
+
+To ensure the color stays within the allowed range (for example, if there are only 2 colors, a "2" should wrap back around to "0"), so you must use the modulo operator.
+</markdown>
+<pl-code language="text">
+NewColor=(CurrentColor+ActionNumber) mod NumberofColors
+</pl-code>
+</pl-hint>
+<pl-hint hint-name="The Puzzle (Part 3): LightsOut struct">
+<markdown>
+Information about your puzzle is stored in the `LightsOuts` structure. In assembly, a structure is just a sequence of data in memory. To find the values you need, you must look at specific "offsets" (distances) from the start of the structure:
+
+- Total Rows (`num_rows`): Located at the very beginning of the structure.
+- Total Columns (`num_cols`): Located 4 bytes after the start.
+- Number of Colors (`num_colors`): Located 8 bytes after the start.
+- The Board (`board`): The actual array of light values begins 12 bytes after the start.
+</markdown>
+</pl-hint>
+  <pl-hint hint-name="2D arrays">
+<markdown>
+The `puzzle` and `solution` grids are 2D arrays but memory is laid out in 1D. So the question is how is the array laid out in memory. To understand how this works, let's work through an example.
+
+Let us start with a simple grid, say a `3 x 3` grid. Each tile in the grid stores a value. Thus, the grid matrix will be encoded as:
+
+$$
+\begin{bmatrix}
+0 & 1 & 1 \\
+0 & 0 & 1 \\
+0 & 0 & 0 \\
+\end{bmatrix}
+$$
+
+The rows go from top to bottom, starting with index 0. The columns go from left to right, starting with index 0. To identify a single cell, you might typically `grid[row][col]`, where `row` is the row index and `col` is the column index. In the example above, `grid[0][1]` stores `1` as do `grid[0][2]` and `grid[1][2]`, while the rest store `0`. 
+
+### Mapping 2D to 1D
+
+In the above `grid` example, the `grid` could be declared in C as a 2D array `int grid[3][3]`, where the first number is the row count and the second number is the column count. Fundamentally, a 2D array is just like a 1D array, but with some fancy indexing. The reason for this is that, in C, a 2D array is laid out in memory in **row-major ordering** as if it was a 1D array. This means that the elements in one row are adjacent to each other, and the next row will start right after the previous row. For our example, it will look like this in memory:
+
+$$
+\fbox{0}\fbox{1}\fbox{1}
+\fbox{0}\fbox{0}\fbox{1}
+\fbox{0}\fbox{0}\fbox{0}
+$$
+
+In essence, `int grid[3][3]` is equivalent to `int grid[3*3]` or `int grid[9]`. So to access an element in a 2D array, we can generically write the formula of `array[row][col]` as `array[row * NUM_COLUMNS + col]`. We use this latter approach for this and later labs. 
+</markdown>
+  </pl-hint>
+  <pl-hint hint-name="Testing / Debugging Tips">
+<ul>
+  <li>
+    This question provides a local test case in the <code>.data</code> segment of <code>toggle_light.s</code>.
+    You may change the bytes locally to try different boards in the debugger.
+  </li>
+  <li>
+    Do not rename the labels <code>num_rows</code>, <code>num_cols</code>, or <code>board</code>.
+    The debugger harness expects these labels to exist.
+  </li>
+  <li>
+    Array pointers passed in registers (e.g. <code>$a2</code>) store addresses, not array contents.
+  </li>
+  <li>We have defined the `MAX_GRIDSIZE` to be 16, meaning that each array can be at most char[MAX_GRIDSIZE*MAX_GRIDSIZE] or 256 Bytes in maximum size. You do not need to test whether your code can handle larger grid sizes.</li>
+  <li>Make sure you don't toggle a neighbor that doesn't exist (e.g., if you toggle a light on the top edge (Row 0), there is no neighbor "Above" it.). If you ignore these checks, your code will overwrite other parts of the memory structure, likely corrupting the `num_rows` or `num_cols` values and causing your program to crash. </li>
+  <li><b>We recommend not writing the whole function at once and then testing, try testing and debugging after you write each <code>if</code> statement.</b></li>
+</ul>
+</pl-hint>
+</pl-hidden-hints>
+<markdown>
+
+We provide you with a test case in the `.data` segment (see Testing/Debugging Tips above).  
+
+</markdown>
+
+<pl-code language="c++">
+#define MAX_GRIDSIZE 16
+
+struct LightsOuts {
+    int num_rows;
+    int num_cols;
+    int num_colors;
+    unsigned char board[MAX_GRIDSIZE*MAX_GRIDSIZE];
+};
+
+void toggle_light(int row, int col, LightsOuts* puzzle, int action_num){
+    int num_rows = puzzle->num_rows;
+    int num_cols = puzzle->num_cols;
+    int num_colors = puzzle->num_colors;
+    unsigned char* board = (puzzle-> board);
+    board[row*num_cols + col] = (board[row*num_cols + col] + action_num) % num_colors;
+    if (row > 0){
+        board[(row-1)*num_cols + col] = (board[(row-1)*num_cols + col] + action_num) % num_colors;
+    }
+    if (col > 0){
+        board[(row)*num_cols + col-1] = (board[(row)*num_cols + col-1] + action_num) % num_colors;
+    }
+
+    if (row < num_rows - 1){
+        board[(row+1)*num_cols + col] = (board[(row+1)*num_cols + col] + action_num) % num_colors;
+    }
+
+    if (col < num_cols - 1){
+        board[(row)*num_cols + col+1] = (board[(row)*num_cols + col+1] + action_num) % num_colors;
+    }
+}
+</pl-code>
+</div><!-- end instructions -->
+
+
+<div id="toggle_light">
+  <pl-file-editor
+    file-name="toggle_light.s" 
+    ace-mode="ace/mode/tcl"
+    max-lines=75
+    >
+.data
+.align 2
+puzzle0:
+  .word 3          # num_rows
+  .word 3          # num_cols
+  .word 2          # num_colors
+  .byte 0 0 0      # row 0 of board
+  .byte 0 0 0      # row 1 of board
+  .byte 0 0 0      # row 2 of board
+  .space 247       # remaining unused Bytes for MAX_GRIDSIZE*MAX_GRIDSIZE Bytes
+row:        .word 1
+col:        .word 1
+action_num: .word 1
+.text
+.globl toggle_light
+toggle_light:
+# your code goes here
+{{{params.solution}}}
+
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="toggle_light" show-data-panel=true>
+  <h2>MIPS Debugger</h2>
+  <p>Use the Sync Code button to load your assembly code into the debugger. Your code will be loaded alongside a "main" function that will setup and run the provided test cases.</p>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h2>Expected Output</h2>
+  <p>Expected output for the provided test cases. Each line in the output prints the expected return value.</p>
+<pl-code>
+{{params.test0}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="toggle_light"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#toggle_light .card .card-footer');
+  });
+</script>

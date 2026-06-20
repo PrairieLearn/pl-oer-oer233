@@ -1,0 +1,8 @@
+{
+  "uuid": "adaacbe3-7e1f-4f8c-b8db-f68c8133b502",
+  "title": "Pipeline Performance (Question 4)",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"],
+  "singleVariant": true
+}

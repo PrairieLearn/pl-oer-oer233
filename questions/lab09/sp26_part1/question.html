@@ -1,0 +1,188 @@
+<pl-question-panel>
+<markdown>
+## Learning Objectives
+
+- Use memory-mapped I/O to send outputs and receive inputs in software
+- Handle interrupts in software
+
+### Introduction
+For this semester, we have deployed SPIMbot to a strange but extremely joyous land, which is inhabited
+    by adorable bunnies. These bunnies are known to have mystical powers of cuteness that can fix almost
+    any problem, and it is suspected that these powers are the key towards world peace. SPIMbot must catch
+    bunnies so that their cuteness can be magnified to bring great joy and prosperity to the SPIMbot species.
+    You can befriend a bunny by giving it a carrot, at which point the bunny will jump onto SPIMbot's back.
+    Furthermore, the bunnies are very clever and will devise ways to escape from SPIMbot, so SPIMbot must
+    work very hard in order to acquire the mystical bunny cuteness.
+When SPIMbot arrives in this mysterious land, equipped with exactly 100 carrots, SPIMbot notices several
+    roaming bunnies. Capturing these bunnies will prepare SPIMbot for their mission of maximizing cuteness
+    and bringing about world peace.
+The entire SPIMbot race is counting on you to capture these bunnies to save the world, so good luck and
+    may the force be with you!
+
+### Background
+Now that you've spent some time translating C code to MIPS assembly, it's time to write some MIPS code on your own. We've created a simulation that will let you apply your MIPS knowledge to more open-ended tasks. Your code will control a virtual robot, the SPIMBot, and in this lab, you'll have to make the robot achieve a few things.
+
+
+## Run QtSpimbot
+For this lab (and lab Spimbot), you will need to develop your code locally. Please refer to Preflight 13 for setup directions.
+
+<div class="alert alert-warning" role="alert">
+  Please remember to run <code>git pull</code> before you start this lab to make sure you have the latest starter files.
+</div>
+
+For part 1 run the following command:
+
+```sh
+QtSpimbot -bot0 bots/part1.s -part1
+```
+
+**For Lab 9, do not run with the `-bot1` flag**
+
+## Instructions
+
+<div class="alert alert-danger" role="alert">
+  You are <u>HIGHLY RECOMMENDED</u> to review <strong>Preflight 13 Text and Videos</strong> and GA13 before starting, especially to see examples of using MMIO and writing interrupt handlers.
+  We also highly recommend you read the Spimbot documentation in its entirety. It won't be for naught either — you'll be using what you learn now in the final lab of the semester, Lab Spimbot.
+</div>
+
+<pl-hidden-hints>
+    <pl-hint hint-name="Spimbot Documentation">
+      <pl-template directory="clientFilesCourse" file-name="spimbot/spimbot_documentation_sp26.html" log-tag-warnings="false"></pl-template>
+    </pl-hint>
+  </pl-hidden-hints>
+
+### Searching for Bunnies
+
+- Allocate static memory in the .data section
+  - You should allocate a static memory space for your BunniesInfo struct in your `.data` section using the
+      `.space` directive
+  - You should allocate 484 bytes (4 bytes (num_bunnies int) + 4 bytes x 4 words (in
+      Bunny struct) x 30 Bunny structs)
+  - It is also recommended that you use the `.align` directive to ensure
+      word alignment
+- Load the address of this memory into a register
+- Write this address to the `SEARCH_BUNNIES` memory I/O to tell SPIMbot where the BunniesInfo struct
+    should be stored
+- Read from the struct to get the data of the bunnies
+
+
+### Catching Bunnies
+The following MMIO commands may be useful: `ANGLE`, `ANGLE_CONTROL`, `VELOCITY`, `BOT_X`, and `BOT_Y`, `TIMER`, `CATCH_BUNNY`. Read about them in the documentation [linked](#mmio) above!
+
+Here is <u>one possible</u> way of capturing a bunny (feel free to implement another way!)
+
+- Scan for bunnies and pick a bunny to catch
+- Move SPIMbot horizontally in order to match the chosen bunny's x coordinate
+- Repeat step 2 until you reach the bunny's x coordinate
+- Move SPIMbot vertically in order to match the chosen bunny's y coordinate
+- Repeat step 4 until you reach the bunny's y coordinate
+- Stop SPIMbot when it is directly above the tile
+- Catch the bunny with `CATCH_BUNNY`
+
+
+### Playpen
+
+- `PLAYPEN_LOCATION` will return a 32-bit number where the upper 16 bits have the x_location and the lower
+    16 bits have the y_location
+- Once you know where your playpen is located and SPIMbot is armed with bunnies, SPIMbot can drive above the playpen, and place bunnies into the playpen
+- You can control SPIMbot's bunny placement mechanism by writing to the `PUT_BUNNIES_IN_PLAYPEN` memory mapped I/O address with a non-negative integer representing the number of bunnies you want to place in the playpen
+
+### Objectives
+
+In Part 1, your SPIMBot must catch and put 100 Zetners of bunnies into the playpen within the time limit of 10,000,000 cycles.
+Here are some key points to recap what you'll need for this lab
+
+In Part 1, the bot starts with 100 carrots and need to catch 100 Zetners of bunnies into the playpen. All objectives are:
+
+- Capture one bunny (5 points)
+- Put a bunny in the playpen (5 points)
+- Capture 100 Zetners of bunnies and put them in the playpen (10 points)
+
+Other information:
+- MAXIMUM POSSIBLE POINTS: 20
+- Time Limit: 10,000,000 cycles
+- SPIMBot, bunnies, and the playpen will start in a fixed location
+- SPIMBot will start with 100 carrots
+- There will be 10 bunnies with different weights at the beginning
+- Each bunny will weigh between [5, 20] Zetners
+- Bunnies will not move in this part (will not hop, escape, etc.)
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Hints (please read if you are stuck)">
+Important notes: 
+
+1. You will waste 1 carrot if you use `CATCH_BUNNY` when there is no bunny within 5 pixels of SPIMbot's current location.
+2. If the provided number of bunnies to `PUT_BUNNIES_IN_PLAYPEN` is larger than the number of bunnies carried, or if the bot location is not within 5 pixels of the playpen location, this action will fail entirely (neither bunnies carried, nor bunnies in the playpen will change)
+3. The SPIMbot can only carry up to 100 Zetners of bunnies at once.
+4. Due to inaccuracies with SPIMbot's sensors, you should aim for the center of the bunny.
+5. You do not need to implement interrupts for this part (but you can if you want).
+6. You should make sure you don't hit the boundary since if the bot hits the boundary, its velocity will be set to 0. Alternatively you can handle the bonk interrupt and set your velocity back to normal upon hitting the boundary.
+7. Don't forget that your SPIMbot has a radius of approximately 5 so you will hit the boundary before your x or y coordinate reaches 0 or 300.
+8. SPIMbot automatically exits after 10,000,000 cycles, so make sure your SPIMbot is efficient enough to catch  and put 100 Zentners of bunnies into the playpen before it exits.
+9. Don't forget about the `-debug` flag. It will printout extra useful information that could help you debug your SPIMbot.
+10. You can repeatedly check your bot's position against a target and stop moving once you've reached it.
+    - You could also use the timer to stop after moving for a certain amount of time.
+11. The spimbot's velocity is expressed in units of pixels per 10,000 cycles.
+    - At the max speed of 10, it moves at 10 pixels per 10,000 cycles.
+
+  </pl-hint>
+</pl-hidden-hints>
+
+
+
+### Debugging
+
+Below is an example of how to print things out from your program. This, along with the debug messages that QtSpimbot writes to the terminal (which you can see with `-debug`, please refer to [section 5.1](#cl-args) in the spimbot documentataion Useful Command Line Arguments), can be very useful for debugging your code.
+
+```sh
+# example printing function that takes two arguments ($a0, $a1) 
+# and prints them with a space between and then a return.	
+print_xy:
+  # this syscall takes $a0 as an argument of what INT to print
+  li	$v0, PRINT_INT
+        syscall
+
+  li	$a0, 32		#space
+  li	$v0, PRINT_CHAR
+        syscall
+
+  move	$a0, $a1
+  li	$v0, PRINT_INT
+        syscall
+  
+  li	$a0, 13		#return
+  li	$v0, PRINT_CHAR
+        syscall
+  
+  jr	$ra
+```
+
+### Checking Your Solution
+
+You can check your solution on the terminal in `http://localhost:3000/` (your docker session's terminal). After running Spimbot, you should see your score and our test cases for feedback in the terminal. 
+
+<pl-figure directory="clientFilesCourse" width="600" file-name="spimbot/images/example-solution-std_out.png"></pl-figure>
+
+---
+
+# Upload file
+<pl-hidden-hints>
+  <pl-hint hint-name="Where is my file?">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/upload_instructions.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+Upload your edited `part1.s` file when you want to grade it
+<pl-file-upload file-names="part1.s"></pl-file-upload>
+</markdown>
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

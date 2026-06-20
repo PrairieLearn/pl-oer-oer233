@@ -1,0 +1,154 @@
+<pl-question-panel>
+
+<p>Suppose we want to write an efficient C++ function to count the number of bits that are equal to one in an n-bit unsigned integer. Here is a simple (but <b>inefficient</b>) way to solve the problem:</p>
+<pl-code language="cpp" source-file-name="countOnes_slow.cpp" directory="clientFilesQuestion"></pl-code>
+
+<p>This is inefficient, because it takes $O(n)$ operations on $n$-bit numbers to count the number of ones in an $n$-bit integer (i.e., The loop ierates 32 times for 32 bits).</p>
+
+<div class="alert alert-danger" role="alert">
+Recall from CS 125/173/225: $O(n)$ means (roughly) at most $c \cdot n$, for some constant $c > 0$
+</div>
+
+<p>We can write a more efficient version of this code that takes only $O(\log_2 n)$ operations on $n$-bit numbers by using what we know about binary addition, bitwise logical operations, and bitshift operations. Notice how the assignments to <code>input</code> look like an "unrolled" loop that iterates 5 times ($\log_2 32 = 5$). For the remainder of this problem, we will have you explore why this algorithm works.</p>
+<pl-code language="cpp" source-file-name="countOnes_sol.cpp" directory="clientFilesQuestion"></pl-code>
+
+<ul>
+<li>Treat each integer as 32, 1-bit counters. Pair adjacent counters off, and add each pair. The result will be 16 2-bit counters.</li>
+<li>Take these 16 2-bit counters and pair adjacent counters off. Add the pairs of counters to produce 8 4-bit counters.</li>
+<li>Keep pairing and adding in this fashion until you get a single 32-bit counter, which will contain the result.</li>
+</ul>
+
+<p>Let's work through the following 16-bit example: 0x8BDA = 1000101111011010</p>
+
+<div class="alert alert-danger" role="alert">
+When typing long bit strings, we like to type them in groups of 4 to make it easier to read (and convert to hexadecimal). For example, write 0x8BDA = 1000 1011 1101 1010. You may use spaces in your answers below.
+</div>
+
+<div class="alert alert-danger" role="alert">
+You do not need to fill in all answer boxes before checking your work. 
+</div>
+
+</pl-question-panel>
+<table class="table table-striped table-bordered tt-table">
+  <tr>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td>0</td>
+    <td>1</td>
+    <td>0</td>
+    <td>1</td>
+    <td>1</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td colspan="16">Add pairs of bits together and write the sums in 2-bit unsigned binary below</td>
+  </tr>
+  <tr>
+    <td colspan="2"><pl-string-embed answers-name="sum1_7" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="01" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_6" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="00" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_5" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="01" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_4" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="10" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_3" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="10" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_2" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="01" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_1" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="01" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="2"><pl-string-embed answers-name="sum1_0" display="inline" show-help-text="false" remove-spaces="true" size="35" placeholder="??" correct-answer="01" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td colspan="16">Add pairs of 2-bit unsigned binary integers together and write the sums in 4-bit unsigned binary below</td>
+  </tr>
+  <tr>
+    <td colspan="4"><pl-string-embed answers-name="sum2_3" display="inline" show-help-text="false" remove-spaces="true" size="50" placeholder="????" correct-answer="0001" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="4"><pl-string-embed answers-name="sum2_2" display="inline" show-help-text="false" remove-spaces="true" size="50" placeholder="????" correct-answer="0011" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="4"><pl-string-embed answers-name="sum2_1" display="inline" show-help-text="false" remove-spaces="true" size="50" placeholder="????" correct-answer="0011" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="4"><pl-string-embed answers-name="sum2_0" display="inline" show-help-text="false" remove-spaces="true" size="50" placeholder="????" correct-answer="0010" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td colspan="16">Add pairs of 4-bit unsigned binary integers together and write the sums in 8-bit unsigned binary below</td>
+  </tr>
+  <tr>
+    <td colspan="8"><pl-string-embed answers-name="sum3_1" display="inline" show-help-text="false" remove-spaces="true" size="80" placeholder="???? ????" correct-answer="00000100" qpanel-badges="true"></pl-string-embed></td>
+    <td colspan="8"><pl-string-embed answers-name="sum3_0" display="inline" show-help-text="false" remove-spaces="true" size="80" placeholder="???? ????" correct-answer="00000101" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+  <tr>
+    <td colspan="16">Add the 8-bit unsigned binary integers together and write the sum in 16-bit unsigned binary below</td>
+  </tr>
+  <tr>
+    <td colspan="16"><pl-string-embed answers-name="sum4_0" display="inline" show-help-text="false" remove-spaces="true" size="180" placeholder="???? ???? ???? ????" correct-answer="0000000000001001" qpanel-badges="true"></pl-string-embed></td>
+  </tr>
+</table>
+
+<p>Convert your final 16-bit unsigned binary number to decimal.</p>
+<pl-integer-input answers-name="final" label="Number of 1s =" correct-answer="9" allow-blank="true"></pl-integer-input>
+<pl-question-panel>
+
+<h4>Doing things efficiently</h4>
+
+<p><strong>Is this really efficient?</strong> Think about step 1 of this algorithm. For each pair of bits, we need to perform one addition operation - this means $n/2$ additions for an $n$-bit number. For step 2, we need to perform one addition operation for each of the 16 2-bit counters - this means $n/4$ additions are required for this step. We can continue this trend until we are left with a single 32-bit counter. After all steps are complete, we are left with an algorithm that requires $O(n)$ operations!</p>
+
+<p>The trick to achieve $O(\log_2 n)$  is to do all these additions together (in parallel). To pair off adjacent counters, we will use bitwise AND to bitmask sets of bits at a time and use bitshifts to make the alignment work. Let's repeat our example using our bitwise operations.</p>
+
+<div class="alert alert-danger" role="alert">
+Your computer's built-in calculator should have a "programmer" mode that can help you do bitwise logical operations.
+</div>
+
+<table class="table-condensed">
+<tr>
+<td colspan="2" style="text-align: left;">First, notice that every other bit is part of a different pair. We can isolate half of each pair by AND-ing with the bit-pattern 0101010101010101 (i.e. 0x5555).</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><code>&nbsp;&nbsp;1000 1011 1101 1010 (0x8BDA)</code><br><code>&amp; 0101 0101 0101 0101 (0x5555)</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>0x8BDA & 0x5555</code> = </td><td style="text-align: left;"><pl-string-embed answers-name="right_counters1" display="inline" show-help-text="false" remove-spaces="true" size="180" placeholder="???? ???? ???? ????" correct-answer="0000000101010000" qpanel-badges="true"></pl-string-embed></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;">Next, we can isolate the other half of each pair by shifting the original number to the right by 1 and then AND-ing with the same 0x5555.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>(0x8BDA >> 1) & 0x5555</code> = </td><td style="text-align: left;"><pl-string-embed answers-name="left_counters1" display="inline" show-help-text="false" remove-spaces="true" size="180" placeholder="???? ???? ???? ????" correct-answer="0100010101000101" qpanel-badges="true"></pl-string-embed></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;">Now, add the two bit strings.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>(0x8BDA & 0x5555) + ((0x8BDA >> 1) & 0x5555)</code> = </td><td style="text-align: left;"><pl-string-embed answers-name="sum1" display="inline" show-help-text="false" remove-spaces="true" size="180" placeholder="???? ???? ???? ????" correct-answer="0100011010010101" qpanel-badges="true"></pl-string-embed></td>
+</tr>
+</table>
+
+<p>Compare this last 16-bit bit string with the 8 2-bit unsigned binary numbers you calculated in the table above. What do you notice?</p>
+
+<p>Look again at the C code. You just executed the line <code>input = (input & mask1) + ((input >> 1) & mask1);</code>. We can repeat this process just a few more times (the next 4 lines of code), but we only change our bitmasks and how far we shift to make it work.</p>
+
+<pl-code language="cpp" source-file-name="countOnes_sol.cpp" directory="clientFilesQuestion"></pl-code>
+
+<p>This type of bitmasking and shifting is a powerful trick for improving performance. Here is another example that achieves insane code performance improvements (start <a href="https://youtu.be/c33AZBnRHks?t=865">here</a> for the juicy bits, but we recommend watching the whole thing)</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/c33AZBnRHks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</pl-question-panel>
+
+<style>
+  .tt-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .tt-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .tt-table th, .tt-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

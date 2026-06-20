@@ -1,0 +1,44 @@
+<pl-question-panel>
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+<pl-hidden-hints>
+  <pl-hint hint-name="Video and Tutorial">
+      <iframe id="kmsembed-1_sgbhvelb" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_sgbhvelb/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+<p>In programming languages like C, you will see Boolean operators used in two different ways: bitwise logical operations and logical operations. Bitwise logical operations are foundational computations that we can use to construct more complicated computations like addition and subtraction.</p>
+<p>Bitwise logical operators</p>
+<ul>
+<li><code>&</code> (bitwise AND)</li>
+<li><code>|</code> (bitwise OR)</li>
+<li><code>~</code> (bitwise NOT)</li>
+<li><code>^</code> bitwise XOR)</li>
+</ul>
+<p>Bitwise logical operators perform logical operations on pairs of bits within a variable (e.g., <code>char x, y, z;  z = x & y;</code>).</p> 
+
+<p>Logical Operators</p>
+<ul>
+    <li><code>&&</code> (AND)</li>
+    <li><code>||</code> (OR)</li>
+    <li><code>!</code> (NOT)</li>
+</ul>
+<p>In contrast, logical operators perform logical operations on entire bitstrings, treating 0 (e.g., 00000000) as <code>False</code> and everything that is not 0 as <code>True</code> (e.g., <code>if (x == 0 && y == 1</code>)). Logical operations are generally used in program control structures like <code>if</code> statements or <code>for</code> loops. Note: When we say "logical operators," we do not include bitwise logical operators in that set in the same way that arithmetic operators like addition and subtraction would not be part of the set of logical operators. See below for some examples of how/when we might use these operators and how they work.</p>
+
+      <pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/bitwiseVlogical.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+ </pl-hidden-hints>
+
+
+    <p>Consider the C code below, with <code>a</code> and <code>b</code> being assigned 8-bit bit strings:</p>
+
+    <pl-code language="c++">
+        char a = {{params.A}};      // {{params.Abinary}}
+        char b = {{params.B}};      // {{params.Bbinary}}
+        char c = a {{{params.operation}}} b;    // Watchout for bitwise vs. logical operations
+    </pl-code>
+    <p>The comments indicate the 8-bit binary bit string for <code>a</code> and <code>b</code> where <code>0b</code> indicates that the following 0s and 1s are represented in binary. What will be the value of <code>c</code> after the code above executes? Include all 8 binary digits but not the <code>0b</code>.</p>
+
+</pl-question-panel>
+<p><pl-string-input answers-name="out0" label="Final value of c = 0b" remove-spaces="true" placeholder="" show-help-text="false" ignore-case="true"></pl-string-input></p>

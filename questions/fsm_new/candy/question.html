@@ -1,0 +1,40 @@
+<pl-question-panel>
+    <h2>Long-winded description</h2>
+    <p>
+        You need to design a candy machine that dispenses candies that cost 15 cents. The candy machine can accept at most one coin at a time and can accept either a nickel (5 cents) or a dime (10 cents). Therefore, the machine has two
+        inputs: <code>d</code> is 1 iff a dime is inserted and <code>n</code> is 1 iff a nickel is inserted. Anytime that a customer inserts 15 cents or more, the machine should dispense a candy. The machine has one output
+        <code>c</code> that is 1 iff a candy should be dispensed. Rather than provide change if someone overpays, the machine keeps the balance for future transactions. For example, if someone inserts money such that the machine received 20
+        cents, then the machine will dispense a candy and keep a 5 cent credit toward the next candy.
+    </p>
+    <p>
+        In the space below, draw your finite state diagram. We recommend starting with 5 states: 0 cents, 5 cents, 10 cents, 15 cents, and 20 cents. We recommend giving your state bubbles informative names (e.g., 0 cents). Then, we
+        recommend that you analyze all possible input combinations, for each state before working on the next state. <code>d,n = 0,0</code>, <code>d,n = 0,1</code>, and <code>d,n = 1,0</code> are the three possible inputs. Don't forget to
+        analyze what the output should be for each state.
+    </p>
+
+    <div class="alert alert-danger" role="alert">Note: <code>d,n = 1,1</code> is not possible. If you include <code>d,n = 1,1</code> transitions, they will be ignored.</div>
+
+    <h2>tl;dr</h2>
+    <ul>
+        <li>We have a candy machine that dispenses candies that cost 15-cents</li>
+        <li>It accepts only dimes (10 cents) and nickels (5 cents)</li>
+        <li>It can accept only one coin at a time, so <code>d,n = 1,1</code> cannot happen.</li>
+        <li>Dispenses a candy if the balance is &gt;= 15 cents</li>
+        <li>When the customer overpays</li>
+        <ul>
+            <li>the machine does not return change, but</li>
+            <li>keeps the balance for future transactions</li>
+        </ul>
+    </ul>
+
+    <div class="alert alert-danger" role="alert">
+        Your state transitions are Boolean expressions that are functions of <code>d</code> and <code>n</code>. For example, if you want to represent only a dime was inserted, you need to write <code>n'd</code> on a transition. Writing only
+        <code>d</code> actually means <code>n'd+nd</code>.
+    </div>
+
+    <div class="alert alert-warning" role="alert">
+        <strong>Give your states meaningful names</strong>
+    </div>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="dn" outputs="c" allowed-input-comb="[0,1,2]"></pl-fsm-builder-new>

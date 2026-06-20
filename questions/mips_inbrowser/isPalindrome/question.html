@@ -1,0 +1,76 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    The C code below is used to determine whether a given string is a palindrome (a string that reads the same forward and backwards). The palindrome function calls the <code>strlen</code> function. You do not know the implementation of the function, but you may call the function with the instruction <code>jal strlen</code> because we have implemented it for you.</p><p>Translate the C code below to MIPS assembly. Use coding conventions to determine which registers should be used for each variable, and be sure to save registers on the stack as appropriate. You may use any temporary variable registers you need as long as you follow coding conventions. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+ <div class="alert alert-danger" role="alert">
+<code>isPalindrome</code> calls another function. You MUST allocate some stack! Remember, you should assume that <code>strlen</code> will overwrite the content of all <code>$a</code>, <code>$t</code>, and <code>$v</code> registers
+</div>
+
+  <pl-code language=c++>
+bool isPalindrome(char* inStr){
+  int stringLength = strlen(inStr); // This function call will overwrite $a, $t, and $v registers
+  int ii = 0;
+  while (ii < stringLength/2) { // You can use div $rt, $rs, imm or sra $rd, $rt, shamt for divide by 2
+    if (inStr[ii] == inStr[stringLength - ii - 1]) {
+      ii += 1;
+    }
+    else {
+      return false;
+    }
+  }
+  return true;
+}
+  </pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="isPalindrome.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+# Test case 0
+# Strings are character arrays ending with a null/zero byte.
+.align 2
+test0_inStr:  .byte 67 83 50 51 51 0
+# Test case 1
+.align 2
+test1_inStr:  .byte 0 5 4 3
+
+.text
+.globl  isPalindrome
+isPalindrome:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

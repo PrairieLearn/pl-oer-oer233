@@ -1,0 +1,890 @@
+<h1>Data Movement Instruction Examples</h1>
+<h3>Load vs. Store</h3>
+<pl-code language="c++">
+int A[3] = {9, 0xCAFE0233, 0x1625};
+</pl-code>
+<p>Suppose that the array <code>A</code> was declared as above and that the register file and data memory have the initial states shown below. The base pointer of array <code>A</code> is stored in <code>$3</code> because <code>R[3] == 0x70000000</code>, the first address of the array. Let's suppose that <code>x</code> is a temp variable that is register allocated to <code>$2</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Suppose we wanted to perform the following operation in C code.</p>
+<pl-code language="c++">
+int x = A[1];
+</pl-code>
+<p>This would translate to the following assembly code. We use a load instruction, because we are copying data from the data memory to the register file. We use <code>lw</code> because <code>int</code> are word sized. <code>$2</code> is the destination. The address stored in <code>$3</code> is our base pointer. <code>4</code> is the address offset for <code>A[1]</code> because <code>int</code> are 4 Bytes large, we multiply the index (1) by the size of the data (4) to get the offset (4). <code>R[3]+SignExtImm</code> = <code>0x70000000+4</code> = <code>0x70000004</code>, the address of <code>A[1]</code>. Since we are copying a word of data, <code>M[0x70000004]</code> gives <code>0xCAFE0233</code> based on Little Endian ordering.</p>
+<pl-code language="bash">
+lw   $2, 4($3)
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Suppose we wanted to perform the following operation in C code.</p>
+<pl-code language="c++">
+A[0] = x;
+</pl-code>
+<p>This would translate to the following assembly code. We use a store instruction, because we are copying data from the register file to the data memory. We use <code>sw</code> because <code>int</code> are word sized. <code>$2</code> is the source of the copied data. The address stored in <code>$3</code> is our base pointer. <code>0</code> is the address offset for <code>A[0]</code> because <code>int</code> are 4 Bytes large, we multiply the index (0) by the size of the data (4) to get the offset (0). <code>R[3]+SignExtImm</code> = <code>0x70000000+0</code> = <code>0x70000000</code>, the address of <code>A[0]</code>. Since we are copying a word of data, <code>M[0x70000000]</code> becomes <code>0x00000008</code> based on Little Endian ordering.</p>
+<pl-code language="bash">
+sw   $2, 0($3)
+</pl-code>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x70000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File Final</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0xCAFE0233</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x70000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x70000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory Initial</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Data Memory Final</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x08</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<h3>Word vs. Byte</h3>
+<pl-code language="c++">
+int A[3] = {9, 0xCAFE0233, 0x1625};
+</pl-code>
+<p>Suppose that the array <code>A</code> was declared as above and that the register file and data memory have the initial states shown below. The base pointer of array <code>A</code> is stored in <code>$3</code> because <code>R[3] == 0x10010008</code>, the first address of the array.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Suppose we wrote the following MIPS assembly code.</p>
+<pl-code language="bash">
+lw   $2, 6($3)
+</pl-code>
+<p>This assembly code would take the address stored in <code>$3</code> as its base pointer and then add the constant 6 to it. The instruction would try to read from <code>R[3]+SignExtImm</code> = <code>0x10010008+6</code> = <code>0x1001000E</code>. Unfortunately, this address is not evenly divisible by 4, so this instruction would result in an "addresss unaligned error". Because of the error, what happens next will depend on what error correction (called exception handling) the hardware and the operating system support. What gets stored in the destination register is unknown (<code>R[2] = 0x????????</code>).</p>
+        </div>
+        <div class="col-sm-6">
+<p>Suppose we wrote the following MIPS assembly code.</p>
+<pl-code language="bash">
+lbu  $2, 6($3)
+</pl-code>
+<p>This assembly code would take the address stored in <code>$3</code> as its base pointer and then add the constant 6 to it. The instruction would try to read from <code>R[3]+SignExtImm</code> = <code>0x10010008+6</code> = <code>0x1001000E</code>. It can read from this address because, Bytes can be aligned with any address. The Byte at <code>0x1001000E</code> (<code>0xFE</code>) would be copied from the data memory, get zero extended, and stored in the destination register (<code>R[2] = 0x000000FE</code>).</p>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File Initial</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>ADDRESS UNLAIGNED ERROR!!</strong></p>
+<p><strong>Register File Final</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010008</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010009</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x1001000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000C</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000D</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000E</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x1001000F</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010010</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010011</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010012</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010013</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Register File Initial</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File Final</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x10010000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x000000FE</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0x10010008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000000</td><td class="memory-data">0x09</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000004</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000005</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000006</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000007</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x25</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x16</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info" role="alert">
+Note: The example on the right above is essentially type casting a portion of an <code>int</code> to be a <code>char</code>. For example, it could be executing the line of C code <code>unsigned char x = (unsigned char) (A[2] >> 16);</code>.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>More Word vs Byte</h5>
+<pl-code language="c++">
+int A[3] = {0x12345678, 0xCAFE0233, 0xDEADBEEF};
+</pl-code>
+<p>Suppose that the array <code>A</code> was declared as above and that the register file and data memory have the initial states shown below. The base pointer of array <code>A</code> is stored in <code>$1</code> because <code>R[1] == 0x04000014</code>, the first address of the array.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Suppose we wrote the following MIPS assembly code.</p>
+<pl-code language="bash">
+sw   $3, 4($1)
+</pl-code>
+<p>This assembly code would take the address stored in <code>$1</code> as its base pointer and then add the constant 4 to it. The instruction would write to the word of data starting at <code>R[1]+SignExtImm</code> = <code>0x04000014+4</code> = <code>0x04000018</code>. So the instruction would copy the whole word of data from $3 to the data memory (<code>M[0x04000018] = 0xF00DD00D</code>) using Little Endian ordering.</p>
+        </div>
+        <div class="col-sm-6">
+<p>Suppose we wrote the following MIPS assembly code.</p>
+<pl-code language="bash">
+sb   $3, 1($1)
+</pl-code>
+<p>This assembly code would take the address stored in <code>$1</code> as its base pointer and then add the constant 1 to it. The instruction would write to the Byte at <code>R[1]+SignExtImm</code> = <code>0x04000014+1</code> = <code>0x04000015</code>. So the instruction would copy the least-significant Byte of data from $3 to the data memory (<code>M[0x04000015] = 0x0D</code>).</p>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x04000014</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0xF00DD00D</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Initial Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000014</td><td class="memory-data">0x78</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000015</td><td class="memory-data">0x56</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000016</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000017</td><td class="memory-data">0x12</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000018</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000019</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001A</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001B</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001C</td><td class="memory-data">0xEF</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001D</td><td class="memory-data">0xBE</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001E</td><td class="memory-data">0xAD</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001F</td><td class="memory-data">0xDE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Final Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000014</td><td class="memory-data">0x78</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000015</td><td class="memory-data">0x56</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000016</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000017</td><td class="memory-data">0x12</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000018</td><td class="memory-data">0x0D</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000019</td><td class="memory-data">0xD0</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001A</td><td class="memory-data">0x0D</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001B</td><td class="memory-data">0xF0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001C</td><td class="memory-data">0xEF</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001D</td><td class="memory-data">0xBE</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001E</td><td class="memory-data">0xAD</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001F</td><td class="memory-data">0xDE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$1</td><td class="memory-data">0x04000014</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$2</td><td class="memory-data">0x00000008</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$3</td><td class="memory-data">0xF00DD00D</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Initial Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000014</td><td class="memory-data">0x78</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000015</td><td class="memory-data">0x56</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000016</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000017</td><td class="memory-data">0x12</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000018</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000019</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001A</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001B</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001C</td><td class="memory-data">0xEF</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001D</td><td class="memory-data">0xBE</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001E</td><td class="memory-data">0xAD</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001F</td><td class="memory-data">0xDE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+<p><strong>Final Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>A[i]</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000014</td><td class="memory-data">0x78</td><td rowspan="4" style="vertical-align: middle;">A[0]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000015</td><td class="memory-data">0x0D</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000016</td><td class="memory-data">0x34</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x04000017</td><td class="memory-data">0x12</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000018</td><td class="memory-data">0x33</td><td rowspan="4" style="vertical-align: middle;">A[1]</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x04000019</td><td class="memory-data">0x02</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001A</td><td class="memory-data">0xFE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x0400001B</td><td class="memory-data">0xCA</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001C</td><td class="memory-data">0xEF</td><td rowspan="4" style="vertical-align: middle;">A[2]</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001D</td><td class="memory-data">0xBE</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001E</td><td class="memory-data">0xAD</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x0400001F</td><td class="memory-data">0xDE</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>C to MIPS assembly coding examples</h3>
+<p>Translate the following C code example to MIPS assembly, assuming that each array's base point is allocated to <code>$4</code> and <code>$5-$9</code> may be used for temporary storage. Because the array indices in these examples are constants, we can use the constant immediate offset for indexing the arrays.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Given a short array <code>short S[10];</code>, translate the following code.</p>
+<p><strong>C code</strong>
+<pl-code language="c++">
+S[0]++;
+S[1] = S[2] + S[3];
+</pl-code>
+
+<p><strong>MIPS assembly code</strong>
+<pl-code language="bash">
+lh   $5, 0($4)  # copy S[0] to register file
+add  $5, $5, 1  # increment the copy of S[0]
+sh   $5, 0($4)  # store the copy back to S[0]
+
+lh   $5, 4($4)  # copy S[2] to regfile, 2*2 = 4 offset
+lh   $6, 6($4)  # copy S[3] to regfile, 3*2 = 5 offset
+add  $6, $5, $6 # add copies of S[2] and S[3] 
+sh   $6, 2($4)  # store sum into S[1]
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Given a char array <code>char C[10];</code>, translate the following code.</p>
+<p><strong>C code</strong>
+<pl-code language="c++">
+C[0]++;
+C[1] = C[2] + C[3];
+</pl-code>
+
+<p><strong>MIPS assembly code</strong>
+<pl-code language="bash">
+lb   $5, 0($4)  # copy S[0] to regfile, 0*2 = 0 offset
+add  $5, $5, 1  # increment the copy of S[0]
+sb   $5, 0($4)  # store the copy back to S[0]
+
+lb   $5, 2($4)  # copy C[2] to regfile, 2*1 = 2 offset
+lb   $6, 3($4)  # copy C[3] to regfile, 3*1 = 3 offset
+add  $6, $5, $6 # add copies of S[2] and S[3] 
+sb   $6, 1($4)  # store sum into S[1], 1*1 = 1 offset
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>Translate the following C code example to MIPS assembly, assuming that each array's base point is allocated to <code>$4</code> and <code>$5-$9</code> may be used for temporary storage. Because the array index in these examples are variables, we cannot use the constant immediate offset for indexing the arrays. We instead manually calculate the base+offset and store a temporary pointer in a temporary pointer that points directly to our target array element. The load and store instructions are I-type instructions and cannot take a third variable argument.</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p>Given an int array <code>int A[10];</code> and a variable <code>i</code> that is register allocated to <code>$12</code>.</p>
+<p><strong>C code</strong>
+<pl-code language="c++">
+A[i+1] = A[i] + 1;
+</pl-code>
+
+<p><strong>MIPS assembly code</strong>
+<pl-code language="bash">
+mul  $5, $12, 4 # multiple index by data size to get the offset
+add  $5, $4, $5 # add based pointer to the offset, 
+                # to get a temporary pointer to A[i]
+lw   $6, 0($5)  # copy A[i] to register file
+add  $6, $6, 1  # increment the copy of A[i]
+sw   $6, 4($5)  # store the copy back to A[i+1]
+                # use the constant offset to add the constant 1*4
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p>Given a char array <code>char C[10];</code> and a variable <code>i</code> that is register allocated to <code>$12</code>.</p>
+<p><strong>C code</strong>
+<pl-code language="c++">
+C[i+1] = C[i] + 1;
+</pl-code>
+
+<p><strong>MIPS assembly code</strong>
+<pl-code language="bash">
+mul  $5, $12, 1 # multiple index by data size to get the offset
+add  $5, $4, $5 # add based pointer to the offset, 
+                # to get a temporary pointer to C[i]
+lb   $6, 0($5)  # copy A[i] to register file
+add  $6, $6, 1  # increment the copy of C[i]
+sb   $6, 1($5)  # store the copy back to C[i+1]
+                # use the constant offset to add the constant 1*1
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }

@@ -1,0 +1,7 @@
+.rf-bullet {
+    padding-inline-start: 25px;
+}
+
+.rf-bigger-spacing > li:not(:last-child) {
+    margin-bottom: 2px;
+}

@@ -1,0 +1,47 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/caller_callee",
+    "example": false,
+    "function_name": "caller_callee",
+    "question_name": "caller_callee",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "xptr": 33,
+            "yptr": 44
+        },
+        {
+            "name": "test1",
+            "xptr": 1,
+            "yptr": 2
+        },
+        {   "name": "test2" },
+        {   "name": "test3" },
+        {   "name": "test4" },
+        {   "name": "test5" },
+        {   "name": "test6" },
+        {   "name": "test7" },
+        {   "name": "test8" },
+        {   "name": "test9" },
+        {   "name": "test10" },
+        {   "name": "test11" },
+        {   "name": "test12" },
+        {   "name": "test13" },
+        {   "name": "test14" },
+        {   "name": "test15" },
+        {   "name": "test16" },
+        {   "name": "test17" },
+        {   "name": "test18" },
+        {   "name": "test19" },
+        {   "name": "test20" },
+        {   "name": "test21" },
+        {   "name": "test22" },
+        {   "name": "test23" },
+        {   "name": "test24" }
+    ]
+}

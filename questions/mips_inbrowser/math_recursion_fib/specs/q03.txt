@@ -1,0 +1,5 @@
+  // n'th Fibonacci number
+  if (n &lt;= 1)
+    return n;
+  
+  return mips_asm(n - 1) + mips_asm(n - 2);

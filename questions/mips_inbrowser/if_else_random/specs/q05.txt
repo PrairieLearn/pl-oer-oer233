@@ -1,0 +1,8 @@
+  if (value0 != value1) {
+    value1 = 0;
+  } else if (value0 == 0) {  
+    value1 = 9; 
+  } else {
+    value0 *= 2;      // Use mul $rt, $rs, imm or mul $rd, $rs, $rt for multiplication
+  }
+  out = value0 + 2 * value1;      // Use mul $rt, $rs, imm or mul $rd, $rs, $rt for multiplication

@@ -1,0 +1,16 @@
+<pl-question-panel>
+    <p>
+        <b>{{params.op}}-extend</b> the {{params.inLength}}-bit {{params.typer}} binary number {{params.qValue}} to a {{params.outLength}}-bit {{params.typer}} binary number.
+    </p>
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+    <pl-string-input answers-name="extended" remove-leading-trailing="true" remove-spaces="true"></pl-string-input>
+</pl-hide-in-panel>
+<pl-answer-panel>
+    <p>
+        The answer is = {{correct_answers.extended}}
+    </p>
+    <p>
+        Want to watch a <a href="https://www.youtube.com/watch?v={{params.video}}" target="_blank">video demonstrating how to solve this kind of problem</a>?
+    </p>
+</pl-answer-panel>

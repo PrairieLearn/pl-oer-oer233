@@ -1,0 +1,25 @@
+<h4>Read Ports and Write ports</h4>
+<p>Most modern architecures (e.g., MIPS, ARM, RISC-V) are designed to make simple arithmetic (e.g., <code>x = y + z;</code>) and bitwise logical operations (e.g., <code>x = y & z</code>) extremely fast. In these operations we need to "read" the <span style="color:#ff0000;">data</span> of two registers (e.g., <code>y</code> and <code>z</code>) and "write" <span style="color:#ff0000;">data</span> to one register (e.g., <code>x</code>). Ports are the "exit" and "entry" points for reading and writing data to/from the register file. Consequently, most register files have 2 read ports and 1 write port. For example, below is the register file we will use in our implementation of a MIPS architecture.</p>
+
+<pl-figure file-name="tutorials/05_registers/register_file_annotated.png" directory="clientFilesCourse" alt="MIPS register file with 2 read ports and 1 write port"></pl-figure>
+
+<h5>Anatomy of a read port</h5>
+<p>A read port has two parts: a k-bit <span style="color:#00aa00;">read address</span> input (e.g., <code style="color:#00aa00;">raddrA</code>) and a N-bit <span style="color:#ff0000;">read data</span> output (e.g., <code style="color:#ff0000;">rdataA</code>).  The figure below shows the read port for a 2<sup>1</sup>x4 register file.</p>
+
+<pl-figure file-name="tutorials/05_registers/read_port.png" directory="clientFilesCourse" alt="Read port of a 2x4 register file"></pl-figure>
+
+<p>A read port is a N-bit wide, 2<sup>k</sup>-to-1 MUX. Each N-bit <span style="color:#ff0000;">data</span> input of the MUX comes from a different register. The selection input receives a k-bit <span style="color:#00aa00;">read address</span> to <span style="color:#ff0000;">select</span> which register's state to send to the read <span style="color:#ff0000;">data</span> output of the read port. Because a multiplexer is not clocked, the value read from the read port can change instantly or asynchronously without waiting for a positive clock edge. The read port is not changing the state of any register, only changing which register we are reading from.</p>
+
+<p>If a register file has r read ports, it would need r of these N-bit wide, 2<sup>k</sup>-to-1 MUXes.</p>
+
+<h5>Anatomy of a write port</h5>
+<p>A write port has three parts: a k-bit <span style="color:#00aa00;">write address</span> input (e.g., <code style="color:#00aa00;">waddr</code>), a N-bit <span style="color:#ff0000;">write data</span> input (e.g., <code style="color:#ff0000;">wdata</code>), and a 1-bit <span style="color:#0000ff;">write enable</span> input (e.g., <code style="color:#0000ff;">w_en</code>). The figure below shows the write port for a 2<sup>1</sup>x4 register file.</p>
+
+<pl-figure file-name="tutorials/05_registers/write_port.png" directory="clientFilesCourse" alt="Write port of a 2x4 register file"></pl-figure>
+
+<p>The <span style="color:#ff0000;">write data</span> input is sent to the <span style="color:#ff0000;">data</span> input of every register in the register file.</p>
+
+<p>A binary decoder with enable receives the k-bit <span style="color:#00aa00;">write address</span> and the <span style="color:#0000ff;">write enable</span> signal and creates 2<sup>k</sup> <span style="color:#0000ff;">enable</span> signals that tell registers whether to store the <span style="color:#ff0000;">write data</span>. The binary decoder will either tell no registers to store the <span style="color:#ff0000;">write data</span> (when <code style="color:#0000ff;">w_en == 0</code>) or exactly one register to store the <span style="color:#ff0000;">write data</span> (when <code style="color:#0000ff;">w_en == 1</code>)</p>
+
+<h5>Put at all together</h5>
+<pl-figure file-name="tutorials/05_registers/2x4_register_file_annotated.png" directory="clientFilesCourse" alt="Write port of a 2x4 register file"></pl-figure>

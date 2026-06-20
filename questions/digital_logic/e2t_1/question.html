@@ -1,0 +1,24 @@
+<pl-question-panel>
+    <p>
+        Fill out the truth table for the following Boolean expression: 
+    </p>
+
+    <pl-code>f(x,y)={{params.expression}}</pl-code>
+
+    <br>
+</pl-question-panel>
+<pl-truth-table
+        answers-name = "out"
+        input-name = "[x,y]"
+        output-name = "out"
+        show-cell-score = "true">
+</pl-truth-table>
+
+<pl-answer-panel>
+    <p>
+        {{params.feedback_message}}
+      
+    </p>
+    
+    <p>Want to watch a <a href="https://www.youtube.com/watch?v={{params.video_hash}}" target="_blank">video demonstrating how to solve this kind of problem</a>?</p>
+</pl-answer-panel>

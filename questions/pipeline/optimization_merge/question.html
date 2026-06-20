@@ -1,0 +1,78 @@
+<pl-question-panel>
+  <p>Consider the pipelined datapath discussed in class below.</p>
+  <div class="center-container">
+    <img width="75%" src="clientFilesQuestion/pipeline_datapath.png">
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="center-table" border = "1">
+      <tr>
+        <th>Component</th>
+        <th>Latency in ns</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td>${{params.inst_mem}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>${{params.reg_read}}$</td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td>${{params.alu}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>${{params.data_mem}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>${{params.reg_write}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    Use the component latencies above to determine which two stages can be merged into one stage in order to maximally improve the latency of executing a single instruction?
+  </p>
+</pl-question-panel>
+<pl-checkbox answers-name="stages" weight="1" inline="true" fixed-order="true">
+  <pl-answer correct={{params.IF}}>IF</pl-answer>
+  <pl-answer correct={{params.ID}}>ID</pl-answer>
+  <pl-answer correct={{params.EX}}>EX</pl-answer>
+  <pl-answer correct={{params.MEM}}>MEM</pl-answer>
+  <pl-answer correct={{params.WB}}>WB</pl-answer>
+</pl-checkbox>
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_5hgpgzyg" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_5hgpgzyg/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

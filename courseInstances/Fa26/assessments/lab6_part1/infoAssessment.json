@@ -1,0 +1,95 @@
+{
+  "uuid": "b881ec11-baa6-47bc-9a50-6c4fbd627e8b",
+  "type": "Exam",
+  "title": "Lab 6 Part 1 (Done Individually, No Teams!)",
+  "module": "Week6",
+  "set": "Lab",
+  "number": "06.1",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 105,
+      "startDate": "2026-09-28T00:00:00",
+      "endDate": "2026-10-01T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-01T23:59:59",
+      "endDate": "2026-10-02T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-10-02T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p><b>You are strongly encouraged to develop and test your code before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "6.1.1 zero board",
+      "questions": [
+        {
+          "id": "lab06/sp26_part1",
+          "points": [
+            20,
+            20,
+            16,
+            12,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<h2>8-bit Comparator</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<pl-hidden-hints>
+  <pl-hint hint-name="Modular Design (Comparator explanation)">
+<iframe id="kmsembed-1_pzz75ih7" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_pzz75ih7/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/modular_design.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>Last lab, you debugged a 1-bit comparator. You can use the tutorial above to refresh your memory if you wish. The tutorial shows a 4-bit comparator created by chaining 4, 1-bit comparators together. In this lab, you will create the circuit for the 8-bit comparator circuit shown below (You can right-click and open the image in a new tab so you see a bigger copy of it).
+
+<div class="alert alert-info" role="alert">
+The circuit you implement in Verilog should match the diagram exactly, including the variable names! When creating circuits with multiple modules,  your job is to implement the circuit as shown and not try to come up with your own implementation. We're serious!</p>
+</div>
+
+<pl-figure file-name="comparator8.png"></pl-figure>
+
+<h2>Instructions</h2>
+<p>In the workspace below, we provide you with a correct Verilog implementation of a 1-bit comparator (<code>comparator1.v</code>) and a buggy implementation of an 8-bit comparator (<code>comparator8.v</code>). Using the debugging resources and tools that we have taught you so far, debug the 8-bit comparator circuit. Try to make as few edits to the provided <code>comparator8.v</code> as possible. You will need to write your own test bench, but we provide some test cases to help you get started.</p>
+
+<div class="alert alert-info" role="alert">
+The bugs in the comparator circuit reflect actual bugs we frequently see in students' code or are there to make sure you created a good test bench.
+</div>
+
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Error Cheat Sheet">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/verilog_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Example Bug Finding Using Waveform Viewer">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/waveform_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Waveform Viewer Primer">
+    <pl-template directory="clientFilesCourse" file-name="waveform_viewer.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<h2>Compiling, Running and Testing</h2>
+<p>We provide a partial test bench. Add more test cases to your test bench to help you debug the code. You can compile your code with the test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o comparator8_exe comparator1.v comparator8.v comparator8_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'comparator8_exe' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./comparator8_exe
+</pl-code>
+
+<p>Alternatively, you can use the <code>Makefile</code> to do this all for you with the following command:</p>
+
+<pl-code language="text">
+     make comparator8
+</pl-code>
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

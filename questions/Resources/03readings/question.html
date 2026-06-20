@@ -1,0 +1,29 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<p><iframe id="kmsembed-1_80fskhv1" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_80fskhv1/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe><iframe id="kmsembed-1_v4vh1wg7" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_v4vh1wg7/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe><iframe id="kmsembed-1_guzdf3kf" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_guzdf3kf/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe><iframe style="width: 25vh;" src="https://www.youtube.com/embed/BrMdkjQylRY" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe></p>
+<p>Video credits: Geoffrey Herman and Craig Zilles, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+<p>Computers can do two things: store state and manipulate state. The primary machanism for manipulating state is the Arithmetic Logic Unit.</p>
+
+<p>The Arithmetic Logic Unit is the main muscle of the processor. It performs all of the arithmetic operations and bitwise logical operations that we taught you so far. To understand how an ALU works, you need to understand the concepts of data and control. Data is <strong>what</strong> information we are processing and control tells us <strong>which</strong> operation to perform in processing that data. For example, the ALU is responsible for implementing C code like <code>X = A + B;</code> or <code>X = A & B;</code>. The ALU takes in two pieces of data (e.g., <code>A</code> and <code>B</code>) and produces one new piece of data (e.g., <code>X</code>). We use control bits to decide which operation to perform (e.g., <code>+</code> or <code>&</code>). To help you recognize when a wire is treated as data or as control, we will use red for <span style="color:Red">data</span> and blue for <span style="color:Blue">control</span>.</p>
+
+<p>To build the ALU, we use modular design. We design both a 1-bit arithmetic unit and a 1-bit logic unit. We then chain those circuits together.</p>
+
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/adders.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/multibit_adder.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/mux.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/logic_unit.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/alu.html" log-tag-warnings="false"></pl-template>
+
+
+<h2>Supplemental Optional Reading:</h2>
+<p>Mano &amp; Kime 4th Ed., 4.3</p>
+
+</pl-question-panel>
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

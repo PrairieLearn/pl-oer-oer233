@@ -1,0 +1,39 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_mhk8v3z8" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_mhk8v3z8/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_7l47qwor" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_7l47qwor/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+
+<h2>Cache Writing</h2>
+<p>Ideally, we don't just want to read from our caches/memories, but we want to also write the results of our calculations back to caches and also later to the main memory. This poses a problem if we take either of 2 naive solutions: 1) if we write back to both the cache and memory, then every store instruction becomes a cache miss, degrading performance or 2) if we write back only to the cache to get cache hits, then our cache will get out of sync with main memory. To solve this problem, we generally use "write-back" caches that add one more piece of meta-data - a dirty bit - that keep track of when a cache block gets out of sync with main memory.</p>
+
+<p>When a cache block is brought into the cache, it is set to be valid (valid bit = 1) and clean (dirty bit = 0). The dirty bit will stay 0 until a store is performed in the cache block at which point the dirty bit is set to 1. The dirty bit will stay 1 until the cache block is replaced.&nbsp;</p><p>If the dirty bit is 0 when the cache block is replaced, no data is copied back to main memory.</p>
+
+<p>If the dirty bit is 1 when the cache block is replaced, then we copy the contents of the cache block back to main memory.</p>
+
+<h2>Pre-fetching</h2>
+
+<p>One reason that caches are effective is that we can reasonably predict that if an address in memory is accessed that it will either be 1) accessed again soon (i.e., temporal locality) or 2) nearby addresses will be accessed as well soon (i.e., spatial locality). Pre-fetching takes the second, spatial-locality-based, prediction a step further by predicting that cache blocks that are a bit further away will also like be accessed soon. For example, if we are traversing a very long array, we will be able to detect that pattern in our code (either the programmer or the hardware can do make detect this pattern). We (or the hardware) can use pre-fetching to indicate to our cache/main memory that we expect that we will use data from future addresses based on a predictable pattern in the code and start getting that data copied to the cache before we actually access it with our program.</p>
+
+<p>Hardware can pretty much only pre-fetch addresses that are part of an array traversal or some other very predictable data structure.</p>
+
+<p>Humans can help hardware pre-fetching by enabling pre-fetching of unpredictable addresses such as those in linked lists or other linked data structures.</p>
+
+<h4>Tips for solving code to hits/misses problems</h4>
+<ul>
+  <li>Determine the dimensions of the cache</li>
+  <li>Trace the C code to identify the order of addresses it accesses</li>
+  <li>Map the sequence of accesses to their, tag, set index, and block offset  (note: once you determine the set index and block offset of an element of an array, A[0] for example, it will always have the same index and offset for each iteration)</li>
+  <li>Keep track of the number of hits/misses for each iteration of a loop</li>
+  <li>If there are multiple traversals over the same data structure, pay attention to what data is left in the cache after a traversal</li>
+  <li>After tracing several iterations, find a pattern and extrapolate</li>
+</ul>
+
+<p>Sorry we don't have more text for this section ready yet.</p>
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

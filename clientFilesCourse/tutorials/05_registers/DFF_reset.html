@@ -1,0 +1,81 @@
+<h2>D flip-flop with Asynchronous Reset</h2>
+
+<pl-figure file-name="tutorials/05_registers/ff_reset.png" directory="clientFilesCourse" alt="A flip-flop takes an input D, a clock signal, and a reset, then outputs Q."></pl-figure>
+
+<p>An asynchronous reset lets us initialize a computing system to a known state (e.g., everything equals 0).</p>
+
+<p>When <code>reset==0</code>, the D flip-flop maintains its normal behavior, changing only on a positive clock edge (<code>Q<sup>+</sup>=D</code>). When <code>reset==1</code>, the D flip-flop immediately resets its value to 0, ignoring the clock (<code>Q=0</code>).</p>
+
+
+<p style="text-align: center;"><strong>D flip-flop with asynchronous reset behavior table</strong></p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><code>reset</code></th><th><code>clk</code></th><th>Behavior</th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>0</td><td>Not Positive Edge</td><td><code>Q = Q</code></td>
+	</tr>
+	<tr>
+		<td>0</td><td>Positive Edge</td><td><code>Q<sup>+</sup> = D</code></td>
+	</tr>
+	<tr>
+		<td>1</td><td>x (don't care)</td><td><code>Q = 0</code></td>
+	</tr>
+  </tbody>
+</table>
+
+<p>In the timing diagram below, just before positive clock edge 1, <code>reset==0</code> and <code>D==1</code>, so <code>D</code> can change the state of <code>Q</code> after the positive clock edge (i.e., <code>Q</code> rises to 1 after clock edge 1). However, <code>reset==1</code> halfway between clock edge 1 and 2. The asynchronous reset immediately drives the state <code>Q</code> back to 0, ignoring the clock.</p>
+
+<pl-figure file-name="tutorials/05_registers/async_reset_timing.png" directory="clientFilesCourse" alt="Timing diagram for D flip-flop with asynchronous reset."></pl-figure>
+
+<h2>D flip-flop with "Synchronous Reset"</h2>
+<p>A synchronous reset also lets us initialize a computing system to a known state (e.g., everything equals 0), but only on the rising edge of a clock. Typically, a synchronous reset is not part of the actual flip-flop but some additional logic we add in front of it, like what we did to reset FSMs (i.e., <code>& ~reset</code>). In these situations, the reset is part of the program rather than the flip-flop.</p>
+
+<p>When <code>reset==0</code>, the D flip-flop maintains its normal behavior, changing only on a positive clock edge (<code>Q<sup>+</sup>=D</code>). When <code>reset==1</code>, the D flip-flop resets to 0, only on a positive clock edge (<code>Q<sup>+</sup>=0</code>).</p>
+
+<p style="text-align: center;"><strong>D flip-flop with synchronous reset behavior table</strong></p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+  <tr>
+    <th><code>reset</code></th><th><code>clk</code></th><th>Behavior</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>x (don't care)</td><td>Not Positive Edge</td><td><code>Q = Q</code></td>
+  </tr>
+  <tr>
+    <td>0</td><td>Positive Edge</td><td><code>Q<sup>+</sup> = D</code></td>
+  </tr>
+  <tr>
+    <td>1</td><td>Positive Edge</td><td><code>Q<sup>+</sup> = 0</code></td>
+  </tr>
+  </tbody>
+</table>
+
+<p>In the timing diagram below, just before positive clock edge 1, <code>reset==0</code> and <code>D==1</code>, so <code>D</code> can change the state of <code>Q</code> after the positive clock edge (i.e., <code>Q</code> rises to 1 after clock edge 1). <code>reset==1</code> halfway between clock edge 1 and 2, but the state does not change until just after positive clock edge 2 because the reset was synchronous.</p>
+
+<pl-figure file-name="tutorials/05_registers/sync_reset_timing.png" directory="clientFilesCourse" alt="Timing diagram for D flip-flop with asynchronous reset."></pl-figure>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 10px 0px 10px;
+    margin: 0px;
+  }
+</style>

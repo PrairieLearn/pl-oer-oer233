@@ -1,0 +1,64 @@
+<pl-question-panel>
+  <h4>Instructions</h4>
+
+<pl-code>
+WHEN YOU WRITE YOUR VERILOG, YOU SHOULD LIMIT YOURSELF TO:
+
+1. primitive gates: and, or, not, xor, nor, nand   (as many inputs as you want)
+2. assign statements using the &, |, ~, !, ^, ==, and != operators and parentheses
+3. bus selection (e.g., x[1]) and concatenation (e.g., { x[1], y[2] })
+4. verilog constants (e.g., 2'b10, 6'h37)
+5. wires
+</pl-code>
+
+USE OF ANY OTHER OPERATORS IN YOUR SUBMITTED CODE WILL RESULT IN A ZERO ON THE PROBLEM.
+
+
+<h4>Specification</h4>
+  <p> 
+    Implement the Truth Table specified below in verilog by entering your code into the window below.
+  </p>
+
+<pl-truth-table
+  answers-name="tt"
+  input-name="in"
+  output-name="out"
+  bit-width="4"
+  is-material="true"></pl-truth-table>
+
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+  <pl-workspace></pl-workspace>
+
+<h4>Instructions for testing your circuit</h4>
+  
+<p>We provide a test bench that exhaustively tests your code.  You can compile your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o tt tt.v tt_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'tt' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./tt
+</pl-code>  
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  <p>No solution is provided, but you can look at the desired output of each test and compare it to your output.</p>
+    <p>Video on how to solve problems like this.</p>
+<iframe id="kmsembed-1_8acmksr1" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_8acmksr1/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>

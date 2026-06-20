@@ -1,0 +1,21 @@
+<pl-question-panel>
+  <p>
+    A variable in C is declared as <code>int **B</code>. Later in the C code, it is used in the following way.
+  </p>
+
+<pl-code language="c++">
+int c = (*B)[x];
+</pl-code>
+
+<p>
+  Which of the following would best describe this use of <code>B</code>.
+</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="B" weight="1">
+  <pl-answer correct="true"><code>B</code> points to a pointer to an array of <code>int</code></pl-answer>
+  <pl-answer correct="false"><code>B</code> points to an array of pointers to <code>int</code></pl-answer>
+  <pl-answer correct="false"><code>B</code> points to an array of pointers that point to an array of <code>int</code></pl-answer>
+  <pl-answer correct="false"><code>B</code> points to a pointer to an <code>int</code></pl-answer>
+  <pl-answer correct="false">This use of <code>B</code> would result in a compiler error.</pl-answer>
+  <pl-answer correct="false">This use of <code>B</code> would always result in a segfault error during runtime.</pl-answer>
+</pl-multiple-choice>

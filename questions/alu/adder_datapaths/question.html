@@ -1,0 +1,244 @@
+<h2>Part A: Trace the 4-bit adder datapath</h2>
+<p>Trace the 4-bit adder datapath below to determine its output.</p>
+<pl-overlay width="600" height="300" clip="false">
+    <pl-background>
+    <pl-figure file-name="4bit_adder.png" directory="clientFilesQuestion" alt="The circuit takes 4-bit inputs A and B and a carryin which equals 0. Each adder/subtractor unit takes inputs X and Y and a carryin, then outputs a carryout and S. The carryin of the first unit is the adder's carryin, and the carryin of the remaining units is the carryout of the previous unit. The inputs to the unit are X=A and Y=B. The inputs A and B to each unit, in order, are: A0={{params.A0_0}}, B0={{params.B0_0}}; A1={{params.A1_0}}, B1={{params.B1_0}}; A2={{params.A2_0}}, B2={{params.B2_0}}; A3={{params.A3_0}}, B3={{params.B3_0}}"></pl-figure>
+    </pl-background>
+    <pl-location left="70" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A3_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="120" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B3_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="192" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A2_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="242" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.B2_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="314" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A1_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="364" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B1_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="440" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A0_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="490" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B0_0}}</b></span></font>
+    </pl-location>
+    <pl-location left="110" top="200">
+        <pl-string-input answers-name="s3_0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="230" top="200">
+        <pl-string-input answers-name="s2_0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="355" top="200">
+        <pl-string-input answers-name="s1_0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="480" top="200">
+        <pl-string-input answers-name="s0_0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>
+
+<p>Determine whether overflow occurred when interpreting A and B as <b>4-bit unsigned</b> binary numbers.</p>
+<pl-multiple-choice answers-name="overflow0" weight="1">
+  <pl-answer correct="true">{{params.over0_0}}</pl-answer>
+  <pl-answer correct="false">{{params.over1_0}}</pl-answer>
+</pl-multiple-choice>
+
+<p></p>
+<p>Trace the 4-bit adder datapath below to determine its output.</p>
+<pl-overlay width="600" height="300" clip="false">
+    <pl-background>
+    <pl-figure file-name="4bit_adder.png" directory="clientFilesQuestion" alt="The circuit takes 4-bit inputs A and B and a carryin which equals 0. Each adder/subtractor unit takes inputs X and Y and a carryin, then outputs a carryout and S. The carryin of the first unit is the adder's carryin, and the carryin of the remaining units is the carryout of the previous unit. The inputs to the unit are X=A and Y=B. The inputs A and B to each unit, in order, are: A0={{params.A0_1}}, B0={{params.B0_1}}; A1={{params.A1_1}}, B1={{params.B1_1}}; A2={{params.A2_1}}, B2={{params.B2_1}}; A3={{params.A3_1}}, B3={{params.B3_1}}"></pl-figure>
+    </pl-background>
+    <pl-location left="70" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A3_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="120" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B3_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="192" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A2_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="242" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.B2_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="314" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A1_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="364" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B1_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="440" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A0_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="490" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B0_1}}</b></span></font>
+    </pl-location>
+    <pl-location left="110" top="200">
+        <pl-string-input answers-name="s3_1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="230" top="200">
+        <pl-string-input answers-name="s2_1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="355" top="200">
+        <pl-string-input answers-name="s1_1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="480" top="200">
+        <pl-string-input answers-name="s0_1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>
+
+<p>Determine whether overflow occurred when interpreting A and B as <b>4-bit 2's complement represented</b> numbers.</p>
+<pl-multiple-choice answers-name="overflow1" weight="1">
+  <pl-answer correct="true">{{params.over0_1}}</pl-answer>
+  <pl-answer correct="false">{{params.over1_1}}</pl-answer>
+</pl-multiple-choice>
+
+<h2>Part B: Trace the 4-bit subtractor datapath</h2>
+<p>Trace the 4-bit subtractor datapath below to determine its output.</p>
+<pl-overlay width="600" height="300" clip="false">
+    <pl-background>
+    <pl-figure file-name="4bit_sub.png" directory="clientFilesQuestion" alt="The circuit takes 4-bit inputs A and B and a carryin which equals 1. Each adder/subtractor unit takes inputs X and Y and a carryin, then outputs a carryout and S. The carryin of the first unit is the adder's carryin, and the carryin of the remaining units is the carryout of the previous unit. The inputs to the unit are X=A and Y=NOT B. The inputs A and B to each unit, in order, are: A0={{params.A0_2}}, B0={{params.B0_2}}; A1={{params.A1_2}}, B1={{params.B1_2}}; A2={{params.A2_2}}, B2={{params.B2_2}}; A3={{params.A3_2}}, B3={{params.B3_2}}"></pl-figure>
+    </pl-background>
+    <pl-location left="70" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A3_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="120" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B3_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="192" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A2_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="242" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.B2_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="314" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A1_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="364" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B1_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="440" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A0_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="490" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B0_2}}</b></span></font>
+    </pl-location>
+    <pl-location left="110" top="240">
+        <pl-string-input answers-name="s3_2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="230" top="240">
+        <pl-string-input answers-name="s2_2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="355" top="240">
+        <pl-string-input answers-name="s1_2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="480" top="240">
+        <pl-string-input answers-name="s0_2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>
+
+<p>Determine whether overflow occurred when interpreting A and B as <b>4-bit unsigned binary</b> numbers.</p>
+<pl-multiple-choice answers-name="overflow2" weight="1">
+  <pl-answer correct="true">{{params.over0_2}}</pl-answer>
+  <pl-answer correct="false">{{params.over1_2}}</pl-answer>
+</pl-multiple-choice>
+
+<p></p>
+<p>Trace the 4-bit subtractor datapath below to determine its output.</p>
+<pl-overlay width="600" height="300" clip="false">
+    <pl-background>
+    <pl-figure file-name="4bit_sub.png" directory="clientFilesQuestion" alt="The circuit takes 4-bit inputs A and B and a carryin which equals 1. Each adder/subtractor unit takes inputs X and Y and a carryin, then outputs a carryout and S. The carryin of the first unit is the adder's carryin, and the carryin of the remaining units is the carryout of the previous unit. The inputs to the unit are X=A and Y=NOT B. The inputs A and B to each unit, in order, are: A0={{params.A0_3}}, B0={{params.B0_3}}; A1={{params.A1_3}}, B1={{params.B1_3}}; A2={{params.A2_3}}, B2={{params.B2_3}}; A3={{params.A3_3}}, B3={{params.B3_3}}"></pl-figure>
+    </pl-background>
+    <pl-location left="70" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A3_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="120" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B3_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="192" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A2_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="242" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.B2_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="314" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A1_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="364" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B1_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="440" top="60">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A0_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="490" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B0_3}}</b></span></font>
+    </pl-location>
+    <pl-location left="110" top="240">
+        <pl-string-input answers-name="s3_3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="230" top="240">
+        <pl-string-input answers-name="s2_3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="355" top="240">
+        <pl-string-input answers-name="s1_3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="480" top="240">
+        <pl-string-input answers-name="s0_3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>
+
+<p>Determine whether overflow occurred when interpreting A and B as <b>4-bit 2's complement represented</b> numbers.</p>
+<pl-multiple-choice answers-name="overflow3" weight="1">
+  <pl-answer correct="true">{{params.over0_3}}</pl-answer>
+  <pl-answer correct="false">{{params.over1_3}}</pl-answer>
+</pl-multiple-choice>
+
+<h2>Part C: Trace the 4-bit adder datapath</h2>
+<p>Trace the 4-bit adder datapath below to determine what mathematical operation it performs</p>
+<pl-figure file-name="convoluted_adder.png" directory="clientFilesQuestion" alt="The circuit takes 4-bit input A and a carryin which equals 1. Each adder/subtractor unit takes inputs X and Y and a carryin, then outputs a carryout and S. The carryin of the first unit is the adder's carryin, and the carryin of the remaining units is the carryout of the previous unit. The inputs to the unit are X=A and Y=1."></pl-figure>
+<pl-multiple-choice answers-name="interpret" weight="1">
+  <pl-answer correct="false">S = A - 1</pl-answer>
+  <pl-answer correct="true">S = A</pl-answer>
+  <pl-answer correct="false">S = A + 1</pl-answer>
+  <pl-answer correct="false">S = A + 5</pl-answer>
+</pl-multiple-choice>
+
+<h2>Part D: Trace the unconventional adder datapath</h2>
+<p>Trace the adder datapath to determine the outputs</p>
+<pl-overlay width="400" height="400" clip="false">
+    <pl-background>
+    <pl-figure file-name="3chained_adder.png" directory="clientFilesQuestion" width="300" alt="There are three adder units. The first one takes A0={{params.A0_5}} and B0={{params.B0_5}} as inputs X and Y and carryin Cin={{params.cin0_5}}. The second adder takes C0={{params.C0_5}} and the S output of the first full adder as inputs X and Y, and carryin Cin={{params.cin1_5}}. The third adder takes A1={{params.A1_5}} and the Cout of the first adder as inputs X and Y, and the carryout of the second adder as its carryin."></pl-figure>
+    </pl-background>
+    <pl-location left="170" top="20">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.C0_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="230" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.A0_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="280" top="20">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.B0_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="65" top="150">
+       <font size="5"> <span style="color:#ff0000;"><b>{{params.A1_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="364" top="110">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.cin0_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="335" top="248">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.cin1_5}}</b></span></font>
+    </pl-location>
+    <pl-location left="110" top="330">
+        <pl-string-input answers-name="s1_5" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="235" top="330">
+        <pl-string-input answers-name="s0_5" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="20" top="245">
+        <pl-string-input answers-name="cout_5" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>

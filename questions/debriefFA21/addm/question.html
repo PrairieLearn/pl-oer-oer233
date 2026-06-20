@@ -1,0 +1,52 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the <b><code>addm</code></b> instruction:
+  </p>
+  <pl-code language="bash">
+    addm rd, rs, rt   # load word using contents of register rs
+                      # add the loaded value to the contents of register rt 
+                      # store the result of the sum in register rd  
+                      # uses R-type encoding
+  </pl-code>
+
+<pl-code language="verilog">
+  R[rd] = M[R[rs]] + R[rt]
+</pl-code>
+
+<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+</p>
+
+<p>Describe a strategy for how you might complete steps 2 and 3 to finish adding the addm instruction to the datapath. You are welcome to add any extra components (gates, multiplexers, ALUs, etc.) that you need to. You will finish this problem for your lab assignment. Feel free to ask the course staff for feedback on your ideas at this stage.</p>
+
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="explanation-addm.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+</pl-question-panel>
+
+<pl-answer-panel>
+
+<p>Thanks! Have a great week!</p>
+</pl-answer-panel>

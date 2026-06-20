@@ -1,0 +1,22 @@
+<pl-question-panel>
+  <p>
+    <b>Build a sequence detector for the following binary input sequence: {{params.sequence}}</b>, where the left-most binary input happened first. The sequence detector should detect all instances of the target sequence by outputting 1
+    when the sequence is detected and 0 when the sequence is not detected.
+  </p>
+
+  <p>
+    Example, a sequence detector for the different sequence 101 should have the following pattern.
+  </p>
+
+<pl-code>
+IN : 0 1 1 0 1 1 0 1 0 1
+OUT: 0 0 0 0 1 0 0 1 0 1
+</pl-code>
+
+  <p>
+    The 1-bit input to this sequence detector is called <code>i</code>.<br />
+    The 1-bit output to this sequence detector is called <code>o</code>.
+  </p>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="i" outputs="o" start="null"></pl-fsm-builder-new>

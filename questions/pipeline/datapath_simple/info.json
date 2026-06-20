@@ -1,0 +1,7 @@
+{
+  "uuid": "11cc8d79-9827-4f13-915a-bb5eff8fc20e",
+  "title": "Pipelined Machine Datapath",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": ["datapath", "processor", "glherman", "zilles"]
+}

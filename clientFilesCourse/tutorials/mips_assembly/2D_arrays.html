@@ -1,0 +1,69 @@
+<h1>I can't believe those 2D arrays are allocated differently in memory! (Example)</h1>
+<p>In various programming assignments, you will need to reason three different kinds of 2D arrays that are all 2D arrays but are allocated to memory quite differently. Let's talk about them.</p>
+<p>Consider the following:</p>
+<pl-code language="c++">
+#define NUM_ROWS 3
+#define NUM_COLS 3
+int grid[NUM_ROWS][NUM_COLS]
+</pl-code>
+
+<p><pl-figure directory="clientFilesCourse" file-name="tutorials/mips_assembly/2Darray.png" alt="2Darray.png"></pl-figure></p>
+
+<p>In this situation, the 2D array is allocated as a single large block of memory with each successive row starting where the previous row ended. Consequently, we could determine the location of any element of <code>grid</code> (i.e., <code>grid[row][col]</code>) as <code>grid[row * NUM_COLS + col]</code>. Consequently, we conceive of <code>grid</code> as a single pointer to a 1D array. The key reason why is that <code>NUM_ROWS</code> and <code>NUM_COLS</code> are constants, so the compiler knows how much memory needs to be allocated to <code>grid</code> at compile time rather than run time, so we can allocate all of the memory for <code>grid</code> at once, allowing grid to be one <a href="https://www.merriam-webster.com/dictionary/contiguous" target="_blank" rel="noopener">contiguous</a> allocation of memory. Thus we could dereference <code>grid[row][col]</code> using a single base + offset dereference operation (i.e., load or store).</p>
+
+<pl-code language="bash">
+mul  $t2, $t0, 3     # $t0 has row; multiply row by NUM_COLS
+add  $t2, $t2, $t1   # $t1 has col; $t2 =row*NUM_COLS + col
+mul  $t2, $t2, 4     # convert index to address offset for integers
+add  $t2, $a0, $t2   # base + offset for address
+lw   $t2, 0($t2)     # x = grid[row][col]
+</pl-code>
+
+<p>In contrast, consider the double pointer <code>char** canvas;</code> in the <code>struct</code>&nbsp;below that can also treated as a 2D array.</p>
+<pl-code language="c++">
+struct Canvas {
+    unsigned int height;
+    unsigned int width;
+    unsigned char pattern;
+    char** canvas;
+}
+</pl-code>
+
+<p>The critical difference between <code>grid</code> and <code>canvas</code> is that the size of <code>canvas</code> is determined at run time by the value of the variables <code>height</code> and <code>width</code>. Because <code>height</code> and <code>width</code> are dynamic, we have to dynamically allocate memory for each row of the 2D array using <code>malloc</code>. Consequently, each row of the 2D array will be allocated independently based on where each row fits in memory, which may not be contiguous in memory. Consequently, <code>canvas</code> must be a double pointer, where the first pointer points to a height array of <code>char*</code> and each <code>char*</code> is the base pointer to a row array. The rows <em>might</em> be next to each other in memory, but we are not guaranteed. Consequently, to access <code>canvas[row][col]</code> we have to use two base+offset dereference operations (assuming we already had the <code>canvas</code> pointer in the <code>Canvas *canvas</code> struct already in a register). <pl-figure directory="clientFilesCourse" file-name="tutorials/mips_assembly/canvas.png" alt="canvas.png"></pl-figure></p>
+
+<pl-code language="bash">
+mul   $t2, $t0, 4      # $t0 has row; convert index to address offset for integers
+add   $t2, $a0, $t2    # $a0 has canvas->canvas base + offset address for canvas[row]
+lw    $t2, 0($t2)      # get canvas[row]
+add   $t2, $t1, $t2    # $t1 has col; add char offset to base pointer
+lb    $t2, 0($t2)      # x = canvas[row][col];
+</pl-code>
+
+<p>Let's talk about the <code>Canvas</code> struct. Notice how <code>Canvas *canvas</code> is composed of four elements such that <code>char** canvas</code> is offset 12 from the base pointer of the struct. Notice that the struct is storing only a pointer for <code>canvas</code>. To access <code>canvas-&gt;canvas[i][j]</code> would require three base+offset dereferences: one to get <code>canvas-&gt;canvas</code>, one to get <code>[i]</code>, and one to get <code>[j]</code>.</p>
+<p>In contrast yet again consider the following,</p>
+
+<pl-code language="c++">
+struct Lines {
+    unsigned int num_lines;
+    unsigned int* coords[2];
+};
+</pl-code>
+
+<p>Here, <code>coords</code> is yet again a 2D array, but its memory allocation is different from both <code>grid</code> and <code>canvas</code>. The height of <code>coords</code> (i.e., 2) is known at compile time but the width of each row is not known and must be dynamically allocated at run time. Consequently, assuming <code>$t0</code> is initialized to <code>Lines* lines</code>, we would need only one dereference operation to get <code>coords[i]</code>. To access <code>lines-&gt;coords[i][j]</code> would require two base+offset dereferences: one to get <code>lines-&gt;coords[i]</code> and one to get <code>[j]</code>. <pl-figure directory="clientFilesCourse" file-name="tutorials/mips_assembly/lines.png" alt="lines.png"></pl-figure></p>
+<h3>Dynamic vs. Static dereferences and allocations</h3>
+<p>Hopefully, you might have started noting a pattern in your coding. When something is statically allocated or dereferenced at compile time, we use different code than when something is dynamically allocated or dereferenced at run time. A static dereference can be implemented using a constant offset in our load and store instructions. For example, <code>x = grid[1][2]</code> could be done with <code>lw $t0, 20($a0)</code>, where 20 = (1 * <code>NUM_COLS</code> + 2) * 4. In contrast, if we have a dynamic dereference such as <code>grid[row][col]</code>, we would need</p>
+
+<pl-code language="bash">
+mul  $t2, $t0, 3     # $t0 has row; multiply row by NUM_COLS
+add  $t2, $t2, $t1   # $t1 has col; $t2 =row*NUM_COLS + col
+mul  $t2, $t2, 4     # convert index to address offset for integers
+add  $t2, $a0, $t2   # base + offset for address
+lw   $t2, 0($t2)     # x = grid[row][col]
+</pl-code>
+
+<p>Similarly, accessing a statically allocated array in a struct is different from accessing a dynamically allocated array in a struct (side note: if we declared <code>char canvas[height][width]</code>, we almost certainly would have had segfaults). When an array is statically allocated in a struct, we can use constant offsets to find the elements of that array. For example, <code>lines-&gt;coords[0]</code> can be done with something along the lines of <code>lw $t0, 4($a0)</code>. But something that is dynamically allocated such as <code>canvas-&gt;canvas[0]</code> would require offsets <strong>and additional loads</strong>.</p>
+
+<pl-code language="bash">
+lw   $t0, 12($a0)
+lw   $t0, 0($t0)
+</pl-code>

@@ -1,0 +1,194 @@
+<pl-question-panel>
+<div class="alert alert-danger" role="alert">
+<b> ASSUMPTIONS </b>
+<ol>
+  <li>Each register contains its number plus 100. Example: R[8] == 108, R[29] == 129 </li>
+  <li>Every data memory location contains 99. Example: M[8] == 99, M[29] == 99 </li>
+  <li>X indicates values that do not need to be determined (e.g., Values from pipeline stages that are not yet being used by the program).</li>
+  <li>??? indicates values that cannot be easily determined (e.g., Imm16 for R-type instructions)</li>
+</ol>
+</div>
+
+<p>
+Using the assumptions above about the contents of each register and each memory address, determine the contents of the 5-stage pipeline for the following program during its <b>3rd</b> clock cyle of execution. <code>lw</code> is in the execute stage and <code>sub</code> is in the decode stage.
+</p>
+<pl-code language="bash">
+    1000: lw  $8, 4($28)
+    1004: sub $2, $4, $5
+    1008: and $9, $10, $11
+    1012: or  $16, $17, $18
+    1016: add $13, $14, $0
+</pl-code>
+
+
+<p><b>CYCLE 3: Datapath</b></p>
+<div class="alert alert-danger" role="alert">
+Fill data signals in DECIMAL.
+</div>
+</pl-question-panel>
+
+<pl-overlay width="800" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="MIPS_datapath_pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+
+    <pl-location left="60" top="130">
+        $$1008$$
+    </pl-location>
+
+<!-- Instruction Decode -->
+    <pl-location left="170" top="50" halign="left">
+      <pl-string-embed answers-name="id_ra1" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+    <pl-location left="170" top="80" halign="left">
+      <pl-string-embed answers-name="id_ra2" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+<!--     <pl-location left="230" top="290" halign="left">
+      <pl-string-input answers-name="id_imm" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size=1 display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="240" top="285">
+        $$???$$
+    </pl-location>
+    <pl-location left="210" top="320" halign="left">
+      <pl-string-embed answers-name="id_rd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="210" top="350" halign="left">
+      <pl-string-embed answers-name="id_rt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="50" halign="left">
+      <pl-string-embed answers-name="id_rd1" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="100" halign="left">
+      <pl-string-embed answers-name="id_rd2" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+
+<!-- Execute -->
+    <pl-location left="425" top="50" halign="left">
+      <pl-string-embed answers-name="ex_alu_a" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="475" top="100" halign="left">
+      <pl-string-embed answers-name="ex_alu_b_0" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="530" top="90" halign="left">
+      <pl-string-embed answers-name="ex_alu_r" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="520" top="235" halign="left">
+      <pl-string-embed answers-name="ex_rrt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+<!--     <pl-location left="425" top="270" halign="left">
+      <pl-string-input answers-name="ex_alu_b_1" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="1" display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="425" top="320" halign="left">
+      $$???$$
+    </pl-location>    
+    <pl-location left="425" top="350" halign="left">
+      <pl-string-embed answers-name="ex_rt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="510" top="340" halign="left">
+      <pl-string-embed answers-name="ex_rdst" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+<!-- Memory -->
+    <pl-location left="585" top="90" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="585" top="250" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="585" top="340" halign="left">
+      $$X$$
+    </pl-location>
+
+<!-- Write Back -->
+    <pl-location left="210" top="120" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="220" top="150" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="715" top="290" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="715" top="225" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="765" top="260" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="720" top="340" halign="left">
+      $$X$$
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+<p><b>Cycle 3: Control Signals (Signals that are colored)</b></p>
+<p>The <code>lw</code> instruction is now in the execute stage. Determine what control signals are needed in this stage to properly execute that instruction.</p>
+<div class="alert alert-danger" role="alert">
+Fill control signals in BINARY
+</div>
+</pl-question-panel>
+<pl-overlay width="800" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="MIPS_datapath_pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+
+    <pl-location left="60" top="130">
+        $$1008$$
+    </pl-location>
+
+    <pl-location left="280" top="265" halign="left">
+      $$X$$
+    </pl-location>
+
+    <pl-location left="445" top="215" halign="left">
+      <pl-string-embed answers-name="aluSrc" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="495" top="200" halign="left">
+      <pl-string-embed answers-name="aluOP" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="470" top="410" halign="left">
+      <pl-string-embed answers-name="regDst" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+    <pl-location left="690" top="10" halign="left">
+      $$X$$
+    </pl-location>
+
+    <pl-location left="650" top="55" halign="left">
+      $$X$$
+    </pl-location>
+
+    <pl-location left="740" top="145" halign="left">
+      $$X$$
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</table>
+</pl-question-panel>

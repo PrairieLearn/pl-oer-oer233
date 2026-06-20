@@ -1,0 +1,4 @@
+## Common challenges
+1. Problem 2: Students still struggle with how to use the waveform viewer. Be prepared to walk students systematically through the circuit with the viewer. Start the students at the "end" by examining  `W_data` and `W_addr` and help them understand whether the general behavior is good. Then have them trace backward through the datapath to isolate where calculations or routing of signals went wrong. 
+2. Problem 4: Students struggle with timing (what happens before and what happens after the clock edge)
+3. Problems 8-10: This set of problems is awkward and confusing the first time students encounter it. Be prepared to help students understand why this exercise is important.

@@ -1,0 +1,23 @@
+You want a device that tells you which bus to take for your commute 
+to campus based on which buses are running at the time.  The device
+has 3 1-bit inputs:
+  
+       daytime: 1 (day) or 0 (night)     
+       weekday: 1 (weekday) or 0 (weekend)       
+       holiday: 1 (holiday) or 0 (not a holiday)
+	 
+It has a single 2-bit output, indicating which bus to take:
+
+       color:    00 (blue)     
+                    01 (pink)
+                    10 (none, you have to walk)
+                    11 (green)
+			       
+You use the following rules to decide which bus to take (or 
+walk if no bus is available):
+  
+  - You prefer the blue bus's fast route.  The green has the worst route,
+    but it's faster than walking.
+  - The blue bus only runs during the day. 
+  - The pink bus only runs on weekdays. 
+  - The green and blue buses only run on non-holidays. 

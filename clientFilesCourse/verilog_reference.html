@@ -1,0 +1,273 @@
+<h5 id="module-basics">Module Basics</h5>
+
+<h5 id="primitives">Primitives</h5>
+<p>A circuit (called a <code>module</code>) can be described in Verilog using simple gates, wires, and ports called primitives. Each instance of a primitive must be given a unique <code>id</code> (i.e., instance name).</p>
+<pl-code language = "Verilog">
+wire   &lt;id&gt;, &lt;id&gt;, ...;         // connects components together
+input  &lt;id&gt;, &lt;id&gt;, ...;         // input of a module
+output &lt;id&gt;, &lt;id&gt;, ...;         // output of module
+ 
+and  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input AND gate
+or   &lt;id&gt;(out, in1, in2, ..., inN);   // N-input OR gate
+xor  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input XOR gate
+nand &lt;id&gt;(out, in1, in2, ..., inN);   // N-input NAND gate
+nor  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input NOR gate
+xnor &lt;id&gt;(out, in1, in2, ...., inN);  // N-input XNOR gate
+not  &lt;id&gt;(out, in);                   // 1-input NOT gate
+buf  &lt;id&gt;(out, in);                   // 1-input buffer: a "circuit" used to connect an input port to an output port (i.e., out = in;)
+</pl-code>
+
+
+<h5 id="identifiers-names">Identifiers (names)</h5>
+<ul>
+    <li>Must begin with alphabetic or underscore characters a-z A-Z _</li>
+    <li>May contain the characters a-z A-Z 0-9 _ and $</li>
+</ul>
+
+
+<h5 id="logic-values-outputs">Logic Values (outputs)</h5>
+<p>A wire has 4 possible outputs:</p>
+<ul>
+    <li>&lsquo;0&rsquo; (low)</li>
+    <li>&lsquo;1&rsquo; (high)</li>
+    <li>&lsquo;z&rsquo; (high impedance, typically occurs when no value was ever assigned to the wire)</li>
+    <li>&lsquo;x&rsquo; (unknown or uninitialized, sometimes occurs when you attempt to assign both a &lsquo;1&rsquo; and &lsquo;0&rsquo; to a wire at the same time)</li>
+</ul>
+
+<p>A module is like a function in C or Java: modules can package up a circuit in a reusable manner. The example below creates a module with one output and 2 inputs. By convention, we list outputs of a module first. This module connects two <code>and</code> gates, an <code>or</code> gate, and a <code>nor</code> gate together with wires.</p>
+<pl-code language="Verilog">
+module example(out1, in1, in2);            // Declaration for a module named 'example' with 3 ports named 'out1', 'in1', and 'in2'
+ 
+    input  in1, in2;                       // Declaring ports 'in1' and 'in2' as inputs to the module
+    output out1;                           // Declaring port 'out1' as an output of the module
+ 
+    wire   and_out1;                       // Declaring a single 1-bit wire called 'and_out1'
+    wire   or_out1, nor_out2;              // Declaring two 1-bit wires called 'or_out1' and 'nor_out2'
+ 
+    and a1(and_out1, in1, in2);            // AND gate named 'a1', with 2 inputs 'in1' and 'in2' and with output 'and_out1'
+    or  o1(or_out1, and_out1, nor_out2);
+    and a2(out1, or_out1, nor_out2);
+    nor o2(nor_out2, and_out1, in1);       // In Verilog statement order does not matter, the value of 'nor_out2' will be used
+                                           // in 'out1' and 'a2' despite being used as an output after 'out1' and 'a2'.
+endmodule
+</pl-code>
+<p>The following example uses an instance of the first example to create a new module. Notice that the syntax of the module follows the conventions of the primitives.</p> 
+<pl-code language="Verilog">
+module example2(out1, in1);
+    input  in1, in2;
+    output out1;
+    wire   not_in1;
+ 
+    not n1(not_in1, in1);
+ 
+    example e1(out1, in2, not_in1);        // example module named 'e1', filling in the inputs and outputs the same as they are declared above.
+                                           // Using other modules works the same as declaring a gate.
+endmodule
+</pl-code>
+
+<p>Below is example Verilog code that implements the Boolean expression <code class="language-plaintext highlighter-rouge">w = x&#x27;y + z</code>. The second example uses the <code class="language-plaintext highlighter-rouge">example3</code> module twice to build a more complicated circuit.</p>
+<pl-code language="Verilog">
+module example3(w, x, y, z); // new circuit definition
+   output  w;               // output of new circuit
+   input   x, y, z;         // input of new circuit
+
+   wire    a, not_x;        // connecting wires
+   not     n1(not_x, x);    // circuit name(out, in);
+   and     a1(a, not_x, y); // circuit name(out, in1, in2);
+   or      o1(w, a, z);     // each called circuit needs a unique name
+endmodule // example3 done
+</pl-code>
+<pl-code language="Verilog">
+module example4(p, u, q, r, s);  // another circuit definition
+    output  p, u;
+    input   q, r, s;
+
+    example3 pony(p, q, r, s);    // one instance of example
+    example3 unicorn(u, s, r, q); // another instance of example
+endmodule // example4 done
+</pl-code>
+
+
+<h5 id="testing">Testing</h5>
+<p>We can use modules to create test benches to "run" our circuits. The following test bench sends a sequence of four inputs (<code>a,b = 0,0</code>, <code>a,b = 0,1</code>, <code>a,b = 1,0</code>, <code>a,b = 1,1</code> to a module called <code>sc_block</code> at 10 time unit intervals.</p>
+<pl-code language="Verilog">
+module sc_test;                 // sc_test is the name of a wrapper module that we are using to test the module sc_block
+ 
+    // This section declares a set of signals and wires inside module sc_test
+    // that we will to test one instance of our circuit sc_block
+
+    reg a, b;                   // these are inputs to "circuit under test"
+                                // use "reg" not "wire" so you can assign a value
+                                // "reg" stands for register, registers store state unlike wires
+                                // we'll teach you about registers later in the semester
+    wire s, c;                  // wires for the outputs of "circuit under test"
+ 
+    sc_block sc1 (s, c, a, b);  // the circuit under test
+
+    // This section describes the simulation we want to run on sc_block  
+
+    initial begin               // initial = run at beginning of simulation
+                                // begin/end = associate block with initial
+  
+        $dumpfile("sc.vcd");    // name of dump file to create (used for waveform viewer)
+        $dumpvars(0,sc_test);   // record all signals of module "sc_test" and sub-modules
+                                // remember to change "sc_test" to the correct
+                                // module name when writing your own test benches
+                                // record will be printed to the terminal
+         
+        // test all four input combinations
+        // remember that 2 inputs means 2^2 = 4 combinations
+        // 3 inputs would mean 2^3 = 8 combinations to test, and so on
+        // this is very similar to the input columns of a truth table
+        a = 0; b = 0; # 10;     // set initial values and wait 10 time units
+        a = 0; b = 1; # 10;     // change inputs and then wait 10 time units
+        a = 1; b = 0; # 10;     // as above
+        a = 1; b = 1; # 10;
+  
+        $finish;                // end the simulation
+    end                      
+  
+    // This section describes which signals from the simulation we want to print to the terminal
+    // and how we want to format it
+
+    initial
+        $monitor("At time %2t, a = %d b = %d s = %d c = %d",
+                 $time, a, b, s, c); // Anytime one of the parameter values changes, the
+                                     // string will be printed to terminal. Uses C-like
+                                     // `printf` syntax. (`%d` to format as a decimal integer).
+                                     // Can use `%b` for binary formatting.
+endmodule
+</pl-code>
+
+<p>You can run the testbench to create an executable using a command like the following</p>
+
+<pl-code language="bash">
+iverilog -Wall -o sc_block sc_block.v sc_block_tb.v
+</pl-code>
+
+<p>where <code class="language-plaintext highlighter-rouge">sc_block</code> is the name of the output executable file indicated by the -o flag, <code class="language-plaintext highlighter-rouge">sc_block.v</code> is the input file with your verilog code, and <code class="language-plaintext highlighter-rouge">sc_block_tb.v</code> is the input file with your testbench. More generally, the command will look like the following.</p>
+
+<pl-code language="bash">
+iverilog -Wall -o &lt;output executable&gt; &lt;input verilog module&gt; &lt;input verilog test bench&gt; 
+</pl-code>
+
+<p>You can run the executable file using the <code class="language-plaintext highlighter-rouge">./</code> command to create the desired .vcd file and to print to the terminal. For example,</p>
+
+<pl-code language="bash">
+./sc_block
+</pl-code>
+
+
+<p>You can check out how to use the waveform viewer in our <a title="Workspace waveform viewers" href="https://canvas.illinois.edu/courses/34741/pages/workspace-waveform-viewers" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/34741/pages/workspace-waveform-viewers" data-api-returntype="Page">Waveform viewer tutorial</a></p>
+
+<h3>Heplful for Lab 2 and later</h3>
+<h5 id="more-wires">More wires</h5>
+
+<pl-code language="Verilog">
+wire [31:0] w1, w2;               // Declares 2 32-bit buses of wires 'w1' and 'w1'
+ 
+or o12(out, w1[31:16], w2[15:0]); // Selects the 16 most significant bits of the 'w1' bus and the
+                                  // 16 least significant bits of the 'w2' bus to use in the or gate
+ 
+assign x = w1[31];                // Connects the 32nd bit of the 'w1' bus to wire 'x'
+ 
+assign y[3:0] = w1[12:9];         // Connects bits 12 through 9 (inclusive) of the 'w1' bus to the
+                                  // bits 3 through 0 (inclusive) of the 'y' bus
+</pl-code>
+
+<h5 id="literal-integers">Literal Integers</h5>
+<p>Literal integers are defined as <code>size'base value</code>.</p>
+<ul>
+    <li><code>size</code> is the number of bits in the number.</li>
+    <li><code>base</code> represents the radix, legal values include 'b' for binary, 'o' for octal, 'd' for decimal, and 'h' for hexadecimal.</li>
+    <li><code>value</code> is the desired value in the given base</li>
+</ul>
+
+<p>Examples:</p>
+<pl-code language="Verilog">
+8'hd7           // 8-bit number with value 0xd7 in hexadecimal (215)
+5'b11001        // 5-bit number with value 11001 in binary (25)
+10'd978         // 10-bit number with value 978 in decimal
+</pl-code>
+
+<p>Constants</p>
+
+<pl-code language="Verilog">
+`define ONE_HUNDRED 32'd100          // Define a constant named 'ONE_HUNDRED' that is a 32 bit number with decimal value 100
+ 
+wire w1;
+assign w1 = `ONE_HUNDRED;             // Assign the value of 'ONE_HUNDRED' to 'w1'. Notice the back tick (`) before 'ONE_HUNDRED'
+</pl-code>
+
+<h5 id="more-testing">More Testing</h5>
+<p><code class="language-plaintext highlighter-rouge">always #&lt;number&gt;</code> allows you to have something happen every &lsquo;number&rsquo; of time steps:</p>
+
+<pl-code language="Verilog">
+always #1 A = !A;       // Every time step, assign 'A' to '!A' (i.e. flip the bit)
+always #2 B = !B;      // Every 2 time steps, assign 'B' to '!B'
+</pl-code>
+
+<h5 id="boolean-expressions-and-comparisons">Boolean Expressions and Comparisons</h5>
+<p>Operators are similar to C. You may use the following bit-wise operators:</p>
+<ul>
+    <li>AND = &amp;</li>
+    <li>OR = |</li>
+    <li>XOR = ^</li>
+    <li>NAND = ~&amp;</li>
+    <li>NOR = ~|</li>
+    <li>XNOR = ~^</li>
+    <li>(unary) NOT = ~</li>
+</ul>
+<p>Additionally, you may compare to wires using <strong>==</strong> which returns a <em>1-bit value</em>: 0 if the wires&rsquo; values differ, 1 if they are the same. Any width wire may be used, but all wires within an operation must be the same width. The only exception is <strong>==</strong> which produces a 1-bit value.</p>
+
+<p>Examples:</p>
+<pl-code language="Verilog">
+input [31:0] w1, w2, w3, w4, w5, w6, w7;
+input w8;
+ 
+assign w3 = w1 & w2;       // Assign value of 'w3' to bit-wise AND of 'w1' and 'w2'
+assign w5 = ~w4;           // Assign value of 'w5' to bit-wise NOT of 'w4'
+assign w8 = w6 == w7;      // If 'w6' and 'w7' have the same value, set 'w8' to 1, otherwise set to 0
+</pl-code>
+
+<h3>Heplful for Lab 3 and later</h3>
+<h5 id="parametrized-verilog-modules">Parametrized Verilog Modules</h5>
+<p>Verilog has a feature allowing modules to be parametrized, meaning that properties of the module can be defined or overridden by the user of said modules. Parameters are set by placing <code>#(parameter1 value, parameter2 value,...)</code> between the module type and the module name.</p>
+
+<b>Examples:</b>
+<p>The muxes in our mux library have a <code>width</code> parameter specifying how wide the inputs/outputs of the mux are. This allows us to write one module that works for any desired input width, rather than having to rewrite it for all the possible widths we would use. The default width for these modules is 32, which is what we want most of the time, but occasionally we want a mux of different width, such as for parts of the decoder. Note that the input width has nothing to do with the number of inputs. In the examples below, we create a 32 bit wide mux and a 5 bit wide mux, but both of them have two inputs to choose from.</p>
+<pl-code language="Verilog">
+output [31:0] out;
+output [4:0] out1;
+wire [31:0] A, B;
+wire [4:0] C, D;
+wire control, control1;
+ 
+//creates 32 bit wide (default width) mux
+mux2v m1(out, A, B, control);
+ 
+//creates 5 bit wide mux, overriding the default width parameter
+mux2v #(5) m2(out1, C, D, control1);
+</pl-code>
+
+<p>Simlarly, our registers have two parameters: <code>width</code> and <code>reset_value</code>, listed in that order. Like with modules, the order of parameters determines how they are set, and you can leave a parameter blank.
+<pl-code language="Verilog">
+input clk, reset, enableA, enableB, enableC, enableD;
+wire [31:0] A, A_next, C, C_next;
+wire [29:0] B, B_next, D, D_next;
+ 
+//creates 32-bit wide (default width) register with 0 reset_value (default reset_value)
+register regA(A, A_next, clk, enableA, reset);
+ 
+//creates 30-bit wide register, overriding the default width parameter
+//reset_value is 0 (default)
+register #(30) regB(B, B_next, clk, enableB, reset);
+
+//default 32-bit wide register
+//reset_value is 1, overriding the default
+register #(,32'h1) regC(C, C_next, clk, enableC, reset);
+
+//creates 30-bit wide register, overriding the default width parameter
+//reset_value is 1, overriding the default
+register #(30,30'h1) regD(D, D_next, clk, enableC, reset);
+</pl-code>

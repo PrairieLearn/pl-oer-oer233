@@ -1,0 +1,801 @@
+<h1>Mapping an Array to Cache (example)</h1>
+<p>The performance of a program with memory accesses depends on the interactions between the program (i.e., sequence of memory accesses), the cache design, and the data that program accesses. Consider the following simple programs:</p>
+<h5>Program 1</h5>
+<pl-code language="c++">
+#define N 8
+char A[N]; // A filled in elsewhere
+int avg = 0;
+for (int i = 0; i < N; ++i) {
+  avg += A[i];
+}
+avg = avg / N;
+</pl-code>
+
+<h5>Program 2</h5>
+<pl-code language="c++">
+#define N 8
+short A[N]; // A filled in elsewhere
+int avg = 0;
+for (int i = 0; i < N; ++i) {
+  avg += A[i];
+}
+avg = avg / N;
+</pl-code>
+
+<p>Let's make the following assumption, only the array A is allocated to data memory while avg is register allocated. Each time this program executes, the array A may be allocated to a different address. Additionally, different machines will have different cache designs. Let's compare two instances of the similar code above running on different machines to calculate the number of hits and misses. We will start with the assumption that the data is not initially in the cache.</p>
+
+<table class="table table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th style="text-align: center;">Program 1<br>16B direct-mapped cache with 4B cache blocks with 32-bit addresses. A[0] is stored at address 0x12345678</th>
+            <th style="text-align: center;">Program 2<br>16B direct-mapped cache with 8B cache blocks with 32-bit addresses. A[0] is stored at address 0x11223344</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 1: Determine the number of cache blocks</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">16B / 4B per block = 4 blocks</td>
+            <td style="text-align: center;">16B / 8B per block = 2 blocks</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 2: Determine hashing function for the block offset</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">offset = addr % 4 (2 least-significant bits)</td>
+            <td style="text-align: center;">offset = addr % 8 (3 least-significant bits)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 3: Determine the hashing function for the block index</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">index = addr / 4 % 4 (next 2 least-significant bits)</td>
+            <td style="text-align: center;">index = addr / 8 % 2 (next least-significant bits)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 4: Determine the function for the tag (the remaining 28 bits)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">tag = addr / 4 / 4 (the 28 most-significant bits)</td>
+            <td style="text-align: center;">tag = addr / 8 / 2 (the 28 most-significant bits)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 5: Use the information above to visualize the cache. It often convenient to think of a direct-mapped cache as a matrix whose number of rows are determined by the number of blocks and whose number of columns is determined by the number of bytes per block (i.e., the number of offsets). The tag stored in each index is written on the right.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="cell">01</div>
+        <div class="cell">10</div>
+        <div class="cell">11</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div>
+</td>
+            <td style="text-align: center;"><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">000</div>
+        <div class="cell">001</div>
+        <div class="cell">010</div>
+        <div class="cell">011</div>
+        <div class="cell">100</div>
+        <div class="cell">101</div>
+        <div class="cell">110</div>
+        <div class="cell">111</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div>
+</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 6: Determine the first memory access of the program</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[0]</td>
+            <td style="text-align: center;">A[0]</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 7: Determine the memory address of the first memory address and parse the address into tag, index, and offset</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">tag = 0x1234567 <br>index = 10 <br>offset = 00</td>
+            <td style="text-align: center;">tag = 0x1122334 <br>index = 0 <br>offset = 100</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 8: Determine whether first memory access is a hit or miss</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[0]'s tag is not in index 10, so the access is a cache miss.</td>
+            <td style="text-align: center;">A[0]'s tag is not in index 0, so the access is a cache miss</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A is composed of 1B chars, so each element will occupy one block offset. A[0] starts in set index 10, block offset 00 (see step 7) <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="cell">01</div>
+        <div class="cell">10</div>
+        <div class="cell">11</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x1..7</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[0] starts in set index 0, block offset 100 (see step 7). <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">000</div>
+        <div class="cell">001</div>
+        <div class="cell">010</div>
+        <div class="cell">011</div>
+        <div class="cell">100</div>
+        <div class="cell">101</div>
+        <div class="cell">110</div>
+        <div class="cell">111</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x1..4</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Repeat steps 6 through 9 until the program has completed running. We will run a few more cases.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"></td>
+            <td style="text-align: center;"></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 6: Determine the next memory access of the program</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[1]</td>
+            <td style="text-align: center;">A[1]</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 7: Determine the memory address of the next memory address and parse the address into tag, index, and offset</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">&amp;A[1] = 0x12345678 + 1*1 = 0x12345679 <br>tag = 0x1234567 <br>index = 10 <br>offset = 01</td>
+            <td style="text-align: center;">&amp;A[1] = 0x11223344 + 2*1 = 0x11223346 <br>tag = 0x1122334 <br>index = 0 <br>offset = 110</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 8: Determine whether next memory access is a hit or miss</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[1]'s tag is in index 10, so it is a hit.</td>
+            <td style="text-align: center;">A[1]'s tag is in index 0, so it is a hit.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
+        </tr>            
+        <tr>
+            <td style="text-align: center;">Hurray! <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="cell">01</div>
+        <div class="cell">10</div>
+        <div class="cell">11</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x1..7</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="text-align: center;">Hurray! <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">000</div>
+        <div class="cell">001</div>
+        <div class="cell">010</div>
+        <div class="cell">011</div>
+        <div class="cell">100</div>
+        <div class="cell">101</div>
+        <div class="cell">110</div>
+        <div class="cell">111</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x1..4</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 6: Determine the next memory access of the program</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[2]</td>
+            <td style="text-align: center;">A[2]</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 7: Determine the memory address of the next memory address and parse the address into tag, index, and offset</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">&amp;A[2] = 0x12345678 + 1*2 = 0x1234567A <br>tag = 0x1234567 <br>index = 10 <br>offset = 10</td>
+            <td style="text-align: center;">&amp;A[2] = 0x11223344 + 2*2 = 0x11223348 <br>tag = 0x1122334 <br>index = 1 <br>offset = 000</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 8: Determine whether next memory access is a hit or miss</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">A[2]'s tag is in index 10, so it is a hit.</td>
+            <td style="text-align: center;">A[2]'s tag is not index 1, so it is a miss.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">Hurray!<br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="cell">01</div>
+        <div class="cell">10</div>
+        <div class="cell">11</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x1..7</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[2] starts in set index 1, block offset 000 (see step 7). <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">000</div>
+        <div class="cell">001</div>
+        <div class="cell">010</div>
+        <div class="cell">011</div>
+        <div class="cell">100</div>
+        <div class="cell">101</div>
+        <div class="cell">110</div>
+        <div class="cell">111</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x1..4</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="blck">A[3]</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x1..4</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;" colspan="2">Skipping to the end, when the program is done running, the cache for each program will look like the following. We provide totals for the hits and misses for each program. See if you can finish the example on your own.</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">Accesses: 8 <br>Hits: 6 <br>Misses: 2 (<code>A[0]</code> and <code>A[4]</code> were misses)<br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="cell">01</div>
+        <div class="cell">10</div>
+        <div class="cell">11</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x1..7</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
+        <div class="cell">11</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="text-align: center;">Accesses: 8 <br>Hit: 5 <br>Misses: 3 (<code>A[0]</code>, <code>A[2]</code>, and <code>A[6]</code> were misses)</code><br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">000</div>
+        <div class="cell">001</div>
+        <div class="cell">010</div>
+        <div class="cell">011</div>
+        <div class="cell">100</div>
+        <div class="cell">101</div>
+        <div class="cell">110</div>
+        <div class="cell">111</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="blck">A[7]</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x1..5</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="blck">A[3]</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x1..4</code></div>
+    </div>
+</div></td>
+        </tr>
+    </tbody>
+</table>
+<style>
+  #rotate-text {
+     transform: rotate(270deg);
+  }
+
+  .tabl {
+    display:table;text-align:center; 
+    margin: 0 auto;
+  }
+  .headerrow {
+    height:15;
+    display:table-row
+  }
+  .row {
+    height:30px;
+    display:table-row
+  }
+  .cell {
+    width:33px;
+    border:None;
+    display:table-cell;
+    vertical-align:middle;
+  }
+  .blck {
+    width:33px;
+    border:1px solid black;
+    display:table-cell;
+    vertical-align:middle;
+  }
+</style>

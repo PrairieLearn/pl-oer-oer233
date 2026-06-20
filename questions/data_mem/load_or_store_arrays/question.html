@@ -1,0 +1,21 @@
+<pl-question-panel>
+<p>Consider the C code below. Pretend that there is more useful code around the specific, commented line. We are providing only enough surrounding code to give you enough context to reason about the problem.</p>
+
+<pl-code language="c++">
+{{{params.c_code}}}
+</pl-code>
+
+<p>To correctly implement the commented line of code, which load or store instruction(s) would you need to use (if any)?</p>
+</pl-question-panel>
+
+<pl-checkbox answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer {{{params.lw}}}><code>lw</code></pl-answer>
+  <pl-answer {{{params.lb}}}><code>lb</code></pl-answer>
+  <pl-answer {{{params.sw}}}><code>sw</code></pl-answer>
+  <pl-answer {{{params.sb}}}><code>sb</code></pl-answer>
+  <pl-answer {{{params.neither}}}>None of them</pl-answer>
+</pl-checkbox>
+
+<pl-answer-panel>
+<p>{{{params.feedback}}}</p>
+</pl-answer-panel>

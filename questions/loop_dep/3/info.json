@@ -1,0 +1,7 @@
+{
+    "uuid": "65b08251-50b9-4c72-a8c1-86d0dd675e26",
+    "title": "Identify Loop Carried Dependences",
+    "type": "v3",
+    "topic": "Vectorizability",
+    "tags": ["zilles"]
+}

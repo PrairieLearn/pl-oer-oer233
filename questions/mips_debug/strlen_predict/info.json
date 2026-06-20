@@ -1,0 +1,9 @@
+{
+  "uuid": "28c39d91-653b-4bfd-9771-093d8bca2a57",
+  "title": "Predict the bug",
+  "type": "v3",
+  "topic": "MIPS assembly",
+  "tags": ["glherman"],
+  "gradingMethod": "Manual",
+  "singleVariant": true
+}

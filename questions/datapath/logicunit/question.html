@@ -1,0 +1,27 @@
+<pl-question-panel>
+	<p>What is the output value of the logic unit with inputs as shown?</p>
+</pl-question-panel>
+	<pl-overlay width=325 height=325>
+		<pl-background>
+			<pl-figure file-name="logicunit_flipped.png" directory="clientFilesCourse" width=300></pl-figure>	
+		</pl-background>
+		<pl-location top=95 left=10>
+			{{params.a}}
+		</pl-location>
+		<pl-location top=145 left=10>
+			{{params.b}}
+		</pl-location>
+		<pl-location top=310 left=10>
+			{{params.control0}}
+		</pl-location>
+		<pl-location top=290 left=10>
+			{{params.control1}}
+		</pl-location>
+		<pl-location top=135 left=300>
+			<pl-string-embed answers-name="output" ignore-case="true" remove-spaces="true" display="inline" size="25" show-help-text="false"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+	<br>
+<pl-answer-panel>
+<p>S1S0 = {{params.control1}}{{params.control0}}, which is {{params.decimal}} in 2-bit unsigned binary. Therefore, we select the input I{{params.decimal}} data input to send to the output. The I{{params.decimal}} input receives the output of the {{params.function}} gate. So the output is {{params.a}} {{params.function}} {{params.b}} = {{correct_answers.output}}</p>
+</pl-answer-panel>

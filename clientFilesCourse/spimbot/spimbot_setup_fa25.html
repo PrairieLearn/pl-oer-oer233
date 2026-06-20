@@ -1,0 +1,110 @@
+<h4>Step 1: Install Docker Desktop</h4>
+<p>
+    You can install Docker Desktop, if you don't already have it, from this link:
+    <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a>
+</p>
+
+<div class="alert alert-danger" role="alert">
+  <h5>For Windows Users:</h5>
+  <p>We recommend using <a href=https://learn.microsoft.com/en-us/windows/wsl/install>WSL2</a>.  We have recorded a video above to walk you through the process. Please note that some information in the video is out-dated so make sure you read the text description below as well.</p>
+  <iframe id="kmsembed-1_r4ff9574" style="max-width: 100%;" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_r4ff9574/uiConfId/55779922/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Windows Spimbot Setup SP25"></iframe>
+  <p>Video Credits: Manan Patel</p>
+  <b>Text Version:</b>
+  <p>
+    Use <code>wsl --install Ubuntu-24.04</code> to install ubuntu 24.04 using wsl 2.</p> 
+  <p>To enable windows docker desktop support for WSL, follow this guide from <a href="https://docs.docker.com/desktop/features/wsl/">docker.com</a>. Sometimes docker desktop might not have integration enabled for all distros, so make sure you double check the toggle for ubuntu24.04 is switched to on</p>
+</div>
+
+<h4>Step 2: Download the Spimbot Release</h4>
+<p>
+    The link to download the docker spimbot release is here:
+    <a href="https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip">https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip</a>
+    You can <code>curl</code> the file, e.g. with 
+    <code>curl -L "https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip" -o spimbot_release.zip</code>
+</p>
+
+<div class="alert alert-warning" role="alert">
+    <p>
+    Once you’ve downloaded the spimbot release, you will need to unzip it (e.g. by <code>unzip spimbot_release.zip -d .</code>)
+    This will create a folder called <code>spimbot_release</code> in your downloads. This is where you’ll be working on for Spimbot related labs.
+    </p>
+    <p>
+        In that folder, there are a few files used for running the docker container. Pay attention
+        to the <code>bots/</code> folder: we’ve provided templates for each part of the lab. You can
+        work on these files locally, using whatever editor you prefer.
+    </p>
+</div>
+<div class="alert alert-danger" role="alert">
+    <p>
+        <b>Make sure to keep the files in this folder</b> - when you run the docker container in the
+        next step, it will place this folder inside of your container.
+    </p>
+</div>
+<h4>Step 3: Open Spimbot</h4>
+<p>
+    Every time you want to test your code, you will have to have Docker Desktop open. Open the
+    application before doing anything. <i>Docker Desktop may take about a minute before it's ready to
+    use, so wait a moment before continuing.</i>
+</p>
+<p>
+    Once you open Terminal, change directories to your spimbot folder.  You'll need to run: 
+</p>
+
+<pl-code>
+docker compose pull
+docker compose up -d
+</pl-code>
+
+<p>You will see the following output: </p>
+
+<pl-code>
+[+] Running 1/1
+✔ Container webtop-spimbot  Started
+</pl-code>
+
+<p>The docker container is now accessible at <a href="http://localhost:3000">localhost:3000</a></p>
+
+<p>
+    Note: The first time you run this, it will have to download the docker image, which will take a few minutes.
+</p>
+<p>
+    This container will have a terminal window open for you to use, and a <code>shared</code> folder will appear on the
+    desktop.
+</p>
+
+<h5>Some tips for spimbot docker container</h5>
+<ul>
+    <li>
+        You can use the blue sidebar (on the left side of your browser tab) to adjust the resolution of the container. 
+        Click on <code>Screen Settings</code> and you will be given options to change <code>UI scaling</code> or pick a <code>preset</code>.
+    </li>
+    <li>
+        The container supports file upload via drag and drop, once uploaded, they will be avaialble under <code>/config/Desktop</code>
+    </li>
+</ul>
+
+<h4>Step 4: Close Spimbot (for when you are done developing)</h4>
+
+<p>Once you're done using the container, follow these steps to totally shut it down:</p>
+<ol>
+    <li>
+        Close the browser window, and run the following code in your <b>HOST's</b> terminal:
+    </li>
+
+<pl-code>
+docker stop webtop-spimbot
+</pl-code>
+    <li>
+        Close Docker Desktop by going to the top of your screen, finding the docker icon (the
+        leftmost icon on the top right) clicking it and pressing "Quit Docker Desktop"
+    </li>
+</ol>
+
+<h2>Once you have logged in ...</h2>
+<p>
+    Feel free to explore around! You can run Spimbot by typing <code>QtSpimbot</code> in the terminal. The help flag (<code>QtSpimbot -help</code>) may also be useful.
+</p>
+
+<p>
+    The "VM" may prompt you to download software updates or upgrade the version of Ubuntu. Do not update any software as new versions may be incompatible with Spimbot.
+</p>

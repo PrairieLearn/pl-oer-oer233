@@ -1,0 +1,30 @@
+{
+    "prefetch_supported" : true,
+    "prefetch_delay" : 16,
+    "variables" : {
+        "A" : {"index":0, "offset":0},
+        "B" : {"index":2, "offset":0},
+        "C" : {"index":4, "offset":0}
+    },
+    "functionName": "productSum",
+    "cases": 1,
+    "scoring" : {
+        "checkbox": [
+            {
+                "fission": false,
+                "fusion": false,
+                "inversion": false,
+                "tiling": false,
+                "prefetch": true
+            }
+        ],
+        "basis" : "misses",
+        "limits" : [    { "threshold": 10, "score" : 1},
+                        { "threshold": 500, "score" : 0.9},
+                        { "threshold": 1000, "score" : 0.8},
+                        { "threshold": 5000, "score" : 0.50},
+                        { "threshold": 10000, "score" : 0.4},
+                        { "threshold": 18700, "score" : 0.25}
+            ]
+    }
+}

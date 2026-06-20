@@ -1,0 +1,3 @@
+Design a circuit that takes a 3-bit input 'in' and interprets it as an 
+unsigned number.  Your circuit should add one to this value and output 
+the result as an unsigned number on the 4-bit output 'out'.

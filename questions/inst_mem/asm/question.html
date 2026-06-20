@@ -1,0 +1,59 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Instruction Memory with Examples">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/instruction_memory.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions_explainer.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+  <p>
+    Below is a short MIPS assembly program (left) that needs to be loaded into the MIPS instruction memory (right). The MIPS instruction memory is a <b>little endian</b> system. Your program should start at the <b>first legal address for an instruction</b>. If the contents of an address can be determined, enter the hexadecimal value stored at the address; include the 0x prefix. If the contents of an address cannot be determined, enter "NA" (without the ""). If a field of an instruction (e.g., shamt) is not defined, fill it with all 0s. <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>
+  </p>
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm">
+      <pl-question-panel>
+    <pl-code language="tasm">
+      {{params.mips_inst0}}
+      {{params.mips_inst1}}
+      {{params.mips_inst2}}
+    </pl-code>
+<div class="alert alert-danger" role="alert">
+    <p>Hint 1: Convert the MIPs assembly instructions into machine code first</p>
+    <p>Hint 2: What are valid starting addresses for an instruction? See Instruction Alignment problem in the pre-flight</p>
+    <p>Hint 3: Little Endian means the little end (or least significant bits) goes first.</p>
+
+</div>
+<pl-file-editor
+  file-name="scratch_work.txt"
+  ace-mode="ace/mode/plain-text"
+>
+Available for scratch work
+</pl-file-editor>
+  </pl-question-panel>
+    </div>
+    <div class="col-sm">
+      <pl-array-input
+        answers-name="inst_mem"
+        index="{{params.addr}}"
+        index-base="hex"
+        column-names="[Addr, Data]"
+        placeholder="0x or NA"
+        data-base="hex"
+        unknown-value="NA"
+        show-partial-score="true"
+        partial-credit="true"
+      ></pl-array-input>
+    </div>
+  </div>
+</div>

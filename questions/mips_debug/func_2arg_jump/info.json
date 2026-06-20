@@ -1,0 +1,17 @@
+{
+    "uuid": "c7e7d20d-6835-476e-b3b1-87e5b5cb41ed",
+    "title": "Fix the bug",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman", "fcifuen1"]
+}

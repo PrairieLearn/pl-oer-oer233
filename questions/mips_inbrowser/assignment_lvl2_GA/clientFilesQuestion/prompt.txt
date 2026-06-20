@@ -1,0 +1,6 @@
+Enter all of your code in mips_asm.s. Only mips_asm.s will be graded.
+
+To help you test your implementation, we have provided a couple test cases in main.s.
+
+run your code with QtSpim -file main.s mips_asm.s
+

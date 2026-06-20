@@ -1,0 +1,54 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/toggle_light",
+    "example": false,
+    "function_name": "toggle_light",
+    "question_name": "toggle_light",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "value": 5
+        },
+        {
+            "name": "test1",
+            "value": 9
+        },
+        {
+            "name": "test2",
+            "value": 9
+        },
+        {
+            "name": "test3",
+            "value": 9
+        },
+        {
+            "name": "test4",
+            "value": 9
+        },
+        {
+            "name": "test5",
+            "value": 9
+        },
+        {
+            "name": "test6",
+            "value": 9
+        },
+        {
+            "name": "test7",
+            "value": 9
+        },
+        {
+            "name": "test8",
+            "value": 9
+        },
+        {
+            "name": "test9",
+            "value": 9
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>If the address of a system has <code>m</code> bits, we parse the address into tag, index, and offset, where the offset is the <code>o</code> least-significant bits (why we perform <code>% 2<sup>o</sup></code>), the index is the <code>i</code> middle-significant bits (<code>/ 2<sup>o</sup> % 2<sup>i</sup></code>), and tag is the <code>t</code> most-significant bits (<code>/ 2<sup>o</sup> / 2<sup>i</sup></code>). The address would be parsed as follows.</p>
+
+<table class="table table-bordered table-condensed" style="width:50%">
+	<tr>
+		<td width="34%">Tag</td>
+		<td width="33%">Index</td>
+		<td width="33%">Block Offset</td>
+	</tr>
+</table>
+
+Why don't we split addresses as follows?
+
+<table class="table table-bordered table-condensed" style="width:50%">
+	<tr>
+		<td width="33%">Block Offset</td>
+		<td width="33%">Index</td>
+		<td width="34%">Tag</td>
+	</tr>
+</table>
+
+</pl-question-panel>
+
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>

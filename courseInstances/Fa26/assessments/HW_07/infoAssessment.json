@@ -1,0 +1,86 @@
+{
+  "uuid": "6f093417-03bc-492b-911f-28948fc18330",
+  "type": "Homework",
+  "title": "Recursion",
+  "module": "Week7",
+  "set": "HW",
+  "number": "7",
+  "maxPoints": 100,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "requireHonorCode": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-08T00:00:00",
+      "endDate": "2026-10-14T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-14T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "MIPS programming",
+      "questions": [
+        {
+          "id": "data_mem/load_or_store",
+          "points": 2,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Function Calls",
+      "questions": [
+        {
+          "id": "mips_inbrowser/array_recursion2",
+          "points": 10,
+          "maxPoints": 30,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/find_element_recursion",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "id": "mips_inbrowser/math_recursion_randmath",
+          "points": 10,
+          "maxPoints": 30,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/palindrome_recursive",
+          "points": 1,
+          "maxPoints": 1
+        }
+      ]
+    },
+    {
+      "title": "Interrupt or Exception",
+      "questions": [
+        {
+          "id": "MMIO/cause_status",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    }
+  ]
+}

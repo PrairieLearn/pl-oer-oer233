@@ -1,0 +1,55 @@
+<pl-question-panel>
+  <h4>Instructions</h4>
+
+<pl-code>
+WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
+
+1. primitive gates: and, or, not, xor, nor, nand   (as many inputs as you want)
+2. assign statements using the &, |, ~, !, ^, ==, and != operators and parentheses
+3. bus selection (e.g., x[1]) and concatenation (e.g., { x[1], y[2] })
+4. Verilog constants (e.g., 2'b10, 6'h37)
+5. wires
+</pl-code>
+
+<h4>Specification</h4>
+
+  <pl-figure file-name="4reg.png" directory="clientFilesQuestion" alt="The four-bit register is composed to four one-bit registers. The 4-bit register takes in a four-bit input, reset, clock, and enable signals, and outputs a four-bit output. Each 1-bit register takes one bit of that input along with the other signals, and outputs the corresponding output bit."></pl-figure>
+
+  <p> 
+    Above is the circuit diagram for a 4-bit register. The 4-bit register has two <span style="color:#0000ff;">control</span> inputs in addition to the clock: <span style="color:#0000ff;">enable</span> and <span style="color:#0000ff;">reset</span>. When <span style="color:#0000ff;">enable</span> is 1 on a positive clock edge, the register stores the <span style="color:#ff0000;">data</span> (<span style="color:#ff0000;">d[3:0]</span>) into the register. When <span style="color:#0000ff;">enable</span> is 0, the register keeps the same state. When <span style="color:#0000ff;">reset</span> is 1, it <b>asynchronously</b> resets the register to 0, ignoring both the clock and <span style="color:#0000ff;">enable</span>. Implement the circuit diagram in Verilog. We provide the code for a <span style="color:#ff0000;">D</span> flip-flop with <span style="color:#0000ff;">enable</span> and asynchronous <span style="color:#0000ff;">reset</span>. 
+  </p>
+
+<div class="alert alert-danger" role="alert">
+Use the <code>dffe</code> module (D Flip Flop with Enable) in the <code>register</code> module
+</div>
+
+<h4> Workspace </h4>
+
+  <pl-workspace></pl-workspace>
+
+<h4>Instructions for testing your circuit</h4>
+  
+<p>We provide a test bench that partially tests your code. Consider adding more test cases. You can compile your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o reg reg.v reg_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'reg' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./reg
+</pl-code>  
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+
+  Note: The first cycle will have an undefined output because the reset is synchronous. We don't what state the system is until after the reset takes effect.
+</pl-answer-panel>

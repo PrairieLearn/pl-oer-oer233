@@ -1,0 +1,42 @@
+<pl-question-panel>
+  <p>
+    Translate the C code below to MIPS assembly. We tell you which registers each variable is assigned to. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+  <p>
+    Implement the following C code in MIPS assembly. The following variables are allocated to the following registers. Do not modify these registers unless the code explicitly says to modify them. You can use registers <code>$8-$13</code> as extra temporary registers. You may also use register <code>$0</code> for the value zero. When we grade your code, we will check that variables <code>x</code> and <code>y</code> (in that order) have been changed only according to what changes the C code says should have happened.
+  </p>
+  <ul>
+    <li><code>int x</code>: <code>$14</code></li>
+    <li><code>int y</code>: <code>$15</code></li>
+  </ul>
+
+<pl-code language="c++">
+if ({{{params.c_code}}}) {
+  x = x + 1;
+}
+y = x & 0x0f;
+</pl-code>
+
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm:
+# Do not touch the code above
+# We use the above to call your code as a function
+# Write your MIPS assembly code below
+
+
+# Do not touch the code below
+# We use the code below to return from your code
+  jr   $ra
+
+  </pl-file-editor>
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

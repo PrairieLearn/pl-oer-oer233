@@ -1,0 +1,11 @@
+{
+  "uuid": "ce701c00-0765-4b91-84e4-119daa8de1ca",
+  "title": "Multiplier timing diagram (Serial Implementation)",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"],
+  "singleVariant": true
+}

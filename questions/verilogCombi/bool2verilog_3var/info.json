@@ -1,0 +1,16 @@
+{
+  "uuid": "b500aa02-ef8f-4ba1-b695-c74874932652",
+  "title": "Boolean Expression to Verilog (3 variables)",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder2/"],
+    "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
+    "timeout": 30
+  }
+}

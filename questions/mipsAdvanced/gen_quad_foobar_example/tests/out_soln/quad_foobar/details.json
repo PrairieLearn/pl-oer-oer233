@@ -1,0 +1,40 @@
+{
+    "all": false,
+    "cbtf": false,
+    "cross": false,
+    "directory": "out_soln/quad_foobar",
+    "example": true,
+    "function_name": "quad_foobar",
+    "question_name": "mips_asm",
+    "s_name": "question_5_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "depth": 3,
+            "name": "test0",
+            "seed": 374
+        },
+        {
+            "depth": 2,
+            "name": "test1",
+            "seed": 1
+        },
+        {
+            "depth": 2,
+            "name": "test2",
+            "seed": 738
+        },
+        {
+            "depth": 2,
+            "name": "test3",
+            "seed": 563
+        },
+        {
+            "depth": 4,
+            "name": "test4",
+            "seed": 532
+        }
+    ]
+}

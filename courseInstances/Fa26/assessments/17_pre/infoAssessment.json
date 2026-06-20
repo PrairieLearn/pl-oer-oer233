@@ -1,0 +1,77 @@
+{
+  "uuid": "53583558-f8c3-48f4-9bfc-c9dc25f64d93",
+  "type": "Homework",
+  "title": "Cache Basics",
+  "module": "Week10",
+  "set": "PRE",
+  "number": "17",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-23T00:00:00",
+      "endDate": "2026-10-26T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-26T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/17readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "id": "cache/address_components_direct",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/locality_types_MCQ",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/get_blocks",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/direct_read",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/direct_1_mod",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    }
+  ]
+}

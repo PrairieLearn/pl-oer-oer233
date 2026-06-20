@@ -1,0 +1,43 @@
+<pl-question-panel>
+<p><iframe id="kmsembed-1_onnp0w6w" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_onnp0w6w/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe id="kmsembed-1_rw8ocfrk" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_rw8ocfrk/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe style="width: 25vh;" src="https://www.youtube.com/embed/q1QwC3YlHG0" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe> <iframe style="width: 25vh;" src="https://www.youtube.com/embed/TtqZ-DwUYk4" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe> <iframe id="kmsembed-1_nk0f0mkr" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_nk0f0mkr/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe id="kmsembed-1_sgbhvelb" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_sgbhvelb/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe></p>
+<p>Video credits: Geoffrey Herman and Craig Zilles, Text credits: Geoffrey Herman</p>
+
+<div class="alert alert-info" role="alert">
+The videos and text cover the same material from slightly different perspectives, so choose whichever helps you more or use one to help you clarify questions you had from the other.
+</div>
+<div class="alert alert-info" role="alert">
+Except for the "High Level Overview", all text and videos are also provided in the relevant, following questions. If you want, you may read and watch videos in smaller chunks in the later questions rather than reading/watching everything first and then start answering questions. This question primarily just aggregates everything into one spot for easier searching and referencing.
+</div>
+
+<h2>High Level Overview</h2>
+
+<p>The central organizing concept of computer hardware is that we store state (e.g., in RAM) and then manipulate that state (i.e., perform calculations) at regular intervals. We store state information as 1s and 0s, which then requires us to use Boolean functions to perform our state manipulations. In this class, you will need to be able to fluently translate between four representations of Boolean functions: Boolean algebraic expressions, truth tables, circuit diagrams, and Verilog hardware description language. These four representations are mathematically equivalent but help us perform different tasks more easily.</p>
+
+<p>In programming languages like C, you will see Boolean operators used in two different ways: bitwise logical operations and logical operations. Bitwise logical operators (<code>&</code> (bitwise AND), <code>|</code> (bitwise OR), <code>~</code> (bitwise NOT), <code>^</code> bitwise XOR) perform logical operations on pairs of bits within a variable (e.g., <code>char x, y, z;  z = x & y;</code>) . In contrast, logical operators (<code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)) perform logical operations on entire bitstrings, treating 0 as <code>False</code> and everything that is not 0 as <code>True</code> (e.g., <code>if (x == 0 && y == 1</code>)). Bitwise logical operations are foundational computations that we can use to construct more complicated computations like addition and subtraction. Logical operations are generally used in program control structures like <code>if</code> statements or <code>for</code> loops. Note: When we say "logical operators," we do not include bitwise logical operators in that set in the same way that arithmetic operators like addition and subtraction would not be part of the set of logical operators. See below for some examples of how/when we might use these operators and how they work.</p>
+
+<h2>Details and Examples</h2>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/basic_boolean.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/XOR.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/circuit2expression.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/circuit2table.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/expression2table.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/expression2verilog.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/verilog2expression.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/01_gates/bitwiseVlogical.html" log-tag-warnings="false"></pl-template>
+
+<h2>Verilog Reference Guide</h2>
+<p>When we ask you to write Verilog code, we will provide you with access to the Verilog reference guide and Verilog style guide when appropriate. You can read it now if you want, though it's totally okay just to refer back to these when you need them.</p>
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Reference Guide">
+      <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Verilog Style Guide">
+      <pl-template directory="clientFilesCourse" file-name="verilog_style.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Supplemental Optional Reading: Mano &amp; Kime 4th Ed. , 2.1</p></pl-question-panel>
+<p>Mark as read</p>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

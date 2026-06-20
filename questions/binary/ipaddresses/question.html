@@ -1,0 +1,24 @@
+<pl-question-panel>
+<pl-figure file-name="noPlaceLikeHome.jpg" directory="clientFilesQuestion" width="250px" alt="A person is wearing a shirt that says: There's no place like 192.168.1.1."></pl-figure>
+
+<p>IP addresses are encoded by a series of 4, 8‐bit unsigned binary numbers. For example, your home address (192.168.1.1) is encoded as 11000000 10101000 00000001 00000001.</p>
+
+<p>A subnet mask is a bitmask that we use to determine which network a machine is connected to – the network address. Suppose you are given the IP address 192.168.{{params.ip1}}.{{params.ip0}} and a subnet mask of 255.255.255.{{params.subnet}}. Determine the network address by <b>bitwise ANDing the subnet mask with the IP address</b> (i.e., <code>network_address = IP_address & subnet_mask</code>). Enter the address as a series of decimal numbers separated by "."s.</p>
+<p>IP address: 192.168.{{params.ip1}}.{{params.ip0}}</p>
+<p>Subnet mask: 255.255.255.{{params.subnet}}</p>
+</pl-question-panel>
+
+<p>Network address = <pl-string-embed answers-name="network0" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="network1" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="network2" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="network3" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed></p>
+
+<pl-question-panel>
+
+<p> </p>
+
+<p>The broadcast address is a special address in a network that sends data to all machines connected to the network. The broadcast address is calculated by <b>bitwise ORing</b> the network address with the <b>bitwise complement (NOT) of the subnet mask</b> (i.e., <code>broadcast_address = network_address | ~subnet_mask</code>). Suppose the network address is {{params.networkaddr3}}.{{params.networkaddr2}}.0.0 and the subnet mask is {{params.subnet3}}.{{params.subnet2}}.0.0. What is the broadcast address?</p>
+<p>Network address: {{params.networkaddr3}}.{{params.networkaddr2}}.0.0</p>
+<p>Subnet mask: {{params.subnet3}}.{{params.subnet2}}.0.0.</p>
+
+</pl-question-panel>
+
+<p>Broadcast address = <pl-string-embed answers-name="broadcast0" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="broadcast1" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="broadcast2" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed>.<pl-string-embed answers-name="broadcast3" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true"></pl-string-embed></p>
+

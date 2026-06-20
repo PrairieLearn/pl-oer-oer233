@@ -1,0 +1,29 @@
+<h2>Arithmetic Machine Datapath and Decoding Examples</h2>
+<p>Following are three examples: one to illustrate how R-type instructions propagate on the extended arithmetic machine datapath and two to illustrate how I-type instructions propagate on this datapath.</p>
+
+<p>On the top-left of the figure is an example piece of C code where we indicate which register each variable is mapped to in our assembly code. On the top-right is some MIPS assembly code that could implement the desired C code. On the bottom right is the MIPS arithmetic machine annotated to show the value on each bus of the system during the clock cycle that the assembly instruction is running. On the bottom-right are two tables that represent the contents of the register file. The left table illustrates the current state of the register file during the clock cycle. The register that will be overwritten after the next positive clock edge is crossed out. The right table illustrates what the next state of the register file will be after the next positive clock edge (hence the <sup>+</sup>).</p>
+
+<div class="alert alert-info" role="alert">
+Hardware uses a design philosophy of calculating everything and discarding what we don't need. We understand that this philosophy is counter-intuitive when you come from a software background. Trust us, though, it's faster and more efficient to do it this way. If you want to understand more about why, ask the instructors!
+</div>
+
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated3R.png" directory="clientFilesCourse"></pl-figure></p>
+
+<div class="alert alert-info" role="alert">
+<code style="color:#ff0000">imm16</code> has value 0x1820 because it is parsing the R-type instruction as if it was an I-type instruction. The machine code for this <code>add</code> instruction is 000000 00001 00110 00011 00000 100000. The 16 least-significant bits of this code is 0001 1000 0010 0000 (0x1820). This is an example of "calculating everything and discarding what we don't need".
+</div>
+
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated3I.png" directory="clientFilesCourse"></pl-figure></p>
+
+<div class="alert alert-info" role="alert">
+<code style="color:#00aa00">rd</code> has value 00000 because it is parsing the I-type instruction as if it was an R-type instruction. The machine code for this <code>addi</code> instruction is 001000 00011 00001 000000000000001. The 5 bits that align with the <code style="color:#00aa00">rd</code> field are the first 5 bits of the immediate field 00000. This is an example of "calculating everything and discarding what we don't need".
+</div>
+
+<div class="alert alert-info" role="alert">
+The register file reads from <code style="color:#00aa00">rt==00011</code> and outputs <code style="color:#ff0000">R[3]==0xDEADBEEF</code> even though it is an I-type instruction because we "calculate everything and discard what we don't need".
+</div>
+
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated4.png" directory="clientFilesCourse"></pl-figure></p>
+<div class="alert alert-info" role="alert">
+<code style="color:#00aa00">rd</code> has value 11111 because it is parsing the I-type instruction as if it was an R-type instruction. The machine code for this <code>ori</code> instruction is 001101 00010 00100 1111111111111111. The 5 bits that align with the <code style="color:#00aa00">rd</code> field are the first 5 bits of the immediate field 11111. This is an example of "calculating everything and discarding what we don't need".
+</div>

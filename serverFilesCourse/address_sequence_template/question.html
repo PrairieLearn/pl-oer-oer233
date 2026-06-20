@@ -1,0 +1,52 @@
+<style>
+.submissions-box > p {
+    margin: 2px 0px;
+}
+</style>
+    
+    <pl-question-panel>
+        <strong> For the code below, what are the first 8 addresses accessed? </strong>
+        <p></p>
+            <p>You may assume </p> 
+            <ul>
+            <li>a <code>char</code> is 1 byte, a <code>short</code> is 2 bytes, an <code>int</code> is 4 bytes and a <code>double</code> is 8 bytes.</li>
+            <li>expressions get evaluated in the order they're in the code - e.g., <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.</li>
+            </ul>
+            <p>Remember that for a <code>struct</code>, each element is aligned to an address that's a multiple of its size, and the size of a struct is a multiple of the size of its largest element.</p>
+        <p></p>
+    
+        <pl-code language="C">{{code}}</pl-code>
+        
+    </pl-question-panel>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+    <div class="submissions-box">
+        <p><pl-string-input answers-name="hex_addr0" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr1" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr2" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr3" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr4" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr5" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr6" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+        <p><pl-string-input answers-name="hex_addr7" label="0x" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false"></pl-string-input></p>
+    </div>
+    </div>
+    <div class="col-sm-3">
+      <pl-question-panel>
+        <pl-hex-calculator></pl-hex-calculator>
+      </pl-question-panel>
+    </div>
+  </div>
+</div>    
+    
+    
+<pl-submission-panel>
+
+</pl-submission-panel>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p><iframe id="kmsembed-1_i3ugdgjk" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_i3ugdgjk/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe></p>
+</pl-answer-panel>

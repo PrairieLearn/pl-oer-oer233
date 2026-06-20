@@ -1,0 +1,15 @@
+{
+   "uuid": "e311a47a-dc1b-464f-b836-aea431b7d037",
+   "title": "1-bit bitmask (variable position)",
+   "topic": "Bit Shift",
+   "type": "v3",
+   "gradingMethod": "External",
+   "singleVariant": true,
+   "externalGradingOptions": {
+       "enabled": true,
+       "image": "cs233illinois/ubuntu20:c",
+       "serverFilesCourse": ["C_autograder/"],
+       "timeout": 30,
+       "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
+   }
+}

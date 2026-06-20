@@ -1,0 +1,13 @@
+<pl-question-panel>
+    <p>Consider the C code below, with <code>a</code> and <code>b</code> being assigned hexadecimal numbers:</p>
+
+    <pl-code language="c++">
+        char a = {{params.A}}; 
+        char b = {{params.B}}; 
+        char c = a {{{params.operation}}} b; // Watchout for bitwise vs. logical operations
+    </pl-code>
+    <p>What will be the value of <code>c</code> when the operation is performed in the code above? Include both hex digits and remember to add the 0x prefix.</p>
+
+</pl-question-panel>
+
+<pl-string-input answers-name="out" label="Final value of c = " remove-spaces="true" placeholder="0x??" show-help-text="false" ignore-case="true"></pl-string-input>

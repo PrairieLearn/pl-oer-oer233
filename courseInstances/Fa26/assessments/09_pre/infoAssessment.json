@@ -1,0 +1,98 @@
+{
+  "uuid": "98cd70dd-a849-46ab-93c6-6869b8e303b0",
+  "type": "Homework",
+  "title": "MIPS data movement (load/store) instructions",
+  "module": "Week5",
+  "set": "PRE",
+  "number": "09",
+  "multipleInstance": false,
+  "maxPoints": 90,
+  "maxBonusPoints": 20,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-18T00:00:00",
+      "endDate": "2026-09-21T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-21T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/09readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Tutorials",
+      "questions": [
+        {
+          "id": "tutorials/09/arrays_in_mem",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/09/datapath_MIPS_data",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/09/mips_load_store_registers",
+          "points": 4,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Data movement (load/store) Instruction Datapaths",
+      "questions": [
+        {
+          "id": "MIPSdatapath/find_component_data",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "mips_short/Bits_Data",
+          "points": 4,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "MIPS assembly coding with loads and stores warmup",
+      "questions": [
+        {
+          "id": "data_mem/load_editor_simple",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "data_mem/store_editor_simple",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ]
+}

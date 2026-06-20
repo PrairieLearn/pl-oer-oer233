@@ -1,0 +1,27 @@
+<pl-question-panel>
+<p>Consider the following code running on the 5-stage pipeline discussed in lecture. {{params.branch_prediction}}. Branches are resolved in the execute stage. Jumps are resolved in the decode stage. <code>beq</code> branches are <b>not</b> taken <b>{{params.branch_percent}}</b> percent of the time. This means that you may have fractional cycles. If the code says <code>ble</code>, <code>blt</code>, <code>bgt</code>, or <code>bge</code> then use the code to determine whether those branches are taken. You may treat these pseudoinstructions as if they were real instructions.</p>
+<pl-code language="bash">
+{{params.code}}
+</pl-code>
+<p>If the 5-stage pipeline <b>{{params.forward}}</b>, determine how many cycles the code spends executing the code on average</p>
+</pl-question-panel>
+
+<p>Number of cycles the code spends filling the pipeline = <pl-number-input answers_name="fill" weight="1"></pl-number-input> cycles</p>
+<p>Number of dynamic instructions the code executes = <pl-number-input answers_name="instructions" weight="3"></pl-number-input> cycles</p>
+<p>Average number of cycles the code spends stalling = <pl-number-input answers_name="stalls" weight="3"></pl-number-input> cycles</p>
+<p>Average number of cycles the code spends flushing = <pl-number-input answers_name="flushes" weight="3"></pl-number-input> cycles</p>
+
+<pl-answer-panel>
+<p>The code spends 4 cycles filling the pipeline</p>
+<PRE>{{params.i_count}}</PRE>
+<PRE>{{params.s_count}}</PRE>
+<PRE>{{params.f_count}}</PRE>
+</pl-answer-panel>
+<!-- <p>{{params.p_i}} = preface_instructions</p>
+<p>{{params.l_i}} = loop_instructions</p>
+<p>{{params.b_i}} = body_instructions</p>
+<p>{{params.p_s}} = preface_stalls</p>
+<p>{{params.l_s}} = loop_stalls</p>
+<p>{{params.b_s}} = body_stalls</p>
+<p>{{params.l_f}} = loop_flushes</p>
+<p>{{params.b_f}} = body_flushes</p> -->

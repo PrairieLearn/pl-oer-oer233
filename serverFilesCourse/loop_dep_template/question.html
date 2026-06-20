@@ -1,0 +1,19 @@
+<pl-question-panel>
+    Identify the kind of <b>dependence</b> that exists <b>between iterations</b> of the loop. <b>Assume arrays do not alias.</b> Assume that the type of the elements in the arrays are 32-bit floats and the vector registers can hold 128 bits and must be fully filled.
+
+    <pl-code language="C">{{code}}</pl-code>
+</pl-question-panel>
+
+<!-- hide answer to properly format feedback, which already gives the correct answers -->
+<pl-hide-in-panel answer="true">
+    <pl-multiple-choice answers-name="dep" fixed-order="true" hide-letter-keys="true">
+        <pl-answer correct={{RAW}}> read-after-write (RAW) </pl-answer>
+        <pl-answer correct={{WAR}}> write-after-read (WAR) </pl-answer>
+        <pl-answer correct={{WAW}}> write-after-write (WAW) </pl-answer>
+        <pl-answer correct={{NODEP}}> no dependence </pl-answer>
+    </pl-multiple-choice>
+</pl-hide-in-panel>
+
+<pl-answer-panel>
+    {{feedback}}
+</pl-answer-panel>

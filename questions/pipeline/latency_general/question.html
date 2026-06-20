@@ -1,0 +1,129 @@
+<pl-question-panel>
+  <p>Consider the ${{params.num_stages}}$-stage pipelined datapath below. Five major sources of component latency (instruction memory (read), register file read, alu, data memory (read or write), and register file write) have been allocated to the ${{params.num_stages}}$ stages. </p>
+  <div class="pipeline-stages">
+      {{#params.list}}
+          <div class="stage">
+              {{#stage.comps}}
+              <span>{{comp}}</span>
+              {{/stage.comps}}
+          </div>
+          {{#stage.is_not_last}}
+          <div class="register">
+          </div>
+        {{/stage.is_not_last}}
+          
+    {{/params.list}}
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Component Name</th>
+        <th>Latency of component in ns</th>
+        <th>Stage number</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read)</td>
+        <td>inst_mem</td>
+        <td>${{params.inst_mem}}$</td>
+        <td>${{params.inst_mem_s}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>reg_read</td>
+        <td>${{params.reg_read}}$</td>
+        <td>${{params.reg_read_s}}$</td>
+      </tr>
+      <tr>
+        <td>ALU</td>
+        <td>alu</td>
+        <td>${{params.alu}}$</td>
+        <td>${{params.alu_s}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>data_mem</td>
+        <td>${{params.data_mem}}$</td>
+        <td>${{params.data_mem_s}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>reg_write</td>
+        <td>${{params.reg_write}}$</td>
+        <td>${{params.reg_write_s}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    Use the component latencies above to determine a) the shortest clock period of the equivalent single-cycle datapath (i.e., remove the pipeline registers), b) the latency of the single-cycle datapath to run a single instruction, and c) the amount of time it takes the single-cycle datapath to run 100 instructions. Also, use the latencies above to determine d) the shortest clock period for the pipelined datapath, e) the latency of the pipelined datapath to run a single instruction, and f) the amount of time it takes the pipelined datapath to run 100 instructions. <strong>If a component is split over multiple stages, divide its latency evenly between the stages.</strong>
+  </p>
+</pl-question-panel>
+<p>Provide the time for each part in ns.</p>
+<div style="text-align: center;">
+  <p><pl-integer-input answers-name="sclock" label = "Shortest single-cycle clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="slatency" label = "Latency of one single-cycle instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="sthroughput" label = "Time for 100 single-cycle instructions" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pclock" label = "Shortest pipelined clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="platency" label = "Latency of one pipelined instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pthroughput" label = "Time for 100 pipelined instructions" suffix="ns"></pl-integer-input></p>
+</div>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_taie5s3d" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_taie5s3d/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>
+<style>
+.pipeline-stages {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; 
+    
+    height: 300px;
+    align-items: center;
+    position: relative;
+  }
+  .stage {
+     background-color:#F8F8FF; 
+     height: 70%;
+     width: 15%;
+     margin: 5px;
+     display: flex;
+     border: 1px solid black;
+    flex-direction: column;
+    justify-content: space-around; 
+    align-items: center;
+  }
+  .register {
+    background-color: #708090;
+    height: 100%;
+    width: 20px;
+  }
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

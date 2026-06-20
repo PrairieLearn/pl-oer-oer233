@@ -1,0 +1,53 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>Considering your answers to the previous question: Why do modern pipeline depths make branchless coding an even more powerful technique for improving performance?</p>
+</ul>
+
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="explanation-branchless.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+
+<h4>Just for fun</h4>
+<p><a href="https://dev.to/jobinrjohnson/branchless-programming-does-it-really-matter-20j4">Source for the following example</a></p>
+<p>
+Consider the traditional control flow code below to determine the max of two 32-bit integers
+</p>
+<pl-code language="c++">
+int max(int a, int b){
+  if(a > b) {
+    return a;
+  } else {
+    return b;
+  }
+}
+</pl-code>
+
+<p>We could replace this C code with the following branchless version of the code</p>
+
+<pl-code language="c++">
+int branchless_max(int a, int b) {
+  int diff = a - b;
+  int sign = diff >> 31;
+  return a - (diff & sign);
+}
+</pl-code>
+
+  <p>Using your knowledge of 2's complement representation, why does the <code>branchless_max</code> function work?</p>
+
+
+</pl-question-panel>
+
+<pl-answer-panel>
+
+<p>Thanks! Have a great week!</p>
+</pl-answer-panel>

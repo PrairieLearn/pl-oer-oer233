@@ -1,0 +1,54 @@
+<h2>1-bit Logic Unit</h2>
+<p>A logic unit is a module that lets us choose between L bitwise logical operations. We implement a logic unit by creating a 1-bit logic unit and then replicating that module many times to make a N-bit logic unit. For example, we would use a 32-bit logic unit to perform bitwise logical operations on 32-bit <code>int</code> variables (e.g., <code>int A</code> and <code>int B</code>).</p>
+
+<p>We implement a 1-bit logic unit by performing each of the bitwise logical operations we wish to perform on 1 bit from each of the two input variables (e.g., <code>a[0]</code> and <code>b[0]</code> from <code>A</code> and <code>B</code> respectively) and selecting the one we actually want to use with a multiplexer (see figure below). This design may be a little counterintuitive (isn't it wasteful to compute all of the bitwise logical operations just to throw most of them away?), but this design pattern of performing many calculations in parallel to ignore most of them is the fastest way to perform computations in hardware.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/lu_examples.png" width="500"></pl-figure>
+
+<p>A logic unit can have an arbitrary size or ordering of Boolean operations. As we build towards implementing a MIPS datapath, we will implement a logic unit with the following implementation.</p>
+<table class="table-striped table-bordered truth-table">
+    <thead>
+        <tr>
+            <th style="color:Blue">s</th>
+            <th style="color:Red">o</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>00</td>
+            <td>a AND b</td>
+        </tr>
+        <tr>
+            <td>01</td>
+            <td>a OR b</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>a NOR b</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>a XOR b</td>
+        </tr>
+    </tbody>
+</table>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

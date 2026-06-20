@@ -1,0 +1,21 @@
+<style>
+td, th {
+  text-align: left;
+  padding: 4px;
+}
+</style>
+
+<h4>Converting a Boolean expression to Verilog</h4>
+
+<p>Verilog is a <strong>description language</strong>, it only describes what components a circuit (called a <code>module</code>) has and how they are connected. <strong>We recommend converting your Boolean expression to a circuit diagram before converting to Verilog.</strong>. By convention, the output(s) of your Boolean function(s) should be listed first in your Verilog module declaration (i.e., <code>module circuit(out,...)</code>). Every output of your Boolean expression needs to be declared to be of type <code>output</code>. Similarly, the input(s) of your Boolean function(s) should be listed after the outputs in your Verilog module declaration (i.e., <code>module circuit(out1, out2, ..., in1, in2, ...)</code>. Every input needs to be declared to be of type <code>input</code>. Every wire in your circuit diagram will need to be declared to be of type <code>wire</code>. Every operator in your Boolean function or gate in your circuit diagram needs to have a corresponding gate in your Verilog module. You can use the following primitives for your logic gates.</p> 
+
+<pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_primitives.v" directory="clientFilesCourse"></pl-code>
+
+<p>Try naming your gates meaningful names like <code>nx</code> for a gate that <strong>N</strong>OTs <strong>x</strong>. Similarly, name your wires meaningful things like <code>a1_out</code> for the output of your first AND gate. The following verilog code provides a Verilog module for the Boolean expression <code>w = x'yz + xz</code>.</p>
+
+<pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_example3.v" directory="clientFilesCourse"></pl-code>
+
+<p>A module can have multiple outputs if it comprises multiple Boolean expressions. For example, you could make a circuit comprised of <code>f = x'yz + xz</code> and <code>g = x'y + xy' + z</code></p>
+<pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_example4.v" directory="clientFilesCourse">
+</pl-code>
+

@@ -1,0 +1,8 @@
+{
+    "uuid": "2b0a4b43-910a-cd01-ac11-7f97ce5dc676",
+    "title": "Decoder Datapath",
+    "type": "v3",
+    "topic": "Control/Datapath",
+    "tags": ["decoder", "datapath", "zilles"],
+    "partialCredit": false
+}

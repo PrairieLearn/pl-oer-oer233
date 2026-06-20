@@ -1,0 +1,38 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_h0z03dxj" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_h0z03dxj/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_jufl7c73" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_jufl7c73/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_qsblz6oc" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_qsblz6oc/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_9tpjghk8" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_9tpjghk8/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_ghsfqumy" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_ghsfqumy/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+<p>We are combining everything from the first 5 classes (logic gates, binary codes, arithmetic logic units, FSMs, and register files) together to build a programmable computer architecture. We will teach you about the MIPS Instruction Set Architecture (ISA), which shares the same core design philosophy as modern architectures such as ARM and RISC-V. Everything you learn about MIPS should directly transfer to these other ISAs. MIPS was the processor used in systems like the Nintendo 64, Sony PlayStation2 and in many consumer electronics like network routers, cameras, and printers as well as supercomputers in the 1990s.</p>
+
+<p>Our register file stores <span style="color:#ff0000;">data</span> as state, locating <span style="color:#00aa00;">where</span> that data is stored with <span style="color:#00aa00;">addresses</span>. Our ALU manipulates state based on <span style="color:#0000ff;">control</span> bits it receives. By combining a register file and ALU, we can create a flexibly programmable datapath called the arithmetic machine.</p>
+
+<p>This machine implements arithmetic and bitwise logical operations on instructions such as <code>x = y + z;</code> or <code>a = b | c;</code>. <code>y</code>, <code>z</code>, <code>b</code>, and <code>c</code> would be sources that we read from our register file (two at a time). <code>x</code> and <code>a</code> would be destinations that we write to in our register file (only one at a time). The ALU would control whether we perform addition, bitwise OR, or some other operation.</p>
+
+<p>Programs (i.e., a set of instructions) for this arithmetic machine can be written in assembly code that we can convert into machine code binary <span style="color:#ff0000;">data</span>. This machine code is stored in the instruction memory. The instruction memory is conceptually a large register file that stores billions of Bytes rather than thousands of bits, so that we can store large programs. The Program Counter stores an <span style="color:#00aa00;">address</span> that tells us <span style="color:#00aa00;">where</span> our current instruction is stored in the instruction memory. We can decode these instructions into binary <span style="color:#0000ff;">control</span> bits using the MIPS instruction decoder.</p>
+
+
+<p>Supplemental Optional Reading: <ul><li>Mano &amp; Kime 4th Ed., 9.1, 9.2, and 9.3</li><li>Patterson &amp; Hennessy 5.3</li></ul></p>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/ISAs.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/r-type.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/i-type.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/instruction_decoding.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/arith_machine_examples.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/instruction_memory.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/assembly_programming.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="C_precedence_table.html" log-tag-warnings="false"></pl-template>
+
+<h2>Partial MIPS Reference Guide with Explainer</h2>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions_explainer.html" log-tag-warnings="false"></pl-template>
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

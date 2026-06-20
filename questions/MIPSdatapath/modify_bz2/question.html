@@ -1,0 +1,122 @@
+<pl-question-panel>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the <strong>Branch on Less then or Equal to Zero</strong> (<code>blez</code>) and <strong>Branch on Greater Than Zero</strong> (<code>bgtz</code>) instructions:
+  </p>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Less than or Equal to Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">blez</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">blez $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] <= 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">6<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Greater Than Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">bgtz</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">bgtz $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] > 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">7<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code class="mips">BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+</ol>
+
+  <h2>Step 2: Route your data through components</h2>
+
+<p>
+    Using your results from Step 1, which input ports must receive an input from the <code>blez</code> and <code>bgtz</code> instructions that will conflict with existing inputs (i.e., which input ports will need a new multiplexer or expanded multiplexer so that we can choose between an old and a new behavior?).
+</p>
+
+<p>Click on the checkbox of the ports that will need a NEW multiplexer to allow for a new behavior.</p>
+
+<div class="alert alert-info" role="alert">
+We need to use the flags to implement the conditional. What arithmetic/logical operation might correctly set the flags so that we can evaluate <code>R[rs]</code>?
+</div>
+
+</pl-question-panel>
+
+
+<pl-hide-in-panel answer="true">
+<pl-overlay width="750" height="550" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_full.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="65" top="30">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{feedback.checkednextPC}}></input>
+    </pl-location>
+    <pl-location left="390" top="152">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{feedback.checkedrs}}></input>
+    </pl-location>
+    <pl-location left="390" top="180">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{feedback.checkedrt}}></input>
+    </pl-location>
+    <pl-location left="390" top="205">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{feedback.checkedrd}}></input>
+    </pl-location>
+    <pl-location left="625" top="170">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{feedback.checkedRrs}}></input>
+    </pl-location>
+    <pl-location left="625" top="260">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{feedback.checkedRrt}}></input>
+    </pl-location>
+    <pl-location left="390" top="250">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{feedback.checkedRrd}}></input>
+    </pl-location>
+</pl-overlay>
+</pl-hide-in-panel>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+</p>
+
+<pl-submission-panel>
+<p>{{{feedback.not_enough}}}</p>
+<p>{{{feedback.too_many}}}</p>
+</pl-submission-panel>
+
+
+<pl-answer-panel>
+<pl-overlay width="750" height="550" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_full.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="65" top="30">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{correct_answers.nextPC}}></input>
+    </pl-location>
+    <pl-location left="390" top="152">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{correct_answers.rs}}></input>
+    </pl-location>
+    <pl-location left="390" top="180">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{correct_answers.rt}}></input>
+    </pl-location>
+    <pl-location left="390" top="205">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{correct_answers.rd}}></input>
+    </pl-location>
+    <pl-location left="625" top="170">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{correct_answers.Rrs}}></input>
+    </pl-location>
+    <pl-location left="625" top="260">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{correct_answers.Rrt}}></input>
+    </pl-location>
+    <pl-location left="390" top="250">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{correct_answers.Rrd}}></input>
+    </pl-location>
+</pl-overlay>
+</pl-answer-panel>

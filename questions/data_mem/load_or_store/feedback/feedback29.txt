@@ -1,0 +1,2 @@
+Reading from a local char does not require a load byte.
+Writing to a local char does not require a store byte.

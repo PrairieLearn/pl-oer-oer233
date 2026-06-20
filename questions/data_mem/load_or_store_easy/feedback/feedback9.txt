@@ -1,0 +1,1 @@
+Writing to an int array requires a store word.

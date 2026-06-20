@@ -1,0 +1,29 @@
+{
+   "uuid": "9ce39489-d344-46ee-ba67-69238a4bb030",
+   "title": "Cache Optimization Question",
+   "topic": "Cache",
+   "type": "v3",
+   "tags": ["workspace"],
+   "workspaceOptions": {
+       "image": "prairielearn/workspace-cs233-vscode-spim",
+       "port": 8080,
+       "args": "--auth none",
+       "home": "/home/coder",
+       "gradedFiles": [
+           "transpose.cpp"
+       ],
+       "syncIgnore": [
+           ".local/share/code-server/"
+       ]
+   },
+
+   "gradingMethod": "External",
+   "externalGradingOptions": {
+       "enabled": true,
+       "image": "suleman23/ubuntu18-cs233:clang6",
+       "serverFilesCourse": ["cache_autograder2/"],
+       "timeout": 30,
+       "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
+   },
+   "singleVariant": true
+}

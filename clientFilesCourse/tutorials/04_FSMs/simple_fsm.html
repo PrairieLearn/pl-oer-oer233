@@ -1,0 +1,22 @@
+<h2>Simple FSM design example</h2>
+<p>Let's design a sequence recognizer FSM that outputs <code>o = 1</code> whenever the sequence 001 is recognized. This FSM will have one input <code>i</code>.</p>
+
+<p>The FSM should start with the assumption that we have not seen any part of the sequence of interest. Let's name this state "Seen -". Since "Seen -" indicates that we have not detected our desired sequence, the output of this state is <code>o=0</code></p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen-.png" directory="clientFilesCourse" alt="State Diagram"></pl-figure>
+
+<p>The input <code>i</code> can have a value 0 or 1, so we need to conditionally choose our next state based on <code>i</code>. If <code>i==0</code>, we have seen the first desired 0 in our sequence, so we need to transition (labeled with <code>i'</code> to indicate that <code>i</code> must be 0 to take this transition: 0' == 1) to a new state that remembers this progress. Let's name this state "Seen 0". If <code>i==1</code>, we have still not seen the beginning of our desired sequence, so we will transition back to the start state "Seen -" (labeled with <code>i</code> to indicate thtat <code>i</code> must be 1 to take this transition: 1 == 1). We have now considered all conditions for the "Seen - " state, so we will evalute our newly created state next.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen0.png" directory="clientFilesCourse" alt="State Diagram"></pl-figure>
+
+<p>If <code>i==0</code> in the "Seen 0" state, we have seen the second 0 in our desired sequence, so we need another new state. Let's name this state "Seen 00". If <code>i==1</code> in the "Seen 0" state, we interrupted our desired sequence and need to start over, so we return to the "Seen - " state. Since "Seen 0" indicates that we have not detected our desired sequence, the output of this state is <code>o=0</code>.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen00.png" directory="clientFilesCourse" alt="State Diagram"></pl-figure>
+
+<p>If <code>i==0</code> in the "Seen 00" state, we do not progress in our sequence detection, but we have still seen two 0s in a row, so we stay in state "Seen 00". If <code>i==1</code> in the "Seen 00" state, we have completed our desired sequence and need a new state to indicate this new information. Let's name this new state "Seen 001". Since "Seen 00" indicates that we have not yet detected our desired sequence, the output of this state is <code>o=0</code>.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen001.png" directory="clientFilesCourse" alt="State Diagram"></pl-figure>
+
+<p>If <code>i==0</code> in the "Seen 001" state, we have seen the first 0 of a new potential sequence, so we transition to state "Seen 0". If <code>i==1</code> in the "Seen 001" state, we have not seen any part of new desired sequence and return to the start state "Seen -". Since "Seen 001" indicates that we have yet detected our desired sequence, the output of this state is <code>o=1</code>.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen001_done.png" directory="clientFilesCourse" alt="State Diagram"></pl-figure>

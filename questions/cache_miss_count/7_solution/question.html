@@ -1,0 +1,49 @@
+<pl-question-panel>
+<pl-hidden-hints>
+	<pl-hint hint-name="Recommended Steps for Solving this Problem">
+		<pl-template file-name="cache_miss_tips.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+
+<p>
+  For a <strong>{{params.size}}</strong>, {{params.cachetype}} cache with <strong>{{params.bsize}}</strong>-byte blocks, consider the
+  following code snippet.
+</p>
+<pl-code language="cpp">
+  {{params.code}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+<p>
+  Only array <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored
+  starting at address <code>{{params.addrA}}</code>. The cache uses a Least
+  Recently Used replacement policy. <i>Note: The memory is byte addressable as always and data is
+  stored in row-major order. Assume that the cache is initially empty.</i>
+</p>
+
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<pl-hide-in-panel answer="true">
+<p>
+  <b>Part(a) </b>Calculate the number of misses for array <code>A</code>.
+  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesA">
+</p>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</pl-hide-in-panel>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+  <p>While this problem can be solved with "formulas", make sure you are able to use the recommend steps for solving this problem to figure out the answers without any formulas. If we change the code, even a little, the formulas will no longer work and you will need to be able to use the recommended steps (or some other equivalent steps that you come up with) to reason about the problem again.</p>
+<h4>Example Solution Video</h4>
+<p>
+<iframe id="kmsembed-1_art2ukrw" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_art2ukrw/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p></pl-submission-panel>

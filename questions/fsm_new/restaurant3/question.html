@@ -1,0 +1,34 @@
+<pl-question-panel>
+  <p>
+    Shoaib has a very particular set of restaurants he likes to visit. Which restaurant he goes to dinner each night can be precisely modelled using a finite state machine that updates daily based on whether he's in a hurry and how stressed
+    he was during that day.
+  </p>
+  <ul>
+    <li>Shoaib is in a hurry (h=1)</li>
+    <li>Shoaib is not in a hurry (h=0)</li>
+    <li>Shoaib is stressed (s=1)</li>
+    <li>Shoaib is not stressed (s=0)</li>
+  </ul>
+  He uses 2-bit unsigned binary number <code>xy</code> to represent the four meals he chooses from:
+  <ul>
+    <li>Niro's Gyros - gyro cheese fries (<code>xy</code> = 00)</li>
+    <li>Cravings - fish masala (<code>xy</code> = 01)</li>
+    <li>Burger Hut - burger (<code>xy</code> = 10)</li>
+    <li>Einstein Bros - bagel with honey almond cream cheese (<code>xy</code> = 11)</li>
+  </ul>
+  Shoaib's rules for choosing his dining establishment are:<br />
+  <ul>
+    <li>He will eat at Cravings every other day.</li>
+    <li>
+      For the non-Cravings days, he uses the following rules:
+      <ul>
+        <li>If he was stressed more recently than he was in a hurry, he'll eat at Niro's Gyros.</li>
+        <li>If he was in a hurry more recently than he was stressed, he'll eat at Burger Hut.</li>
+        <li>If the most recent time that he was stressed is the same day as the most recent time that he was in a hurry, he'll eat at Einstein Bros.</li>
+      </ul>
+    </li>
+  </ul>
+  <p>Initialize your FSM so the start state has him eating at Einstein Bros.</p>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="sh" outputs="xy"></pl-fsm-builder-new>

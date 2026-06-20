@@ -1,0 +1,37 @@
+<h1>Labels</h1>
+<p>Labels make assembly coding easier when using the <span style="color:blue;">control</span> instructions (and other instructions we will discuss later). A label is a human readable placeholder for a 32-bit address for the memory. A label is a string that is not a reserved word such as an assembly instruction. For example the label (<code>infinite</code>) in the code below. When followed by a colon, the label indicates which address should be remembered by the assembler. In the example below, <code>infinite</code> will be a placeholder for the address of the <code>j</code> instruction (hypothetically address <code>0x04004001C</code>). The assembler then replaces all instances of the label without a colon so that the assembly code jumps or branches to the desired address (hypothetically <code>j infinite</code> would become <code>j 0x04004001C</code>).</p>
+
+<p>Labels must begin with a letter and may include letters, numbers, and a few other characters like understore ('_') and hyphen ('-').</p>
+
+<pl-code language="bash">
+infinite:
+   j  infinite
+</pl-code>
+
+<h5>Examples</h5>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="bash">
+loop:  # inst mem address 0x04004004
+   beq  $5, $6, end_loop
+   add  $5, $5, 1
+   j  loop
+end_loop:
+   add  $7, $5, $8
+</pl-code>
+<p>The assembler turns <code>beq  $5, $6, end_loop</code> into <code>beq  $5, $6, 2</code> so that it skips to <code>add  $7, $5, $8</code> when the conditional is true.</p>
+<p>The assembler turns <code>j  loop</code> into <code>j 0x04004004</code></p>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+do:
+   add  $1, $3, $4
+   add  $2, $3, 1
+   add  $2, $4, 1
+   beq  $1, $0, do
+</pl-code>
+<p>The assembler turns <code>beq  $1, $0, do</code> into <code>beq  $1, $0, -4</code> so that it branches back to <code>do:</code> when the conditional is true.</p>
+        </div>
+    </div>
+</div>

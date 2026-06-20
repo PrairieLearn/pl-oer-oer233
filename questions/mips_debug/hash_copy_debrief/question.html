@@ -1,0 +1,31 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="c++">
+void hash_copy(int *src, int slen, int *dst) {
+    for (int i = 0; i < slen; i++) {
+        int index = hash(src[i]);
+        dst[index] = src[i];
+    }
+}</pl-code>
+
+
+<h2>Debrief the bug</h2>
+<markdown>
+A student has implemented the `hash_copy` function in C and tries the following test cases
+  - `src = [1, 2, 25]` results in `0 -559038737 -559038737 0 0 0 -559038737 0 0 0 0 0 0 0 0 0 0 0 0 ` rather than `0 1 2 0 0 0 25 0 0 0 0 0 0 0 0 0 0 0 0 `
+  - `array = [22, 484, 135, 1150]` results in `0 0 -559038737 -559038737 0 0 0 0 0 -559038737 -559038737 0 0 0 0 0 0 0 0 ` rather than `0 0 135 22 0 0 0 0 0 484 1150 0 0 0 0 0 0 0 0 `
+
+Did you correctly predict the bug? If you didn't predict the bug, what surprised you about the bug?
+
+In plain English, what was the nature of the bug you found? What might you look for in future code to identify similar bugs?
+</markdown>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

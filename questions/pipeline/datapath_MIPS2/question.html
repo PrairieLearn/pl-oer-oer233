@@ -1,0 +1,121 @@
+<pl-question-panel>
+<div class="alert alert-danger" role="alert">
+<b> ASSUMPTIONS </b>
+<ol>
+  <li>Each register contains its number plus 100. Example: R[8] == 108, R[29] == 129 </li>
+  <li>Every data memory location contains 99. Example: M[8] == 99, M[29] == 99 </li>
+  <li>X indicates values that do not need to be determined (e.g., Values from pipeline stages that are not yet being used by the program).</li>
+  <li>??? indicates values that cannot be easily determined (e.g., Imm16 for R-type instructions)</li>
+</ol>
+</div>
+<p>
+Using the assumptions above about the contents of each register and each memory address, determine the contents of the 5-stage pipeline for the following program during its <b>2nd</b> clock cyle of execution (i.e., <code>lw</code> is in the decode stage). 
+</p>
+<pl-code language="bash">
+    1000: lw  $8, 4($28)
+    1004: sub $2, $4, $5
+    1008: and $9, $10, $11
+    1012: or  $16, $17, $18
+    1016: add $13, $14, $0
+</pl-code>
+
+<p>Break down each instruction (in this case, just the <code>lw</code> instruction) into <code>rd</code>, <code>rs</code>, <code>rt</code>, and <code>imm</code> and then track how each pipeline stage modifies those values. Each successive question will build on what happened in the previous question.</p>
+
+<div class="alert alert-danger" role="alert">
+<p>Fill data signals in DECIMAL.</p>
+<p>Notice that you don't need to fill in <code>WriteAddr</code>, <code>WriteData</code>, and <code>regWrite</code> because those signals are actually part of the Writeback stage. Notice the word "write" in all of them?</p>
+</div>
+</pl-question-panel>
+<pl-overlay width="800" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="MIPS_datapath_pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+
+    <pl-location left="60" top="130">
+        $$1004$$
+    </pl-location>
+
+<!-- Instruction Decode -->
+    <pl-location left="170" top="50" halign="left">
+      <pl-string-embed answers-name="id_ra1" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+    <pl-location left="170" top="80" halign="left">
+      <pl-string-embed answers-name="id_ra2" placeholder="?" display ="inline" size="30"></pl-string-embed>
+    </pl-location>
+<!--     <pl-location left="230" top="290" halign="left">
+      <pl-string-input answers-name="id_imm" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size=1 display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="230" top="285">
+      <pl-string-embed answers-name="id_rd" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="230" top="320" halign="left">
+        $$???$$
+    </pl-location>
+    <pl-location left="210" top="350" halign="left">
+      <pl-string-embed answers-name="id_rt" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="50" halign="left">
+      <pl-string-embed answers-name="id_rd1" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="360" top="100" halign="left">
+      <pl-string-embed answers-name="id_rd2" placeholder="?" display ="inline"></pl-string-embed>
+    </pl-location>
+
+
+<!-- Execute -->
+    <pl-location left="425" top="50" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="425" top="100" halign="left">
+      $$X$$
+    </pl-location>
+<!--     <pl-location left="425" top="270" halign="left">
+      <pl-string-input answers-name="ex_alu_b_1" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="1" display ="inline"></pl-string-input>
+    </pl-location> -->
+    <pl-location left="430" top="280">
+        $$X$$
+    </pl-location>
+    <pl-location left="425" top="320" halign="left">
+      $$X$$
+    </pl-location>    
+    <pl-location left="425" top="350" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="510" top="340" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="545" top="90" halign="left">
+      $$X$$
+    </pl-location>
+
+<!-- Memory -->
+    <pl-location left="585" top="90" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="585" top="250" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="585" top="340" halign="left">
+      $$X$$
+    </pl-location>
+
+<!-- Write Back -->
+    <pl-location left="210" top="120" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="220" top="150" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="715" top="290" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="715" top="225" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="780" top="260" halign="left">
+      $$X$$
+    </pl-location>
+    <pl-location left="740" top="360" halign="left">
+      $$X$$
+    </pl-location>
+</pl-overlay>

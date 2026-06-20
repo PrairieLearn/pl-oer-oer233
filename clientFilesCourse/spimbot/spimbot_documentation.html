@@ -1,0 +1,764 @@
+<h2>Spimbot Documentation</h2>
+
+<h1 id="game">1 The Game</h1>
+<p>For this year's SPIMBot competition, you will be writing MIPS code for a bot to play a collaborative powerwashing game. You'll score points by cleaning tiles on the map, and by working together with a randomly assigned bot. Here are some fast facts:</p>
+<ul>
+    <li>You'll play for at most <strong>10 million</strong> cycles</li>
+    <li>Solving puzzles will earn you water
+        <ul>
+            <li>You can use them to wash tiles using your powerwash</li>
+        </ul>
+    </li>
+    <li>Fully cleaning tiles will earn you <strong>3,000</strong> points</li>
+    <li>Fully cleaning a window will earn you <strong>362,500</strong> points</li>
+    <li>If you and your partner bot clean the map entirely, you both earn some extra bonus points based on the number of cycles you had left (i.e. <strong>10,000,000 - last_cycle_num</strong> points)</li>
+</ul>
+<p>To help you think about how your bot should behave, here's an example of what a full game might look like. All the cycle numbers except for <strong>0</strong> and <strong>10,000,000</strong> are just examples, and the bots could shoot each other more or less depending on the match-up.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Cycle</th>
+            <th>Event</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0</td>
+            <td>The game begins. The total amount of points starts at <strong>0</strong>, and both bots have <strong>0</strong> water</td>
+        </tr>
+        <tr>
+            <td>1 - 73,432</td>
+            <td>Bots clean their respective part of the map. <strong>Bot 0</strong> earns <strong>362,500</strong> points by cleaning a window, and <strong>bot 1</strong> earns <strong>15,000</strong> points for cleaning 5 wall tiles (see <a href="#points"><strong>1.5 Scoring Points</strong></a>)</td>
+        </tr>
+        <tr>
+            <td>73,432 - 608,404</td>
+            <td><strong>Bot 0</strong> starts to clean an area that has already been cleaned. They earn <strong>0</strong> points as they have not cleaned anything new. <strong>Bot 1</strong> cleans a new section with a window to earn some more points</td>
+        </tr>
+        <tr>
+            <td>608,404 - 822,658</td>
+            <td><strong>Bot 0</strong> falls from one of the scaffoldings and powerwashes as it travels down the face of the building. It manages to clean the topmost tiles, but the tiles closer to the ground are not as fully cleaned</td>
+        </tr>
+        <tr>
+            <td>822,658 - 10,000,000</td>
+            <td>Both bots continue to clean as much as they can</td>
+        </tr>
+        <tr>
+            <td>10,000,000</td>
+            <td>Since the entire map was not fully cleaned, the game ends because <strong>10 million</strong> cycles have passed. Both bots cumulate a total of <strong>6,892,000</strong> points</td>
+        </tr>
+    </tbody>
+</table>
+<p>Now that you know what a match might look like, let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
+<h2 id="map">1.1 The Map</h2>
+<p>You'll see the map when you run QtSpimbot. It looks like this.</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/map.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/6473360/preview?instfs=true" alt="Spimbot Map" width="330" height="330" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/6473360" data-api-returntype="File"><pl-figure directory="clientFilesCourse" width="330" file-name="spimbot/map.png"></pl-figure></p> -->
+<p>Here's what you should know:</p>
+<ul>
+    <li>The map is a <strong>40x40</strong> grid of <strong>tiles</strong>
+        <ul>
+            <li>Each tile is made of <strong>8x8 pixels</strong></li>
+        </ul>
+    </li>
+    <li><strong>Bot 0</strong> always starts near the bottom left corner <strong>(On pixel [20, 316] located in tile [2, 39])</strong></li>
+    <li><strong>Bot 1</strong> always starts near the bottom right corner <strong>(On pixel [300, 316] located in tile [37, 39])</strong></li>
+    <li>The entire map is covered in dirt
+        <ul>
+            <li>On start, there is no tile that starts off fully clean. Dirt is randomly placed on the map on initial load. Initial dirtiness levels can range from <strong>[3000, 5000] at intervals of 500</strong>.</li>
+        </ul>
+    </li>
+</ul>
+<p>You may notice that some of the windows were installed in an unpredictable manner. (Those darn Civil Engineers!) There are regions of the map which will have windows randomly placed <strong>at the start of the game</strong>. The regions are defined in the image below highlighted in blue. The green highlighting shows you how an example placement where a window might go:</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/map2.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/6473367/preview?instfs=true" alt="Map with random window regions" width="330" height="330" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/6473367" data-api-returntype="File" /></p> -->
+<p>There will be <strong>3</strong> windows in the <strong>top and bottom 2 regions</strong> and <strong>1</strong> window in each of the <strong>2 middle regions</strong>. The 5 windows in the center unhighlighted region of the map are static windows and will always exist.</p>
+<p>The 2&times;5 windows are all windowpanes. However, the 4&times;7 windows are a 2&times;5 rectangle of windowpanes with walls on the perimeter.</p>
+<p>You'll also notice that some scaffolding and vines on the map don't always look the same between runs. These parts of the map are randomized <strong>once at the start of the game</strong> as shown in the image below. Areas of the map where randomized vines and scaffolding can spawn are shown in blue (with a green highlight showing an example), while areas that are guaranteed to be made up of floor tiles are painted in magenta. Once the game begins, <strong>these tiles will not change</strong>.</p>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/map3.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/6473372/preview?instfs=true" alt="Map with random walkable areas" width="330" height="330" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/6473372" data-api-returntype="File" /></p> -->
+
+<p>See <a href="#tiles"><strong>1.3 Tile Types</strong></a> below for a summary of tile types on the map.</p>
+<h2 id="hud">1.2 The HUD</h2>
+<p>The HUD is displayed directly below the map and contains information about each player.</p>
+
+<p>The HUD is displayed directly below the map and contains information about each player. The image below labels each component.</p>
+<pl-figure directory="clientFilesCourse" width="495" height="157" file-name="spimbot/images/hud.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/6473373/preview?instfs=true" alt="Annotated HUD" width="495" height="157" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/6473373" data-api-returntype="File" /></p> -->
+<p>Here's what each field means:</p>
+<ul>
+    <li><strong>Score:</strong> the players' cumulative score</li>
+    <li><strong>Water:</strong> the amount of water a player has
+        <ul>
+            <li>Water is earned by solving puzzles</li>
+        </ul>
+    </li>
+    <li><strong>Tiles cleaned:</strong> the total number of tiles fully cleaned</li>
+</ul>
+<p>The magenta numbers correspond with bot 0, and the cyan numbers correspond with bot 1. The center numbers are the summation of the two bots'.</p>
+<h2 id="tiles">1.3 Tile Types</h2>
+<p>Below is a summary of the different tile types:</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Tile type</th>
+            <th>Tile enum</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Wall</td>
+            <td>0</td>
+            <td>The default tile that dirt can be on. You can clean these tiles for points.</td>
+        </tr>
+        <tr>
+            <td>Ladder, scaffolding, vines</td>
+            <td>0</td>
+            <td>A subset of the wall tile. The bot can stand/climb on these tiles. (i.e. These tiles are walkable.)</td>
+        </tr>
+        <tr>
+            <td>Windowpane</td>
+            <td>1</td>
+            <td>A tile that dirt can be on. Windowpanes are a part of windows, and you must clean the entire window to earn points.</td>
+        </tr>
+    </tbody>
+</table>
+<p>In short, a bot can only walk or climb on ladders, scaffolding, and vines. A bot can clean tiles by "powerwashing" the tile.</p>
+<p>You can access the map using the <strong>GET_MAP</strong> command. It'll return a struct that contains a 2D array with each entry corresponding to a tile on the map. The value of each entry will contain information about the corresponding tile, including the tile type. See <a href="#app_a"><strong>Appendix A</strong></a> and <a href="#app-b"><strong>Appendix B</strong></a> for more information!</p>
+<h2 id="objective">1.4 The Objective</h2>
+<p>The bot and its partner must clean the building in the fastest amount of time. <strong>Your objective is to be that player.</strong></p>
+<h2 id="points">1.5 Scoring Points</h2>
+<p>Points from both your bot and your partner's bot are cumulatively added together. You can earn points under two conditions:</p>
+<ol>
+    <li>A bot fully cleans a tile that was initially dirty
+        <ul>
+            <li>They will earn <strong>3,000 points</strong></li>
+        </ul>
+    </li>
+    <li>A bot fully cleans a window
+        <ul>
+            <li>They will earn <strong>362,500 points</strong></li>
+        </ul>
+    </li>
+    <li>The entire map gets cleaned
+        <ul>
+            <li>A bonus of <strong>10,000,000 - last_cycle_num</strong>, where last_cycle_num refers to the earliest cycle when the map was fully cleaned, is added to the final score</li>
+        </ul>
+    </li>
+</ol>
+<h2 id="early-end">1.6 Ending the Game Early</h2>
+<p>The bots can end the game early before 10,000,000 cycles elapse by cleaning the entire map. Doing so will give a timing bonus of <strong>10,000,000 - last_cycle_num</strong> to the final bots' cumulative score, where last_cycle_num refers to the earliest cycle when the map was fully cleaned.</p>
+<h2 id="bots">1.7 The SPIMBot</h2>
+<p>The SPIMbot <strong>executes MIPS code</strong> you write for it and uses memory-mapped IO (MMIO) to <strong>interact with the world</strong>. This section is a summary of your bot's abilities; for detailed information on <strong>MMIO commands</strong>, see <a href="#mmio"><strong>Part 2, SPIMBot MMIO</strong></a>.</p>
+<p>Bots can move freely around within the tiles that can be stood/climbed on. If the SPIMbot moves onto a non-walkable tile, it will start to experience gravity. <strong>Gravity</strong> (see <a href="#Gravity"><strong>4.3 Gravity</strong></a>) will pull the SPIMbot down after it jumps or falls from the ladder, and the SPIMbot is unable to update its movement during freefall. Any walkable/climbable tile will hold the SPIMbot from falling. The gravity mechanic grants the SPIMbot the ability to jump tiles. To perform a jump, the bot must set its velocity to non-zero and aim at an upward angle. It can also use MMIO sensors to see where it is on the map and to check who owns which tiles, among other things.</p>
+<p>In addition to moving around, bots can <strong>solve puzzles</strong>, which will grant them <strong>water</strong> (see <a href="#puzzle"><strong>2.5 Puzzle</strong></a>). When you have successfully solved a puzzle, you will be awarded <strong>10,000</strong> water units. They can then <strong>powerwash</strong> set the origin of the spray relative to the bot's position which must be within a circle of radius <strong>&radic;8</strong> (i.e. <strong>X<sup>2</sup> + Y<sup>2</sup> &le; 8</strong>, where <strong>X</strong> and <strong>Y</strong> are the relative tile offsets from the bot's current position) using the <strong>POWERWASH_ON</strong> MMIO. Doing so will remove <strong>50</strong> water from the bot's water reserve <strong>every 10 cycles</strong> the powerwash is on. This water can be used clean dirty tiles. The SPIMbot always uses 50 water units per 10 cycles no matter how big the water spread radius is set to with the <strong>POWERWASH_ON</strong> MMIO. The more water a tile gets, the cleaner it becomes. Therefore, the larger the radius, the more tiles are cleaned at once, the less water each tile will get, and the slower you clean each tile! Points will only be earned after you fully clean the tile (i.e. once the dirtiness of the tile reaches 0.)</p>
+<p>A given tile <code>t</code> is in the set of tiles to be washed <code>T</code> if and only if the manhattan distance from the target origin tile to <code>t</code> is less than or equal to the radius set by the <strong>POWERWASH_ON</strong> MMIO. The constant water rate of 50 is then uniformly divided amongst all of the tiles in <code>T</code>. If the amount of water per tile is not an integer, then the amount is floored. The amount of dirt that gets cleaned off a tile is equivalent to the amount of water that the tile received.</p>
+<p>Bots can also read from <strong>MMIO_STATUS</strong> to see if the last command they used worked successfully. A value of <strong>0</strong> indicates success, and information on other possible values can be found in the starter MIPS code.</p>
+<p>Now that you know roughly what your bot can do, let's take a closer look at all the available MMIO commands.</p>
+<h1 id="mmio">2 SPIMBot MMIO</h1>
+<p>SPIMBot's sensors and controls are manipulated via memory-mapped IO; that is, the IO devices are queried and controlled by reading and writing particular memory locations. All of SPIMBot's devices are mapped in the memory range <strong>0xffff0000 - 0xffffffff</strong>. This section will describe the available MMIO devices; for a summary of all MMIO addresses, see <a href="#app-a"><strong>Appendix A</strong></a>.</p>
+<h2 id="orientation">2.1 Orientation Control</h2>
+<p>SPIMBot's orientation can be controlled in two ways:</p>
+<ol>
+    <li>By specifying an adjustment relative to the current orientation (<strong>turn by</strong> x degrees)</li>
+    <li>By specifying an absolute orientation (<strong>point at</strong> x degrees)</li>
+</ol>
+<p>In both cases, an integer value (between <strong>-360</strong> and <strong>360</strong>) is written to <strong>ANGLE</strong> and then a command value is written to <strong>ANGLE_CONTROL</strong>. If the command value is <strong>0</strong>, the orientation value is interpreted as a <strong>relative</strong> angle (the bot will <strong>turn</strong> by that amount). If the command value is 1, the orientation value is interpreted as an <strong>absolute</strong> angle (the bot will <strong>point in</strong> that direction). Note that writing to <strong>ANGLE</strong> will <strong>not</strong> do anything on its own; you need to write to <strong>ANGLE_CONTROL</strong> to actually make the bot turn.</p>
+<p>Angles are measured in degrees, with <strong>0</strong> defined as facing right. <strong>Positive angles</strong> turn the bot <strong>clockwise</strong>. While it may not sound intuitive, this matches the normal Cartesian coordinates (the <code>+x</code> direction is 0&deg;, <code>+y</code> is 90&deg;, <code>-x</code> is 180&deg;, and <code>-y</code> is 270&deg;), since we consider the top-left corner to be (0,0) with <code>+x</code> and <code>+y</code> being right and down, respectively. For more details see <a href="#physics"><strong>Part 4, SPIMBot Physics</strong></a>.</p>
+<h2 id="odometry">2.2 Odometry</h2>
+<p>Your bot has sensors that tell you its <strong>current position</strong>. Reading from addresses <strong>BOT_X</strong> and <strong>BOT_Y</strong> will return your bot's x-coordinate and y-coordinate respectively, <strong>in pixels</strong> (not tiles!). Storing to these addresses, unfortunately, does nothing - no teleporting :)</p>
+<h2 id="bonk">2.3 Bonk (Border Collision) Sensor</h2>
+<p>The bonk sensor <strong>raises an interrupt</strong> whenever your bot <strong>runs into the border of the map</strong>.</p>
+<p><strong>Note:</strong> Your bot's velocity is set to zero when it hits the border, so you'll need to get it moving again.</p>
+<h2 id="timer">2.4 Timer</h2>
+<p>You can do two things with the timer:</p>
+<ol>
+    <li>Check the number of cycles since the start of the game by reading from <strong>TIMER</strong>.</li>
+    <li>Request a <strong>timer interrupt</strong> (like setting an alarm) by writing the time you want to be interrupted to <strong>TIMER</strong>. This is great for switching between solving puzzles and moving around the map.</li>
+</ol>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h2 id="puzzle">2.5 Puzzle</h2>
+<p>Solving puzzles is the only way to get more <strong>water</strong>. Each correct solution results in <strong>10,000</strong> water units. You will be solving the Sudoku Solver Puzzle. It's a similar task to Lab 7. <strong>Your Lab 7 solver will not work without modification for specific edge cases! You must use the provided solver instead!</strong></p>
+<!-- <h3 id="attacking-queens">2.5.1 Attacking Queens</h3>
+<p>The puzzle is the same puzzle as from Lab 7, so feel free to go back to that lab's handout for more details. In short, your bot will be given a Puzzle struct consisting of the board size, the board, the head of a linked list containing information about the queens on the board, and the number of queens to place. You are also given a char data array which contains the data above.</p>
+<p>The objective is to solve the Attacking Queens puzzle.</p>
+<h3 id="puzzle-struct">2.5.2 Puzzle Struct</h3>
+<p>The format the puzzles come in is via a struct that contains the information of the board and the Queens. The maximum board size is 10&times;10. The struct written to the bot memory is defined as follows:</p>
+<pl-code language="C++">
+#define MAX_BOARD_SIZE 10
+struct Puzzle {
+    // ----------Solution Struct-----------
+    unsigned int board_size;
+    char **board;
+    // ----------End Soln Struct-----------
+    list_node_t *given_queens;
+    unsigned int queens_to_place;
+
+    char data[256];
+};
+</pl-code>
+<pre><code class="language-C">
+ -->
+<!-- 
+};
+</code></pre> -->
+<h3 id="request-puzzle">2.5.1 Requesting a Puzzle</h3>
+<p>The first step to getting a puzzle is to allocate space for the board in the data segment, then write a pointer of that space to <strong>REQUEST_PUZZLE</strong>. However, it takes some time to generate a puzzle, so you will have to wait for a <strong>REQUEST_PUZZLE</strong> interrupt. When you get the <strong>REQUEST_PUZZLE</strong> interrupt, the board for you to solve will be in the allocated space with the address you gave. Note that you must enable the <strong>REQUEST_PUZZLE</strong> interrupt or else you will never receive a puzzle.</p>
+<p>To accept puzzle interrupts, you must turn on the mask bit specified by <strong>REQUEST_PUZZLE_INT_MASK</strong>. You must acknowledge the interrupt by writing any value to <strong>REQUEST_PUZZLE_ACK</strong>. The puzzle will then be stored in the pointer written to <strong>REQUEST_PUZZLE</strong>.</p>
+<p>You can request more puzzles before solving the previous ones. But be sure to submit the solution in the same order as you requested them.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h3 id="puzzle-submission">2.5.2 Submitting your Solution</h3>
+<p>After solving the puzzle, you need to submit the solution to obtain more water. To submit your solution, simply write the pointer to your board to <strong>SUBMIT_SOLUTION</strong>. If your solution is correct, you will be rewarded with <strong>10,000 water units</strong>! To check if you were granted water for your solution, read from <strong>MMIO_STATUS</strong>. If reading from this address yields 0, your solution was correct. If it yields anything else, your solution was not correct.</p>
+<p>Request a puzzle, and submit something to see examples of potential solutions.</p>
+<p>For information on interrupt masks and acknowledge addresses, see <a href="#interrupt-ack">this table</a>.</p>
+<h3 id="puzzle-slow-solver">2.5.3 The Slow Solver</h3>
+<p>We've given you a slow solver that you can use in your Spimbot. You can find it in <strong>part2.s</strong> under Lab 9 Part 2's <strong>Lab Files To Download</strong> section, along with the starter code. For all intents and purposes, it is just a solution to Lab7 and can be greatly optimized to give your bot an edge over the competition.</p>
+<p>The arguments are the same ones as the solver given in Lab 7, and the solver is defined as the label <code>quant_solve</code> in <strong>part2.s</strong>.</p>
+<h1 id="interrupts">3 Interrupts</h1>
+<p>The MIPS interrupt controller resides as part of co-processor 0. The following co-processor 0 registers (which are described in detail in section A.7 of your book) are of potential interest:</p>
+<table class="table-striped table-bordered table-condensed">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Register</th>
+            <th>Explanation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Status Register</td>
+            <td>$12</td>
+            <td>This register contains the interrupt mask and interrupt enable bits.</td>
+        </tr>
+        <tr>
+            <td>Cause Register</td>
+            <td>$13</td>
+            <td>This register contains the exception code field and pending interrupt bits.</td>
+        </tr>
+        <tr>
+            <td>Exception Program Counter (EPC)</td>
+            <td>$14</td>
+            <td>This register holds the PC of the executing instruction when the exception/interrupt occurred.</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="interrupt-ack">3.1 Interrupt Acknowledgement</h2>
+<p>When handling an interrupt, it is important to notify the device that its interrupt has been handled, so that it can stop requesting the interrupt. This process is called "acknowledging" the interrupt. As is usually the case, interrupt acknowledgment in SPIMBot is done by writing any value to a memory-mapped I/O location.</p>
+<p>In all cases, writing the acknowledgment addresses with any value will clear the relevant interrupt bit in the Cause register, which enables future interrupts to be detected.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Interrupt Mask</th>
+            <th>Acknowledge Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Timer</td>
+            <td>0x8000</td>
+            <td>0xffff006c</td>
+        </tr>
+        <tr>
+            <td>Bonk (wall collision)</td>
+            <td>0x1000</td>
+            <td>0xffff0060</td>
+        </tr>
+        <tr>
+            <td>Request Puzzle</td>
+            <td>0x0800</td>
+            <td>0xffff00d8</td>
+        </tr>
+        <tr>
+            <td>Falling</td>
+            <td>0x0200</td>
+            <td>0xffff00f4</td>
+        </tr>
+        <tr>
+            <td>Stop Falling</td>
+            <td>0x0400</td>
+            <td>0xffff00f8</td>
+        </tr>
+        <tr>
+            <td>Out of Water</td>
+            <td>0x2000</td>
+            <td>0xffff00f0</td>
+        </tr>
+    </tbody>
+</table>
+<h2 id="bonk-ack">3.2 Bonk</h2>
+<p>You will receive the <strong>Bonk</strong> interrupt if your SPIMBot runs into the edge of the map. Your SPIMBot's velocity will also be set to zero if it runs into an edge.</p>
+<h2 id="request-puzzle-ack">3.3 Request Puzzle</h2>
+<p>You will receive the <strong>Request Puzzle</strong> interrupt once the requested puzzle has been written into the provided memory address.</p>
+<h2 id="falling-ack">3.4 Falling</h2>
+<p>You will receive the <strong>Falling</strong> interrupt if your SPIMBot walks off a walkable tile. Your SPIMBot's velocity or angle movement can't be changed after it starts falling.</p>
+<h2 id="stop-falling-ack">3.5 Stop Falling</h2>
+<p>You will receive the <strong>Stop Falling</strong> interrupt if your SPIMBot lands on a walkable tile after falling. Your SPIMBot is no longer immobile and can set its velocity and movement, but its velocity is set to 0 on impact.</p>
+<h2 id="out-of-water-ack">3.6 Out of Water</h2>
+<p>You will receive the <strong>Out of Water</strong> interrupt if your SPIMBot runs out of water while powerwashing. The SPIMBot will turn off its powerwash once it has less than 50 water.</p>
+<h1 id="physics">4 SPIMBot Physics</h1>
+<h2 id="position-velocity">4.1 Position and Velocity</h2>
+<p>In the SPIM Universe, positions are given in pixels. The origin is in the upper-lefthand corner of the map, i.e. <code>(x=0,y=0)</code>, while the lower-righthand corner is at <code>(x=320,y=320)</code>. Like in conventional drawings of the Cartesian plane, the <strong>x-coordinate increases</strong> as you go to the <strong>right</strong>. However, the <strong>y-coordinate increases</strong> as you go <strong>down</strong>, which might be the opposite of what you're used to. This is the convention for computer graphics, though, so we're sticking with it.</p>
+<p>An angle of 0&deg; is parallel to the positive x-axis. As the angle moves clockwise, it increases. When the angle is parallel to the positive y-axis (pointing <strong>down</strong>), it's at 90&deg;.</p>
+<pl-figure directory="clientFilesCourse" width="534" height="440" file-name="spimbot/images/graph.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/4944119/preview?instfs=true" alt="Diagram of coordinate space" width="534" height="440" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/4944119" data-api-returntype="File" /></p> -->
+<p>When we describe the position of a SPIMBot, we refer to the coordinates of its center. The bot is just a circle with a radius of 3 pixels centered around a given point. It has a little stem pointing off in one direction to indicate which way the bot is facing.</p>
+<p>Your bot's velocity is measured in units of pixels/10,000 cycles. This means that at maximum speed (&plusmn;10), the bot moves at a speed of 1 pixel per 1000 cycles, or 1 tile (8 pixels) per 8000 cycles.</p>
+<p>The SPIMBot has no inertia and does not quite obey the laws of real-world physics. This means that you can rotate your bot instantly by using the <strong>ANGLE</strong> and <strong>ANGLE_CONTROL</strong> commands, and it can accelerate to a given speed instantaneously using the <strong>VELOCITY</strong> command.</p>
+<h2 id="collisions">4.2 Collisions</h2>
+<p>If your position is about to go out-of-bounds (either less than 0 or greater than 320 on either axis), your velocity will be set to zero and you will receive a <strong>bonk interrupt</strong>.</p>
+<p><strong>Note:</strong> Your position is the center of your SPIMBot! This means that your bot will partially overlap the wall before it &ldquo;collides&rdquo; with it. That's right, bots don't have real hitboxes when it comes to colliding with walls.</p>
+<h2 id="gravity">4.3 Gravity</h2>
+<p>When the bot is not on a walkable tile, it will start to experience a constant downward acceleration of <strong>2.0*10<sup>-8</sup> px/cycle<sup>2</sup></strong>. The bot's trajectory will be determined by the bot's last set velocity and angle before the bot walked off the walkable tile.</p>
+<p>If the bot bonks into the border of the map, then the bot will have its velocity set to 0 but will continue to have gravitational velocity and a constant downward acceleration.</p>
+<h1 id="running">5 Running and Testing Your Code</h1>
+<p><strong>NOTE:</strong> You <strong>must</strong> run QtSpimbot with <code>-part1</code> when testing your code for Lab 9 part 1, and <code>-part2</code> for Lab 9 part 2. Otherwise, you will get misleading feedback on what your grade will be.</p>
+<p>To specify the MIPS file that will control your bot, use the <code>-bot0</code> argument followed by the file's name. Be sure to put any other flags before the <code>-bot0</code> flag.</p>
+<p>Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labeled.</p>
+<pl-figure directory="clientFilesCourse" width="430" height="343" file-name="spimbot/images/screen.png"></pl-figure>
+<!-- <p><img src="https://canvas.illinois.edu/courses/21204/files/4944188/preview?instfs=true" alt="QtSpim window" width="430" height="343" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/21204/files/4944188" data-api-returntype="File" /></p> -->
+<p>Lots of useful debug information will be printed to the command line, telling you what's going on in the game. You can disable this with <code>-nodebug</code> ("no debug", not "node bug"). You can also use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.</p>
+<p>In addition, QtSpimbot includes two arguments (<code>-maponly</code> and <code>-run</code>) to facilitate rapidly evaluating whether your program is robust under a variety of initial conditions (these options are most useful once your program is debugged).</p>
+<p>Is your QtSpimbot instance running slowly? Try selecting the "Data" tab instead of the "Text" one.</p>
+<p>Are you on Linux and having theming issues? Try adding <code>-style breeze</code> to your command line arguments.</p>
+<h2 id="cl-args">5.1 Useful Command Line Arguments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Argument</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>-bot0 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use</td>
+        </tr>
+        <tr>
+            <td><code>-bot1 &lt;file1.s&gt; &lt;file2.s&gt; ...</code></td>
+            <td>Specifies the assembly file(s) to use for a second SPIMBot</td>
+        </tr>
+        <tr>
+            <td><code>-part1</code></td>
+            <td>Run SPIMBot under Lab 9 part 1 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-part2</code></td>
+            <td>Run SPIMBot under Lab 9 part 2 conditions</td>
+        </tr>
+        <tr>
+            <td><code>-nodebug</code></td>
+            <td>Disable debug information printed to the command line</td>
+        </tr>
+        <tr>
+            <td><code>-limit</code></td>
+            <td>Change the number of cycles the game runs for. Default is 10,000,000. Set to 0 for unlimited cycles</td>
+        </tr>
+        <tr>
+            <td><code>-randommap</code></td>
+            <td>Randomly generate a scenario map with the current time as the seed. Potentially affect bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-mapseed</code></td>
+        </tr>
+        <tr>
+            <td><code>-mapseed &lt;seed&gt;</code></td>
+            <td>Randomly generate scenario map based on the given seed. The seed should be a non-negative integer. Potentially affects bot start position, scenario-specific positions, and general randomness. Note that this overrides <code>-randommap</code></td>
+        </tr>
+        <tr>
+            <td><code>-randompuzzle</code></td>
+            <td>Randomly generate puzzles with the current time as the seed. Note that this overrides <code>-puzzleseed</code></td>
+        </tr>
+        <tr>
+            <td><code>-puzzleseed &lt;seed&gt;</code></td>
+            <td>Randomly generate puzzles based on the given seed. The seed should be a non-negative integer. Note that this overrides <code>-randompuzzle</code></td>
+        </tr>
+        <tr>
+            <td><code>-drawcycles &lt;num&gt;</code></td>
+            <td>Causes the map to be redrawn every num cycles. Default is 8192, and lower values slow execution down, allowing movement to be observed much better</td>
+        </tr>
+        <tr>
+            <td><code>-largemap</code></td>
+            <td>Draws a larger map (but runs a little slower)</td>
+        </tr>
+        <tr>
+            <td><code>-smallmap</code></td>
+            <td>Draws a smaller map (but runs a little faster)</td>
+        </tr>
+        <tr>
+            <td><code>-maponly</code></td>
+            <td>Doesn't pop up the QtSpim window. Most useful when combined with <code>-run</code></td>
+        </tr>
+        <tr>
+            <td><code>-run</code></td>
+            <td>Immediately begins the execution of SPIMBot's program</td>
+        </tr>
+        <tr>
+            <td><code>-prof_file &lt;file&gt;</code></td>
+            <td>Specifies a file name to put gcov style execution counts for each statement. Make sure to stop the simulation before exiting, otherwise the file won't be generated</td>
+        </tr>
+        <tr>
+            <td><code>-exit_when_done</code></td>
+            <td>Automatically closes SPIMBot when the contest is over</td>
+        </tr>
+        <tr>
+            <td><code>-quiet</code></td>
+            <td>Suppress extraneous error messages and warnings</td>
+        </tr>
+        <tr>
+            <td><code>--version</code></td>
+            <td>Prints the version of the binary (note the double-hyphen!)<br /><strong>Latest version:</strong> 1.2.5 (Apr 27, 2023)</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Tip:</strong> If you're trying to optimize your code, run with <code>-prof_file &lt;file&gt;</code> to dump execution counts to a file to figure out which areas of your code are being executed more frequently and could be optimized for more benefit!</p>
+<p>Note that <code>-randommap</code> and <code>-mapseed</code> override one another, and that <code>-randompuzzle</code> and <code>-puzzleseed</code> override one another.</p>
+<h1 id="tournament">6 Tournament Rules</h1>
+<h2 id="tournament-quals">6.1 Qualifying Round</h2>
+<p>In qualification, your bot needs to fulfill a list of criteria:</p>
+<ol>
+    <li>Clean 350 tiles</li>
+    <li>Clean any window</li>
+</ol>
+<p>To pass qualifications, you will need to have at least two games where your bot fulfills these criteria. We will use the following template command to run each of the three games.</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -mapseed X -puzzleseed Y -qual
+</code></pre>
+<p>Where X and Y represent a set seed. We will run all three attempts on distinct seeds we have picked prior. <strong>Note:</strong> if you run the above command, it will default the map seed and puzzle seed to 42 and does <strong>NOT</strong> input a random seed.</p>
+<p>If you want to test with random seeds, you can use:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbot.s -randommap -randompuzzle -qual
+</code></pre>
+<p>For details on how a bot wins a game, see <a href="#objective"><strong>1.4 The Objective</strong></a> and <a href="#points"><strong>1.5 Scoring Points</strong></a>.</p>
+<h2 id="tournament-rounds">6.2 Tournament Rounds</h2>
+<p>Once you have qualified, you will then have to compete in a tournament against your classmates. This tournament will be a round-robin tournament. In each round, your bot will be randomly paired with another bot. The score that is output by the game is then put added to each of the bot's average score.</p>
+<p>We will use the following command to run two different bots against each other:</p>
+<pre><code class="language-bash">QtSpimbot -bot0 spimbotA.s -bot1 spimbotB.s -tournament
+</code></pre>
+<p><strong>NOTE:</strong> In tournament play, your bot may either be bot 0 or bot 1 (it could spawn in either starting corner), so don't forget to account for both scenarios in your code!</p>
+<h2 id="grading">6.3 LabSpimbot Grading</h2>
+<p>The grading tournament will be structured as a <strong>round-robin tournament</strong> where you will be paired up with every other group to see how well you perform cooperatively. We will tally up the scores from all of the games you play and average them up to get a final performance score. This score is then ranked amongst all the groups and will be used to determine your grade for Part 2.</p>
+<p>Since running a round-robin with many groups will take a long period of time, we can only gaurentee that the tournament will be run at least once. However, we reserve the right to run the tournament multiple times, and we will then take your <strong>best placement</strong> in any of the runs we make.</p>
+<h1 id="spimarena">7 SpimArena</h1>
+<h2 id="what-is-spimarena">7.1 What is SpimArena?</h2>
+<p>SpimArena is a web-hosted competition site for Spimbot run by us, the Spimbot team. There, the bots that you submit to Prairielearn for LabSpimbot will be paired with other bots in a matchmaking system. <strong>Note: this is different from the final round robin tournaments that will be run on 12/04!</strong> SpimArena is here so that you guys can see how well your bot performs with other people's bots. It can be used to get strategical ideas as well as to have some casual fun.</p>
+<h1 id="spimarena-access">7.2 Where to Access</h1>
+<p>To access SpimArena, go to while either on-campus internet or using the UIUC VPN.</p>
+<h1 id="spimarena-how-to-submit">7.3 How to Submit Your Bot</h1>
+<p>As a student, all you have to do is save your <code>spimbot.s</code> file to Prairielearn. From there, SpimArena pulls the bot files every 60 minutes, runs a preliminary qualification (the same criteria as mentioned in LabSpimbot), and randomly pairs up each of all the qualified bots to verse each other. You can then see all matches played as well as all the team rankings.</p>
+<h1 id="spimarena-team-lookup">7.4 Looking Up Your Team</h1>
+<p>You can look up your team name using the team lookup search feature on the site. The page will contain information on your games as well as your latest qualification status. If your team does not come up, that simply means SpimArena has not yet received your bot.</p>
+<h1 id="spimarena-live">7.5 How long will SpimArena be live?</h1>
+<p>We plan to have the site up for at least up till the final competition date. In past semesters, SpimArena has been left on so that students could still upload bots for fun, so we will probably leave the server running for another week after.</p>
+<h1 id="app-a">Appendix A</h1>
+<p>Below is a table of MMIO commands and their memory addresses. You can read or write to these addresses to get information about the game and perform in-game actions.</p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>MMIO</th>
+            <th>Address</th>
+            <th>Acceptable Values</th>
+            <th>Read</th>
+            <th>Write</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>VELOCITY</strong></td>
+            <td>0xffff0010</td>
+            <td>-10 to 10</td>
+            <td>Current velocity</td>
+            <td>Updates velocity of the SPIMBot</td>
+        </tr>
+        <tr>
+            <td><strong>ANGLE</strong></td>
+            <td>0xffff0014</td>
+            <td>-360 to 360</td>
+            <td>Current orientation</td>
+            <td>Updates angle of SPIMBot when <strong>ANGLE_CONTROL</strong> is written</td>
+        </tr>
+        <tr>
+            <td><strong>ANGLE CONTROL</strong></td>
+            <td>0xffff0018</td>
+            <td>0 (relative)<br />1 (absolute)</td>
+            <td>N/A</td>
+            <td>Updates angle to last value written to <strong>ANGLE</strong></td>
+        </tr>
+        <tr>
+            <td><strong>TIMER</strong></td>
+            <td>0xffff001c</td>
+            <td>Anything</td>
+            <td>Number of elapsed cycles</td>
+            <td>Timer interrupt when elapsed cycles == write value</td>
+        </tr>
+        <tr>
+            <td><strong>TIMER_ACK</strong></td>
+            <td>0xffff006c</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge timer interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>BONK_ACK</strong></td>
+            <td>0xffff0060</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge bonk interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>FALLING_ACK</strong></td>
+            <td>0xffff00f4</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge falling interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>OUT_OF_WATER_ACK</strong></td>
+            <td>0xffff00f0</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge out of water interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>STOP_FALLING_ACK</strong></td>
+            <td>0xffff00f8</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge stop falling interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>REQUEST_PUZZLE_ACK</strong></td>
+            <td>0xffff00d8</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge request puzzle interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>RESPAWN_ACK</strong></td>
+            <td>0xffff00f0</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Acknowledge respawn interrupt</td>
+        </tr>
+        <tr>
+            <td><strong>BOT_X</strong></td>
+            <td>0xffff0020</td>
+            <td>N/A</td>
+            <td>Current X-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>BOT_Y</strong></td>
+            <td>0xffff0024</td>
+            <td>N/A</td>
+            <td>Current Y-coordinate, px</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>OTHER_X</strong></td>
+            <td>0xffff00a0</td>
+            <td>N/A</td>
+            <td>Opponent's X-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>OTHER_Y</strong></td>
+            <td>0xffff00a4</td>
+            <td>N/A</td>
+            <td>Opponent's Y-coordinate, tiles</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>SCORES_REQUEST</strong></td>
+            <td>0xffff1018</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>M[address] = [your score, opponent score]</td>
+        </tr>
+        <tr>
+            <td><strong>REQUEST_PUZZLE</strong></td>
+            <td>0xffff00d0</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>M[address] = new puzzle; sends Request Puzzle interrupt when ready</td>
+        </tr>
+        <tr>
+            <td><strong>SUBMIT_SOLUTION</strong></td>
+            <td>0xffff00d4</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Submits puzzle solution at M[address]</td>
+        </tr>
+        <tr>
+            <td><strong>GET_SEED</strong></td>
+            <td>0xffff2040</td>
+            <td>N/A</td>
+            <td>A random seed based on the map seed</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>GET_MAP</strong></td>
+            <td>0xffff2008</td>
+            <td>Valid data address</td>
+            <td>N/A</td>
+            <td>Writes current <strong>Map</strong> struct to given memory location. Loads an array of <strong><em>half words</em></strong> where the first index represents the row (y-coord) and the second represents the column (x-coord). See <a href="#app-b"><strong>Appendix B</strong></a> for more info.</td>
+        </tr>
+        <tr>
+            <td><strong>GET_TILE_INFO</strong></td>
+            <td>0xffff200c</td>
+            <td>The tile coordinate of the form <code>32'b xxxx xxxx xxxx xxxx XXXX XXXX YYYY YYYY</code> where <code>XXXX XXXX YYYY YYYY</code> are the tile's coordinates</td>
+            <td>Returns tile data based on what coordinates were written to Write. Word loaded to register: <code>32'b xxxx xxxx xxxx xxxx xddd dddd dddd ddwt</code> where <code>t</code> represent tile id, <code>d</code>s represent bits to represent dirtiness, and <code>w</code> represents if the tile is walkable.</td>
+            <td>Tells Spimbot what tile information to return (does not actually return the data)</td>
+        </tr>
+        <tr>
+            <td><strong>MMIO_STATUS</strong></td>
+            <td>0xffff204c</td>
+            <td>N/A</td>
+            <td>Returns the status of previously used MMIO. See the debug output in your terminal for more info.</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td><strong>POWERWASH_ON</strong></td>
+            <td>0xffff2000</td>
+            <td>A word of the form 32'b xxxx xxxx RRRR RRRR XXXX XXXX YYYY YYYY where XXXX XXXX refers to the tile offset along the x-axis and YYYY YYYY refers to the tile offset along the y-axis and RRRR RRRR refers to the selected radius of the water spray</td>
+            <td>Returns a word of the form as described in acceptable values (if powerwash is not on, then 0xff000000 gets returned)</td>
+            <td>Turn on the powerwash at origin tile (botX + X, botY + Y) with radius R. The offset must be within the bounds X<sup>2</sup> + Y<sup>2</sup> &le; 8, and the max radius is 4</td>
+        </tr>
+        <tr>
+            <td><strong>POWERWASH_OFF</strong></td>
+            <td>0xffff2004</td>
+            <td>Anything</td>
+            <td>N/A</td>
+            <td>Turn off the bot's powerwash</td>
+        </tr>
+        <tr>
+            <td><strong>GET_WATER_LEVEL</strong></td>
+            <td>0xffff201c</td>
+            <td>N/A</td>
+            <td>Returned representing how much water the bot has</td>
+            <td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+<h1 id="app-b">Appendix B: Struct and Enum Definitions</h1>
+<p>Some MMIO commands, like <strong>GET_MAP</strong>, write a struct to an address you provide, while others read a struct from an address you provide. The contents of any aforementioned structs are shown below.</p>
+<pre><code class="language-C">typedef struct list_node {
+    int pos;
+    struct list_node *next;
+} list_node_t;
+
+#define MAX_BOARD_SIZE 10
+
+struct Puzzle {
+    // ----------Solution Struct-----------
+    unsigned int board_size;
+    char **board;
+    // ----------End Soln Struct-----------
+    list_node_t *given_queens;
+    unsigned int queens_to_place;
+
+    char data[256];
+};
+
+enum TileID {
+    WALL = 0,
+    WINDOWPANE = 1
+}
+
+#DEFINE MAP_SIZE 40
+
+struct Map {
+    short arr[MAP_SIZE][MAP_SIZE]; // Short containing tile data
+    // In format 16b'0DDDDDDDDDDDDDWI
+    // D represents the "dirtiness" of a tile, ranging from 0 - 5000
+    // W represents the "walkability" of a tile, is either 0 (non-walkable) or 1 (walkable)
+    // I represents the "id" of a tile, is either 0 (a wall) or 1 (a window)
+};
+
+</code></pre>
+<h1 id="app-c">Appendix C: Helpful Code</h1>
+<p>You might find some of the following functions helpful in writing your SPIMbot.</p>
+<pre><code class="language-MIPS">.data
+three:  .float  3.0
+five:   .float  5.0
+PI:     .float  3.141592
+F180:   .float  180.0
+.text
+# -----------------------------------------------------------------------
+# sb_arctan - computes the arctangent of y / x
+# $a0 - x
+# $a1 - y
+# returns the arctangent
+# -----------------------------------------------------------------------
+.globl sb_arctan
+sb_arctan:
+    li      $v0, 0      # angle = 0;
+    abs     $t0, $a0    # get absolute values
+    abs     $t1, $a1
+    ble     $t1, $t0, no_TURN_90      
+    ## if (abs(y) &gt; abs(x)) { rotate 90 degrees }
+    move    $t0, $a1    # int temp = y;
+    neg     $a1, $a0    # y = -x;      
+    move    $a0, $t0    # x = temp;    
+    li      $v0, 90     # angle = 90;  
+no_TURN_90:
+    bgez    $a0, pos_x      # skip if (x &gt;= 0)
+    ## if (x &lt; 0) 
+    add     $v0, $v0, 180   # angle += 180;
+pos_x:
+    mtc1    $a0, $f0
+    mtc1    $a1, $f1
+    cvt.s.w $f0, $f0        # convert from ints to floats
+    cvt.s.w $f1, $f1
+    div.s   $f0, $f1, $f0   # float v = (float) y / (float) x;
+    mul.s   $f1, $f0, $f0   # v^^2
+    mul.s   $f2, $f1, $f0   # v^^3
+    l.s     $f3, three      # load 3.0
+    div.s   $f3, $f2, $f3   # v^^3/3
+    sub.s   $f6, $f0, $f3   # v - v^^3/3
+    mul.s   $f4, $f1, $f2   # v^^5
+    l.s     $f5, five       # load 5.0
+    div.s   $f5, $f4, $f5   # v^^5/5
+    add.s   $f6, $f6, $f5   # value = v - v^^3/3 + v^^5/5
+    l.s     $f8, PI         # load PI
+    div.s   $f6, $f6, $f8   # value / PI
+    l.s     $f7, F180       # load 180.0
+    mul.s   $f6, $f6, $f7   # 180.0 * value / PI
+    cvt.w.s $f6, $f6        # convert "delta" back to integer
+    mfc1    $t0, $f6
+    add     $v0, $v0, $t0   # angle += delta
+    jr      $ra
+
+# -----------------------------------------------------------------------
+# euclidean_dist - computes sqrt(x^2 + y^2)
+# $a0 - x
+# $a1 - y
+# returns the distance
+# -----------------------------------------------------------------------
+euclidean_dist:
+    mul     $a0, $a0, $a0   # x^2
+    mul     $a1, $a1, $a1   # y^2
+    add     $v0, $a0, $a1   # x^2 + y^2
+    mtc1    $v0, $f0
+    cvt.s.w $f0, $f0        # float(x^2 + y^2)
+    sqrt.s  $f0, $f0        # sqrt(x^2 + y^2)
+    cvt.w.s $f0, $f0        # int(sqrt(...))
+    mfc1    $v0, $f0
+    jr      $ra
+# -----------------------------------------------------------------------
+# form_word - given 0xAA, 0xBB, 0xCC, 0xDD, return 0xAABBCCDD
+# $a0 - 0x******AA
+# $a1 - 0x******BB
+# $a2 - 0x******CC
+# $a3 = 0x******DD
+# returns 0xAABBCCDD
+# -----------------------------------------------------------------------
+form_word:
+    and     $a0, $a0, 0xFF
+    sll     $a0, $a0, 24  
+    ori     $v0, $a0, 0     # $v0  = 0xAA000000
+    and     $a1, $a1, 0xFF  
+    sll     $a1, $a1, 16
+    or      $v0, $v0, $a1   # $v0 |= 0x00BB0000
+    and     $a2, $a2, 0xFF  
+    sll     $a2, $a2, 8     
+    or      $v0, $v0, $a2   # $v0 |= 0x0000CC00
+    and     $a3, $a3, 0xFF
+    or      $v0, $v0, $a3   # $v0 |= 0x000000DD
+    jr      $ra             #      = 0xAABBCCDD
+</code></pre>

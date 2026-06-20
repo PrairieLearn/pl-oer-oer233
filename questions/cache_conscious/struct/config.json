@@ -1,0 +1,30 @@
+{
+    "prefetch_supported" : true,
+    "variables" : {
+        "drill_sites" : {"index":0, "offset":0},
+        "total_drills" : {"index":0, "offset":0}
+    },
+    "functionName": "optimizeMe",
+    "cases": 1,
+    "prefetch_delay" : 32,
+    "scoring" : {
+        "checkbox": [
+            {
+                "fission": false,
+                "fusion": false,
+                "inversion": true,
+                "tiling": false,
+                "prefetch": false
+            }
+        ],
+        "basis" : "misses",
+        "limits" : [    { "threshold": 190000, "score" : 1},
+                        { "threshold": 192100, "score" : 0.95},
+                        { "threshold": 500000, "score" : 0.85},
+                        { "threshold": 700000, "score" : 0.8},
+                        { "threshold": 900000, "score" : 0.50},
+                        { "threshold": 1000000, "score" : 0.45},
+                        { "threshold": 1024000, "score" : 0.25}
+            ]
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "uuid": "4e083dda-014c-4533-b9e3-a27f1cbc2cd6",
+  "title": "Modify the MIPS datapath - Add neg instruction",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": ["glherman"],
+  "singleVariant": true
+}

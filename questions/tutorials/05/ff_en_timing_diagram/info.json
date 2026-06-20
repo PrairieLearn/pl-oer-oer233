@@ -1,0 +1,13 @@
+{
+    "uuid": "409f855c-19ba-bc19-acc4-210a293d4c23",
+    "title": "Flip-flop w/ enable timing diagram",
+    "type": "v3",
+    "topic": "Finite State Machine",
+    "dependencies": {
+        "clientFilesCourseScripts": [
+            "wavedrom/default.js",
+            "wavedrom/wavedrom.min.js"
+        ]
+    },
+    "tags": ["glherman"]
+}

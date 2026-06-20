@@ -1,0 +1,174 @@
+{
+  "uuid": "98590e77-e087-45dc-a004-528851f10420",
+  "type": "Exam",
+  "title": "Lab 3 Part 2",
+  "module": "Week3",
+  "set": "Lab",
+  "number": "03.2",
+  "multipleInstance": false,
+  "maxPoints": 80,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 103,
+      "startDate": "2026-09-07T00:00:00",
+      "endDate": "2026-09-13T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-13T23:59:59",
+      "endDate": "2026-09-14T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 90,
+      "startDate": "2026-09-14T23:59:59",
+      "endDate": "2026-09-15T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-15T12:00:00",
+      "endDate": "2026-09-15T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 70,
+      "startDate": "2026-09-15T23:59:59",
+      "endDate": "2026-09-16T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 60,
+      "startDate": "2026-09-16T12:00:00",
+      "endDate": "2026-09-16T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-09-16T20:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</p><p>The provided workspace will allow to view waveform timing diagrams of your circuit's behavior using a vcd viewer (double-click your .vcd file). See the READ0 reference materials (especially 04 Text and Videos and Verilog Reference) for relevant examples and readings to help you get started.</p><h4>Collaboration Policy Expectations</h4><p>You are expected to work together with your teammates on all parts of collaborative labs. You are expected to schedule time to work together synchronously on the lab as a group. By joining a team and adding your name to an assessment, you are certifying that the work submitted by your team has your approval and represents your efforts. You are responsible for whether all submissions are correct and ethically created. If you are concerned that a teammate did not contribute fairly or ethically to the completion of this lab, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "advanceScorePerc": 50,
+      "title": "3.2.1 Design a 3-way Least-Recently-Used (LRU) FSM",
+      "questions": [
+        {
+          "id": "fsm_new/lru",
+          "points": [
+            40,
+            40,
+            35,
+            30,
+            25,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3.2.2 Implement a 4-way LRU FSM",
+      "questions": [
+        {
+          "id": "lab03/lru_shifter",
+          "points": [
+            40,
+            40,
+            35,
+            30,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

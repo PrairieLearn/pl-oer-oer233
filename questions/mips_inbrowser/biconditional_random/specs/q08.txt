@@ -1,0 +1,8 @@
+  if (value0 > 5) {
+    value1 = 5;
+  } else if (value1 < 10) {  
+    value1 += 5; 
+  } else {
+    value1 *= 2;
+  }
+  out = value0 * value0 * value1;      // Use mul $rt, $rs, imm or mul $rd, $rs, $rt for multiplication

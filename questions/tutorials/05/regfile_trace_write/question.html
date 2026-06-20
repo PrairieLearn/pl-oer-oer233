@@ -1,0 +1,66 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Video and Tutorial">
+<iframe id="kmsembed-1_chin7y5y" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_chin7y5y/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>    <pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/register_ports.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Below is a 2<sup>1</sup>x4 register file - it has 2, 4-bit registers. The value of all inputs overlay the diagram and the current state of the registers overlay the registers (i.e., Q = 0x?). All current input values will remain the same until at least the next positive clock edge. All sets of signals (e.g., <code>wdata[3:0]</code> or <code>D3-D0</code>) order bits from most- to least-significant in hex.</p>
+<p>Determine the state of the registers immediately <b>after the next positive clock edge.</b></p>
+</pl-question-panel>
+
+<pl-overlay width="750" height="420" clip="false">
+    <pl-background>
+    <pl-figure file-name="write_port.png" directory="clientFilesQuestion" width="525" alt="The overlay on the images gives the values of some of the signals. wdata (4-bit) is {{params.wdata3}}{{params.wdata2}}{{params.wdata1}}{{params.wdata0}}, reset is {{params.reset}}, waddr is {{params.waddr}}, w_en is {{params.w_en}}, Additionally, it gives the current values of Q in the registers. Q for the top register is {{params.reg0}} and for the bottom is {{params.reg1}}."></pl-figure>
+    </pl-background>
+    <!--wdata-->
+    <pl-location left="175" top="15">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata3}}</b></span></font>
+    </pl-location>
+    <pl-location left="175" top="35">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata2}}</b></span></font>
+    </pl-location>
+    <pl-location left="175" top="55">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata1}}</b></span></font>
+    </pl-location>
+    <pl-location left="175" top="75">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata0}}</b></span></font>
+    </pl-location>
+    <!--reset-->
+    <pl-location left="175" top="145">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.reset}}</b></span></font>
+    </pl-location>
+    <!--waddr-->
+    <pl-location left="115" top="340">
+        <font size="5"><span style="color:#00aa00;"><b>{{params.waddr}}</b></span></font>
+    </pl-location>
+    <!--w_en-->
+    <pl-location left="135" top="405">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.w_en}}</b></span></font>
+    </pl-location>
+    <!--registers-->
+    <pl-location left="480" top="103">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg0}}</b></span></font>
+    </pl-location>
+    <pl-location left="480" top="295">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg1}}</b></span></font>
+    </pl-location>
+    <pl-location left="600" top="103">
+        <font size="5"><span style="color:#ff0000;"><b>Q<sup>+</sup>=0x</b></span></font><pl-string-embed answers-name="nextQ0" show-help-text="false" size="25" placeholder="?" remove-spaces="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="600" top="295">
+        <font size="5"><span style="color:#ff0000;"><b>Q<sup>+</sup>=0x</b></span></font><pl-string-embed answers-name="nextQ1" show-help-text="false" size="25" placeholder="?" remove-spaces="true"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_o28vgkmh">Example Solution Video</a></p>
+</pl-answer-panel>

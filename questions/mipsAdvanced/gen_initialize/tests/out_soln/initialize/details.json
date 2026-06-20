@@ -1,0 +1,45 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/initialize",
+    "example": false,
+    "function_name": "initialize",
+    "question_name": "mips_asm",
+    "s_name": "question_5_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "depth": 2,
+            "name": "test0",
+            "seed": 761,
+            "value": 50
+        },
+        {
+            "depth": 3,
+            "name": "test1",
+            "seed": 529,
+            "value": 67
+        },
+        {
+            "depth": 3,
+            "name": "test2",
+            "seed": 955,
+            "value": 3
+        },
+        {
+            "depth": 3,
+            "name": "test3",
+            "seed": 706,
+            "value": 98
+        },
+        {
+            "depth": 2,
+            "name": "test4",
+            "seed": 591,
+            "value": 1
+        }
+    ]
+}

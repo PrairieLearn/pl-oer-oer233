@@ -1,0 +1,11 @@
+<pl-question-panel>
+<p>Suppose we are traversing a <b>{{params.data_type}}</b> array that is stored in data memory. The cache can store {{params.cache_size}} bytes of data, each cache block can store {{params.block_size}} bytes of data, and the {{params.data_type}} array has {{params.array_size}} elements. How many <b>{{params.transfer_type}}</b> to fully traverse the array?
+</p> 
+
+</pl-question-panel>
+<p></p>
+<p><pl-integer-input answers-name="transfers" label="Number of transfers ="></pl-integer-input>
+
+<pl-answer-panel>
+<p>{{{params.feedback}}}</p>
+</pl-answer-panel>

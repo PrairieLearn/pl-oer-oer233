@@ -1,0 +1,38 @@
+<pl-question-panel>
+<p>
+Consider the function below. <b>Be sure to read the explanation after you submit your answer!!!</b>
+</p>
+
+<pl-code language="c++">
+void test(float* A,float* B,float* C,float* D, float* E)
+{    
+  for (int i = 0; i &lt; LEN; i++){      
+   A[i]=B[i]+C[i]+D[i]+E[i];
+  }
+}
+</pl-code>
+</pl-question-panel>
+Can this code be vectorized?
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer>Yes</pl-answer>
+  <pl-answer correct="true">No</pl-answer>
+</pl-multiple-choice>
+
+<pl-answer-panel>
+<p>
+	This code certainly <b>LOOKS</b> like it can be vectorized. At face-value, we have five different arrays, so there shouldn't be any dependencies in this code at all. We never access any element of A before or after we write to it, but what happens if the user of your function does something terribly silly like calling the function with these arguments <code>test(&A[2],&A[0],&A[1],&A[3],&A[4]);</code>? Now, all five arrays are actually part of the same array and there are hidden dependencies everywhere. This issue is called <i>aliasing</i>, where the same data is using different aliases (i.e., using a different name). Because a compiler cannot prove at compilation time that there will not be any aliasing in the data of the arrays, it cannot safely vectorize your code. Compilers are never allowed to introduce bugs into your code. All bugs should be your own.
+</p>
+
+<p>
+	Suppose, you as the programmer know that the you or other programmers using your code will never be so silly and you really want a vectorizing compiler to vectorize your code. You can add some compiler directives into the function header to assure the compiler that all five arrays will not have any aliasing. With these extra directives, the compiler can safely vectorize the code, because if there is a bug, you introduced it!
+</p>
+<pl-code language="c++">
+void test(float* __restrict__ A, float* __restrict__ B, float* __restrict__ C, float* __restrict__ D, float* __restrict__ E)
+{    
+  for (int i = 0; i &lt; LEN; i++){      
+   A[i]=B[i]+C[i]+D[i]+E[i];
+  }
+}
+</pl-code>
+
+</pl-answer-panel>

@@ -1,0 +1,148 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    Translate the C code below to MIPS assembly. Use coding conventions to determine which registers should be used for each variable.
+  </p>
+  <p>
+      Some functions, like those used inside the operating system (a.k.a. kernel) must follow more strict calling conventions, treating all registers as if they were callee-saved registers (returning all registers to their original state before returning from the function). In this problem, we will give you more practice with callee-saved register conventions. We recommend using only <code>s</code> temporary variable registers (i.e., <code>$s0-$s7</code>) as needed. This means that you must be careful to save your <code>s</code> registers on the stack before you use them and must restore them before returning from the function. Only register <code>$v0</code> may have its value change. 
+  </p>
+<pl-hidden-hints>
+  <pl-hint hint-name="Example code that follows this strict callee-save calling convention">
+  C code
+  <pl-code language="c++">
+int mips_asm(int array[], int length){
+  int  max = 0;
+  for (int i = 0 ; i &lt; length ; i ++) {
+    if(array[i] &gt; max)
+      max = array[i];
+  }
+  return max;
+}
+  </pl-code>
+  Equivalent MIPS assembly
+  <pl-code language="bash">
+mips_asm:
+  sub  $sp, $sp, 12     # allocate stack
+  
+  sw   $s0, 0($sp)      # save registers to the stack
+  sw   $s1, 4($sp)      # so that we can restore them 
+  sw   $s2, 8($sp)      # to their original values later
+  
+  li   $v0, 0           # max = 0
+  li   $s0, 0           # i = 0
+for:
+  bge  $s0, $a1, done_loop  # i &lt; length
+  mul  $s1, $s0, 4      # offset in memory addresses
+  add  $s1, $s1, $a0    # base+offset =&gt; &array[i]
+  lw   $s2, 0($s1)      # array[i] in $s2
+  ble  $s2, $v0, skip_if
+  move $v0, $s2         # copies the copy of array[i]
+skip_if:
+  add  $s0, $s0, 1      # i++
+  j    for
+done_loop:
+
+  lw   $s0, 0($sp)      # restore saved registers
+  lw   $s1, 4($sp)      # to their original values by copying 
+  lw   $s2, 8($sp)      # them from the stack
+  
+  add  $sp, $sp, 12     # deallocate stack
+
+  jr   $ra              # return
+  </pl-code>
+</pl-hint>
+</pl-hidden-hints>
+  <p>
+      Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>  for your reference. Note, array is a pointer that points to the first element (<code>array[0]</code>) of the array.
+  </p>
+  
+  <div class="alert alert-warning" role="alert">
+    The regular tests will check only whether you return the correct value. <b>Because we want to make sure you understand callee save registers, for this problem only</b>, the "evil" tests will make sure that all registers except <code>$v0</code> are in their original states after the function executes. You have to use callee save conventions to get full credit. Seriously.
+  </div>
+  <pl-code language="c++">
+    int sum_array(int* array, int len) {
+      int sum = 0;
+      for (int i = 0; i < len; i++){
+        sum += array[i];
+      }
+      return sum;
+    }
+  </pl-code>
+<div class="alert alert-danger" role="alert">
+Make sure you follow function calling conventions to access function arguments. Do NOT try to access the test cases directly as your code will fail the autograder.
+</div>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="sum_array.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# Test case 0
+test0_array:  .word 1 2 3 4 5
+test0_len:    .word 5
+# Test case 1
+test1_array:  .space 4 
+test1_len:    .word 0
+
+.text
+.globl  sum_array
+sum_array: 
+
+# Allocate some stack frame for your function
+  sub   $sp, $sp, __   # Replace __ with the correct amount of stack frame
+
+
+# Save some s registers on the stack
+# Use store word with the stack pointer here
+
+
+
+# Sum the array using only a registers, s registers, and v registers
+
+
+
+
+# Restore the s registers you used from the stack
+
+
+# Deallocate some stack from for your function 
+
+
+# Don't forget to return from your function!
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true show-stack-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+// Test case 2 is a secret. If you fail it, your loop structure is missing a big edge case
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

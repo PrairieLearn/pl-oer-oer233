@@ -1,0 +1,15 @@
+{
+    "uuid": "698aaf0f-c34f-4a12-8bab-96c0f820f71a",
+    "title": "Cache Miss Count: Fixed size 2D array column access",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["glherman", "msm6"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    }
+}

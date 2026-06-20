@@ -1,0 +1,152 @@
+<pl-question-panel>
+  <pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+<h2>Intel i7 Processor</h2>
+<p>
+  The Intel i7-6700 processor can support a maximum of a <b>64GB main memory</b> and has a 3-level cache hierarchy with the characteristics shown below. The L1 instruction cache (Inst in the table) and L1 data cache (Data in the table) have slightly different specifications. Reminder: K = $2^{10}$, M = $2^{20}$ G = $2^{30}$.
+</p>
+
+  <table class="table table-striped table-bordered table-condensed">
+  <thead>
+  <tr>
+  <th>Characteristic</th>
+  <th>L1</th>
+  <th>L2</th>
+  <th>L3</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Size of Cache</td>
+    <td>32KB Inst/32KB Data</td>
+    <td>256KB</td>
+    <td>8 MB</td>
+  </tr>
+  <tr>
+    <td>Associativity</td>
+    <td>4-way Inst/8-way Data</td>
+    <td>8-way</td>
+    <td>16-way</td>
+  </tr>
+  <tr>
+    <td>Access latency</td>
+    <td>4 cycles</td>
+    <td>10 cycles</td>
+    <td>35 cycles</td>
+  </tr>
+  <tr>
+    <td>Block Size</td>
+    <td>64B</td>
+    <td>64B</td>
+    <td>64B</td>
+  </tr>
+  </tbody>
+  </table>
+
+</pl-question-panel>
+<div class="alert alert-danger" role="alert">
+Remember the instruction cache is in the Instruction Fetch (IF) stage of our pipeline and the data cache is in the Memory (MEM) stage. These different L1 caches share the same L2 and L3 caches.
+</div>
+
+<p>Suppose that a load instruction at address <code>{{params.intel_instr_addr}}</code> is accessing data stored at address <code>{{params.intel_data_addr}}</code>. Notice how the addresses are more than 8 hex digits since we are no longer working with a 32-bit architecture.</p>
+<p>Calculate the values of the tag, index, and offset in hexadecimal for the given addresses for the respective L1 caches.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+
+<p><pl-string-input answers-name="intel_l1_inst_tag" label="L1 Instruction Tag = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l1_inst_index" label="L1 Instruction Index = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l1_inst_offset" label="L1 Instruction Offset = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l1_data_tag" label="L1 Data Tag = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l1_data_index" label="L1 Data Index = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l1_data_offset" label="L1 Data Offset = 0x" allow-blank="true"></pl-string-input>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+
+<br>
+<p>Calculate the values of the tag, index, and offset in hexadecimal for the <strong>data</strong> address for the given L2 cache.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p><pl-string-input answers-name="intel_l2_tag" label="L2 Tag = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l2_index" label="L2 Index = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="intel_l2_offset" label="L2 Offset = 0x" allow-blank="true"></pl-string-input>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+
+<pl-question-panel>
+
+<h2>AMD Ryzen 7 Processor</h2>
+<p>
+  The AMD Ryzen 7 3700X processor can support a maximum of a <b>128GB main memory</b> and has a 3-level cache hierarchy with the characteristics below.
+</p>
+
+  <table class="table table-striped table-bordered table-condensed">
+  <thead>
+  <tr>
+  <th>Characteristic</th>
+  <th>L1</th>
+  <th>L2</th>
+  <th>L3</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Size</td>
+    <td>32KB Inst/32KB Data</td>
+    <td>512KB</td>
+    <td>16 MB</td>
+  </tr>
+  <tr>
+    <td>Associativity</td>
+    <td>8-way Inst/8-way Data</td>
+    <td>8-way</td>
+    <td>16-way</td>
+  </tr>
+  <tr>
+    <td>Block Size</td>
+    <td>64B</td>
+    <td>64B</td>
+    <td>64B</td>
+  </tr>
+  </tbody>
+  </table>
+</pl-question-panel>
+
+<p>Suppose that a load instruction is accessing data stored at address <code>{{params.amd_data_addr}}</code>.</p>
+<p>Calculate the values of the tag, index, and offset in hexadecimal for each level of the AMD cache hierarchy.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+
+<p><pl-string-input answers-name="AMD_l1_tag" label="L1 Tag = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="AMD_l1_index" label="L1 Index = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="AMD_l1_offset" label="L1 Offset = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="AMD_l2_tag" label="L2 Tag = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="AMD_l2_index" label="L2 Index = 0x" allow-blank="true"></pl-string-input>
+<p><pl-string-input answers-name="AMD_l2_offset" label="L2 Offset = 0x" allow-blank="true"></pl-string-input>
+
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>

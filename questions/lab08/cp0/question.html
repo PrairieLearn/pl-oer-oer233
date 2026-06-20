@@ -1,0 +1,122 @@
+<pl-question-panel>
+<h1>Learning Objectives</h1>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<ol>
+<li>Understanding memory-mapped I/O in hardware</li>
+<li>Understanding interrupt handling in hardware</li>
+<li>Understanding the functioning of coprocessor 0</li>
+</ol>
+
+<p><iframe id="kmsembed-1_gk7burj9" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_gk7burj9/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Lab 8 Part 2 Q1"></iframe></p>
+<p>Video Credits: Gloria Li</p>
+
+<p>If you can't send and receive information from a computer, it's not particularly useful. We need input/output (I/O) to make sure that we can actually access the information locked away in our computers. We do that by interrupting programs and by sending and receiving information from "fake" memory addresses where we map specific I/O devices to these addresses. For this lab and future labs, you will be modifying the simplified MIPS datapath that we introduced in the modify the MIPS datapath quiz.</p>
+
+
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>cp0.v</code> (compile and run using&nbsp;<code>make cp0</code>)</li>
+</ul>
+
+<h2>Suggestions</h2>
+
+<ul>
+    <li><strong>Please read the entirety of the instructions carefully and make sure you understand the circuits before implementing them.</strong><span>&nbsp;</span>It'll make your life a lot easier and also help you debug and test your circuits.</li>
+    <li><strong>Look over the provided Verilog files.<span>&nbsp;</span>You don't need to understand the syntax used (since it's deliberately goofy), but you should be aware of what modules we provide, since you'll need to use some of them in your implementation. In particular, we've provided flip flops and registers with<span>&nbsp;</span>synchronous<span>&nbsp;</span>reset inputs, which will be used in our implementation.</strong></li>
+    <li><strong>This lab is more limited in scope than Lab 5.</strong><span>&nbsp;</span>In previous labs, we've built up the full, single-cycle datapath. To decrease complexity for this lab (and future labs), we've limited the functionality of the CPU to be similar to what you saw in the datapath modification quiz. Refer to Figures at the bottom of the instructions for the changes. Please take some time to understand the differences between Lab 5's diagram and this one (Lab 8's).</li>
+</ul>
+
+<h2>Coprocessor 0 [35 points]</h2>
+
+<p>Coprocessor 0 handles interrupts and exceptions. In this lab, we only have to handle the timer interrupt, and we don't deal with exceptions. Our coprocessor will therefore be quite simple, but it'll still capture all the important ideas underlying a real coprocessor 0 implementation.</p>
+
+<h3>Status "register"</h3>
+
+<p>The status "register" (coprocessor 0 register 12) controls which interrupts are enabled (Interrupt mask) and whether any are enabled at all (Interrupt enable). The status register is not built like a standard register as you will see by the end of this section. We're concerned with the following bits of the status register:</p>
+
+<p><pl-figure file-name="statusregister.png" width="400"></pl-figure></p>
+
+<p>Each bit in the interrupt mask corresponds to disabling (if it's 0) or enabling (if it's 1) a particular type of interrupt; for us, bit 15 corresponds to the timer interrupt. The interrupt enable bit globally controls whether any interrupts are taken (i.e., if the global interrupt enable is 0, then all bits of the interrupt mask are treated as 0s). These bits can be set by the user's code executing the <code>mtc0</code> instruction.</p>
+
+<p>The exception level bit is 1 whenever an interrupt or exception is currently being handled. This along with all the other status register bits (which we'll just force to 0 in our implementation) <strong>cannot</strong> be set by user code; an <code>mtc0</code> to the status register should not modify these bits.</p>
+
+<p>To enforce this, we'll actually construct the status "register" from two components: one 32-bit register to hold the bits which can be set by the user and a separate D flip flop to hold the exception level bit. We'll combine the outputs of the two components into a single <strong>bus</strong> according to the wiring diagram below:</p>
+
+<p><pl-figure file-name="statusbits.png" width="600"></pl-figure></p>
+
+<h3>Cause "register"</h3>
+
+<p>The cause "register" (coprocessor 0 register 13) tells us which interrupt or exception occurred:</p>
+
+<p><pl-figure file-name="causeregister.png" width="400"></pl-figure></p>
+
+<p>Like the status "register", the cause "register" isn't implemented as a standard register. Instead, each of the pending interrupt bits is connected to the corresponding interrupt line; for us, bit 15 will be connected to the timer interrupt line. The exception code would be encoded from the incoming exception lines, but since we don't have any exceptions, we'll just hardcode the exception code bits to 0, forming the following <strong>bus</strong>:</p>
+
+<p><pl-figure file-name="causebits.png" width="600"></pl-figure></p>
+
+<h3>EPC register</h3>
+
+<p>The exception program counter register (coprocessor 0 register 14) stores the address the interrupt handler should return to. EPC can be implemented as a regular register. Whenever an interrupt is taken, this register is updated with what the next PC would have been normally, so that execution can resume there after the interrupt is serviced and the handler issues an <code>eret</code> instruction.</p>
+
+<h3>Reading and writing coprocessor 0 registers</h3>
+
+<p>The <code>mtc0</code> instruction is used to write to coprocessor 0 registers. As usual, we'll use a decoder to enable the register being written. Since the actual coprocessor has 32 registers, we'll use a 5-to-32 decoder, although only bits 12 and 14 of the decoder output will get used (since we can only write to the status and EPC registers).</p>
+
+<p>The <code>mfc0</code> instruction is used to read coprocessor 0 registers. We'll use a 32-to-1 mux to select which register value to output. Inputs 12, 13, and 14 will be connected to the status, cause, and EPC registers, respectively; the rest will be connected to 0s (since we don't implement any other registers).</p>
+
+<h3>Complete coprocessor 0 circuit</h3>
+
+<p>We can put all our components together to get a complete coprocessor 0 circuit:</p>
+
+<p><pl-figure file-name="cp0.png"></pl-figure></p>
+
+<p>It takes as input what coprocessor register number is being read or written, what data is being written to it, whther the current instruction is an <code>mtc0</code> or an <code>eret</code>, what the regular next <code>PC</code> would have been, whether a timer interrupt is being raised (from our timer circuit), and the <code>clock</code> and <code>reset</code> signals. It outputs whether an interrupt should be taken, the value of the coprocesor register being read, and the value of the EPC register.</p>
+
+<p>The box with 12 and 14 written on it is a 5-to-32 binary decoder with enable (Remember these from our register file write ports?). You can use <code>decoder32</code> from <code>modules.v</code> for this component. </p>
+
+<p><b>Binary decoder with enable refresher:</b> A binary decoder has two inputs <code>in</code> and <code>enable</code>. All bits of <code>out</code> will be 0 when <code>enable</code> is 0. <code>in</code> is a 5-bit register number (i.e., address). Exactly one bit of <code>out</code> will be 1 when <code>enable</code> is 1: the bit of <code>out</code> that is 1 will correspond to <code>in</code>. For example, if <code>in</code> is 5 and <code>enable</code> is 1, <code>out[5]</code> will be 1. Pseudocode explanation</p>
+
+<pl-code language="c++">
+out = 0;
+if(enable==1)
+  out[in] = 1;
+</pl-code>
+
+<p>The EPC register can be written both by user code (using the <code>mtc0</code> instruction) and by the coprocessor itself (when an interrupt is taken), hence enabling it under both circumstances and using a mux to select which value to write.</p>
+
+<p>We take an interrupt when the timer interrupt is enabled and we have a pending timer interrupt, the interrupt enable bit is set, and we're not already handling an interrupt. In an actual coprocessor, we would have to check for all other interrupts being enabled and pending too.</p>
+
+<p>See the subsections above for how to construct your <code>status_register</code> and <code>cause_register</code>. They are both just 32-bit buses and not actual registers (hence the quotation marks).</p>
+
+<p>The <code>eret</code> instruction is used to return from an exception. The exception level bit should be set to 0 upon the execution of this instruction, hence resetting the exception level flip flop when an <code>eret</code> instruction is seen.</p>
+
+<p>Make sure you understand how this circuit works, and then write the Verilog for it in <code>cp0.v</code>. We've provided a basic test bench in <code>cp0_tb.v</code>, which you should augment with your own test cases. You can use <code>make cp0</code> to compile and run the test bench.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

@@ -1,0 +1,113 @@
+<h2>R-type Arithmetic/Logic Instruction Format</h2>
+<p>All R-type instructions have the following 32-bit machine code format.</p>
+
+<pl-figure file-name="tutorials/07_MIPS/R-type.png" directory="clientFilesCourse"></pl-figure>
+
+<p>R-type MIPS instructions that perform arithmetic or logical operations read from two registers (sources: <code style="color:#00aa00;">rs</code> and <code style="color:#00aa00;">rt</code>), perform an arithmetic or logical operation on the content of those two registers, and then write to one register (destination <code style="color:#00aa00;">rd</code>). Register numbers are read as 5-bit unsigned binary values.</p>
+
+<p>The arithmetic/logical R-type assembly code instructions will use the format of <span style="color:#0000ff">mnemonic</span> <span style="color:#00aa00">destination</span>, <span style="color:#00aa00">source 1</span>, <span style="color:#00aa00">source 2</span>.</p>
+
+<table>
+<tr><td style="color:#0000ff">mnemonic&nbsp;&nbsp;&nbsp;</td></td><td  style="color:#00aa00">destination&nbsp;&nbsp;&nbsp;</td><td colspan="2" style="color:#00aa00">sources</td>
+<tr><td style="color:#0000ff; text-align:right;">add</td><td style="color:#00aa00; text-align:center;">$rd,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#00aa00">$rt</td></tr>
+<tr><td style="color:#0000ff; text-align:right;">or</td><td style="color:#00aa00; text-align:center;">$rd,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#00aa00">$rt</td></tr>
+</table>
+
+<p>To translate MIPS assembly code to machine code, we use our knowledge of how the assembly code is formatted, how machine code is parsed, and look-up tables like the partial table from the MIPS Reference Guide shown below. The footnote indicates that the <code>add</code> instruction can result in overflow, but the <code>or</code> instruction cannot.</p>
+
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr>
+            <td style="vertical-align: middle;">Add</td>
+            <td style="vertical-align: middle;"><code class="mips">add</code></td>
+            <td style="vertical-align: middle;"><code class="mips">add $rd, $rs, $rt</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rd]=R[rs]+R[rt];</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">R / (1)</td>
+            <td style="vertical-align: middle;">0 / 20<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="vertical-align: middle;">Or</td>
+            <td style="vertical-align: middle;"><code class="mips">or</code></td>
+            <td style="vertical-align: middle;"><code class="mips">or $rd, $rs, $rt</code></td>
+            <td style="vertical-align: middle;"><code class="mips">R[rd]=R[rs] | R[rt];</code> <code class="mips">PC=PC+4</code></td>
+            <td style="vertical-align: middle;">R</td>
+            <td style="vertical-align: middle;">0 / 25<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+</ol>
+
+<h4>R-type opcode/funct code lookup</h4>
+<p>All of the the arithmetic/logical R-type instructions that we implement have opcode <code>0x00</code> and are differentiated only by their funct code (e.g., <code>add</code> has funct code <code>0x20</code> and <code>or</code> has funct code <code>0x25</code>. Some R-type instructions we will discuss later do not have opcode <code>0x00</code>. If two numbers are listed in the look-up table under Opcode/Funct, the first number is the opcode, the second is the funct code. Since both fields are only 6 bits but the hex digits correspond to 4 bits each, we are interested in only the 6 least-significant bits of the hexadecimal representation. For example, 0x20 is 0010 0000, but we use only 10 0000 for the funct code. Likewise 0x25 is 0010 0101, but we use only 10 0101.</p>
+
+<h4>R-type register number conversion</h4>
+<p>To convert assembly code register numbers to machine code binary, we match up the register number fields across the two formats and then convert the decimal numbers to 5-bit unsigned binary representation.</p>
+
+<div class="alert alert-info" role="alert">
+Careful! The ordering of registers in the machine code and the assembly code are different. Assembly code instructions are formatted such that we assign to the register on the left (i.e., <code style="color:#00aa00">rd</code>) just like how we assign to the variable to the left of an "=" in C code (i.e., we assign to <code>x</code> in <code>x = y + z;</code>). Machine code is formatted to make the physical wiring of circuits easier.</div>
+
+<h4>R-type shamt field</h4>
+<p>The <span style="color:#ff0000">shamt</span> field is used for shift instructions such as <code style="color:#0000ff">sll</code> (shift left logical) and <code style="color:#0000ff">sra</code> (shift right arithmetic). A line of C code such as <code>x = y << 5</code> or <code>x = y >> 2</code> might correspond to assembly code like <code style="color:#0000ff">sll</code> <code style="color:#00aa00">$5</code>, <code style="color:#00aa00">$3</code>, <code style="color:#ff0000">5</code> or <code style="color:#0000ff">sra</code> <code style="color:#00aa00">$5</code>, <code style="color:#00aa00">$3</code>, <code style="color:#ff0000">2</code> respectively, where <code>x</code> maps to <code style="color:#00aa00">$5</code> and <code>y</code> maps to <code style="color:#00aa00">$3</code>.</p>  
+
+<p>For non-shift instructions, the <span style="color:#ff0000">shamt</span> field is set to 5-bit unsigned binary 0 (i.e., 00000).</p>
+
+<h4>R-type conversion examples</h4>
+<p>Following are two examples of how to convert assembly instructions to machine code.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<p style="text-align:center;"><code style="color:#0000ff">add</code> <code style="color:#00aa00">$5</code>, <code style="color:#00aa00">$11</code>, <code style="color:#00aa00">$12</code></p>
+<ul>
+    <li>Convert the mnemonic into <span style="color:#0000ff">opcode=000000</span> and <span style="color:#0000ff">funct=100000</span> using the lookup table</li>
+    <li>Convert the registers: <code style="color:#00aa00">rs=01011</code>, <code style="color:#00aa00">rt = 01100</code>, and <code style="color:#00aa00">rd=00101</code></li>
+    <li>Not a shift instruction, so set <code style="color:#ff0000">shamt=00000</code></li>
+    <li>Combine the fields to get machine code</li>
+</ul>
+<table>
+    <tr><td style="text-align:center; color:#0000ff;">opcode</td> <td style="text-align:center; color:#00aa00;">rs</td> <td style="text-align:center; color:#00aa00;">rt</td> <td style="text-align:center; color:#00aa00;">rd</td> <td style="text-align:center; color:#ff0000;">shamt</td> <td style="text-align:center; color:#0000ff;">funct</td></tr>
+    <tr><td style="color:#0000ff;">000000</td> <td style="color:#00aa00;">01011</td> <td style="color:#00aa00;">01100</td> <td style="color:#00aa00;">00101</td> <td style="color:#ff0000;">00000</td> <td style="color:#0000ff;">100000</td></tr>
+</table>
+   </div>
+    <div class="col-sm-6">
+<p style="text-align:center;"><code style="color:#0000ff">or</code> <code style="color:#00aa00">$21</code>, <code style="color:#00aa00">$3</code>, <code style="color:#00aa00">$5</code></p>
+<ul>
+    <li>Convert the mnemonic into <span style="color:#0000ff">opcode=000000</span> and <span style="color:#0000ff">funct=100101</span> using the lookup table</li>
+    <li>Convert the registers: <code style="color:#00aa00">rs=00011</code>, <code style="color:#00aa00">rt = 00101</code>, and <code style="color:#00aa00">rd=10101</code></li>
+    <li>Not a shift instruction, so set <code style="color:#ff0000">shamt=00000</code></li>
+    <li>Combine the fields to get machine code</li>
+</ul>
+<table>
+    <tr><td style="text-align:center; color:#0000ff;">opcode</td> <td style="text-align:center; color:#00aa00;">rs</td> <td style="text-align:center; color:#00aa00;">rt</td> <td style="text-align:center; color:#00aa00;">rd</td> <td style="text-align:center; color:#ff0000;">shamt</td> <td style="text-align:center; color:#0000ff;">funct</td></tr>
+    <tr><td style="color:#0000ff;">000000</td> <td style="color:#00aa00;">00011</td> <td style="color:#00aa00;">00101</td> <td style="color:#00aa00;">10101</td> <td style="color:#ff0000;">00000</td> <td style="color:#0000ff;">100101</td></tr>
+</table>
+    </div>
+  </div>
+</div>
+
+<h4>R-type Instructions and the Arithmetic Machine</h4>
+<p>Following are two examples to illustrate how R-type instructions propogate on the arithmetic machine datapath. On the top-left of the figure is an example piece of C code where we indicate which register each variable is mapped to in our assembly code. On the top-right is some MIPS assembly code that could implement the desired C code. On the bottom right is the MIPS arithmetic machine annotated to show the value on each bus of the system during the clock cycle that the assembly instruction is running. On the bottom-right are two tables that represent the contents of the register file. The left table illustrates the current state of the register file during the clock cycle. The register that will be overwritten after the next positive clock edge is crossed out. The right table illustrates what the next state of the register file will be after the next positive clock edge (hence the <sup>+</sup>).</p>
+
+<p>Notes</p>
+<ul>
+    <li>The <span style="color:#ff0000;">data</span> that comes out of the register file read ports is determined by the <span style="color:#00aa00;">addresses</span> indicated by the assembly instruction and the current state contents of the register file.</li>
+    <li>The <span style="color:#0000ff;">control</span> signal <code style="color:#0000ff;">alu_op[2:0]</code> is determined ALU behavior table. For example, we decide to use 010 for add because 010 will make the ALU perform the addition operation.</li> 
+    <li>The <span style="color:#0000ff;">control</span> signal <code style="color:#0000ff;">W_enable</code> is 1 in both examples because we do want to assign a new value to the register file. There may be situations where we don't want to write to the register file (e.g., C code like <code>if(x == y)</code> just compares values and does not assign).</li>
+    <li>The <span style="color:#ff0000;">data</span> row of the register file that gets crossed out is determined by the <span style="color:#00aa00;">address</span> indicated by the assembly instruction.</li>
+    <li>The output of the ALU is sent to the write <span style="color:#ff0000;">data</span> part of the register file, which is why the same value is seen coming out of the ALU and going into the write port. This becomes the new <span style="color:#ff0000;">data</span> value of the destination register after the positive clock edge.</li>
+    <li>The register does not actually cross out values during the clock cycle, we did that just to help you see what is happening</li>
+
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated1.png" directory="clientFilesCourse"></pl-figure></p>
+
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated2.png" directory="clientFilesCourse"></pl-figure></p>
+

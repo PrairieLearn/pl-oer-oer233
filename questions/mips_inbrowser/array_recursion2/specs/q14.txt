@@ -1,0 +1,6 @@
+  // Recursive assignment of indices
+  if (length - 2 >= 0) {
+    array[length - 1] = (12 + length * 15) + array[length - 1];
+    array[length - 2] = (14 + length * 7) + array[length - 2];
+    mips_asm(array, length - 2);
+  }

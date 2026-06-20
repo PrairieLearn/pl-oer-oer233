@@ -1,0 +1,35 @@
+<p>A 4-to-1 multiplexer has four data inputs (<span style="color:#ff0000;">I3-I0</span>) and 2 selection or control inputs (<span style="color:#0000ff;">S1, S0</span>) that we can use to make logic units. Trace the 4-bit logic unit datapath below to determine its output.</p>
+</pl-question-panel>
+
+<pl-overlay width="700" height="425" clip="false">
+    <pl-background>
+    <pl-figure file-name="mux.png" width="300" directory="clientFilesQuestion" alt="The logic unit has two inputs A={{params.A}} and B={{params.B}} and a 2-bit control S (S[0]={{params.S0}}, S[1]={{params.S1}}). The mux in the logic unit uses the control signal S and has four inputs: A {{params.op0}} B, A {{params.op1}} B, A {{params.op2}} B, and A {{params.op3}} B."></pl-figure>
+    </pl-background>
+    <pl-location left="165" top="50">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.A}}</b></span></font>
+    </pl-location>
+    <pl-location left="165" top="128">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.B}}</b></span></font>
+    </pl-location>
+    <pl-location left="410" top="350">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.S1}}</b></span></font>
+    </pl-location>
+    <pl-location left="430" top="350">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.S0}}</b></span></font>
+    </pl-location>
+    <pl-location left="261" top="60" halign="left">
+        <pl-figure file-name="{{params.op0}}.png" width="82" directory="clientFilesQuestion"></pl-figure>
+    </pl-location>
+    <pl-location left="261" top="118" halign="left">
+        <pl-figure file-name="{{params.op1}}.png" width="82" directory="clientFilesQuestion"></pl-figure>
+    </pl-location>
+    <pl-location left="261" top="176" halign="left">
+        <pl-figure file-name="{{params.op2}}.png" width="82" directory="clientFilesQuestion"></pl-figure>
+    </pl-location>
+    <pl-location left="261" top="234" halign="left">
+        <pl-figure file-name="{{params.op3}}.png" width="82" directory="clientFilesQuestion"></pl-figure>
+    </pl-location>
+    <pl-location left="550" top="160">
+        <pl-string-input answers-name="out" show-help-text="false" size="8" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>

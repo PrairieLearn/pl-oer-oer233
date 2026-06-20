@@ -1,0 +1,107 @@
+{
+  "uuid": "da7e4588-ad0c-4524-9ae7-3e52ce04758c",
+  "type": "Homework",
+  "title": "More Assembly and Pointers",
+  "module": "Week6",
+  "set": "PRE",
+  "number": "11",
+  "multipleInstance": false,
+  "maxPoints": 50,
+  "maxBonusPoints": 10,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-27T00:00:00",
+      "endDate": "2026-09-30T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-30T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/11readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Tutorials",
+      "questions": [
+        {
+          "id": "tutorials/11/load_or_store_easy",
+          "points": 2,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/11/mc_spiral0",
+          "points": 2,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/11/map_struct_to_mem",
+          "points": 2,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "More Structs",
+      "questions": [
+        {
+          "id": "data_mem/struct_size",
+          "points": 2,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Functions, stack, and pointers",
+      "questions": [
+        {
+          "id": "mips_inbrowser/strlen_char",
+          "points": 10,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/pointer_manipulations",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/array_traversals2",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/func_stack",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<pl-question-panel>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the <strong>Branch on Less then or Equal to Zero</strong> (<code>blez</code>) and <strong>Branch on Greater Than Zero</strong> (<code>bgtz</code>) instructions:
+  </p>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Less than or Equal to Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">blez</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">blez $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] <= 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">6<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Greater Than Zero</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">bgtz</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">bgtz $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] > 0)</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">7<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code class="mips">BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+</ol>
+
+  <h2>Step 3: Add multiplexers and their control signals</h2>
+
+<p>
+    Below is a proposed implementation of the <code>blez</code> and <code>bgtz</code> instructions. We've added a <code>branch</code> mux at the top to choose whether we take the branch (<code>PC=PC+4+BranchAddr</code>) or don't take the branch (<code>PC=PC+4</code>). We also expanded the <code>alu_src2</code> mux so that we can send the constant <code>32'b0</code> to the ALU. This constant makes it so that we can do something like <code>R[rs]+0 &le; 0</code> for the <code>blez</code> instruction, which will set <code>negative=1</code> or <code>zero=1</code> when the conditional is true and will set <code>negative=0</code> and <code>zero=0</code> when the conditional is false. Note that we also send the <code>zero</code> and <code>negative</code> flags back to the instruction decoder. These flag values will be used to partially determine the value of the <code>branch</code> control signal.
+</p>
+
+<p>Please enter the control signal values <b>in binary</b> in the highlighted boxes. If the value of a control signal can be any value without negatively affecting the functionality of an instruction, enter an 'x' for each bit.</p>
+</pl-question-panel>
+
+<pl-overlay width="750" height="675" clip="false">
+    <pl-background>
+      <pl-figure file-name="mod_bz.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+    <pl-location left="280" top="307" halign="left">
+      <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="345" top="292" halign="left">
+      <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="560" top="395" halign="left">
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="620" top="375" halign="left">
+      <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+
+<table class="table table-bordered truth-table">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</table>
+
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>
+
+<p>The <code>branch</code> control signal will be determined by a Boolean expression that is a function of the branch instruction (<code>blez</code> and <code>bgtz</code>) opcodes, the <code>negative</code> flag, and the <code>zero</code> flag.  Complete the table below to indicate when the control signal <code>branch</code> will be 1 or 0. We have included only those rows of the truth table that are logically possible (e.g., <code>blez</code> and <code>bgtz</code> cannot both be 1 at the same time, so those rows have been excluded).</p>
+
+</pl-question-panel>
+<table class="table table-striped table-bordered table-condensed truth-table" border="1">
+    <tbody>
+        <tr>
+            <th>blez</th>
+            <th>bgtz</th>
+            <th>negative</th>
+            <th>zero</th>
+            <th>branch</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b0" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td><pl-string-embed answers-name="b1" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b2" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b4" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="1"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td><pl-string-embed answers-name="b5" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b6" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b8" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="0"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td><pl-string-embed answers-name="b9" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="1"></pl-string-embed></td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td><pl-string-embed answers-name="b10" show-help-text="false" placeholder="?" ignore-case="true" remove-spaces="true" size="20" display ="inline" correct-answer="1"></pl-string-embed></td>
+        </tr>
+    </tbody>
+</table>
+
+<pl-submission-panel>
+<h4 style="color:red;">{{feedback.truth-table}}</h4>
+</pl-submission-panel>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: 50%;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+</style>

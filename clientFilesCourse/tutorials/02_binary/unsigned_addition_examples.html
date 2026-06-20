@@ -1,0 +1,113 @@
+<h2>N-bit Unsigned Binary Addition Examples</h2>
+
+<h4>Perform the addition 9 + 3</h4>
+<p><strong>Decimal Only Version</strong></p>
+<table class="table table-striped table-bordered table-condensed">
+    <tbody>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 1: Perform Modular Addition: A + B mod 2<sup>N</sup>.</td>
+        </tr>
+        <tr>
+            <th style="text-align: center">9+3 in 4-bit unsigned binary addition</th>
+            <th style="text-align: center">9+3 in 6-bit unsigned binary addition</th>
+        </tr>
+        <tr>
+            <td style="text-align: center;">9+3 mod 2<sup>4</sup> = 12 mod 16 = 12</td>
+            <td style="text-align: center;">9+3 mod 2<sup>6</sup> = 12 mod 64 = 12</td>
+        </tr>
+    </tbody>
+</table>
+
+<p><strong>Binary Conversion Version</strong></p>
+<table class="table table-striped table-bordered table-condensed">
+    <tbody>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 1: Convert to "regular" binary</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">9 % 2 = 1; 9 / 2 = 4<br>4 % 2 = 0; 4 / 2 = 2<br>2 % 2 = 0; 2 / 2 = 1<br>1 % 2 = 1; 1 / 2 = 0<br>9<sub>10</sub> = 1001<sub>2</sub></td>
+            <td style="text-align: center;">3 % 2 = 1; 3 / 2 = 1<br>1 % 2 = 1; 1 / 2 = 0<br>3<sub>10</sub> = 11<sub>2</sub></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 2: Convert to N-bit binary by adding zeros in the front as needed.</td>
+        </tr>
+        <tr>
+            <th style="text-align: center">9+3 in 4-bit unsigned binary addition</th>
+            <th style="text-align: center">9+3 in 6-bit unsigned binary addition</th>
+        </tr>
+        <tr>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 99 } 1001 \\ \underline{+ \phantom{99} 0011} \\ \end{array} \end{equation*}$</td>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 99} 001001\\ \underline{+ \phantom{99} 000011} \\ \end{array} \end{equation*}$</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 3: Perform addition algorithm</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 9 } 0011 \\ \phantom{ + 999 } 1001 \\ \underline{+ \phantom{999} 0011} \\ \phantom{ + 999 } 1100 \\\end{array} \end{equation*}$</td>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 9 } 000011 \\ \phantom{ + 999} 001001\\ \underline{+ \phantom{999} 000011} \\ \phantom{ + 999 } 001100 \end{array} \end{equation*}$</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 4: Convert back to decimal</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">1*2<sup>3</sup> + 0*2<sup>2</sup> + 0*2<sup>1</sup> + 1*2<sup>0</sup> = 12</td>
+            <td style="text-align: center;">0*2<sup>5</sup> + 0*2<sup>4</sup> + 1*2<sup>3</sup> + 0*2<sup>2</sup> + 0*2<sup>1</sup> + 1*2<sup>0</sup> = 12</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Perform the addition 11 + 7</h4>
+<p><strong>Decimal Only Version</strong></p>
+<table class="table table-striped table-bordered table-condensed">
+    <tbody>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 1: Perform Modular Addition: A + B mod 2<sup>N</sup>.</td>
+        </tr>
+        <tr>
+            <th style="text-align: center">11+7 in 5-bit unsigned binary addition</th>
+            <th style="text-align: center">11+7 in 6-bit unsigned binary addition</th>
+        </tr>
+        <tr>
+            <td style="text-align: center;">11+7 mod 2<sup>5</sup> = 18 mod 32 = 18</td>
+            <td style="text-align: center;">11+7 mod 2<sup>6</sup> = 18 mod 64 = 18</td>
+        </tr>
+    </tbody>
+</table>
+
+<p><strong>Binary Conversion Version</strong></p>
+<table class="table table-striped table-bordered table-condensed">
+    <tbody>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 1: Convert to "regular" binary</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">11 % 2 = 1; 11 / 2 = 5<br>5 % 2 = 1; 5 / 2 = 2<br>2 % 2 = 0; 2 / 2 = 1<br>1 % 2 = 1; 1 / 2 = 0<br>11<sub>10</sub> = 1011<sub>2</sub></td>
+            <td style="text-align: center;">7 % 2 = 1; 7 / 2 = 3<br>3 % 2 = 1; 3 / 2 = 1<br>1 % 2 = 1; 1 / 2 = 0<br><br>3<sub>10</sub> = 111<sub>2</sub></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 2: Convert to N-bit binary by adding zeros in the front as needed.</td>
+        </tr>
+        <tr>
+            <th style="text-align: center">11+7 in 5-bit unsigned binary addition</th>
+            <th style="text-align: center">11+7 in 6-bit unsigned binary addition</th>
+        </tr>
+        <tr>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 99 } 01011 \\ \underline{+ \phantom{99} 00111} \\ \end{array} \end{equation*}$</td>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 99} 001011\\ \underline{+ \phantom{99} 000111} \\ \end{array} \end{equation*}$</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 3: Perform addition algorithm</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 9 } 01111 \\ \phantom{ + 999 } 01011 \\ \underline{+ \phantom{999} 00111} \\ \phantom{ + 999 } 10010 \\\end{array} \end{equation*}$</td>
+            <td style="text-align: center;">$\begin{equation*} \begin{array}{c} \phantom{ + 9 } 001111 \\ \phantom{ + 999} 001011\\ \underline{+ \phantom{999} 000111} \\ \phantom{ + 999 } 010010 \end{array} \end{equation*}$</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">Step 4: Convert back to decimal</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">1*2<sup>4</sup> + 0*2<sup>3</sup> + 0*2<sup>2</sup> + 1*2<sup>1</sup> + 0*2<sup>0</sup> = 18</td>
+            <td style="text-align: center;">0*2<sup>5</sup> + 1*2<sup>4</sup> + 0*2<sup>3</sup> + 0*2<sup>2</sup> + 1*2<sup>1</sup> + 0*2<sup>0</sup> = 18</td>
+        </tr>
+	</tbody>
+</table>

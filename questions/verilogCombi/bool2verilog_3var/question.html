@@ -1,0 +1,87 @@
+<pl-question-panel>
+<!--  <h4>Download and Extract (optional)</h4>
+
+  <p>
+    To test your circuit locally before entering your solution, you may download these files
+    <pl-file-download file_name="circuit.zip" directory="clientFilesQuestion" label="download circuit.zip"></pl-file-download>
+  </p>
+<PRE>
+We provide a test bench that exhaustively tests your code.  You can compile 
+your code with the provided test bench with the following command:
+
+     iverilog -Wall -o circuit circuit.v circuit_tb.v
+
+which will generate an executable called 'circuit' which can then be executed
+by the following command:
+
+     ./circuit
+</PRE>
+-->
+  <h4>Instructions</h4>
+
+<p>You will write Verilog code to implement a Boolean expression. See our Verilog reference guide on Canvas for extra information. Below is example Verilog code that implements the Boolean expression w = x'y + z</p>
+
+<pl-code language="verilog">
+module example(w, x, y, z); // new circuit definition
+   output  w;               // output of new circuit
+   input   x, y, z;         // input of new circuit
+   wire    and1_out, not_x;               // connecting wire
+   
+   not     n1(not_x, x);
+   and     a1(and1_out, not_x, y);     // circuit name(out, in1, in2);
+   or      o1(w, and1_out, z);     // each called circuit needs a unique name
+endmodule // example done
+</pl-code>
+
+
+<p>More generally, you will use basic primitives that can take the following forms</p>
+
+<pl-code language="verilog">
+wire   &lt;id&gt;, &lt;id&gt;, ...;
+input  &lt;id&gt;, &lt;id&gt;, ...;
+output &lt;id&gt;, &lt;id&gt;, ...;
+ 
+ 
+and  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input AND gate
+or   &lt;id&gt;(out, in1, in2, ..., inN);   // N-input OR gate
+xor  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input XOR gate
+nand &lt;id&gt;(out, in1, in2, ..., inN);   // N-input NAND gate
+nor  &lt;id&gt;(out, in1, in2, ..., inN);   // N-input NOR gate
+xnor &lt;id&gt;(out, in1, in2, ..., inN);   // N-input XNOR gate
+not  &lt;id&gt;(out, in);                   // 1-input NOT gate
+buf  &lt;id&gt;(out, in);                   // 1-input buffer: a "circuit" used to connect an input port to an output port (i.e., out = in;)
+</pl-code>
+
+<h4>Specification</h4>
+  <p> 
+    Implement the Boolean expression specified below in verilog by entering your code into the window below.
+  </p>
+
+<pl-code>
+     {{{params.bool_exp}}}
+</pl-code>
+
+
+  <pl-file-editor
+    file-name="circuit.v" 
+    ace-mode="ace/mode/verilog"
+    >
+// Design a circuit that implements the specified Boolean expression
+
+module circuit(out, x, y, z);
+   output out;
+   input  x, y, z;
+   
+endmodule // Bool2Verilog
+  </pl-file-editor>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

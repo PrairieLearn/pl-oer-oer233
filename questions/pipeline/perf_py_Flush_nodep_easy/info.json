@@ -1,0 +1,7 @@
+{
+  "uuid": "e1b94556-aff5-4aa6-b426-1c4c7385b6ce",
+  "title": "Pipeline Performance (Flushes, with forwarding)",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"]
+}

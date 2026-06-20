@@ -1,0 +1,18 @@
+{
+    "uuid": "f7f66768-a534-451a-813f-1c523ff6db39",
+    "title": "Code prism: Decomposing colors into RGB",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": ["glherman", "fcifuen1"]
+}

@@ -1,0 +1,21 @@
+{
+    "uuid": "a6b32498-c7d8-478f-a3fd-367171643af0",
+    "title": "MySum Recursion",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": [
+        "glherman",
+        "fcifuen1"
+    ]
+}

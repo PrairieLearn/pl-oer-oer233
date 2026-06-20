@@ -1,0 +1,151 @@
+<style>
+.submissions-box > p {
+    margin: 2px 0px;
+}
+</style>
+    
+    <pl-question-panel>
+        <strong> For the code below, what are the first 8 elements of an array accessed?</strong>
+        <p></p>
+            <p>You may assume </p> 
+            <ol>
+            <li>All reads from arrays happen before writes to an array</li>
+            <li>Given 1, accesses happen left-to-right</li>
+            <li>Example: <code>a += b * c</code> reads <code>a</code> then reads <code>b</code> then reads <code>c</code> then writes to <code>a</code>.</li>
+            </ol>
+        <p></p>
+    
+<pl-code language="C">
+// Declared earlier
+// float foo_arr[48][48];
+// float bar_array[48];
+
+for (int i = 0; i < 48; i++) {
+    for (int j = 0; j < 48; j++) {
+        foo_arr[i][j] = foo_arr[i][j] * bar_array[j];
+    }
+}
+</pl-code>
+        
+    </pl-question-panel>
+
+<p>If an array only needs one dimension to be accessed, leave the second index field blank.</p>
+<table>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access0">
+    <pl-answer correct="true"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="false"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index00" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index01" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access1">
+    <pl-answer correct="false"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="true"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index10" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index11" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access2">
+    <pl-answer correct="true"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="false"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index20" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index21" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access3">
+    <pl-answer correct="true"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="false"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index30" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index31" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="1" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access4">
+    <pl-answer correct="false"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="true"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index40" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="1" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index41" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access5">
+    <pl-answer correct="true"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="false"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index50" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index51" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="1" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access6">
+    <pl-answer correct="true"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="false"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index60" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="0" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index61" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="2" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+<tr>
+<td>
+<pl-dropdown sort="ascend" answers-name="access7">
+    <pl-answer correct="false"><code>foo_arr</code></pl-answer>
+    <pl-answer correct="true"><code>bar_array</code></pl-answer>
+</pl-dropdown>
+</td>
+<td>
+    <pl-string-embed answers-name="index70" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="2" qpanel-badges="true"></pl-string-embed>
+</td>
+<td>
+    <pl-string-embed answers-name="index71" label="[" suffix="]" ignore-case="true" remove-leading-trailing="true" remove-spaces="true" show-help-text="false" correct-answer="" qpanel-badges="true"></pl-string-embed>
+</td>
+</tr>
+
+</table>
+
+<pl-submission-panel>
+
+</pl-submission-panel>

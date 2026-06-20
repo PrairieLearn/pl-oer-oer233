@@ -1,0 +1,24 @@
+<pl-question-panel>
+	<p>What is the output value of the logic unit with inputs as shown?</p>
+</pl-question-panel>
+	<pl-overlay width=575 height=235>
+		<pl-background>
+			<pl-figure file-name="alu2to1.png" directory="clientFilesQuestion" width=500 alt="The logic unit takes inputs a (2-bits) and b (2-bits). Input a goes through a NOT gate and both inputs go through an AND gate, and the outputs of these gates are the input to the mux, with control S."></pl-figure>	
+		</pl-background>
+		<pl-location top=50 left=35>
+			{{params.A}}
+		</pl-location>
+		<pl-location top=130 left=35>
+			{{params.B}}
+		</pl-location>
+		<pl-location top=215 left=455>
+			{{params.S}}
+		</pl-location>
+		<pl-location top=93 left=550>
+			<pl-string-embed answers-name="mux_out" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false"></pl-string-embed>
+		</pl-location>
+	</pl-overlay>
+	<br>
+<pl-answer-panel>
+<p>The selection input is {{params.S}}, so we select the input I{{params.S}} data input to send to the output. The I{{params.S}} input receives the output of the {{params.gate}} gate. So the output is {{params.functions}} = {{correct_answers.mux_out}}</p>
+</pl-answer-panel>

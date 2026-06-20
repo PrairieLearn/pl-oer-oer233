@@ -1,0 +1,24 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+  
+<pl-template directory="clientFilesCourse" file-name="tutorials/17_cache_basics/basic_examples.html" log-tag-warnings="false"></pl-template>
+
+<h3>Reflection questions</h3>
+<p>Why are the hash functions for tag, index, and offset good choices for parsing binary addresses?</p>
+<p>All 4 <code>char</code> have the same spatial locality (1B apart), but the last <code>char</code> is a miss. Why? How do you think we should design cache blocks to minimize the number of misses based on this observation?</p>
+
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+</pl-question-panel>
+
+<pl-answer-panel>
+
+<p>Thanks! Keep up the amazing work. You rock!</p>
+</pl-answer-panel>

@@ -1,0 +1,229 @@
+<pl-question-panel>
+
+<div style="text-align: center">
+    <pl-figure file-name="spimbot_logo.png" directory="clientFilesCourse" width="120px"
+        alt="spimbot logo"></pl-figure>
+</div>
+
+
+<style>
+    .custom-btn {
+        display: inline-block;
+        padding: 0.625rem 1.25rem;
+        background-color: #198754;
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 0.375rem;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .custom-btn:hover {
+        background-color: #157347;
+        color: #fff;
+    }
+    table {
+        border: 1px solid black;
+    }
+    table th, table td {
+        border: 1px solid black;
+        padding: 0px 5px;
+    }
+</style>
+<markdown>
+
+## 0. Learning Objectives
+
+- Setup the spimbot docker environment for later labs
+
+## 1. Getting Started for Local Development
+We provide information about how to setup your local development environment for spimbot below. You will use spimbot in class and later labs.
+
+<div class="alert alert-danger" role="alert">
+    To speed up this process, we have created detailed walk-thru guide in this section for some popular
+    operating systems, namely macOS, Linux, and Windows.
+    Please refer to your <b>corresponding operating system</b> for setup.
+</div>
+
+### 1.1 Install Docker Desktop
+
+You should already have Docker Desktop installed from CS124/CS128/CS225. However, if you haven't install Docker yet, you can click on the button below:
+
+<a class="custom-btn" target="_blank" href="https://www.docker.com/products/docker-desktop/">Download Docker</a>
+
+Your are welcomed to use alternative solutions like [Podman](https://podman.io/) and [OrbStack](https://orbstack.dev/), 
+but we will have you follow the docker installtion guide below should you require office hour support from the course staffs.
+
+### 1.2 OS-Specific Walk-thru
+
+<pl-hidden-hints>
+  <pl-hint hint-name="macOS">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/macos.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Windows">
+    <pl-template directory="clientFilesCourse" file-name="spimbot/windows.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Linux">
+    <p>For sake of simplicity, docker has provided a one-liner for you to setup docker on linux
+      <pl-code>curl -fsSL https://get.docker.com -o get-docker.sh</pl-code>
+      As a good practice, though, you should always check the source of the script before you run them.
+    </p>
+    <pl-template directory="clientFilesCourse" file-name="spimbot/macos.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+##### Some Tips for Spimbot Docker Container
+
+- You can use the blue sidebar (on the left side of your browser tab) to adjust the resolution of the container. 
+        Click on `Screen Settings` and you will be given options to change `UI Scaling` or pick a preset.
+-  The container supports file upload via drag and drop, once uploaded, they will be avaialble under `/config/Desktop`.
+
+### 1.3 Running and Testing Your Code
+
+Again, the structure of the folder:
+```
+spimbot_release
+├── bots
+│   ├── onboarding.s
+│   ├── part1.s
+│   └── part2.s
+├── docker-compose.yaml
+└── README.md
+```
+
+To specify the MIPS file that will control your bot, use the `-bot0` or `-bot1` arguments followed by the file's name. 
+
+For example to test run your solution as bot0 for the upcoming onboarding assignment, you will need to use:
+
+```sh
+QtSpimbot -onboarding -bot0 bots/onboarding.s
+```
+
+The output from your terminal should look like this:
+
+```
+map seed: 42
+puzzle seed: 42
+
+cycles: 300000
+scores: 0 0
+========================================
+Test: Set the TIMER interrupt
+Points: 5/5
+
+Test: Acknowledged the TIMER_INT interrupt
+Points: 5/5
+
+Test: Move the but 20 tiles down (south)
+Points: 7.4995/10
+Did your bot moved 20 tiles down?
+
+Total Grade: 17.4995/20
+```
+Note:
+
+- QtSpimbot by default will use seed 42 for both puzzle and map seed. [why?](https://en.wikipedia.org/wiki/42_(number)#The_Hitchhiker's_Guide_to_the_Galaxy)
+- If you use `-bot0`, your bot will play as **Bot 0**. If you use `-bot1`, your bot will play as **Bot 1**. (It is important that your code works for bot 0 **and** bot 1, because you will be randomly assigned one or the other during each round of the tournament.)
+- The terminal inside your docker container will automatically open in the `spimbot_release` directory, and your starter files are located inside `bots/`
+- For `scores`, the two numbers represent the final score of bot1 and bot2 respectively. This will be used for the tournament later in the semester.
+- Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labelled.
+
+  <pl-figure directory="clientFilesCourse" file-name="spimbot/images/QtSpimLabelled.png"></pl-figure>
+
+- To enable lots of useful debug information to be printed to the command line, telling you what's going on in the game, you can use the <code>-debug</code> flag. 
+- You can use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.
+- QtSpimbot includes two arguments (<code>-maponly</code> and <code>-run</code>) to facilitate rapidly evaluating whether your program is robust under a variety of initial conditions (these options are most useful once your program is debugged).
+
+
+---
+
+### 1.4 Updating Spimbot
+
+By default every time you open a terminal inside your spimbot docker container, a script will be ran and automatically
+pulls the latest binary file from the github repo, but in the rare case where the script stopped working, you may use
+the following commands inside the docker container's terminal to manually update spimbot:
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Manual Update">
+    <p>Navigate to your spimbot_release folder from your terminal</p>
+    <p>
+      For M-series macs or arm based windows PC:
+    <pl-code>wget https://github.com/cs233/spimbot-binaries/raw/refs/heads/main/linux_arm64/QtSpimbot </pl-code>
+    </p>
+    <p>
+      For others (most windows PC AND intel-based macbooks):
+    <pl-code>wget https://github.com/cs233/spimbot-binaries/raw/refs/heads/main/linux_x86_64/QtSpimbot </pl-code>
+    </p>
+  </pl-hint>
+</pl-hidden-hints>
+
+---
+
+### 1.5 Submitting your code
+
+<pl-template directory="clientFilesCourse" file-name="spimbot/upload_instructions.html" log-tag-warnings="false"></pl-template>
+
+---
+
+### 1.6 Closing Spimbot Dev Environment
+
+Once you're done using the container, follow these steps to totally shut it down:
+
+1. Close the browser window, and run the following code in your **HOST's** (macOS terminal or WSL terminal) terminal: <pl-code>docker stop webtop-spimbot</pl-code>
+
+2. Close Docker Desktop by going to the top of your screen, finding the docker icon (the
+        leftmost icon on the top right) clicking it and pressing "Quit Docker Desktop"
+
+---
+
+### Common Questions
+
+
+##### 1. Why is my QtSpimbot instance running slow, HELP!
+
+Try selecting the `Data` tab instead of `Text`.
+
+##### 2. My solution isn't working OR I think there's a bug/undefined behavior in the Spimbot binary itself.
+
+Please open a **private** discord ticket or comming to office hours. 
+When you create your discord ticket, please include the version number of your QtSpimbot binary, you can get this information by running
+
+```sh
+QtSpimbot -version
+```
+
+It will give you a one-line output with the version number and the release date (eg: `Spring 2026, v0.0.1 (Jan 29, 2026)`), please include this and your code in your ticket.
+
+##### 3. The text inside the docker container is too small
+
+By default webtop will attempt to use the best resolution available since it was designed for fullscreen experience, but you can use the blue sidebar on the left to change the screen settings.
+
+Simply go to `Screen Settings` and adjust the `UI Scaling` factor.
+
+##### 4. Why do I need a docker container for spimbot development?
+
+Spimbot requires a lots of dependencies to be installed before you can start working on them, we provide the docker container to save you the time
+from manually installing all of them. 
+
+Additionally, since uniform distribution does not have a standard implementation, code wrote and tested on
+different operating systems (compilers) [might](https://anadoxin.org/blog/c-shooting-yourself-in-the-foot-4.html/) produce different results when submitted to PrarieLearn for grading. 
+
+You may have discovered that a pre-compiled binary for arm based darwin is available, this is for course staff debuging purpose only, <u>use it at your
+own risk</u>.
+
+---
+
+### Mark as read
+</markdown>
+</pl-question-panel>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

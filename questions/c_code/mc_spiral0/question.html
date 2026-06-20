@@ -1,0 +1,24 @@
+<pl-question-panel>
+    
+Which of the following best describes this type declaration?
+
+<pl-code language="c++">
+{{params.declaration}}
+</pl-code>
+
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="false">
+  <pl-answer correct="true">{{params.correct}}</pl-answer>
+  <pl-answer correct="false">{{params.incorrect0}}</pl-answer>
+  <pl-answer correct="false">{{params.incorrect1}}</pl-answer>
+  <pl-answer correct="false">{{params.incorrect2}}</pl-answer>
+  <pl-answer correct="false">{{params.incorrect3}}</pl-answer>
+</pl-multiple-choice>
+
+
+<pl-answer-panel>
+
+<pl-figure file-name={{{params.feedback_image}}} directory="clientFilesQuestion"></pl-figure>
+
+</pl-answer-panel>

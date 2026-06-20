@@ -1,0 +1,92 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+
+<pl-hidden-hints>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions_explainer.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>Below is a datapath for the arithmetic machine without the control FSM (i.e., no <code>PC</code> register, instruction memory, and MIPS instruction decoder).</p>
+<pl-figure file-name="arith_machine_zext.png"></pl-figure>
+
+<p>In the workspace below, we provide an attempted implementation of the arithmetic machine (<code>arith_machine.v</code>). Notice that the Verilog is pretty much implementing the datapath as drawn exactly, down to the wire names. Sign extension and zero extension are implemented in the same way that they are shown in the MIPS reference guide above (except we swapped <code>inst[15:0]</code> with <code>imm16</code>). When implementing a large datapath in Verilog, you don't need to be creative, just careful.</p>
+
+<p>Unfortunately, we were not careful enough and the code has some bugs. The bugs in the implementation reflect actual mistakes made by the instructors and/or students. <strong>Your task is to debug the implementation</strong></p>
+
+<p>We also provide the following supporting files that SHOULD NOT be modified.</p>
+<ul>
+    <li><span><code>alu32.v</code></span>: provides an ALU.</li>
+    <li><span><code>mux_lib.v</code></span>: implementations of muxes.</li>
+    <li><span><code>rf.v</code></span>: a 2<sup>5</sup> x 32b MIPS register file.</li>
+</ul>
+
+<h1>Files That Will Be Graded</h1>
+<ul>
+    <li><code>arith_machine.v</code>: This file contains the module <code>arith_machine</code>, which implements the data path for the arithmetic machine.</li>
+</ul>
+
+<h1>Compiling, Running, and Testing</h1>
+<p>We've provided a Makefile you can use for compiling and running your code. You can compile and run your arithmetic machine with the following command</p>
+<pl-code>
+  make arith_machine
+</pl-code>
+
+<h2>Using the test bench</h2>
+<p>The test bench (<code>arith_machine_tb.v</code>) is essentially just manually inputting the register numbers and control signals that would normally be created by the wiring and the MIPS instruction decoder. Use your table from the previous problem to help you create more test cases. A test case should have the following structure.</p>
+
+<pl-code language="Verilog">
+// try ori $5, $1, 0x0005 to fill another register, rd value does not matter
+# 10 rd_src = 1; wr_enable = 1; alu_src2 = 2'b10; alu_op = 3'b101; imm16 = 16'h5; rs = 5'd1; rt = 5'd5; rd = 5'd0;
+</pl-code>
+
+<ul>
+    <li><code>#10</code> indicates that the test case should happen 10 time ticks (the clock cycle length) after the previous test case. All test cases you add should start with <code>#10</code> since we can execute only one instruction per clock cycle.</li>
+    <li>The control signals <code>rd_src</code>, <code>writeenable</code>, <code>alu_src2</code>, and <code>alu_op</code> reflect the control signals you should have derived for the <code>ori</code> instruction during the previous problem. To add more instructions to test, use your table to set the control signal values.</li>
+    <li><code>imm</code>, <code>rs</code>, <code>rt</code>, and <code>rd</code> would normally come from the assembly instruction directly. For R-type instructions, <code>imm</code> should ideally not matter (you should test for this!). For I-type instructions <code>rd</code> should ideally not matter (you should test for this!). You may set these signals equal to 0 when they don't matter (e.g., <code>rd = 5'd0</code>).</li>
+</ul>
+
+<h2>Things to do/test</h2>
+<ul>
+    <li>Resolve all error messages and warnings.</li>
+    <li>Make sure arithmetic R-type instructions work as expected.</li>
+    <li>Make sure bitwise logical R-type instructions work as expected.</li>
+    <li>Make sure arithmetic I-type instructions work as expected.</li>
+    <li>Make sure bitwise logical I-type instructions work as expected.</li>
+    <li>Think carefully about how you choose your immediate values. When will sign extension and zero extension give different behaviors?</li>
+    <li>We removed the overflow, negative, and zero flags for this exercise to give you one less thing to focus on.</li>
+</ul>
+
+<h2>Notes on Verilog Syntax</h2>
+<ul>
+    <li>The <code>{}</code> notation in Verilog indicates wire concatenation into buses. For example, <code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code> means join <code>{16{inst[15]}}</code> and <code>inst[15:0]</code> into a single 32-bit bus. <code>{16{inst[15]}}</code> means make 16 copies of <code>inst[15]</code> and make a 16-bit bus with them (this is the sign extension part of the expression).</li>
+    <li>The multiplexers take a parameter that lets us adjust their bit width. By default, the multiplexers expect 32-bit data. To make the multiplexers smaller, you need to add a parameter using the following syntax: <code>mux2v #(width)</code> where you replace <code>width</code> with a number like <code>5</code> or <code>16</code> that reflects the width of the actual signals going into your multiplexer. Since different signals have different bit widths in the datapath, your multiplexers should specify a bit width when they are not the default 32 (<strong>hint, hint</strong>).</li>
+    <li>By default, Verilog won't let you view the contents of each individual register in the register file in the waveform viewer. We need to manually add each register using the for loop. Unfortunately, this has the unwanted side effect of adding 32 copies of the register file to your list of signals. You can safely ignore them.</li>
+    <pl-code language="Verilog">
+        for (i = 0 ; i < 32 ; i = i + 1)
+            $dumpvars(1, am.rf.r[i]); // dump all register values
+    </pl-code>
+    <pl-figure file-name="vcd_signals_annotated.png"></pl-figure>
+    <li>The other <code>for</code> loop iniatilizes the value of all registers to 100 + the address of the register.</li>
+</ul>
+
+<h1> Workspace </h1>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

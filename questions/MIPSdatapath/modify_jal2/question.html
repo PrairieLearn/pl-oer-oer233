@@ -1,0 +1,131 @@
+<pl-question-panel>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the <b><code>Jump and Link</code></b> instruction:
+  </p>
+  <p>
+   <pl-code language="bash">jal  target        # uses a J-type encoding</pl-code>
+  </p>
+
+  <h2>Step 2: Route your data through components</h2>
+
+<p>
+    Using your results from Step 1, which input ports must receive an input from the <code>jal</code> instruction that will conflict with existing inputs (i.e., which input ports will need a new multiplexer so that we can choose between an old and a new behavior?).
+</p>
+
+<p>Click on the checkbox of the ports that will need a NEW multiplexer to allow for a new behavior.</p>
+
+<pl-code language="verilog">
+  R[31] = PC + 4
+  PC = { PC+4[31:28], address, 2'b0 }
+     // address comes from inst[25:0] since jal is a J-type instruction
+</pl-code>
+
+</pl-question-panel>
+
+
+<pl-hide-in-panel answer="true">
+<pl-overlay width="750" height="550" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_full.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="185" top="56">
+      <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{feedback.checkedPC}}></input>
+    </pl-location>
+    <pl-location left="65" top="30">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{feedback.checkednextPC}}></input>
+    </pl-location>
+    <pl-location left="265" top="70">
+      <input type="checkbox" name="PC_plus4" value="PC_plus4" style="outline:1px solid #ff0000" {{feedback.checkedPC_plus4}}></input>
+    </pl-location>
+    <pl-location left="165" top="205">
+      <input type="checkbox" name="jaddress" value="jaddress" style="outline:1px solid #ff0000" {{feedback.checkedjaddress}}></input>
+    </pl-location>
+    <pl-location left="390" top="152">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{feedback.checkedrs}}></input>
+    </pl-location>
+    <pl-location left="390" top="180">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{feedback.checkedrt}}></input>
+    </pl-location>
+    <pl-location left="390" top="205">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{feedback.checkedrd}}></input>
+    </pl-location>
+    <pl-location left="530" top="150">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{feedback.checkedRrs}}></input>
+    </pl-location>
+    <pl-location left="530" top="190">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{feedback.checkedRrt}}></input>
+    </pl-location>
+    <pl-location left="540" top="280">
+      <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{feedback.checkedzext}}></input>
+    </pl-location>
+    <pl-location left="540" top="260">
+      <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{feedback.checkedsext}}></input>
+    </pl-location>
+    <pl-location left="390" top="250">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{feedback.checkedRrd}}></input>
+    </pl-location>
+</pl-overlay>
+</pl-hide-in-panel>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+</p>
+
+<pl-submission-panel>
+<p>{{{feedback.not_enough}}}</p>
+<p>{{{feedback.too_many}}}</p>
+</pl-submission-panel>
+
+
+<pl-answer-panel>
+<pl-overlay width="750" height="550" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_full.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="185" top="56">
+      <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{correct_answers.PC}}></input>
+    </pl-location>
+    <pl-location left="65" top="30">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{correct_answers.nextPC}}></input>
+    </pl-location>
+    <pl-location left="265" top="70">
+      <input type="checkbox" name="PC_plus4" value="branch" style="outline:1px solid #ff0000" {{correct_answers.PC_plus4}}></input>
+    </pl-location>
+    <pl-location left="165" top="205">
+      <input type="checkbox" name="jaddress" value="jaddress" style="outline:1px solid #ff0000" {{correct_answers.jaddress}}></input>
+    </pl-location>
+    <pl-location left="390" top="152">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{correct_answers.rs}}></input>
+    </pl-location>
+    <pl-location left="390" top="180">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{correct_answers.rt}}></input>
+    </pl-location>
+    <pl-location left="390" top="205">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{correct_answers.rd}}></input>
+    </pl-location>
+    <pl-location left="530" top="150">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{correct_answers.Rrs}}></input>
+    </pl-location>
+    <pl-location left="530" top="190">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{correct_answers.Rrt}}></input>
+    </pl-location>
+    <pl-location left="540" top="280">
+      <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{correct_answers.zext}}></input>
+    </pl-location>
+    <pl-location left="540" top="260">
+      <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{correct_answers.sext}}></input>
+    </pl-location>
+    <pl-location left="390" top="250">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{correct_answers.Rrd}}></input>
+    </pl-location>
+</pl-overlay>
+</pl-answer-panel>

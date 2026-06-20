@@ -1,0 +1,120 @@
+<h1>Implementing the Control Instructions (and other instructions)</h1>
+<p>Let's first discuss how to implement the control instructions (<code>beq</code>, <code>bne</code>, <code>j</code>, and <code>jr</code>)</p>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">beq</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">beq $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] == R[rt])</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;"><p>I / (4)</p></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">4<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Not Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">bne</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">bne $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">if(R[rs] != R[rt])</code><br><code class="mips">&#xA0; PC=PC+4+BranchAddr</code><br><code class="mips">else</code><br><code class="mips">&#xA0; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">5<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">j</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">j address</code> or <code class="mips">j label</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">PC=JumpAddr</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">J / (5)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">2<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump Register</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code class="mips">jr</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code class="mips">jr $rs</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code class="mips">PC=R[rs]</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 08<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Upper Imm</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">lui</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">lui $rt, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]={imm, 16'b0};</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I</td>
+            <td style="width: 5%; vertical-align: middle;">f<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">slt</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">slt $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rd]=(R[rs]&lt;R[rt]) ? 1 : 0;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 2a<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than Immediate</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code class="mips">slti</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code class="mips">slti $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code class="mips">R[rt]=(R[rs]&lt;SignExtImm) ? 1 : 0;</code> <code class="mips">PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">a<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code class="mips">SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code class="mips">ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code class="mips">BranchAddr = { {14{immediate[15]}}, immediate, 2'b0 }</code></li>
+    <li><code class="mips">JumpAddr = { PC+4[31:28], address, 2'b0 }</code></li>
+</ol>
+
+<p>Notice that all of these instructions assign only to <code>PC</code>. In combination with our prior instructions, we now have 4 possible values that can be assign to <code>PC</code>. Since we have 4 options to choose from, we can use a 32-bit wide 4:1 mux to choose between these options. We will use a new <span style="color:blue;">control</span> signal from the MIPS instruction decoder <code>control_type</code> to control this multiplexer.</p>
+
+<table class="table-striped table-bordered table-condensed">
+    <tr>
+        <td><code>control_type</code></td>
+        <td>Assignment</td>
+        <td>Notes</td>
+    </tr>
+    <tr>
+        <td style="text-align: center;">00</td>
+        <td><code>PC=PC+4</code></td>
+        <td>Used for all of the arithmetic/logical instructions and when the branch condition is False for <code>beq</code> and <code>bne</code> (i.e., when the branch is not taken). Already implemented, just route through the <code>control_type</code> mux.</td>
+    </tr>
+    <tr>
+        <td style="text-align: center;">01</td>
+        <td><code>PC=PC+4+BranchAddr</code></td>
+        <td><p>Used when the branch condition is True for <code>beq</code> and <code>bne</code> (i.e., when the branch is taken). Implement using sign extender on the immediate and then left shifting by 2 to create <code>BranchAddr</code> ((bottom-right) and then add that to <code>PC+4</code> (top-left). Schematic uses the signal name and a broken wire rather than drawing the wire to keep the schematic cleaner, pretend they are connected. Route through the <code>control_type</code> mux.</p></td>
+    </tr>
+    <tr>
+        <td style="text-align: center;">10</td>
+        <td><code>PC=JumpAddr</code></td>
+        <td>Used when its a <code>j</code> instruction. Implementation: Take 26 most-significiant bits from the instruction memory and then concatenate with the 4 most-significant bits of <code>PC+4</code> and 2 bits of 0 <code>2'b0</code>. Concatenations are shown in the top middle of the diagram. Notice how <code>PC+4[31:28]</code> is added from the left indicating that it is being concatenated to the most-significant bits, while <code>2'b0</code> is added from the right indicating that it is being concatenated to the least-significant bits. Route this new bus through the <code>control_type</code> mux.</td>
+    </tr>
+    <tr>
+        <td style="text-align: center;">11</td>
+        <td><code>PC=R[rs]</code></td>
+        <td>Used when it is a <code>jr</code> instruction. Already implemented, route <code>R[rs]</code> through the <code>control_type</code> mux.</td>
+    </tr>
+</table>
+
+<pl-figure file-name="tutorials/08_MIPS_control/annotated_MIPS_control_datapath.png" directory="clientFilesCourse"></pl-figure>
+
+<h5><code>beq</code> and <code>bne</code> implementation notes</h5>
+<p>To implement the conditional portion of the branch instructions (i.e., <code>R[rs]==R[rt]</code> or <code>R[rs]!=R[rt]</code>), we will use the ALU flags. With a little algebra, the branch conditions can also be expressed as <code>(R[rs]-R[rt])==0</code> or <code>(R[rs]-R[rt])!=0</code>. Consequently, we can set <code>alu_op</code> to subtraction, which will in turn cause the <code>zero</code> flag to be 1 when the 2 registers are equal and 0 when the 2 registers are not equal. We route the <code>zero</code> flag back to the MIPS instruction decoder so that it can modify <code>control_type</code> to correctly choose whether branch instructions go to <code>PC+4</code> (<code>control_type == 00</code>) or <code>PC+4+BranchAddr</code> (<code>control_type == 01</code>). How to do that exactly is an exercise left to students to do in lab.</p>
+
+<h5><code>lui</code> implementation</h5>
+<p><code>lui</code> is implemented with wire concatenation, just like zero extension. For zero-extension, <code>16'b0</code> is drawn as coming from the left, indicating that the bits are concatenated to the most-significant bits of the 16-bit immediate field. For <code>lui</code>, <code>16'b0</code> is drawn as coming from the right, indicating that the bits are concatenated to the least-significant bits of the 16-bit immediate field. Since we want to write to <code>R[rt]</code>, we place a new mux in front of the <code>W_data</code> port, routing the old value (ALU's <code>out</code>) through the 0 input and the new <code>lui</code> bus through the 1 input. Finally, we add the <span style="color:blue;">control</span> signal to the MIPS instruction decoder.</p>
+
+<h5><code>slt</code> and <code>slti</code> implementation</h5>
+<p>Like <code>beq</code> and <code>bne</code>, <code>slt</code> and <code>slti</code> have a conditional structure. Whenever you have a conditional structure, the ALU flags will likely be helpful. We will illustrate only how to implement <code>slt</code>, because <code>slti</code> is almost identical.</p>
+
+<p>To implement the conditional portion of the <code>slt</code> instruction (i.e., <code>R[rs]&gt;R[rt]</code>), we can use some algebra to rewrite the conditional to <code>R[rs]-R[rt]<0</code>. If we set <code>alu_op</code> to subtraction, the <code>negative</code> flag will tell us what value to assign to <code>R[rd]</code>. When <code>negative</code> is 1, we assign 0x00000001. When <code>negative</code> is 0, we assign 0x00000000. We can append <code>31'b0</code> as the most-significant bits of our assignment value and use <code>negative</code> as the least-significant bit of our 32-bit data. Since we want to write to <code>R[rd]</code> we place a mux on a bus that heads toward <code>W_data</code>. We route the old value (ALU's <code>out</code>) through the 0 input and the new <code>slt</code> bus through the 1 input. Finally, we add the <span style="color:blue;">control</span> signal to the MIPS instruction decoder.</p>
+
+<p><code>slti</code> will use the same datapath, but there will be small changes in the <span style="color:blue;">control</span> signal values.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/08_MIPS_control/annotated_MIPS_control_datapath2.png"></pl-figure>
+
+<div class="alert alert-info" role="alert">
+Notice how we implemented <code>slt</code> and <code>lui</code> by routing existing datapath signals through data input 0 of the new muxes and the new datapath contents through the other data inputs of the new muxes. We also named the <span style="color:blue;">control</span> signals to match the instruction. This design pattern lets us easily merge many new instructions without worrying about them conflicting because we can set the <span style="color:blue;">signal</span> that matches the current instruction to 1 and all other <span style="color:blue;">control</span> signals to 0 most of the time. For example, when executing the <code>slt</code> instruction, we set <code style="color: blue;">slt</code> to 1 and <code style="color:blue;">lui</code> to 0. The <code style="color:blue;">slt</code> mux chooses the <code>slt</code> data and the <code style="color: blue;">lui</code> mux does as well.
+</div>

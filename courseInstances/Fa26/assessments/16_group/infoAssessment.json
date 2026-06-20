@@ -1,0 +1,151 @@
+{
+  "uuid": "f2fb16fc-3183-417b-bc3b-6b0fa818b66f",
+  "type": "Homework",
+  "title": "Pipelines (How to write better code)",
+  "module": "Week9",
+  "set": "GA",
+  "number": "16",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-22T09:00:00",
+      "endDate": "2026-10-23T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-23T23:59:59",
+      "endDate": "2026-10-30T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-10-30T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objective</h2><p>The time it takes to run a program on a pipelined datapath depends on four characteristics of the code and the pipeline:</p><ol><li>the time it takes to fill the pipeline</li><li>the dynamic number of instructions a piece of code runs</li><li>the time the pipeline spends stalling to resolve dependencies</li><li>the cycles lost to flushing after mispredicted branches</li></ol><p>By the end of this GA, you will be able to</p><ul><li>estimate the number of cycles a MIPS assembly program takes to run on our 5-stage pipelined MIPS processor</li><li>understand why loop unrolling can reduce the number of cycles it takes to run code</li><li>understand why branchless coding can reduce the number of cycles it takes to run code</li></ul><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Pipeline performance analysis (Will see this type of question on an upcoming quiz)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "pipeline/execution_time",
+          "triesPerVariant": 10,
+          "constantQuestionValue": 15,
+          "points": 15,
+          "maxPoints": 30
+        }
+      ]
+    },
+    {
+      "title": "Improving performance with loop unrolling",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "pipeline/loop_unrolling_base",
+          "points": 15,
+          "maxPoints": 15
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "pipeline/loop_unrolling_optimization",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/debrief18",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Improving performance with branchless coding",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "pipeline/optimization_control",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "id": "debriefFA21/branchless_simple",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

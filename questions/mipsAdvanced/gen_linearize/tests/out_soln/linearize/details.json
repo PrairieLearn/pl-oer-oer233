@@ -1,0 +1,40 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/linearize",
+    "example": false,
+    "function_name": "linearize",
+    "question_name": "mips_asm",
+    "s_name": "question_5_soln",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "length": 3,
+            "name": "test0",
+            "seed": 586
+        },
+        {
+            "length": 4,
+            "name": "test1",
+            "seed": 223
+        },
+        {
+            "length": 5,
+            "name": "test2",
+            "seed": 528
+        },
+        {
+            "length": 7,
+            "name": "test3",
+            "seed": 749
+        },
+        {
+            "length": 2,
+            "name": "test4",
+            "seed": 647
+        }
+    ]
+}

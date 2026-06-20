@@ -1,0 +1,52 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Video and Tutorial">
+<iframe id="kmsembed-1_chin7y5y" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_chin7y5y/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>    <pl-template directory="clientFilesCourse" file-name="tutorials/05_registers/register_ports.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>Below is the read port of a 2<sup>1</sup>x4 register file - it has 2, 4-bit registers. The value of all inputs overlay the diagram and the current state of the registers overlay the registers (i.e., Q = 0x?). All sets of signals (e.g., <code>D3-D0</code>) order bits from most- to least-significant in hex.</p>
+<p>Determine the output of the register file A read port (i.e., <code>rdataA[3:0]</code>).</p>
+</pl-question-panel>
+
+<pl-overlay width="750" height="625" clip="false">
+    <pl-background>
+    <pl-figure file-name="read_port.png" directory="clientFilesQuestion" width="750" alt="The full alt text is linked below. The overlay on the images gives the values of some of the signals. raddrA is {{params.raddrA}}, and raddrB is {{params.raddrB}}. Additionally, it gives the current values of Q in the registers. Q for the top register is {{params.reg0}} and for the bottom is {{params.reg1}}."></pl-figure>
+    </pl-background>
+    <!--wdata-->
+    <!--raddrA and raddrB-->
+    <pl-location left="90" top="510">
+        <font size="5"><span style="color:#00aa00;"><b>{{params.raddrA}}</b></span></font>
+    </pl-location>
+    <!--registers-->
+    <pl-location left="315" top="120">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg0}}</b></span></font>
+    </pl-location>
+    <pl-location left="315" top="320">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg1}}</b></span></font>
+    </pl-location>
+    <!--rdataA and rdataB-->
+    <pl-location left="680" top="0">
+        <pl-string-embed answers-name="dataA3" show-help-text="false" size="25" placeholder="?" remove-spaces="true" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="680" top="70">
+        <pl-string-embed answers-name="dataA2" show-help-text="false" size="25" placeholder="?" remove-spaces="true" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="680" top="145">
+        <pl-string-embed answers-name="dataA1" show-help-text="false" size="25" placeholder="?" remove-spaces="true" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="680" top="215">
+        <pl-string-embed answers-name="dataA0" show-help-text="false" size="25" placeholder="?" remove-spaces="true" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_o28vgkmh">Example Solution Video</a></p>
+</pl-answer-panel>

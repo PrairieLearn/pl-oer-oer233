@@ -1,0 +1,371 @@
+<h1>Structs</h1>
+<p>A <code>struct</code> is conceptually analogous to an array - elements in the struct or array are arranged contiguously in memory and in order - but the elements in a struct can differ from each other but an array cannot. Some important points about <code>struct</code>.</p>
+
+<ul>
+    <li>Elements in a <code>struct</code> must obey alignment rules (e.g., <code>short</code> can start only at addresses that are divisible by 2). If necessary, padding (unallocated memory addresses) must be added between elements to satisfy alignment criteria.</li>
+    <li>The total size in Bytes of a <code>struct</code> must be a multiple of the size in Bytes of the largest data type (i.e., <code>char</code>, <code>short</code>, <code>int</code>, <code>float</code>, pointer, <code>long</code>, <code>double</code>) in the <code>struct</code>. If necessary, padding (unallocated memory addresses) must be added at the end of the <code>struct</code> to create the appropriately sized <code>struct</code>.</li>
+    <li>A <code>struct</code> must start at an address that allows all of its elements to be properly aligned. The decision is C-compiler implementation specific. For example, this could be by taking the alignment restriction of the largest element of the <code>struct</code> or by taking an alignment restriction that matches the total size in Bytes of the <code>struct</code>.</li>
+    <li>A C compiler will <code>not</code> rearrange the order of elements in a struct to save space. The programmer must do that if they want to.</li>
+    <li>Access an element of a <code>struct</code> with the the <code>.</code> operator. (e.g., <code>st.a</code> would access the <code>a</code> element in <code>struct st</code>).</li>
+</ul>
+
+<p>Standard data type sizes may vary between ISAs or between implementations of C. We will use the following sizes in this course.</p>
+<table class="table-condensed table-striped table-bordered" style="margin: 0 auto;">
+<tr>
+    <th>Data type</th><th>Size of data type</th>
+</tr>
+<tr>
+    <td><code>char</code></td><td>1B</td>
+</tr>
+<tr>
+    <td><code>short</code></td><td>2B</td>
+</tr>
+<tr>
+    <td><code>int</code>, <code>float</code>, pointer</td><td>4B</td>
+</tr>
+<tr>
+    <td><code>long</code>, <code>long long</code>, <code>double</code></td><td>8B</td>
+</tr>
+</table>
+
+<h3>Examples</h3>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<pl-code language="c++">
+struct st {
+   char a;
+   int b;
+   char c;
+   short d;
+}
+</pl-code>
+
+<p>Example of how <code>st</code> could be laid out in data memory.</p>
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Commentary</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010140</td><td class="memory-data"><code>a</code></td><td>Alignment of 1</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data"><code>b</code></td><td rowspan="4" style="vertical-align: middle;">Alignment of 4</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010146</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010147</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010148</td><td class="memory-data"><code>c</code></td><td>Alignment of 1</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010149</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014A</td><td class="memory-data"><code>d</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014B</td><td class="memory-data"><code>d</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+
+<p>Total size of <code>struct</code> is 1B for <code>a</code>, 3B for padding, 4B for <code>b</code>, 1B for <code>c</code>, 1B for padding, and 2B for <code>d</code>: 1+3+4+1+1+2 = 12B. 12B is evenly divisible by 4B, the largest data type size in the <code>struct</code>, so no additional padding is needed.</p>
+
+        </div>
+        <div class="col-sm">
+<pl-code language="c++">
+struct st_alt {
+   int b;
+   char a;
+   char c;
+   short d;
+}
+</pl-code>
+
+<p>Example of how <code>st_alt</code> could be laid out in data memory.</p>
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Commentary</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010140</td><td class="memory-data"><code>b</code></td><td rowspan="4" style="vertical-align: middle;">Alignment of 4</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010141</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010142</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010143</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010144</td><td class="memory-data"><code>a</code></td><td>Alignment of 1</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010145</td><td class="memory-data"><code>c</code></td><td>Alignment of 1</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010146</td><td class="memory-data"><code>d</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010147</td><td class="memory-data"><code>d</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+
+<p>Total size of <code>struct</code> is 4B for <code>b</code>, 1B for <code>a</code>, 1B for <code>c</code>, and 2B for <code>d</code>: 4+1+1+2 = 8B. 8B is evenly divisible by 4B, the largest data type size in the <code>struct</code>, so no additional padding is needed.</p>
+
+<p>Note that <code>st</code> and <code>st_alt</code> store the same data, but <code>st_alt</code> is smaller because it effectively removed all padding. You won't always be able to do this.</p>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<div class="alert alert-info">
+All pointers are 4B (32 bits) large, regardless of what data type they point to.
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<pl-code language="c++">
+struct st2 {
+   short a[3];
+   char *b;
+   long long c;
+}
+</pl-code>
+
+<p>Example of how <code>st2</code> could be laid out in data memory.</p>
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Commentary</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010148</td><td class="memory-data"><code>a[0]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010149</td><td class="memory-data"><code>a[0]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014A</td><td class="memory-data"><code>a[1]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014B</td><td class="memory-data"><code>a[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014C</td><td class="memory-data"><code>a[2]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014D</td><td class="memory-data"><code>a[2]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014E</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001014F</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010150</td><td class="memory-data"><code>b</code></td><td rowspan="4" style="vertical-align: middle;">Alignment of 4</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010151</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010152</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010153</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010154</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010155</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010156</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010157</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010158</td><td class="memory-data"><code>c</code></td><td rowspan="8" style="vertical-align: middle;">Alignment of 8</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010159</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015A</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015B</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015C</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015D</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015E</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001015F</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+
+<p>Total size of <code>struct</code> is 2B*3 for <code>a</code>, 2B for padding, 4B for <code>b</code>, 4B for padding, and 8B for <code>c</code>: 6+2+4+4+8 = 24B. 24B is evenly divisible by 8B, the largest data type size in the <code>struct</code>, so no additional padding is needed.</p>
+        </div>
+        <div class="col-sm">
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<pl-code language="c++">
+struct st2_alt {
+   long long c;
+   char *b;
+   short a[3];
+}
+</pl-code>
+
+<p>Example of how <code>st2_alt</code> could be laid out in data memory.</p>
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Commentary</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010148</td><td class="memory-data"><code>c</code></td><td rowspan="8" style="vertical-align: middle;">Alignment of 8</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010149</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014A</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014B</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014C</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014D</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014E</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7001014F</td><td class="memory-data"><code>c</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010150</td><td class="memory-data"><code>b</code></td><td rowspan="4" style="vertical-align: middle;">Alignment of 4</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010151</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010152</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010153</td><td class="memory-data"><code>b</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010154</td><td class="memory-data"><code>a[0]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010155</td><td class="memory-data"><code>a[0]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010156</td><td class="memory-data"><code>a[1]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70010157</td><td class="memory-data"><code>a[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010158</td><td class="memory-data"><code>a[2]</code></td><td rowspan="2" style="vertical-align: middle;">Alignment of 2</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70010159</td><td class="memory-data"><code>a[2]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015A</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015B</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015C</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015D</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015E</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7001015F</td><td class="memory-data">0x??</td><td>Padding</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+
+<p>Total size of <code>struct</code> is 8B for <code>c</code>, 4B for <code>b</code>, and 2B*3 for <code>a</code>: 8+4+6 = 18B. 18B is not evenly divisible by 8B, the largest data type size in the <code>struct</code>, so add 6B of padding at the end to make the total size 24B, which is evenly divisible by 8B.</p>
+        </div>
+    </div>
+</div>
+
+<p><code>st2</code> and <code>st2_alt</code> have the same total size despite rearranging.</p>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

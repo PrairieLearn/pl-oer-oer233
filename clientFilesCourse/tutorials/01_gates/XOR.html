@@ -1,0 +1,12 @@
+<h4>XOR</h4>
+<p>The XOR is a useful additional Boolean function, acting as an odd-even detection circuit (outputs 1 when the number of input bits is odd and 0 when even) or a controllable inverter circuit (for z = x XOR y, z = x when y = 0 and z = x' when y = 1). We can construct an XOR function from the basic Boolean operators ($x \oplus y = x'\cdot y + x\cdot y'$).</p>
+
+<ul>
+    <li>XOR</li>
+        <ul>
+            <li>Truth table: When an odd number of inputs are <code>True</code> or 1, the output is <code>True</code> or 1. When an even number of inputs are <code>True</code> or 1, the output is <code>False</code> or 0.</li>
+            <li>Algebra: We use the $\oplus$ operator for XOR.</li>
+            <li>Circuit: A triangle with input on the left and a circle on the right, the output side.</li>
+            <li>Verilog: <code>xor name(out, in1, in2, ...);</code> Note: must have at least two input variables, may have more</li>
+        </ul>
+</ul>

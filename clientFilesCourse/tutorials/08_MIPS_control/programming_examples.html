@@ -1,0 +1,82 @@
+<h1>Translating C code to MIPS assembly</h1>
+<h3><code>if</code> statements</h3>
+<p>An <code style="color:blue;">if</code> statement falls through to the body of the conditional when the conditional is True and branches over the body of the conditional when the conditional is False. The branch instructions have the opposite behavior: they fall through to the next instruction (<code>PC=PC+4</code>) when False and branch somewhere else (<code>PC=PC+4+BranchAddr</code>) when the conditional is True. Therefore, we typically invert the condition of the <code style="color:blue;">if</code> statement when converting to MIPS assembly.</p>
+
+<h5>Examples</h5>
+<p>Let's allocate <code>x</code> to <code>$4</code> and <code>y</code> to <code>$5</code></p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p style="text-align: center;"><strong>C code</strong></p>
+<pl-code language="c++">
+if (x == 0) {
+    x++;
+}
+y = 5;
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p style="text-align: center;"><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+   # invert == to !=
+   bne  $4, $0, skip_if # if (x == 0)
+   add  $4, $4, 1       # x++
+skip_if:
+   addi $5, $0, 5       # y = 5
+</pl-code>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="c++">
+if (x < 0) {
+    x = -x;
+}
+y += x;
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+   # invert < to &ge;
+   slt  $1, $4, $0
+   beq  $1, $0, skip_if  # if (x < 0)
+   sub  $4, $0, $4       # x = -x
+skip_if:
+   add  $5, $5, $4       # y += x
+</pl-code>
+        </div>
+    </div></div>
+
+<h3><code>while</code> loop</h3>
+<p>A <code style="color:blue;">while</code> loop falls through to the body of the loop when the conditional is True and branches out of the loop when the conditional is False. The branch instructions have the opposite behavior: they fall through to the next instruction (<code>PC=PC+4</code>) when False and branch somewhere else (<code>PC=PC+4+BranchAddr</code>) when the conditional is True. Therefore, we typically invert the condition of the <code style="color:blue;">while</code> statement when converting to MIPS assembly.</p>
+
+<p>The loop also needs to unconditionally jump back to the conditional after each loop iteration.</p>
+
+<h5>Examples</h5>
+<p>Let's allocate <code>x</code> to <code>$4</code> and <code>y</code> to <code>$5</code></p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<p style="text-align: center;"><strong>C code</strong></p>
+<pl-code language="c++">
+while (x != y) {
+    x++;
+}
+y = 2*x;
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<p style="text-align: center;"><strong>MIPS assembly</strong></p>
+<pl-code language="bash">
+   # invert != to ==
+while:
+   beq  $4, $5, end_loop  # while (x != y)
+   add  $4, $4, 1         # x++
+   j    while
+end_loop:
+   mul  $5, $4, 2         # y = 2*x
+</pl-code>
+        </div>
+    </div>
+</div>
+

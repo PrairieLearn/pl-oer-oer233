@@ -1,0 +1,907 @@
+<h1>Calling and Returning from Functions</h1>
+<p>Consider the C code below and its corresponding MIPS assembly code</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-code language="c++">
+int main() {
+    // pretend more code is here
+
+    // Calculate (3!)! + 3!
+
+    int temp1 = fact(3);
+
+    int temp2 = fact(temp1);
+
+    int temp3 = temp2 + temp1;
+
+    // pretend more code is here
+
+    return 0;
+}
+
+int fact(int n) {
+    int i, f = 1;
+
+    for (i = n; i > 1; i--) {
+        f = f * i;
+    }
+
+    return f;
+}
+</pl-code>
+        </div>
+        <div class="col-sm-6">
+<pl-code language="bash">
+main:
+   # pretend more code is here
+   add  $a0, $0, 3         
+   jal  fact           # "call" fact function
+   move $t1, $v0       
+
+   # pretend more code is here
+
+   move $a0, $t1       
+   jal  fact           # "call" fact function
+   move $t2, $v0       
+
+   # pretend more code is here
+
+   add  $t3, $t1, $t2  
+
+   # pretend more code is here
+
+   li   $v0, 0         #return 0
+   jr   $ra
+
+fact:
+   li    $v0, 1          
+   move  $t1, $a0        
+for_loop:
+   ble   $t1, 1, done_loop
+   mul   $v0, $v0, $t1
+   sub   $t1, $t1, 1     
+   j     for_loop
+done_loop:
+   jr    $ra             # return f
+</pl-code>
+        </div>
+    </div>
+</div>
+
+<p>The C code will have the following order of execution</p>
+<ol>
+    <li><code>main()</code> is called by the operating system.</li>
+    <li>Execution of <code>main()</code> reaches the function call of <code>fact(3)</code>. The program flow jumps to the <code>fact()</code> function.</li>
+    <li>Once execution of <code>fact()</code> reaches the <code>return</code> statement, the program flow will jump back to the assignment to <code>temp1</code>.</li>
+    <li>The return value of <code>fact()</code> is assigned to <code>temp1</code>.</li>
+    <li>The <code>main()</code> function calls <code>fact(temp1)</code> and jumps down to the <code>fact</code> function.</li>
+    <li>Once execution of <code>fact()</code> reaches the <code>return</code> statement, the program flow will jump back to the assignment to <code>temp2</code>.</li>
+    <li>The return value of <code>fact()</code> is assigned to <code>temp2</code>.</li>
+    <li>Execution of <code>main()</code> continues until it reaches <code>return 0</code>. Program flow returns to the operating system.</li>
+</ol>
+
+<p>Some things to note about the above sequence</p>
+<ul>
+    <li>A function call is an unconditional jump to a constant location: the start of the function.</li>
+    <li>A function <code>return</code> is an unconditional jump to a variable location: the statement or assignment after the function call.</li>
+</ul>
+
+<p>We use two instructions in pairs to "call" and "return" from functions in assembly code.</p>
+<ul>
+    <li><strong>jump and link</strong> <code>jal</code> unconditionally jumps to a label that indicates that start of a callee function (<code>PC = address of label</code>) and it stores in the <strong>r</strong>eturn <strong>a</strong>ddress register (<code>$ra</code>) the address of the instruction after the <code>jal</code> instruction (<code>R[ra] = PC+4</code>), so that the function will know which instruction to return to after execution is complete.</li>
+    <li><code>jr $ra</code> unconditionally jumps to the address saved in <code>$ra</code> by <code>jal</code> to return to the caller function.</li>
+</ul>
+<h3>Arguments and Return Values</h3>
+<p>We use conventions to agree on where a programmer can expect to find the arguments or return values they want.</p>
+
+<p>Conventions provides 4 <strong>a</strong>rgument registers (<code>$a0</code>-<code>$a3</code>). If you are calling a function, you would need to write the values you want the function to use in these registers. If you are writing a function, you would write your function assuming that the arguments are stored in these registers.</p>
+
+<p>A function's first argument should be stored in <code>$a0</code>, the second argument in <code>$a1</code>, the third argument in <code>$a2</code>, and the fourth argument in <code>$a3</code>. <strong>You will not need more than 4 arguments in this course.</strong></p>
+
+<div class="alert alert-info">
+If you need more than 4 arguments, you can use one or more of the argument registers as pointers to data structures that have the arguments and document how the arguments should be stored in data memory.
+</div>
+
+<p>Convention provides 2 return <strong>V</strong>alue registers (<code>$v0</code>-<code>$v1</code>). You will only ever have 1 return value in this class, but you may use <code>$v0</code> and <code>$v1</code> together to store a single 64-bit value.</p>
+
+<h3>Extended example</h3>
+<p>The Program Counter (<code>PC</code>), top-right, indicates the address of the instruction being executed. The instruction memory on the left shows portions of the MIPS assembly code originally shown above. Selected important registers are shown on the right.</p>
+
+<p><code>$ra</code> stores the return address (0x804F104C) of the Operating System (OS) function that called the <code>main</code> function.</p>
+
+<p>Before jumping to the <code>fact</code> function, the argument 3 was stored in <code>$a0</code> by the <code>add</code> instruction. </p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td style="color: #00aa00"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00400148</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x00000003</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x804F104C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>When the <code>jal fact</code> instruction executes, the program counter jumps to <code>fact</code> by updating <code>PC</code> and storing the address of the <code>move $t1, $v0</code> instruction (0x0040014C) into <code>$ra</code></p>
+
+<p>The <code>fact</code> function then begins with the assumption that the desried argument (i.e., 3) was stored in <code>$a0</code> and begins its calculations.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00"><strong>PC&rarr;</strong>fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00408000</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000003</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x0040014C</strong></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>Eventually, the loop in <code>fact</code> will terminate because <code>$t1</code> became 0 and was less than 1 (i.e., <code>ble $t1, 1, done_loop</code>). Because <code>$v0</code> had been used to keep track of the factorial value, the return value will be 3!.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"><strong>PC&rarr;</strong></td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00408018</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000003</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040014C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p><code>jr $ra</code> jumps the PC back to the return address stored in <code>$ra</code> so that the <code>main</code> function can resume. In the next instruction, the <code>main</code> function will next copy the return value <code>$v0</code> to its desired location <code>$t1</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x0040014C</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000003</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040014C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+
+<p>Before the <code>jal</code> instruction, we copy the argument (3!) into the argument register <code>$a0</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00400158</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data"><strong>0x00000006</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040014C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>After the <code>jal</code> instruction executes, <code>PC</code> jumps to the fact fuction. <code>$ra</code> updates to point to the <code>move $t2, $v0</code> instruction after the second <code>jal</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00"></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00"><strong>PC&rarr;</strong>fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00408000</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data"><strong>0x0040015C</strong></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>At the end of the <code>fact</code> function, a new return value is calculated and stored in <code>$v0</code>.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00"></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00;"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00408018</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data"><strong>0x000002D0</strong></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040015C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p><code>jr $ra</code> jumps <code>PC</code> back to the <code>main</code> function to the instruction after the second <code>jal</code> instruction.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00"></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color: #00aa00">fact:</td><td style="color:#00aa00;">0x00408000</td><td class="memory-data"><code>li $v0, 1</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408004</td><td class="memory-data"><code>move $t1, $a0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00408018</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x0040015C</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x000002D0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x????????</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x0040015C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>Eventually, the <code>main</code> function will finish executing and will be ready to return. The return value 0 will be stored in <code>$v0</code> and the address in <code>$ra</code> will jump <code>PC</code> back to the operating system (address 0x804F104C).</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+
+<p><strong>Instruction Memory</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th></th><th style="color:#00aa00;">Address</th><th>Instruction</th>
+</tr>
+<tr>
+    <td></td><td>...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400144</td><td class="memory-data"><code>add $a0, $0, 3</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400148</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040014C</td><td class="memory-data"><code>move $t1, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">0x00400154</td><td class="memory-data"><code>move $a0, $t1</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00"></td><td style="color:#00aa00;">0x00400158</td><td class="memory-data"><code>jal fact</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x0040015C</td><td class="memory-data"><code>move $t2, $v0</code></td>
+</tr>
+<tr>
+    <td></td><td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"></td><td style="color:#00aa00;">0x00400170</td><td class="memory-data"><code>li $v0, 0</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;"><strong>PC&rarr;</strong></td><td style="color:#00aa00;">0x00400174</td><td class="memory-data"><code>jr $ra</code></td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<table style="margin: 0 auto;">
+<p><strong>Program Counter Register</strong>
+    <td><code>PC</code></td><td class="memory-data" style="color: #00aa00;">0x00400174</td>
+</tr>
+</table>
+
+<p><strong>Register File</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$v0</td><td class="memory-data">0x00000000</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$a0</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t1</td><td class="memory-data">0x00000006</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t2</td><td class="memory-data">0x000002D0</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$t3</td><td class="memory-data">0x000002D6</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$ra</td><td class="memory-data">0x804F104C</td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+
+<p>The above example focused only on illustrating how <code>PC</code> gets updated by <code>jal</code> and <code>jr $ra</code> to jump into and back from functions. It also showed how arguments and return values get used by caller and callee functions.</p>
+
+<p>If you were paying close attention, you may have noticed that some register values got overwritten and then magically reverted back to their original values (... are pretty magical). In particular, you may have noticed that <code>$t1</code> gets changed to 0 during the second call of <code>fact</code> erasing the copy of <code>temp1</code> that <code>main</code> had made. We have a fundamental problem: registers don't have scope! They need to be used by every function but every function can overwrite them. So how do functions play nicely with each other without knowing how the other functions are written?</p>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

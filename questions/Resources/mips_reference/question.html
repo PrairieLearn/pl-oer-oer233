@@ -1,0 +1,550 @@
+<pl-question-panel>
+<h2>Core Instruction Set</h2>
+<table style="border-collapse: collapse; width: 96.6667%; height: 304px;" border="1" cellspacing="0" cellpadding="0">
+    <caption>List of MIPS instructions for CS 233</caption>
+    <tbody>
+        <tr style="height: 52px;">
+            <th style="width: 17.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Name</th>
+            <th style="width: 7.5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Mnemonic</th>
+            <th style="width: 20%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Format/<br>Notes</th>
+            <th style="width: 5%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Opcode/<br>Funct</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Add</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>add</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>add $rd, $rs, $rt</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rd]=R[rs]+R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R / (1)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 20<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Add Immediate</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>addi</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>addi $rt, $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rt]=R[rs] + SignExtImm;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (1,2)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">8<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Add Immediate Unsigned</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>addiu</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>addiu $rt, $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rt]=R[rs] + SignExtImm;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">9<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Add Unsigned</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>addu</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>addu $rd, $rs, $rt</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rd]=R[rs]+R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 21<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">And</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>and</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>and $rd, $rs, $rt</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rd]=R[rs] &amp; R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 24<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">And Immediate</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>andi</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>andi $rt, $rs, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[rt]=R[rs] &amp; ZeroExtImm;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (3)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">c<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>beq</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>beq $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>if(R[rs] == R[rt])</code><br><code>&nbsp; PC=PC+4+BranchAddr</code><br><code>else</code><br><code>&nbsp; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">
+                <p>I / (4)</p>
+            </td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">4<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Branch on Not Equal</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>bne</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>bne $rs, $rt, imm</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>if(R[rs] != R[rt])</code><br><code>&nbsp; PC=PC+4+BranchAddr</code><br><code>else</code><br><code>&nbsp; PC=PC+4</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">I / (4)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">5<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>j</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>j address</code> or <code>j label</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>PC=JumpAddr</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">J / (5)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">2<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump and Link</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>jal</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>jal address</code> or <code>jal label</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>R[31]=PC+4;</code> <code>PC=JumpAddr</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">J / (5)</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">3<sub>hex</sub></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td style="width: 17.5%; height: 28px; vertical-align: middle;">Jump Register</td>
+            <td style="width: 7.5%; height: 28px; vertical-align: middle;"><code>jr</code></td>
+            <td style="width: 20%; height: 28px; vertical-align: middle;"><code>jr $rs</code></td>
+            <td style="width: 35%; height: 28px; vertical-align: middle;"><code>PC=R[rs]</code></td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">R</td>
+            <td style="width: 5%; height: 28px; vertical-align: middle;">0 / 08<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Byte&nbsp;</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lb</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lb $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]={ {24{M[R[rs]+SignExtImm](7)}}, M[R[rs]+SignExtImm](7:0)};</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">20<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Byte Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lbu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lbu $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]={24&rsquo;b0, M[R[rs]+SignExtImm](7:0)};</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">24<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Halfword</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lh</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lh $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt] = { {16{M[R[rs]+SignExtImm](15)}}, M[R[rs]+SignExtImm](15:0)};</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">21<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Halfword Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lhu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lhu $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]={16&rsquo;b0,M[R[rs]+SignExtImm](15:0)};</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">25<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Upper Imm</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lui</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lui $rt, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]={imm, 16'b0};</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">f<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Load Word</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>lw</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>lw $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=M[R[rs]+SignExtImm];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">23<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Move From Coprocessor 0</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>mfc0</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>mfc0 $rt, $rd</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=CPR[0,rd];</code> <code>PC=PC+4</code> (<code>$rs = 0</code>)&nbsp;</td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">10<sub>hex</sub> / 0</td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Move To Coprocessor 0</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>mtc0</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>mtc0 $rt, $rd</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>CPR[0,rd]=R[rt];</code> <code>PC=PC+4</code> (<code>$rs = 4</code>)</td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">10<sub>hex</sub> / 0</td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Nor</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>nor</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>nor $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=~(R[rs] | R[rt]);</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 27<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Or</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>or</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>or $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rs] | R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 25<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Or Immediate</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>ori</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>ori $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=R[rs] | ZeroExtImm;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (3)</td>
+            <td style="width: 5%; vertical-align: middle;">d<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>slt</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>slt $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=(R[rs]&lt;R[rt]) ? 1 : 0;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 2a<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than Immediate</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>slti</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>slti $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=(R[rs]&lt;SignExtImm) ? 1 : 0;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">a<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than Immediate Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sltiu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sltiu $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=(R[rs]&lt;SignExtImm) ? 1 : 0;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2, 6)</td>
+            <td style="width: 5%; vertical-align: middle;">b<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Set if Less Than Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sltu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sltu $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=(R[rs]&lt;R[rt]) ? 1 : 0;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R / (6)</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 2b<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Shift Left Logical</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sll</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sll $rd, $rt, shamt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rt]&lt;&lt;shamt;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 00<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Shift Right Arithmetic</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sra</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sra $rd, $rt, shamt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rt]&gt;&gt;shamt;</code> (arithmetic) <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 03<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Shift Right Logical</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>srl</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>srl $rd, $rt, shamt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rt]&gt;&gt;shamt;</code> (logical) <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 02<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Store Byte</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sb</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sb $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>M[R[rs]+SignExtImm](7:0)=R[rt](7:0);</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">28<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Store Halfword</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sh</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sh $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>M[R[rs]+SignExtImm](15:0)=R[rt](15:0);</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">29<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Store Word</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sw</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sw $rt, imm($rs)</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>M[R[rs]+SignExtImm]=R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (2)</td>
+            <td style="width: 5%; vertical-align: middle;">2b<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Subtract</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>sub</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>sub $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rs]-R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R / (1)</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 22<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Subtract Unsigned</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>subu</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>subu $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rs]-R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 23<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Xor</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>xor</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>xor $rd, $rs, $rt</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rd]=R[rs]^R[rt];</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">R</td>
+            <td style="width: 5%; vertical-align: middle;">0 / 26<sub>hex</sub></td>
+        </tr>
+        <tr>
+            <td style="width: 17.5%; vertical-align: middle;">Xor Immediate</td>
+            <td style="width: 7.5%; vertical-align: middle;"><code>xori</code></td>
+            <td style="width: 20%; vertical-align: middle;"><code>xori $rt, $rs, imm</code></td>
+            <td style="width: 35%; vertical-align: middle;"><code>R[rt]=R[rs]^ZeroExtImm;</code> <code>PC=PC+4</code></td>
+            <td style="width: 5%; vertical-align: middle;">I / (3)</td>
+            <td style="width: 5%; vertical-align: middle;">e<sub>hex</sub></td>
+        </tr>
+    </tbody>
+</table>
+<ol>
+    <li>May cause overflow exception</li>
+    <li><code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code></li>
+    <li><code>ZeroExtImm = { {16{1'b0}}, inst[15:0] }</code></li>
+    <li><code>BranchAddr = { {14{immediate[15]}}, immediate, 2&rsquo;b0 }</code></li>
+    <li><code>JumpAddr = { PC+4[31:28], address, 2&rsquo;b0 }</code></li>
+    <li>Operands considered unsigned numbers (vs. 2's complement)</li>
+    <li>Atomic test &amp; set pair; <code>R[rt] = 1</code> if pair atomic, <code>0</code> if not atomic</li>
+</ol>
+
+<p>The NAME, MNEMONIC columns tell you a descriptive name (add or add immediate) and a short mnemonic that you will use in your assembly programs (<code>add</code> or <code>addi</code>).</p>
+<p>The FORMAT column tells you what basic instruction format the instruction uses for its machine code. See next section for more information on instruction formats.</p>
+<p>The OPERATION column provides a Verilog description of what the instruction should ultimately implement. Values on the right are taken from immediately before the positive clock edge and are assigned to the value on the left immediately after the next positive clock edge. <code>R[ ]</code> refers to the contents of a register in the register file. <code>M[ ]</code> refers to the contents of a memory address in the data memory. <code>PC</code> refers to the Program Counter's contents. All other signal names are explained in the footnotes indicated by the numbers in parentheses. Reminder: Curly braces (i.e., <code>{ }</code>) are used for concatenating wires into a bus.</p>
+<p>The OPCODE/FUNCT column has either one or two numbers represented in 6-bit hexadecimal (i.e., 0 means 00 0000 and 20<sub>hex&nbsp;</sub>means 10 0000). If the instruction format is R, then the first number is the 6-bit opcode and the second number is the 6-bit funct code. If the instruction format is I or J, then the number is the 6-bit opcode - these instruction formats do not have a funct code.</p>
+
+<h2>Basic Instruction Formats</h2>
+<pl-figure file-name="instruction formats.png" alt="R fields: opcode, rs, rt, rd, shamt, funct. I fields: opcode, rs, rt, immediate. J fields: opcode, address."></pl-figure>
+
+<p>You will need to know only these three basic instruction formats. All MIPS instructions are encoded as 32-bit pieces of data that can be parsed into smaller fields. The names of the fields and which bits are allocated to each field are shown in the figure. One important thing to notice is that the order of fields in the instruction formats do not match the order of fields in the Verilog or MIPS assembly. For example, if you had the instruction <code>add $5, $3, $8</code>, you would be assigning your data to <code>R[5]</code>. The <code>add</code> instruction's Verilog is <code>R[rd] = R[rs] + R[rt]</code>. Consequently, <code>$5</code> is <code>rd</code>, <code>$3</code> is <code>rs</code>, and <code>$8</code> is <code>rt</code>, so that the Verilog and assembly mnemonic match.</p>
+
+<h2>Notes on Assembly Format Norms</h2>
+<ul>
+    <li><code>$r<strong>s</strong></code> is a <strong>s</strong>ource register exclusively, <code>$r<strong>d</strong></code> is a <strong>d</strong>estination register exclusively, <code>$r<strong>t</strong></code> <strong>t</strong>ransitions between being a source and a destination register</li>
+    <li>Assignment generally goes to the left for instructions that do not use the data memory (e.g., <code>add $rd, $rs, $rt</code> is assigning to <code>$rd</code>. <code>lui $rt, imm</code> is assigning to <code>$rt</code>)</li>
+    <li>If multiple registers are used as sources, <code>$rs</code> is listed first, <code>$rt</code> is listed second (e.g., <code>or $rd, $rs, $rt</code> has two sources as does <code>beq $rs, $rt, imm</code>)</li>
+    <li>Any instruction that reads from (e.g., <code>lb</code> or <code>lw</code>), or writes to (e.g., <code>sb</code> or <code>sw</code>), data memory treats <code>R[rs]</code> as a base address pointer and <code>imm</code> as an offset from that base pointer. This <strong>base+offset</strong> behavior is indicated by the <code>imm($rs)</code> notation, where the address of the data to be read from or written to in data memory is always <code>R[rs]+SignExtImm</code>. Consequently, all data memory instructions use the <code>$rt, imm($rs)</code> format. <code>$rt</code> transitions from being a source or a destination.</li>
+</ul>
+<h2>Converting MIPS Assembly to Machine Code</h2>
+<ol>
+    <li>Find the MIPS assembly instruction in the Core Instruction Set table</li>
+    <li>Use the second-to-last column to identify the instruction's machine code format. The format will be either R, I, or J. Use the Basic Instruction Format figures to identify the fields you need for that instruction format.</li>
+    <li>If it's I-type or J-type format, use the last column to find the opcode (e.g., <code>andi</code> has opcode c<sub>hex</sub> and <code>jal</code> has opcode 3<sub>hex</sub>) and convert the hexadecimal opcode to 6-bit unsigned binary (e.g., e<sub>hex</sub> becomes 001110 and 23<sub>hex</sub> becomes 100011).&nbsp; If it's R-type format, use the last column to find the opcode (first number) and funct code (second number) (e.g., <code>jr</code> has opcode 0 and funct code 08<sub>hex</sub> and <code>mfc0</code> has opcode 10<sub>hex</sub> and funct code 0) and convert both to 6-bit unsigned binary.</li>
+    <li>If it's J-type format, take the 32-bit instruction memory address signified by the label, strip off the 4 most-significant bits (they will be added back in by <code>PC+4[31:28]</code>) and strip off the 2 least-significant bits (they will be added back in by <code>2'b0</code>), leaving you with the 26-bit address field for the J-type instruction.</li>
+    <li>If it's I-type or R-type format, use the Assembly Format column to map the fields of the assembly code to the fields of the instruction format. Convert <code>$rs</code>, <code>$rt</code>, <code>$rd</code>, and <code>shamt</code> fields into 5-bit unsigned binary (e.g., <code>$rs</code> = <code>$6</code> becomes 00110 and <code>shamt</code> = 12 becomes 01100). Convert the immediate field into 16-bit 2's complement representation (e.g., imm = 24 becomes 0000 0000 0001 1000 and imm = -1 becomes 1111 1111 1111 1111). Any field that is not specified by the Assembly Format column should be all 0s (e.g., <code>shamt</code> should 00000 for <code>add</code> and <code>rs</code> should be 00000 for <code>lui</code>).</li>
+    <li>Concatenate all of the fields of your instruction format together as shown in the Basic Instruction Formats diagram. Example: <code>or $8, $15, $20</code> is an R-type instruction with opcode = 000000 (0<sub>hex</sub>), funct code = 100101 (25<sub>hex</sub>), <code>$rs</code> = <code>$15</code> = 01111, <code>$rt</code> = <code>$20</code> = 10100, <code>$rd</code> = <code>$8</code> = 01000, <code>shamt</code> = 00000, so the machine code would be 000000 01111 10100 01000 00000 100101.</li>
+</ol>
+
+<h4>Examples</h4>
+<p><code>add $5, $3, $8</code> maps to machine code 000000&nbsp; &nbsp;00011&nbsp; &nbsp; 01000&nbsp; &nbsp; 00101&nbsp; &nbsp;00000&nbsp; &nbsp;100000</p>
+<p><code>addi $5, $3, -8</code> maps to machine code 001000&nbsp; &nbsp;00011&nbsp; &nbsp; 00101&nbsp; &nbsp; 1111111111111000</p>
+<p><code>j 0x0000000c</code> maps to machine code 000010&nbsp; &nbsp;00000000000000000000000011</p>
+
+<h2>Pseudoinstructions</h2>
+<p>Instructions that you can use when writing assembly code but are not real instructions. These instructions will be converted into real instructions by the assembler. These instructions do not have opcodes or instruction formats because they cannot be translated directly into machine code.</p>
+<p>Note: How branch pseudoinstructions get turned into real machine code can vary based on which constants or registers are used. For example, <code>beq $5, 4, label</code> would assemble to <code>ori $1, $0, 4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; beq $1, $5, label</code> but <code>beq $5, 0xdeadbeef, label</code>would assemble to <code>lui $1, 0xdead &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ori $1, $1, 0xbeef &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; beq $1, $5, label</code>. Consequently, we cannot easily say how much <code>PC</code> should increment after branch pseudoinstructions. Rather than specifically indicate how much <code>PC</code> would increment, we write <code>PC=NextInstructionInProgram</code>, where <code>NextInstructionInProgram</code> is address of the instruction in your program that appears after the branch pseudoinstruction in the assembly.</p>
+<table style="border-collapse: collapse; width: 85.926%; height: 304px;" border="1" cellspacing="0" cellpadding="0">
+    <caption>List of MIPS instructions for CS 233</caption>
+    <tbody>
+        <tr style="height: 52px;">
+            <th scope="col">Name</th>
+            <th scope="col">Mnemonic</th>
+            <th scope="col">Assembly Format</th>
+            <th style="width: 35%; height: 52px; vertical-align: middle; text-align: left;" scope="col">Operation (In Verilog)</th>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch on Equal (Immediate)</td>
+            <td><code>beq</code></td>
+            <td><code>beq $rs, imm, label</code></td>
+            <td><code>if(R[rs] == SignExtImm)</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Less Than</td>
+            <td><code>blt</code></td>
+            <td><code>blt $rs, $rt, label</code><br>OR<br><code>blt $rs, imm, label</code></td>
+            <td><code>if(R[rs] &lt; R[rt])</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=PC+8</code><br>OR<br><code>if(R[rs] &lt; SignExtImm)</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Greater Than</td>
+            <td><code>bgt</code></td>
+            <td><code>bgt $rs, $rt, label</code><br>OR<br><code>bgt $rs, imm, label</code></td>
+            <td><code>if(R[rs] &gt; R[rt])</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=PC+8</code><br>OR<br><code>if(R[rs] &gt; SignExtImm)</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Less Than or Equal</td>
+            <td><code>ble</code></td>
+            <td><code>ble $rs, $rt, label</code><br>OR<br><code>ble $rs, imm, label</code></td>
+            <td><code>if(R[rs] &lt;= R[rt])</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=PC+8</code><br>OR<br><code>if(R[rs] &lt;= SignExtImm)</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Branch Greater Than or Equal</td>
+            <td><code>bge</code></td>
+            <td><code>bge $rs, $rt, label</code><br>OR<br><code>bge $rs, imm, label</code></td>
+            <td><code>if(R[rs] &gt;= R[rt])</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=PC+8</code><br>OR<br><code>if(R[rs] &gt;= SignExtImm)</code><br><code>&nbsp; PC=label</code><br><code>else</code><br><code>&nbsp; PC=NextInstructionInProgram</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Load Address</td>
+            <td><code>la</code></td>
+            <td><code>la $rt, label</code></td>
+            <td><p><code>label</code> is a 32-bit constant address. Decompose the address into 2, 16-bit immediates <code>upper_address</code> (16 most-significant bits of <code>label</code>) and <code>lower_address</code> (16 least-significant bits of <code>label</code>). Assembler will use two instructions to construct 32-bit address for <code>label</code>.</p><p><code>lui $at, upper_address</code></p> <p><code>ori $rt, $at, lower_address</code></p></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Load Immediate</td>
+            <td><code>li</code></td>
+            <td><code>li $rt, imm</code></td>
+            <td><code>R[rt]=immediate;</code> <code>PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Move</td>
+            <td><code>move</code></td>
+            <td><code>move $rd, $rs</code></td>
+            <td><code>R[rd]=R[rs];</code> <code>PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Multiply</td>
+            <td><code>mul</code></td>
+            <td><code>mul $rd, $rs, $rt</code><br>OR<br><code>mul $rt, $rs, imm</code></td>
+            <td><code>R[rd]=R[rs]*R[rt];</code> <code>PC=PC+4</code><br>OR<br><code>R[rt]=R[rs]*SignExtImm;</code> <code>PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Not</td>
+            <td><code>not</code></td>
+            <td><code>not $rd, $rs</code></td>
+            <td><code>R[rd]=~R[rs]</code> <code>PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Divide (Integer division)</td>
+            <td><code>div</code></td>
+            <td><code>div $rd, $rs, $rt</code><br>OR<br><code>div $rt, $rs, imm</code></td>
+            <td><code>R[rd]=R[rs]/R[rt];</code> <code>PC=PC+4</code><br>OR<br><code>R[rt]=R[rs]/SignExtImm;</code> <code>PC=PC+4</code></td>
+        </tr>
+        <tr style="height: 28px;">
+            <td>Remainder (Modulus)</td>
+            <td><code>rem</code></td>
+            <td><code>rem $rd, $rs, $rt</code><br>OR<br><code>rem $rt, $rs, imm</code></td>
+            <td><code>R[rd]=R[rs]%R[rt];</code> <code>PC=PC+4</code><br>OR<br><code>R[rt]=R[rs]%SignExtImm;</code> <code>PC=PC+4</code></td>
+        </tr>
+    </tbody>
+</table>
+<h2>Register Name, Number, Use, Call Convention</h2>
+<ul>
+    <li>Register names indicates how registers are expected to be used by convention.</li>
+    <li>Number indicates the register number in the register file.</li>
+    <li>Use indicates the expected use of the register by convention.</li>
+    <li>If a register is not saved across a function call, use caller save conventions for function calls. If register is saved across a function call, use callee save conventions for functions calls.&nbsp;</li>
+</ul>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Number</th>
+            <th>Use</th>
+            <th>Saved Across a Function Call?</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>$zero</code></td>
+            <td>0</td>
+            <td>The Constant Value 0 (cannot be written to)</td>
+            <td>Not Applicable</td>
+        </tr>
+        <tr>
+            <td><code>$at</code></td>
+            <td>1</td>
+            <td>Assembler Temporary (Do not use, unless you know what you are doing)</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$v0</code>-<code>$v1</code></td>
+            <td>2-3</td>
+            <td>Return Values for Functions: Use <code>$v0</code> for 32-bit return values, use both <code>$v0</code> and <code>$v1</code> for 64-bit return values</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$a0</code>-<code>$a3</code></td>
+            <td>4-7</td>
+            <td>Arguments for Functions: Use <code>$a0</code> for first argument, <code>$a1</code> for second argument, etc. or multiple registers for 64-bit arguments</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$t0</code>-<code>$t7</code></td>
+            <td>8-15</td>
+            <td>Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$s0</code>-<code>$s7</code></td>
+            <td>16-23</td>
+            <td>Saved Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>$t8</code>-<code>$t9</code></td>
+            <td>24-25</td>
+            <td>Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$k0</code>-<code>$k1</code></td>
+            <td>26-27</td>
+            <td>OS/Kernel temporaries: Don't use except in kernel code</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>$gp</code></td>
+            <td>28</td>
+            <td>Global Pointer: Points to a location in the global data segment</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>$sp</code></td>
+            <td>29</td>
+            <td>Stack Pointer: Points to a location in the user stack</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>$fp</code></td>
+            <td>30</td>
+            <td>Frame Pointer: Points to a location in the user heap</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>$ra</code></td>
+            <td>31</td>
+            <td>Return Address: <code>jal</code> stores the instruction memory address so that a function call can return using <code>jr $ra</code></td>
+            <td>No</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The MIPS register file has 32 registers. We can access these registers by their addresses by invoking their numbers (e.g., <code>$5</code> or <code>$8</code>) or we can invoke them using special names that help us remember how other MIPS assembly programs will be using those registers. These register names signal conventions (or agreed upon behaviors) that will help your code play nicely with code written by other people.</p>
+<ul>
+    <li><code>$0</code> (<code>$zero</code>) is not really a register and always stores the value <strong>0</strong> and cannot be written to.</li>
+    <li><code>$1</code> (<code>$at</code>) <strong>A</strong>ssembler <strong>T</strong>emporary is a special reserved register that you should never use so that your assembler can use it when it needs an extra temporary register without messing up your code. This register may be overwritten by any function you call.</li>
+    <li><code>$2-3</code> (<code>$v0</code>-<code>$v1</code>) return <strong>V</strong>alue registers that we use to return 32-bit (just <code>$v0</code>) or 64-bit (<code>$v0</code> and <code>$v1</code> used in tandem) return values. These registers may be overwritten by any function you call.</li>
+    <li><code>$4-7</code> (<code>$a0-$a3</code>) <strong>A</strong>rgument registers that we use to pass arguments to functions. If you need more than 4 arguments, you can pass those values to the function on the stack. These registers may be overwritten by any function you call.</li>
+    <li><code>$8-15</code>, <code>24-25</code> (<code>$t0-t9</code>)&nbsp;<strong>T</strong>emporary registers that you can use however you want in your code. These registers may be overwritten by any function you call.</li>
+    <li><code>$16-23</code> (<code>$s0-$s7</code>)&nbsp;<strong>S</strong>aved temporary registers that you can use however you want in your code, but you must return them back to their original state before you return from your function. If everyone follows convention, then you can rest assured that these registers will always be returned with their original values after any function you call.</li>
+    <li><code>$26-27</code> (<code>$k0-$k1</code>) Kernel temporary registers that only the Operating System can use. These registers may be overwritten by any function you call.</li>
+    <li><code>$28</code> (<code>$gp</code>) <strong>G</strong>lobal&nbsp;<strong>P</strong>ointer provides a pointer to where we store global variables in data memory. If everyone follows convention, then you can rest assured that these registers will always be returned with their original values after any function you call.</li>
+    <li><code>$29</code> (<code>$sp</code>) <strong>S</strong>tack <strong>P</strong>ointer provides a pointer to where we store the user stack in data memory. If everyone follows convention, then you can rest assured that these registers will always be returned with their original values after any function you call.</li>
+    <li><code>$30</code> (<code>$fp</code>) <strong>F</strong>rame <strong>P</strong>ointer provides a pointer to where we store the heap in data memory. If everyone follows convention, then you can rest assured that these registers will always be returned with their original values after any function you call.</li>
+    <li><code>$31</code> (<code>$ra</code>) <strong>R</strong>eturn <strong>A</strong>ddress provides a pointer to the instruction after the function that called our current function in instruction memory. These registers may be overwritten by any function you call.</li>
+</ul>
+
+<h3>Conventions and Practices for Register Saving and Function Calls</h3>
+<p><strong>Caller Save Conventions</strong>: Registers that are not saved across a function call (e.g., <code>$a0</code>, <code>$v0</code>, <code>$t0</code>) by convention are considered caller-save registers. To uphold convention, the function that calls another function (the caller) must save the value of any caller-save register on the stack before a function call if the programmers wants to recover the value of those caller-save registers after the function call. The function that is called (the callee) is free to modify caller-save registers without breaking convention. The programmer must restore the value of caller-save registers from the stack after the function call when they wish to use those registers' value again.</p>
+<p><strong>Callee Save Conventions</strong>: Registers that are saved across a function call (e.g., <code>$s0</code> and <code>$sp</code>) by convention are considered callee-save registers. The function that is called by another function (the callee) must restore callee-save registers to their original values by the end of the function call. To uphold convention, the programmer must save any callee-save registers they plan to use onto the stack before modifying them. The programmer must restore the value of those callee-save registers from the stack before returning from the function.</p>
+<p>&nbsp;</p>
+
+</pl-question-panel>
+<p>Mark as read</p>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this reference</pl-answer>
+</pl-checkbox>

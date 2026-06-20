@@ -1,0 +1,20 @@
+{
+    "uuid": "bafcd677-6666-4292-8f5c-6d320592087e",
+    "title": "Calling Functions",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+    },
+    "tags": [
+        "glherman",
+        "fcifuen1"
+    ]
+}

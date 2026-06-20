@@ -1,0 +1,11 @@
+{
+    "uuid": "b17a825d-b283-453b-b6e2-7209e588d98f",
+    "title": "Caches: Identify which parts of an array will be present in the cache after executing a loop",
+    "type": "v3",
+    "topic": "Cache",
+    "clientFiles": [
+        "array_blocks_draggable.js",
+        "cache_container.js",
+        "lodash.min.js"
+    ]
+}

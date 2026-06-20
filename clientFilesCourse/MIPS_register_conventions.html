@@ -1,0 +1,91 @@
+<h2>Register Name, Number, Use, Call Convention</h2>
+<ul>
+    <li>Register names indicates how registers are expected to be used by convention.</li>
+    <li>Number indicates the register number in the register file.</li>
+    <li>Use indicates the expected use of the register by convention.</li>
+    <li>If a register is not saved across a function call, use caller save conventions for function calls. If register is saved across a function call, use callee save conventions for functions calls.&#xA0;</li>
+</ul>
+<table style="border-collapse: collapse; width: 96.6667%;" border="1" cellspacing="0" cellpadding="0">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Number</th>
+            <th>Use</th>
+            <th>Saved Across a Function Call?</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code class="mips">$zero</code></td>
+            <td>0</td>
+            <td>The Constant Value 0 (cannot be written to)</td>
+            <td>Not Applicable</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$at</code></td>
+            <td>1</td>
+            <td>Assembler Temporary (Do not use, unless you know what you are doing)</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$v0</code>-<code class="mips">$v1</code></td>
+            <td>2-3</td>
+            <td>Return Values for Functions: Use <code class="mips">$v0</code> for 32-bit return values, use both <code class="mips">$v0</code> and <code class="mips">$v1</code> for 64-bit return values</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$a0</code>-<code class="mips">$a3</code></td>
+            <td>4-7</td>
+            <td>Arguments for Functions: Use <code class="mips">$a0</code> for first argument, <code class="mips">$a1</code> for second argument, etc. or multiple registers for 64-bit arguments</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$t0</code>-<code class="mips">$t7</code></td>
+            <td>8-15</td>
+            <td>Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$s0</code>-<code class="mips">$s7</code></td>
+            <td>16-23</td>
+            <td>Saved Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$t8</code>-<code class="mips">$t9</code></td>
+            <td>24-25</td>
+            <td>Temporaries: Use for any variables that are not covered by other conventions</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$k0</code>-<code class="mips">$k1</code></td>
+            <td>26-27</td>
+            <td>OS/Kernel temporaries: Don&apos;t use except in kernel code</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$gp</code></td>
+            <td>28</td>
+            <td>Global Pointer: Points to a location in the global data segment</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$sp</code></td>
+            <td>29</td>
+            <td>Stack Pointer: Points to a location in the user stack</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$fp</code></td>
+            <td>30</td>
+            <td>Frame Pointer: Points to a location in the user heap</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code class="mips">$ra</code></td>
+            <td>31</td>
+            <td>Return Address: <code class="mips">jal</code> stores the instruction memory address so that a function call can return using <code class="mips">jr $ra</code></td>
+            <td>No</td>
+        </tr>
+    </tbody>
+</table>

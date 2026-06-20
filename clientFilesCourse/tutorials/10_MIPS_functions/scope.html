@@ -1,0 +1,146 @@
+<h1>Scope and Variable Allocation</h1>
+<p>Variables in high-level languages have a concept called scope. A variable's scope indicates in which contexts a variable can be referenced and its value will be valid. Consider the C code below.</p>
+
+<pl-code language="c++">
+#define N = 5
+int SOMETHING = N;
+
+int main() {
+    char array[N] = {1, 2, 3, 4, 5};
+
+    char temp = 0
+    for (int i = 1; i < N; i++) {
+        temp += array[i] + array[i-1];
+    }
+
+    char avg = average(array);
+
+    SOMETHING = int(avg * temp);
+
+    return 0;
+}
+
+char average(char *temp_array) {
+    char sum = 0;
+    for (int i = 0; i < N; i++) {
+        sum += temp_array[i];
+        SOMETHING += 1;
+    }
+
+    return sum / N;
+}
+</pl-code>
+
+<p><code>SOMETHING</code> has global scope, meaning that <code>SOMETHING</code> can be validly used by any function such as <code>main</code> or <code>average</code>. Variables with global scope are allocated to the data memory in the <i>data segment</i> to protect them and make them universally accessible. To modify them, you first need to copy them to the register file with a load instruction, manipulate the copy, and then copy the modified copy back to the data memory with a store instruction. For example, in the memory diagrams below, <code>SOMETHING</code> was allocated to address 0x10010000 in data memory, where address 0x10010000 is the start of the data segment. A copy of <code>SOMETHING</code> could be used by <code>average</code>, but that copy may not be the same as <code>SOMETHING</code> depending on when the copy in the register file is copied back to the data memory.</p>
+
+<p><code>temp</code>, <code>i</code>, <code>avg</code>, <code>i</code>, and <code>sum</code> are examples of local variables that would be allocated to the register file by default. For example, you might allocate <code>temp</code> with the instruction <code>add $8, $0, $0</code>. <code>R[8]</code> would then hold the value of <code>temp</code> until it is no longer needed or another function is called. Local variables can be used only inside their respective function: <code>average</code> cannot access <code>avg</code>, <code>main</code> cannot access <code>sum</code>, and <code>i</code> and <code>i</code> are different variables and would likely be allocated to different registers by their respective functions. In the memory diagrams below, notice how <code>main</code> and <code>average</code> are free to use the same registers, overwriting each other's values. This is the nature of local scope in assembly, which creates problems that we will tell you how to solve later with the stack.</p>
+
+<p>Large data structures like arrays or linked lists can be local or global, but the data of these data structures is always allocated to the data memory (see data memory on the right below). For simplicity in CS 233, global data structures are allocated to the global data segment and local data structures are allocated to the stack. For example, the data structure <code>array</code> is in data memory but located many addresses away from the global variables in the stack.</p>
+
+<p>These data structures are inaccessible until we allocate a pointer in the register file that points to their starting address (e.g., <code>$5</code> when running <code>main</code>). The pointer <code>array</code> is a local variable that can be easily overwritten, but the array lives on the stack in data memory and can be accessed by any function that is passed the pointer to <code>array</code> (e.g., <code>$4</code> when running <code>average</code>).</p>
+
+<p><code>N</code> is a constant and not a variable. It is not allocated anywhere and has no scope. The compiler will simply replace all occurrences of the constant <code>N</code> with the constant 5.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+<p><strong>Register File (when running <code>main</code>)</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x00000000</td><td><code>temp</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$5</td><td class="memory-data">0x70000008</td><td><code>&array</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$6</td><td class="memory-data">0x00000005</td><td><code>i</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$7</td><td class="memory-data">0x00000003</td><td><code>avg</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+<p><strong>Register File (when running <code>average</code>)</strong></p>
+<table class="table-condensed table-striped" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Addr</th><th style="color: red;">Data</th><th>Variable Allocation</th>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$4</td><td class="memory-data">0x70000008</td><td><code>&temp_array</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$5</td><td class="memory-data">0x0000000F</td><td><code>sum</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$6</td><td class="memory-data">0x00000006</td><td>copy of <code>SOMETHING</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">$7</td><td class="memory-data">0x00000005</td><td><code>i</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td>
+</tr>
+</table>
+        </div>
+        <div class="col-sm">
+<p><strong>Data Memory</strong></p>
+<table class="table-condensed" style="margin: 0 auto;">
+<tr style="background-color:#eeeeee;">
+    <th style="color:#00aa00;">Address</th><th style="color: red;">Data</th><th>Variable</th>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010000</td><td class="memory-data">0x05</td><td rowspan="4" style="vertical-align: middle;"><code>SOMETHING</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010001</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010002</td><td class="memory-data">0x00</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x10010003</td><td class="memory-data">0x00</td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td>...</td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x70000008</td><td class="memory-data">0x01</td><td><code>array[0]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x70000009</td><td class="memory-data">0x02</td><td><code>array[1]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000A</td><td class="memory-data">0x03</td><td><code>array[2]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x04</td><td><code>array[3]</code></td>
+</tr>
+<tr>
+    <td style="color:#00aa00;">0x7000000B</td><td class="memory-data">0x05</td><td><code>array[4]</code></td>
+</tr>
+<tr style="background-color:#eeeeee;">
+    <td style="color:#00aa00;">...</td><td class="memory-data">...</td><td></td>
+</tr>
+</table>
+        </div>
+    </div>
+</div>
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+    }
+</style>

@@ -1,0 +1,89 @@
+<h2>Binary Decoder with Enable</h2>
+<p>A binary decoder with enable is used to implement the write port of a register file. It receives a k-bit unsigned binary input as an <span style="color:#00aa00;">address</span> <code>A</code>, a 1-bit <span style="color:#0000ff;">ENable</span> bit <code>EN</code>, and outputs 2<sup>k</sup>, 1-bit <span style="color:#0000ff;">enable</span> outputs <code>E<sub>i</sub></code>.</p>
+
+<p>When <code>EN==0</code>, all <span style="color:#0000ff;">enable</span> outputs of the decoder are 0.</p>
+
+<p>When <code>EN==1</code>, interpret the <span style="color:#00aa00;">address</span> inputs as a k-bit unsigned binary number. The <span style="color:#0000ff;">enable</span> output whose index matches the <span style="color:#00aa00;">address</span> is 1 and the rest of the <span style="color:#0000ff;">enable</span> outputs are 0.</p>
+
+<p><code>EN</code> will be 0 when you don't want to write to any register in a register file. <code>EN</code> will be 1 when you want to write to one register in a register file</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+    <p style="text-align: center"><strong>Example: 1-to-2<sup>1</sup> binary decoder</strong></p>
+		<pl-figure file-name="tutorials/05_registers/decoder2.png" directory="clientFilesCourse" alt="The binary decoder takes an one bit input ({bit_addr}) and an enable bit ({enable}). It has a two-bit output."></pl-figure>
+<p>k = 1 => 1-bit address input A0<br>
+2<sup>k</sup> = 2<sup>1</sup> => 2 enable outputs</p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><span style="color:#0000ff;">EN</span></th><th><span style="color:#00aa00;">A0</span></th><th><span style="color:#0000ff;">E[1:0]</span></th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>0</td><td>x (don't care)</td><td>00</td>
+	</tr>
+	<tr>
+		<td>1</td><td>0</td><td>01</td>
+	</tr>
+	<tr>
+		<td>1</td><td>1</td><td>10</td>
+	</tr>
+  </tbody>
+</table>
+    </div>
+    <div class="col-sm-6">
+    <p style="text-align: center"><strong>Example: 2-to-2<sup>2</sup> binary decoder</strong></p>
+		<pl-figure file-name="tutorials/05_registers/decoder4.png" directory="clientFilesCourse" alt="The binary decoder takes a two bit input ({bit_addr}) and an enable bit ({enable}). It has a four-bit output."></pl-figure>
+<p>k = 2 => 2-bit address input A[1:0]<br>
+2<sup>k</sup> = 2<sup>2</sup> => 4 enable outputs</p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><span style="color:#0000ff;">EN</span></th><th><span style="color:#00aa00;">A[1:0]</span></th><th><span style="color:#0000ff;">E[3:0]</span></th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>0</td><td>x (don't care)</td><td>0000</td>
+	</tr>
+	<tr>
+		<td>1</td><td>00 (0)</td><td>0001</td>
+	</tr>
+	<tr>
+		<td>1</td><td>01 (1)</td><td>0010</td>
+	</tr>
+	<tr>
+		<td>1</td><td>10 (2)</td><td>0100</td>
+	</tr>
+	<tr>
+		<td>1</td><td>11 (3)</td><td>1000</td>
+	</tr>
+  </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 10px 0px 10px;
+    margin: 0px;
+  }
+</style>

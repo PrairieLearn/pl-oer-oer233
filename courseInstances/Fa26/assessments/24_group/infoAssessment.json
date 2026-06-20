@@ -1,0 +1,181 @@
+{
+  "uuid": "df6d0a36-6a74-4eec-b41d-f05692c4c4fc",
+  "type": "Homework",
+  "title": "Virtual Memory and Cache Coherence",
+  "module": "Week14",
+  "set": "GA",
+  "number": "24",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-12-01T09:00:00",
+      "endDate": "2026-12-02T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-12-02T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objective</h2><p>Virtual Memory treats main memory as a cache for disks. Through these exercises, you will learn how to parse virtual memory addresses into virtual page numbers (i.e., tags) and page offsets (i.e., block offsets) to derive a physical memory address.</p><p>Reminder of important terminology</p><ul><li><strong>Page</strong>: A block of data that is moved as a unit (like a cache block) from the disk to memory. Often several KB in size.</li><li><strong>Virtual address</strong>: The address that the user's assembly code thinks it is accessing.</li><li><strong>Physical address</strong>: The actual address in memory that is accessed by the user program.</li><li><strong>Virtual Page Number (VPN)</strong>: The n most-significant bits of the virtual address (analogous to a tag in the cache), where n is the number of bits in the virtual address - log<sub>2</sub>(size of page in Bytes).</li><li><strong>Page offset</strong>: The o least-significant bits in the virtual address AND the physical address (analogous to the block offset in a cache), where o is log<sub>2</sub>(size of page in Bytes).</li><li><strong>Physical Page Number (PPN)</strong>: The n most-significant bits of the physical address (analogous to a tag in the cache), where n is the number of bits in the physical address - log<sub>2</sub>(size of page in Bytes).</li><li><strong>Page Table</strong>: A data structure in main memory that is indexed by the VPN and stores a PPN for each VPN.</li><li><strong>Page Table Base Register (PTBR)</strong>: A special register that stores the base pointer that points to the starting address of that process's page table.</li><li><strong>Translation Lookaside Buffer (TLB)</strong>: A fully associative cache that stores the PPN for the most recently accessed pages indexed by the page table. The VPN is used as a tag for the TLB.</li><li><strong>Page Fault</strong>: An event that occurs when a valid PPN is not found in the page table for a VPN.</li><li><strong>Monolithic Page Table</strong>: A page table that is stored as a single large array in memory.</li><li><strong>Multi-Level Page Table</strong>: A page table that is decomposed from a single large array into a series of smaller linked arrays, where smaller arrays are allocated only as needed.</li></ul><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Virtual Memory",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/parse_virtual_address",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/blocks_in_page",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/page_table",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/va2pa",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/page_table_size",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/translation_lookaside_buffer",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "virtual_mem/page_fault",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Virtual Memory Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief26",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Cache Coherence",
+      "advanceScorePerc": 50,
+      "questions": [
+        {
+          "id": "msi/timing_diagram",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "coherence/1",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "coherence/2",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "coherence/resp",
+          "points": 2,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief28",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

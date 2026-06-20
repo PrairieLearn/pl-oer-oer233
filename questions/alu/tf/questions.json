@@ -1,0 +1,11 @@
+{
+    "questions" : [
+        ["The 'two's complement' number representation was designed so that the same (hardware) adders can be used for signed and unsigned numbers.", true, "This is exactly the reason that why we use two's complement numbers."],
+        ["A two's complement number can be negated by adding one to the number and flipping all the bits.", false, "To negate a two's complement number, you should first flip all of the bits and then add one."],
+        ["A two's complement number can be negated by flipping all the bits and then adding one to the result.", true, "This is exactly the process."],
+        ["The two's complement representation includes a sign bit followed by an unsigned representation of the number's magnitude.", false, "While the most significant bit (MSB) of a two's complement number indicates the sign of the number, the magnitude of the number is stored differently if it is positive than if it is negative.  Thus, it isn't a sign-magnitude representation."],
+        ["Subtraction can be implemented by negating the second input and adding.", true, "A - B = A + (-B), which in binary equals A + ~B + 1."],
+        ["Subtraction can be implemented by inverting the second input and adding.", false, "Rather, subtraction can be implemented by negating the second input and adding.  A - B = A + (-B), which in binary equals A + ~B + 1.  Simply inverting the B input would give us A + ~B."],
+        ["A full adder takes three input bits.", true, "A full adder is designed to take three input bits, the two from the two numbers being added and a third for the carry in."]
+        ]
+}

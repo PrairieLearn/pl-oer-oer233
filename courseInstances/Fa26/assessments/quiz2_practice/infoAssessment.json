@@ -1,0 +1,222 @@
+{
+  "uuid": "d2b25061-8795-44fb-a9d1-9f8558a1c604",
+  "type": "Exam",
+  "title": "Practice Quiz 2 (Verilog, Modular Design, and State) - XC",
+  "module": "Quiz2",
+  "set": "Practice Quiz",
+  "multipleInstance": true,
+  "autoClose": false,
+  "number": "2",
+  "requireHonorCode": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "startDate": "2026-09-09T00:00:00",
+      "endDate": "2026-09-22T23:59:59",
+      "credit": 100
+    },
+    {
+      "mode": "Public",
+      "startDate": "2026-09-22T23:59:59",
+      "endDate": "2026-12-31T00:00:00",
+      "credit": 0
+    }
+  ],
+  "text": "<h2><strong>Quiz 2 Format</strong></h2><p>You can expect the following format for the quiz</p><ul><li>5 question about arithmetic circuits</li><li>1 question about implementing a random logic unit in Verilog, all variants available in 03GA</li><li>4 questions about FSMs and registers, including delay in circuits, and timing diagrams</li><li>2 questions about constructing FSMs: 1 you've seen before (e.g., sequence recognizer) and 1 you have not (novel). We provide several example novel FSMs in the practice quiz and the practice quiz will take your highest scoring FSM. The real quiz will provide you with only one novel FSM. We are providing multiple examples so that you don't need to generate lots of practice quizzes to see the novel problems. All FSMs can be solved with 10 or fewer states.</li></ul>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Number Representations and Arithmetic",
+      "questions": [
+        {
+          "id": "alu/datapath",
+          "points": [
+            5,
+            2
+          ]
+        },
+        {
+          "id": "alu/adder_subtractor_overflow",
+          "points": [
+            10,
+            5,
+            2
+          ]
+        },
+        {
+          "id": "alu/flags_32bit",
+          "points": 10
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "binary/Addition_decimal"
+            },
+            {
+              "id": "binary/Subtraction_u_decimal"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "binary/Addition_t_decimal"
+            },
+            {
+              "id": "binary/Subtraction_t_decimal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verilog Coding",
+      "questions": [
+        {
+          "points": [
+            15,
+            10,
+            5
+          ],
+          "id": "verilogCombiWorkspace/lu2verilog"
+        }
+      ]
+    },
+    {
+      "title": "FSMs and Timing",
+      "questions": [
+        {
+          "id": "delay/ALU",
+          "points": [
+            5,
+            2
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "ff/async_reset_timing_diagram"
+            },
+            {
+              "id": "ff/reset_timing_diagram"
+            },
+            {
+              "id": "ff/en_timing_diagram"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            10,
+            5
+          ],
+          "alternatives": [
+            {
+              "id": "regfile/timing2"
+            },
+            {
+              "id": "regfile/timing3"
+            }
+          ]
+        },
+        {
+          "id": "fsm_timing/odd",
+          "points": [
+            5,
+            2
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            10,
+            5
+          ],
+          "alternatives": [
+            {
+              "id": "fsm_new/sequence3"
+            },
+            {
+              "id": "fsm_new/soda_machine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Novel FSM",
+      "bestQuestions": 1,
+      "questions": [
+        {
+          "id": "fsm_new/winter",
+          "points": [
+            15,
+            12,
+            10,
+            8
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            15,
+            12,
+            10,
+            8
+          ],
+          "alternatives": [
+            {
+              "id": "fsm_new/hottub1"
+            },
+            {
+              "id": "fsm_new/hottub2"
+            },
+            {
+              "id": "fsm_new/hottub3"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            15,
+            12,
+            10,
+            8
+          ],
+          "alternatives": [
+            {
+              "id": "fsm_new/restaurant1"
+            },
+            {
+              "id": "fsm_new/restaurant2"
+            },
+            {
+              "id": "fsm_new/restaurant3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

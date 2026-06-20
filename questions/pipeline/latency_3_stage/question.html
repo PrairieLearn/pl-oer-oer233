@@ -1,0 +1,83 @@
+<pl-question-panel>
+  <p>Consider the 3-stage pipelined datapath discussed in class below.</p>
+  <div class="center-container">
+    <pl-figure file-name="pipeline_datapath.png" directory="clientFilesQuestion"></pl-figure>
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Latency</th>
+      </tr>
+      <tr>
+        <td>Memory (data/instruction)</td>
+        <td>${{params.mem}}$ns</td>
+      </tr>
+      <tr>
+        <td>Decoder</td>
+        <td>${{params.decoder}}$ns</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>${{params.reg_read}}$ns</td>
+      </tr>
+      <tr>
+        <td>Adder</td>
+        <td>${{params.adder}}$ns</td>
+      </tr>
+      <tr>
+        <td>ALU</td>
+        <td>${{params.alu}}$ns</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>${{params.reg_write}}$ns</td>
+      </tr>
+    </table>
+  </div>
+<div class="alert alert-danger" role="alert">
+    <p>You need to calculate the worst-case path delay from a register read (any register, not just the register file) to a register write (again, any register). DON'T JUST ADD THE NUMBERS IN THE TABLE!!!!!!!!!!!!!!!!!!!!</p>
+    <p>Remember: The MIPS instruction decoder ("Decoder) creates the control signals <code>ALUSrc</code>, <code>ALUop</code>, and others. These control signals will change what the ALU outputs just like how the register file data can change what the ALU outputs.</p>
+    <p>Note: The Decoder is in parallel with the register file read but in series with the ALU. In other words, the register file read does not affect the decoder and vice versa, but the decoder creates the control signals that control the ALU. This can affect what becomes the worst-case path delay.</p>
+</div>    
+  <br>
+  <p>
+    Use the component latencies above to determine a) the shortest clock period of the equivalent single-cycle datapath (i.e., remove the pipeline registers), b) the latency of the single-cycle datapath to run a single instruction, and c) the amount of time it takes the single-cycle datapath to run 100 instructions. Also, use the latencies above to determine d) the shortest clock period for the pipelined datapath, e) the latency of the pipelined datapath to run a single instruction, and f) the amount of time it takes the pipelined datapath to run 100 instructions. Be careful to trace all possible pathways. The worst-case pathway may change based on the specific component latencies.
+  </p>
+</pl-question-panel>
+<p>Provide the time for each part in ns.</p>
+<div style="text-align: center;">
+  <p><pl-integer-input answers-name="sclock" label = "Shortest single-cycle clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="slatency" label = "Latency of one single-cycle instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="sthroughput" label = "Time for 100 single-cycle instructions" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pclock" label = "Shortest pipelined clock period" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="platency" label = "Latency of one pipelined instruction" suffix="ns"></pl-integer-input></p>
+  <p><pl-integer-input answers-name="pthroughput" label = "Time for 100 pipelined instructions" suffix="ns"></pl-integer-input></p>
+</div>
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

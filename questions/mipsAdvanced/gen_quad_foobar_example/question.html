@@ -1,0 +1,133 @@
+<pl-question-panel>
+<div id="instructions">
+<h2>Instructions</h2>
+    <p>
+        Translate the C code below to MIPS assembly. You will need to follow MIPS calling conventions to implement the code correctly. The <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger.
+
+    </p>
+
+
+<h4>C Code</h4>
+<pl-code language="c++">
+struct node_t {
+    node_t *children[4];
+    int *data;
+};
+
+int quad_foobar(node_t *root) {
+    if (root == NULL) {
+        return 0;
+    }
+
+    int foobar = 0;
+    if (root->data != NULL) {
+        foobar += *(root->data);
+    }
+
+    for (int i = 0; i < 4; i++) {
+        if ((i & 1) == 0) {
+            foobar += quad_foobar(root->children[i]);
+        } else {
+            foobar -= quad_foobar(root->children[i]);
+        }
+    }
+
+    return foobar;
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+given_test0:  .word t0x56311f754ec0 t0x56311f755050 t0x56311f7551c0 t0x56311f755330 t0x56311f754ea0
+t0x56311f754ea0:  .word 86
+t0x56311f754ec0:  .word t0x56311f754f10 t0x56311f754f60 t0x56311f754fb0 t0x56311f755000 t0x56311f754ef0
+t0x56311f754ef0:  .word 35
+t0x56311f754f10:  .word 0 0 0 0 t0x56311f754f40
+t0x56311f754f40:  .word 74
+t0x56311f754f60:  .word 0 0 0 0 t0x56311f754f90
+t0x56311f754f90:  .word 64
+t0x56311f754fb0:  .word 0 0 0 0 t0x56311f754fe0
+t0x56311f754fe0:  .word 25
+t0x56311f755000:  .word 0 0 0 0 t0x56311f755030
+t0x56311f755030:  .word 35
+t0x56311f755050:  .word t0x56311f7550a0 t0x56311f7550f0 t0x56311f755120 t0x56311f755170 t0x56311f755080
+t0x56311f755080:  .word 22
+t0x56311f7550a0:  .word 0 0 0 0 t0x56311f7550d0
+t0x56311f7550d0:  .word 80
+t0x56311f7550f0:  .word 0 0 0 0 0
+t0x56311f755120:  .word 0 0 0 0 t0x56311f755150
+t0x56311f755150:  .word 83
+t0x56311f755170:  .word 0 0 0 0 t0x56311f7551a0
+t0x56311f7551a0:  .word 22
+t0x56311f7551c0:  .word t0x56311f755210 t0x56311f755240 t0x56311f755290 t0x56311f7552e0 t0x56311f7551f0
+t0x56311f7551f0:  .word 14
+t0x56311f755210:  .word 0 0 0 0 0
+t0x56311f755240:  .word 0 0 0 0 t0x56311f755270
+t0x56311f755270:  .word 79
+t0x56311f755290:  .word 0 0 0 0 t0x56311f7552c0
+t0x56311f7552c0:  .word 11
+t0x56311f7552e0:  .word 0 0 0 0 t0x56311f755310
+t0x56311f755310:  .word 74
+t0x56311f755330:  .word t0x56311f755380 t0x56311f7553d0 t0x56311f755420 t0x56311f755470 t0x56311f755360
+t0x56311f755360:  .word 44
+t0x56311f755380:  .word 0 0 0 0 t0x56311f7553b0
+t0x56311f7553b0:  .word 43
+t0x56311f7553d0:  .word 0 0 0 0 t0x56311f755400
+t0x56311f755400:  .word 46
+t0x56311f755420:  .word 0 0 0 0 t0x56311f755450
+t0x56311f755450:  .word 66
+t0x56311f755470:  .word 0 0 0 0 t0x56311f7554a0
+t0x56311f7554a0:  .word 89
+.align 2
+given_test1:  .word t0x56311f756520 t0x56311f756570 t0x56311f7565c0 t0x56311f7565f0 t0x56311f756500
+t0x56311f756500:  .word 86
+t0x56311f756520:  .word 0 0 0 0 t0x56311f756550
+t0x56311f756550:  .word 40
+t0x56311f756570:  .word 0 0 0 0 t0x56311f7565a0
+t0x56311f7565a0:  .word 34
+t0x56311f7565c0:  .word 0 0 0 0 0
+t0x56311f7565f0:  .word 0 0 0 0 t0x56311f756620
+t0x56311f756620:  .word 90
+
+.text
+.globl quad_foobar
+quad_foobar:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true" show-stack-panel="true">
+</pl-mips-debugger>
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the first two originally provided test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+</div>
+<pl-code>
+-188 
+2 
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

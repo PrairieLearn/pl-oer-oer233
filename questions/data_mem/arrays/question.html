@@ -1,0 +1,32 @@
+<pl-submission-panel>
+<h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_uta2xv7p" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_uta2xv7p/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-submission-panel>
+
+<pl-question-panel>
+  <p>
+    Arrays are groups of variables contiguous in memory. In other words, each element in an array is placed at the memory address immediately after the preceding array element. Consider the C code below to determine how these arrays are stored in data memory. The first element of the array will always be stored at the smallest address and the data memory is little Endian. If the contents of a memory address is unknown, enter 0x00 (We have pre-filled all answers with 0x00 to save you some time).
+  </p>
+
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-7">
+      <pl-code language="c++">
+{{{params.c_code}}}
+      </pl-code>
+    </div>
+    <div class="col-sm-5">
+      <pl-array-input
+        answers-name="data_mem"
+        index="{{params.addr}}"
+        index-base="hex"
+        column-names="[Addr, State]"
+        prefill="0x00"
+        data-base="hex"
+        show-partial-score="true"
+        partial-credit="false"
+      ></pl-array-input>
+    </div>
+  </div>
+</div>

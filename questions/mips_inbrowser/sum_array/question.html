@@ -1,0 +1,81 @@
+<pl-question-panel>
+    
+<pl-hidden-hints>
+<pl-hint hint-name="Examples">
+<pl-template directory="clientFilesCourse" file-name="tutorials/09_MIPS_data/more_data_examples.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<div id="instructions">
+  <p>
+    Translate the C code below to MIPS assembly. The pointer <code>array</code> is the base pointer to an array of length <code>len</code>. The <code>array</code> pointer is allocated to <code>$4</code>, <code>len</code> is allocated to <code>$5</code>, and <code>sum</code> is allocated to <code>$2</code>, we will explain why next class. You may use registers (i.e., <code>$8-$15</code>) for temporary, local variables as needed as well. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. Note, <code>array</code> is a pointer that points to the first element (<code>array[0]</code>) of the array.
+  </p>
+  <p><strong>We provide one test case. This test case will not be used by the grader. You are encouraged to modify it to more fully test your code.</strong></p>
+  <pl-code language="c++">
+    int sum_array(int* array, int len) {
+      int sum = 0;
+      for (int i = 0; i < len; i++){
+        sum += array[i];
+      }
+      return sum;
+    }
+  </pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="sum_array.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# Test case 0
+test0_array:  .word 1 2 3 4 5
+test0_len:    .word 5
+
+.text
+.globl  sum_array
+sum_array: 
+# Write your code below here
+
+
+# Do not touch the code below
+# Write your code above
+   jr    $ra
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true show-stack-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Test cases</h4>
+<p>Your code must pass the two test cases</p>
+  <pl-code language="C++">
+int array[5] = {1,2,3,4,5}; int len = 5;
+</pl-code>
+
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

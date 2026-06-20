@@ -1,0 +1,91 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="ALUs">
+<iframe id="kmsembed-1_guzdf3kf" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_guzdf3kf/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+    <pl-template directory="clientFilesCourse" file-name="tutorials/03_ALU/alu.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+<p> 
+<strong>Below is a circuit diagram of the 1-bit ALU that we will assume is the 1-bit ALU implemented in our architectures for the remainder of the class.</strong> This 1-bit ALU may differ slightly from the 1-bit ALUs implemented in video lectures or other course resources. The exact implementation of an ALU can vary based on the needs or goals of a computer architect, so it's important for you to be comfortable with seeing a variety of implementations of the same concept.</p>
+</pl-question-panel>
+
+<pl-overlay width="600">
+  <pl-background>
+    <pl-figure file-name="1bitalu.png" directory="clientFilesQuestion" width="600" alt="A 1-bit ALU with inputs A={{params.a}}, B={{params.b}}, carryin={{params.cin}}, and control (control[0]={{params.control0}}, control[1]={{params.control1}}, control[2]={{params.control2}}). The full adder takes A, B XOR control[0], and carryin as inputs and outputs Sum and Cout. Logic unit takes A, B, control[0], and control[1] as inputs and outputs Out. A mux takes Sum and out as inputs, control[2] as the control signal, and outputs out. The ALU also outputs Cout."></pl-figure>
+  </pl-background>
+
+  <pl-location left="62" top="78">
+    {{params.a}}
+  </pl-location>
+
+  <pl-location left="62" top="105">
+    {{params.b}}
+  </pl-location>
+
+  <pl-location left="62" top="132">
+    {{params.cin}}
+  </pl-location>
+
+  <pl-location left="62" top="248">
+    {{params.control0}}
+  </pl-location>
+
+  <pl-location left="62" top="265">
+    {{params.control1}}
+  </pl-location>
+
+  <pl-location left="62" top="285">
+    {{params.control2}}
+  </pl-location>
+
+  <pl-location left="390" top="75">
+    <pl-string-embed answers-name="sum" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display="inline"></pl-string-embed>
+  </pl-location>
+
+  <pl-location left="390" top="235">
+    <pl-string-embed answers-name="lu" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display="inline"></pl-string-embed>
+  </pl-location>
+
+  <pl-location left="550" top="105">
+    <pl-string-embed answers-name="out" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display="inline"></pl-string-embed>
+  </pl-location>
+
+  <pl-location left="550" top="195">
+    <pl-string-embed answers-name="carry_out" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display="inline"></pl-string-embed>
+  </pl-location>
+</pl-overlay>
+
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <td><B>Logic Unit Control (R)</B></td>
+    <td>2'd0</td>
+    <td>2'd1</td> 
+    <td>2'd2</td>
+    <td>2'd3</td> 
+  </tr>
+  <tr>
+    <td><B>Operation</B></td>
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</table>
+
+<pl-answer-panel>
+    <p>Video on how to solve problems like this</p>
+    <iframe id="kmsembed-1_ptk98bzo" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_ptk98bzo/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+<style>
+  .pl-string-embed-input::placeholder {
+    color: red;
+    opacity: .75;
+  }
+</style>

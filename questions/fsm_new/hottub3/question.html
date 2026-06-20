@@ -1,0 +1,58 @@
+<pl-question-panel>
+  <p>
+    High in the penthouse of Siebel Center, there sits a luxurious hot tub. In a state of madness, a former CS233 TA has rigged the temperature control with a finite state machine. The finite state machine can set the hot tub to one of
+    three temperatures: Lukewarm, Hot, and Boiling. The hot tub is initially Lukewarm.
+  </p>
+  <p>The TA uses 2-bit unsigned binary number <code>TP</code> indicating the hot tub temperatures:</p>
+        <ul>
+            <li><code>TP</code> = 00 represents Lukewarm.</li>
+            <li><code>TP</code> = 01 represents Hot.</li>
+            <li><code>TP</code> = 10 represents Boiling.</li>
+            <li><code>TP</code> = 11 should not be used in any cases.</li>
+        </ul>
+  <p>
+    At midnight each day, depending on the events in Siebel, the hot tub will change temperatures. The FSM takes two inputs: e=1 if an exam occurred during the day (e=0 otherwise), and t=1 if a tech talk occurred during the day (t=0
+    otherwise).
+  </p>
+  <p>The FSM uses the following rules to adjust the temperature:</p>
+  <ul>
+    <li>If an exam and a tech talk occurred in the same day, the hot tub temperature will be reduced one level; if it is already Lukewarm, it stays Lukewarm.</li>
+    <li>When a day that has only a tech talk immediately follows a day that only has an exam, the temperature will increase one level; if it is already Boiling, it stays Boiling.</li>
+  </ul>
+  <p>Initialize the FSM given that there was no exam or tech talk yesterday.</p>
+  For example, if a Lukewarm tub observes the following sequence of days, we'd get the outputs below:
+  <table>
+    <tr>
+      <td><b>IN: </b></td>
+      <td>exam</td>
+      <td></td>
+      <td>tech talk</td>
+      <td></td>
+      <td>tech talk</td>
+      <td></td>
+      <td>exam</td>
+      <td></td>
+      <td>nothing</td>
+      <td></td>
+      <td>exam+tech talk</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><b>OUT: </b></td>
+      <td></td>
+      <td>Lukewarm</td>
+      <td></td>
+      <td>Hot</td>
+      <td></td>
+      <td>Hot</td>
+      <td></td>
+      <td>Hot</td>
+      <td></td>
+      <td>Hot</td>
+      <td></td>
+      <td>Lukewarm</td>
+    </tr>
+  </table>
+</pl-question-panel>
+
+<pl-fsm-builder-new height="600" answers-name="q" inputs="et" outputs="TP"></pl-fsm-builder-new>

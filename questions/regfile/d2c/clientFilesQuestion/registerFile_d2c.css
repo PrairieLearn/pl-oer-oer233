@@ -1,0 +1,17 @@
+.rf-bullet {
+    padding-inline-start: 25px;
+}
+
+/* Increase spacing between ul items */
+.rf-bigger-spacing > li:not(:last-child) {
+    margin-bottom: 2px;
+}
+
+.rf-description-text {
+    display: inline;
+}
+
+/* I wanted to place a string-embed item perfectly inline, so this is a bit hacky but works well with the rendered blocks*/
+.rf-description-text + script + span {
+    margin-left: -0.3rem!important;
+}

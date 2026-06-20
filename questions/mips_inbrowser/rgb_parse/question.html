@@ -1,0 +1,100 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    You are writing a graphics analyzer utility. Each color in an image that your utility receives is stored as a 32-bit integer <code>color</code>. For one step of your analyzer, you need to decompose the color into its constituent colors: <code>RED</code>, <code>GREEN</code>, and <code>BLUE</code> (also known as rgb). Fortunately, the rgb encoding scheme can quickly be parsed such that the 8 least-significant bits are the 8-bit unsigned binary encoding for blue, the next 8 least-significant bits are the 8-bit unsigned binary encoding for green, and the next 8 least-significant bits are the 8-bit unsigned binary encoding for red. The 8 most-significant bits should be all zeros and should be ignored.
+  </p>
+  <p>
+    The following C code was written to parse the variable <code>COLOR</code> into <code>RED</code>, <code>GREEN</code>, and <code>BLUE</code>. The address for the variable <code>COLOR</code> is stored in <code>$4</code>, the address for the variable <code>RED</code> is stored in <code>$5</code>, the address for the variable <code>GREEN</code> is stored in <code>$6</code>, and the address for the variable <code>BLUE</code> is stored in <code>$7</code>. For example, pretend you used the pseudo-instructions <code>la $4, COLOR</code>, <code>la $5, RED</code>, <code>la $6, GREEN</code>, <code>la $7, BLUE</code> prior to the code you will write. The figure below is an example of one hypothetical scenario, where we don't know for certain where <code>COLOR</code>, <code>RED</code>, <code>GREEN</code>, and <code>BLUE</code> are allocated in memory relative to each other. The values stored in the data memory correspond to the first test case of the expected output.
+  </p>
+  
+  <pl-figure file-name="data_memory_colors.png" width="350"></pl-figure>
+  <p>
+    Translate the C code to MIPS assembly. You may use any register from <code>$8-$25</code>. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. 
+  </p>
+  <div class="alert alert-danger" role="alert">
+  <p><b>Hint:</b> Remember that <code>int</code> are 4 bytes large and <code>char</code> are 1 byte large.</p>
+  <p>Aside: This code is performing the same sequence of division (right shift by n is division by 2<sup>n</sup>) and modulus operations to parse rgb into components in the same way that you used division and modulus to parse a bit string into hex and octal in Lab 3!</p>
+  </div>
+
+<pl-code language="c++">
+// these are global variables
+// whose values are modified by other parts of the code
+// address for COLOR is stored in $4
+unsigned int COLOR;
+// address for RED is stored in $5
+unsigned char RED;
+// address for GREEN is stored in $6
+unsigned char GREEN;
+// address for BLUE is stored in $7
+unsigned char BLUE;
+
+int main(){
+//Some other code 
+
+  BLUE = (unsigned char)(COLOR % 256); // Can use rem $rt, $rs, imm for mod
+  GREEN = (unsigned char)((COLOR >> 8) % 256); // or you can bitmask with 255
+  RED = (unsigned char)((COLOR >> 16) % 256); // whichever you prefer
+  
+  // OR you could find an even craftier way to do this problem to show off
+  // how well you understand load and store instructions. Our quickest 
+  // solution has only 6 instructions, if you're looking for a challenge.
+//Some other code
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.globl  mips_asm
+mips_asm:
+# Do not touch the code above
+# Write your code below
+
+# Do NOT use la! It has already be used to get the addresses of
+# COLOR, RED, GREEN, and BLUE into their respective registers.
+# You need to dereference those addresses using load and store instructions
+
+
+
+
+# If your code does not have load AND store instructions, it's wrong!
+
+# Write your code above
+# Do not touch the code below
+  jr  $ra
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel=true>
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

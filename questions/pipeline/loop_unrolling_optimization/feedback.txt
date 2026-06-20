@@ -1,0 +1,4 @@
+7 + 5 ∗ 9 + 3 = 55 cycles
+• 4 cycles to fill the pipeline and 3 instructions before the loop
+• 5 cycles for every loop iteration except the last (3 instructions and 2 flushes for taken blt)
+• 3 instructions in the last iteration

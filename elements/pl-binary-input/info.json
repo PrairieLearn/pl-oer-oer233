@@ -1,0 +1,9 @@
+{
+    "controller": "pl-binary-input.py",
+    "dependencies": {
+        "elementStyles": [
+            "pl-binary-input.css"
+        ]
+    }
+
+}

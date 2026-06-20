@@ -1,0 +1,182 @@
+<h3>Datapath Examples</h3>
+<p>In these examples, Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide. Register <span style="color:#ff0000;">B</span> is 4-bits wide. When OP is 0, ALU out = 0. When OP is 1, ALU out = A + P. <span style="color:#ff0000;">X</span> is zero-extended from 4 to 8-bits (That's what the <code>N'b0</code> does).</p>
+
+<div class="alert alert-info" role="alert">
+Note: In the tables below, the number of hex digits must match the number of bits in the data (i.e., <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">P</span> have 2 hex digits because they are 8 bits wide)
+</div>
+
+<p>Assuming that the datapath has the input data, state values stored in the registers, and control signals shown below, what state will be stored in the registers after the next positive clock edge? Note: these examples may not reflect what you would actually want to do to implement multiplication, they are merely illustrative of what the <span style="color:#0000ff;">control</span> signals make happen.</p>
+
+<div class="alert alert-info" role="alert">
+Reminder: A <sup>+</sup> means the value is stored AFTER the next positive clock edge. For example, P<sup>+</sup> = P + A means that the sum of the current values of P and A will become the new value stored in P after the next positive clock edge.
+</div>
+
+<pl-figure file-name="tutorials/06_multiplication/mult_datapath.png" directory="clientFilesCourse" alt="The multiplier datapath consists of three registers, a control FSM, ALUs, and muxes. First, the A register is a 2N-bit reg with input D and output Q with LA from the control FSM as the write-enable. Its input D is the output of a mux that selects between X and Q (output of A) leftshifted by 1, with SA from the control FSM as the mux's control bit. Register B is an N-bit register with input D and output Q with LB from the control FSM as the write-enable. Its input D is the output of a mux that selects between Y and Q (output of B) rightshifted by 1, with SB from the control FSM as the mux's control bit. The P register is a 2N-bit register with input D and output Q with LP from the control FSM as the write-enable. Its input is the output of an ALU that performs operation OP (from the control FSM) on the outputs of P and A. The inputs to the control FSM are the START signal, whether the output of B is equal to 0, and the LSB of the output of B. In addition to the control signals, the FSM also outputs the done signal."></pl-figure>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+   <p><span style="color:#ff0000;">Data</span> inputs</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Input Name</th>
+      <th style="text-align: center">Value</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Input <span style="color:#ff0000;">X</span></th>
+      <td style="text-align: center"><code>0x0</code></td>
+   </tr>
+   <tr>
+      <th style="text-align: center">Input <span style="color:#ff0000;">Y</span></th>
+      <td style="text-align: center"><code>0xb</code></td>
+   </tr>
+   </table>
+   <p> </p>
+
+   <p><span style="color:#ff0000;">Data</span> Register states</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Register Name</th>
+      <th style="text-align: center">State</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">A</span></th>
+      <th style="text-align: center"><code>0x5d</code></th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">B</span></th>
+      <th style="text-align: center"><code>0xa</code></th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">P</span></th>
+      <th style="text-align: center"><code>0x24</code></th>
+   </tr>
+   </table>
+   <p> </p>
+
+   <p><span style="color:#0000ff;">Control</span> signals</p>
+   <table border = "1">
+   <tr>
+      <th style = "text-align:center">Control Signal</th>
+      <th style = "text-align:center">Value</th>
+   </tr> 
+
+   <tr>
+      <th style = "text-align:center">Load A (<span style="color:#0000ff;">LA</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Shift A (<span style="color:#0000ff;">SA</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Load B (<span style="color:#0000ff;">LB</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Shift B (<span style="color:#0000ff;">SB</span>)</th>
+      <th style = "text-align:center">0</th>
+   </tr>
+   <tr>
+      <th style = "text-align:center">Load P (<span style="color:#0000ff;">LP</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr>
+   <tr>
+      <th style = "text-align:center">ALU operation (<span style="color:#0000ff;">OP</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr>
+   </table>
+   <p></p>
+<ul>
+   <li>Because <span style="color:#0000ff;">LA</span>==1, the value of A will change after the next clock edge. Because <span style="color:#0000ff;">SA</span>==1, the MUX chooses the value from the left-shift by 1 unit to send to register <span style="color:#ff0000;">A</span>.<br><span style="color:#ff0000;">A<sup>+</sup></span> = <span style="color:#ff0000;">A</span> &lt;&lt; 1 = <code>0xba</code></li>
+   <li>Because <span style="color:#0000ff;">LB</span>==1, the value of B will change after the next clock edge. Because <span style="color:#0000ff;">SB</span>==0, the MUX chooses the value <span style="color:#ff0000;">Y</span> to send to register <span style="color:#ff0000;">B</span>.<br><span style="color:#ff0000;">B<sup>+</sup></span> = <span style="color:#ff0000;">Y</span> = <code>0xb</code></li>
+   <li>Because <span style="color:#0000ff;">LP</span>==1, the value of P will change after the next clock edge. Because <span style="color:#0000ff;">OP</span>==1, the ALU will send the sum from an addition to register <span style="color:#ff0000;">P</span>.<br><span style="color:#ff0000;">P<sup>+</sup></span> = <span style="color:#ff0000;">P</span> + <span style="color:#ff0000;">A</span> = <code>0x24</code>+<code>0x5d</code>=<code>0x81</code></li>
+</ul>
+
+<div class="alert alert-info" role="alert">
+Note: All assignments to <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> happen in parallel (i.e., simultaneously at the clock edge). This is why we use the original value of <span style="color:#ff0000;">A</span> (<code>0x5d</code>) in our addition rather than the next-state value of <span style="color:#ff0000;">A<sup>+</sup></span> (<code>0xba</code>)
+</div>
+    </div>
+    <div class="col-sm-6">
+   <p><span style="color:#ff0000;">Data</span> inputs</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Input Name</th>
+      <th style="text-align: center">Value</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Input <span style="color:#ff0000;">X</span></th>
+      <td style="text-align: center"><code>0xe</code></td>
+   </tr>
+   <tr>
+      <th style="text-align: center">Input <span style="color:#ff0000;">Y</span></th>
+      <td style="text-align: center"><code>0xe</code></td>
+   </tr>
+   </table>
+   <p> </p>
+
+   <p><span style="color:#ff0000;">Data</span> Register states</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Register Name</th>
+      <th style="text-align: center">State</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">A</span></th>
+      <th style="text-align: center"><code>0x64</code></th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">B</span></th>
+      <th style="text-align: center"><code>0x5</code></th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Reg <span style="color:#ff0000;">P</span></th>
+      <th style="text-align: center"><code>0x67</code></th>
+   </tr>
+   </table>
+   <p> </p>
+
+   <p><span style="color:#0000ff;">Control</span> signals</p>
+   <table border = "1">
+   <tr>
+      <th style = "text-align:center">Control Signal</th>
+      <th style = "text-align:center">Value</th>
+   </tr> 
+
+   <tr>
+      <th style = "text-align:center">Load A (<span style="color:#0000ff;">LA</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Shift A (<span style="color:#0000ff;">SA</span>)</th>
+      <th style = "text-align:center">0</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Load B (<span style="color:#0000ff;">LB</span>)</th>
+      <th style = "text-align:center">0</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Shift B (<span style="color:#0000ff;">SB</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr>
+   <tr>
+      <th style = "text-align:center">Load P (<span style="color:#0000ff;">LP</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr>
+   <tr>
+      <th style = "text-align:center">ALU operation (<span style="color:#0000ff;">OP</span>)</th>
+      <th style = "text-align:center">1</th>
+   </tr>
+   </table>
+   <p></p>
+<ul>
+   <li>Because <span style="color:#0000ff;">LA</span>==1, the value of A will change after the next clock edge. Because <span style="color:#0000ff;">SA</span>==0, the MUX chooses the zero-extended value of <span style="color:#ff0000;">X</span> to send to register <span style="color:#ff0000;">A</span>.<br><span style="color:#ff0000;">A<sup>+</sup></span> = <code>{ 4'b0, X }</code></span> = <code>0x0e</code></li>
+   <li>Because <span style="color:#0000ff;">LB</span>==0, the value of B will not change after the next clock edge.<br><span style="color:#ff0000;">B<sup>+</sup></span> = <span style="color:#ff0000;">B</span> = <code>0x5</code></li>
+   <li>Because <span style="color:#0000ff;">LP</span>==1, the value of P will change after the next clock edge. Because <span style="color:#0000ff;">OP</span>==1, the ALU will send the sum from an addition to register <span style="color:#ff0000;">P</span>.<br><span style="color:#ff0000;">P<sup>+</sup></span> = <span style="color:#ff0000;">P</span> + <span style="color:#ff0000;">A</span> = <code>0x67</code>+<code>0x64</code>=<code>0xcb</code></li>
+</ul>
+<div class="alert alert-info" role="alert">
+Note: All assignments to <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> happen in parallel (i.e., simultaneously at the clock edge). This is why we use the original value of <span style="color:#ff0000;">A</span> (<code>0x64</code>) in our addition rather than the next-state value of <span style="color:#ff0000;">A<sup>+</sup></span> (<code>0x0e</code>)
+</div>
+    </div>
+  </div>
+</div>

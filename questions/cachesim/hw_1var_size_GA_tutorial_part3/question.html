@@ -1,0 +1,116 @@
+<pl-question-panel>
+  <p>
+    Let's repeat the same analysis but with a different <code>SIZE</code>, one last time.
+  </p>
+  <p>
+      Consider the following code snippet when it is running on a 8B direct-mapped cache with 2B blocks on a machine with 32-bit address space.  
+  </p>
+  <p>
+    Assumptions:
+  </p>
+<ul>
+  <li>The memory is byte addressable</li>
+  <li>The cache is initially empty.</li>
+  <li><code>N</code> is large such that 1/<code>N</code> = 0.</li>
+  <li>Expressions in C code get evaluated in the order written from left to right - e.g., <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.</li>
+  <li><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</li>
+</ul>
+
+<p></p>
+
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Only data structure <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored starting at address <code>0x11110004</code>.
+  </p>
+
+<h2><code>SIZE = 12</code></h2>
+<p>
+Analyze the performance of the code with this cache when <code>SIZE = 12</code>.
+</p>
+
+</pl-question-panel>
+<h2><code>j = 0</code> iteration</h2>
+<pl-question-panel>
+  <p>In the cache diagram below, indicate which elements of the array are stored at each index and offset of the cache after the <code>j = 0</code> iteration completes. Enter only the array index of the element. For example, if A[0] is stored in a Byte of the cache, enter only 0. If a Byte of the cache is empty, you can leave it blank. Then, determine the number of hits/misses that occured.</p>
+</pl-question-panel>
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+
+<pl-cache-table 
+      answers-name="cache1"
+      set-bits = "2"
+      num-ways = "1"
+      block-bits = "1"
+      display-base = "hex"
+      tag-width="100"
+      show-valid = "true"
+></pl-cache-table>
+  
+    </div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+
+<p><pl-integer-input answers-name="0misses" label="Misses =" correct-answer="6" allow-blank="true"></pl-integer-input></p>
+<p><pl-integer-input answers-name="0accesses" label="Accesses =" correct-answer="12" allow-blank="true"></pl-integer-input></p>
+
+<h2><code>j = 1</code> iteration</h2>
+<pl-question-panel>
+  <p>When <code>j = 1</code>, we will again traverse the array starting at <code>A[0]</code> and the initial state of the cache will be the state you determined above. In the cache diagram below, indicate which elements of the array are stored at each index and offset of the cache after the <code>j = 1</code> iteration completes. Then, determine the number of hits/misses that occured.</p>
+</pl-question-panel>
+
+<pl-cache-table 
+      answers-name="cache2"
+      set-bits = "2"
+      num-ways = "1"
+      block-bits = "1"
+      display-base = "hex"
+      tag-width="100"
+      show-valid = "true"
+></pl-cache-table>
+
+
+<p><pl-integer-input answers-name="1misses" label="Misses =" correct-answer="4" allow-blank="true"></pl-integer-input></p>
+<p><pl-integer-input answers-name="1accesses" label="Accesses =" correct-answer="12" allow-blank="true"></pl-integer-input></p>
+
+<h2><code>j = 2</code> iteration</h2>
+<pl-question-panel>
+  <p>When <code>j = 2</code>, we will again traverse the array starting at <code>A[0]</code> and the initial state of the cache will be the state you determined above. In the cache diagram below, indicate which elements of the array are stored at each index and offset of the cache after the <code>j = 2</code> iteration completes. Then, determine the number of hits/misses that occured.</p>
+</pl-question-panel>
+
+<pl-cache-table 
+      answers-name="cache3"
+      set-bits = "2"
+      num-ways = "1"
+      block-bits = "1"
+      display-base = "hex"
+      tag-width="100"
+      show-valid = "true"
+></pl-cache-table>
+
+<p><pl-integer-input answers-name="2misses" label="Misses =" correct-answer="4" allow-blank="true"></pl-integer-input></p>
+<p><pl-integer-input answers-name="2accesses" label="Accesses =" correct-answer="12" allow-blank="true"></pl-integer-input></p>
+
+<h2>Miss Rate estimation</h2>
+<pl-question-panel>
+<p>You should hopefully now see a pattern. What is the approximate miss rate of the code? Remember <code>N</code> is so large that 1/<code>N</code> can be approximated as 0. You may enter your answer as a fraction like $3/5$ or $1/3$.</p>
+</pl-question-panel>
+<pl-number-input label="Miss Rate =" answers-name="miss_rate" correct-answer="0.33333333333333" rtol=0.05 allow-blank="true"></pl-number-input>
+
+</pl-question-panel>
+
+<style>
+  .cache-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto
+  }
+</style>

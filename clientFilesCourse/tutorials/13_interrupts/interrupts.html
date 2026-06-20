@@ -1,0 +1,23 @@
+<h1>Interrupts</h1>
+<p>Interrupts are welcome events that need to briefly stop the processor from running your program so that other things can happen. For example, a key being pressed on a keyboard will create an interrupt. If your program requests data from an external storage device, your program will receive an interrupt some time later (external storage devices are very slow) when that data is available. Interrupts generally come from devices that are external from the central processing unit (i.e., things other than the register file, ALU, data memory, and instruction memory).</p>
+
+<p>Interrupts are the way programs get the information they need want from external devices. A useful analogy is a classroom. We instructors value your input and questions. If something we said or presented is unclear, we want you to interrupt us so that we can get that valuable feedback/information. When a external device wants to interrupt, it raises an interrupt flag - <code>flag = 1</code> (kind of like raising your hand to ask a question). The program can set permission flags to indicate whether a device is allowed to interrupt (kind of like an instructor saying "any questions?" <code>permission = 1</code> or "please hold your questions for a moment" <code>permission = 0</code>).</p>
+
+<table class="table-condensed table-striped table-bordered" style="margin:0 auto">
+<tr>
+   <td>Interrupt permission?</td><td>Interrupt flag</td><td>What happens next?</td>
+</tr>
+<tr>
+   <td>No</td><td>No</td><td>Program keeps running</td>
+</tr>
+<tr>
+   <td>No</td><td>Yes</td><td>Program keeps running</td>
+</tr>
+<tr>
+   <td>Yes</td><td>No</td><td>Program keeps running</td>
+</tr>
+<tr>
+   <td>Yes</td><td>Yes</td><td>Program is interrupted</td>
+</table>
+
+<p>If an interrupt happens, a special function called the interrupt handler will be automatically called by the hardware. The interrupt handler will run some code on the main processor that will collect the data being sent by the device and then send an acknowledgement flag to the device (like an instructor acknowledging a student who is raising their hand). When the device is acknowledged, it will lower its interrupt flag - <code>flag = 0</code>. 

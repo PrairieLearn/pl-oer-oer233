@@ -1,0 +1,39 @@
+{{#question}}
+    <span id="pl-no-grading-text-area-{{uuid}}">
+        <textarea name="{{name}}" rows="4" cols="100" style="max-width: 100%">{{a_sub}}</textarea>
+    </span>
+    {{#format_error}}
+        <button
+            type="button"
+            class="btn btn-light border d-flex align-items-center text-danger"
+            data-toggle="popover"
+            data-html="true"
+            title="Format Error"
+            data-placement="auto"
+            data-content="{{format_error}}"
+        >
+            <span class="mr-1">Invalid</span>
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        </button>
+    {{/format_error}}
+{{/question}}
+
+{{#submission}}
+    <span id="pl-no-grading-text-area-submission-{{uuid}}">
+        <textarea name="{{name}}" rows="4" cols="100" style="max-width: 100%" readonly>{{a_sub}}</textarea>
+    </span>
+    {{#format_error}}
+        <button
+            type="button"
+            class="btn btn-light border d-flex align-items-center text-danger"
+            data-toggle="popover"
+            data-html="true"
+            title="Format Error"
+            data-placement="auto"
+            data-content="{{format_error}}"
+        >
+            <span class="mr-1">Invalid</span>
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        </button>
+    {{/format_error}}
+{{/submission}}

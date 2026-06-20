@@ -1,0 +1,34 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="c++">
+  int arrlen(int *array) {
+    int len = 0;
+    while (*array != 0) {
+      array ++;
+      len ++;
+    }
+    return len;
+  }
+</pl-code>
+
+
+<h2>Debrief the bug</h2>
+<markdown>
+A student's tries the following test cases
+  - `array = [67, 83, 50, 51, 51, 0]` results in a `Unaligned address in inst/data fetch` error
+  - `array = [0, 5, 4, 3]` returns 0
+
+Did you correctly predict the bug? If you didn't predict the bug, what surprised you about the bug?
+
+In plain English, what was the nature of the bug you found? What might you look for in future code to identify similar bugs?
+</markdown>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

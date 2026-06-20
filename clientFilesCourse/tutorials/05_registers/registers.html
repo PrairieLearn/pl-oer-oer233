@@ -1,0 +1,57 @@
+<h2>Registers</h2>
+<p>A register combines N, D flip-flops (with enable and asynchronous reset) to create a N-bit <span style="color:#ff0000;">data</span> storage device. For example, we could use a 32-bit register to store a 32-bit unsigned binary integer (<code>unsigned int</code>).</p>
+
+<p>Below is a 4-bit register. A register is built using modular design, chaining many copies of the same smaller circuit together. We use 4 positive-edge-triggered D flip-flops one to store each bit of the register. Each register receives a different bit of <span style="color:#ff0000;">data</span> (<code>d[i]</code>) as an input and stores a different bit of <span style="color:#ff0000;">data</span> (<code>q[i]</code>). By convention, the right-most bit in the register is considered the least-significant bit and is given index 0. The left-most bit is considered the most-significant bit and is given index N-1. For example, <code>d[3:0]==1100</code> could be interpreted as a 4-bit unsigned binary number with value 12.</p>
+
+<pl-figure file-name="tutorials/05_registers/4reg.png" directory="clientFilesCourse" alt="4-bit register"></pl-figure>
+
+<p>All D flip-flops are given the same <code>clk</code> input, so that all flip-flops change their value at the same time: on the positive-edge of the clock. The <code>clk</code> <span style="color:#0000ff;">controls</span> when the register updates. For example, if <code>q[3:0]==0100</code> and <code>d[3:0]==1010</code> before a clock edge, then all bits in <code>q</code> would update simultaneously change at the clock edge so that the register stores <code>q[3:0]<sup>+</sup>=d[3:0]</code> after the positive clock edge (A single '=' means assignment, a '==' means the current value, <sup>+</sup> means the value of a signal after a positive clock edge).</p>
+
+<p>All D flip-flops are given the same <code>enable</code> signal. <code>enable</code> also <span style="color:#0000ff;">controls</span> when the register updates. When <code>enable==0</code>, the register cannot change its value even on a positive clock edge (<code>q[3:0]<sup>+</sup>=q[3:0]</code> on clock edge). When <code>enable==1</code>, the register can change its value only on a positive clock edge (<code>q[3:0]<sup>+</sup>=d[3:0]</code> on clock edge).</p>
+
+<p>All D flip-flops are given the same <code>reset</code> signal. <code>reset</code> <span style="color:#0000ff;">controls</span> when the register initializes to 0. When <code>reset==1</code>, <code>q[3:0]=0000</code> immediately. When <code>reset==0</code>, the register behavior follows the behavior described above. <code>reset</code> is asynchronous and initializes the register at anytime, overriding the behavior of <code>clk</code> and <code>enable</code>, hence why the assignment is <code>q[3:0]=0000</code> without the <sup>+</sup>.</p>
+
+<p>All flip-flops receive the same <span style="color:#0000ff;">control</span> signals so that the register acts as a single unit.</p>
+
+<p style="text-align: center;"><strong>N-bit register behavior table</strong></p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><code>reset</code></th><th><code>clk</code></th><th><code>enable</code></th><th>Behavior</th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>1</td><td>x (don't care)</td><td>x (don't care)</td><td><code>q[N-1:0] = N'b0</code></td>
+	</tr>
+	<tr>
+		<td>0</td><td>Not Positive Edge</td><td>x (don't care)</td><td><code>q[N-1:0] = q[N-1:0]</code></td>
+	</tr>
+	<tr>
+		<td>0</td><td>Positive Edge</td><td>0</td><td><code>q[N-1:0]<sup>+</sup> = q[N-1:0]</code></td>
+	</tr>
+	<tr>
+		<td>0</td><td>Positive Edge</td><td>1</td><td><code>q[N-1:0]<sup>+</sup> = d[N-1:0]</code></td>
+	</tr>
+  </tbody>
+</table>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 10px 0px 10px;
+    margin: 0px;
+  }
+</style>

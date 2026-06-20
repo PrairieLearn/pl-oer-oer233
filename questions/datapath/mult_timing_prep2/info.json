@@ -1,0 +1,10 @@
+{
+  "uuid": "8641ae4b-9dd2-4f54-a8bc-2e8379974ac1",
+  "title": "Multiplication algorithm timing diagram",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"]
+}

@@ -1,0 +1,166 @@
+{
+  "uuid": "17b43b1c-2844-482e-a0e5-ca46084bb1fa",
+  "type": "Exam",
+  "title": "Lab 6 Part 2 (Done Individually, No Teams!)",
+  "module": "Week6",
+  "set": "Lab",
+  "number": "06.2",
+  "multipleInstance": false,
+  "autoClose": false,
+  "maxPoints": 80,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 103,
+      "startDate": "2026-09-28T00:00:00",
+      "endDate": "2026-10-04T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-04T23:59:59",
+      "endDate": "2026-10-05T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 90,
+      "startDate": "2026-10-05T23:59:59",
+      "endDate": "2026-10-06T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-06T12:00:00",
+      "endDate": "2026-10-06T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 70,
+      "startDate": "2026-10-06T23:59:59",
+      "endDate": "2026-10-07T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 60,
+      "startDate": "2026-10-07T12:00:00",
+      "endDate": "2026-10-07T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-10-07T20:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "6.2.1 Board Done",
+      "questions": [
+        {
+          "id": "lab06/sp26_part2_board_done",
+          "points": [
+            40,
+            40,
+            32,
+            24,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6.2.2 Toggle Light",
+      "questions": [
+        {
+          "id": "lab06/sp26_part2_toggle_light",
+          "points": [
+            40,
+            40,
+            32,
+            24,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

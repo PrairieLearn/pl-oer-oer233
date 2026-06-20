@@ -1,0 +1,80 @@
+<pl-question-panel>
+<div id="instructions">
+  <p>
+    Debug the following MIPS implementation of the C code below. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.
+  </p>
+  <p>
+    Follow register calling conventions to decide which registers to use.
+  </p>
+
+<pl-code language="c++">
+int mips_asm(int arg0, int arg1){
+{{{params.code}}}  
+}
+</pl-code>
+<div class="alert alert-danger" role="alert">
+Make sure you follow function calling conventions to access function arguments. Do NOT try to access the test cases directly from you code (i.e., don't use <code>la</code>) as you will fail the autograder. You can change the given test cases by changing the values in the test cases and not the labels if you want to more fully test your code.
+</div>
+</div><!-- end instructions -->
+
+<div id="mips_asm">
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s" 
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+# Test case 0
+test0_arg0:   .word 0
+test0_arg1:   .word 5
+
+.text
+.globl  mips_asm
+mips_asm: 
+# Write your code below here
+  ble   $a0, 5, elif
+  li    $a1, 5
+  j     done
+elif:
+  bge   $a1, 10, else
+  jr    $ra
+else:
+  mul   $a1, $a1, 2
+done:
+  mul   $v0, $a0, $a0
+  mul   $v0, $v0, $a1
+  jr    $ra
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm">
+</pl-mips-debugger>
+
+<div style="padding-top: 1.5rem">
+  <h4>Expected Output</h4>
+  <p>Expected output for the first two test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+<pl-code>
+{{params.test0}}
+{{params.test1}}
+</pl-code>
+</div>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

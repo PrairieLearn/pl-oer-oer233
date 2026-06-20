@@ -1,0 +1,9 @@
+in out
+inputs = 000  outputs = 0001
+inputs = 001  outputs = 0010
+inputs = 010  outputs = 0011
+inputs = 011  outputs = 0100
+inputs = 100  outputs = 0101
+inputs = 101  outputs = 0110
+inputs = 110  outputs = 0111
+inputs = 111  outputs = 1000

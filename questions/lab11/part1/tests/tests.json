@@ -1,0 +1,24 @@
+{
+    "student files": ["simplecache.cpp"],
+    "grading function": "test_exact_match",
+    "make target" : "simplecache",
+    "executable name" : "simplecache",
+    "compilation flags": ["-g", "-Wall", "-Werror", "-Wno-unused-parameter", "-Wno-unused-private-field", "-std=c++11"],
+    "tests":  [
+        {
+            "test args": ["basic"],
+            "grading args": [["m", "h", "h", "h", "h", "m"]],
+            "points": 8
+        },
+        {
+            "test args": ["associativity"],
+            "grading args": [["m", "m", "h", "h", "h"]],
+            "points": 6
+        },
+        {
+            "test args": ["lru"],
+            "grading args": [["m", "m", "m", "h", "h", "h", "h", "m"]],
+            "points": 6
+        }
+    ]
+}

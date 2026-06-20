@@ -1,0 +1,93 @@
+<pl-question-panel>
+<div class="alert alert-info" role="alert">
+<p>The following is almost the same code as the previous 3 problems, except that the datatype of the array, value of <code>SIZE</code>, and the size of the cache in Bytes can be different. In case it is helpful, here were the miss rates from the tutorial questions with an 8B cache and 2B cache blocks.</p>
+<ol>
+    <li><code>SIZE = 6</code>, miss rate = 0/6 = 0, re-use all cache blocks each array traversal</li>
+    <li><code>SIZE = 22</code>, miss rate = 11/22 = 1/2, replace all cache blocks each array traversal</li>
+    <li><code>SIZE = 12</code>, miss rate = 4/12 = 1/3, replace 2 cache blocks, 2 times for both, each array traversal</li>
+</ol>
+<p>Why did changing <code>SIZE</code>, change the miss rate? Hint: Look at how many cache blocks were getting thrashed. The three parts of this question roughly correspond to the three parts of the tutorial.</p>
+</div>
+<p>
+  Now that you have tried a small example problem in the tutorial, let's try another example, except with a larger cache and a larger array. The patterns you observed in the tutorial will extend to this problem.
+  </p>
+   <p>
+    For a <strong>{{params.size}}</strong>B <strong>{{params.asso}}</strong>-way set associative cache (K = 2<sup>10</sup>) with <strong>{{params.bsize}}</strong>-byte blocks on a
+    machine with <strong>{{params.addrbits}}</strong>-bit address space, consider the following code snippet.  
+  </p>
+  <p>
+    Assumptions:
+  <p>
+<ul>
+  <li>The cache uses a Least Recently Used replacement policy.</li>
+  <li>The memory is byte addressable</li>
+  <li>The cache is initially empty.</li>
+  <li><code>N</code> is large such that 1/<code>N</code> = 0.</li>
+  <li>Expressions in C code get evaluated in the order from left to right - e.g., <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.</li>
+  <li><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</li>
+</ul>
+
+
+<p></p>
+
+  <pl-code language="cpp">
+    {{params.code}}
+  </pl-code>
+  <!-- modify variable names after changing C code -->
+  <p>
+    Only data structure <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored starting at address <code>{{params.addrA}}</code>.
+  </p>
+<p>
+You may enter fractions such as $1/4$ or $3/8$ in your answers.
+</p>
+
+<div class="alert alert-info" role="alert">
+<p>You MUST pay attention to the size (in Bytes) of the array relative to the size of the cache. A generalized approach for thinking about this and similar problems is available in the Assessment Overview.</p>
+<pl-hidden-hints>
+  <pl-hint hint-name="Recommended Steps for Solving this Problem">
+    <pl-template directory="clientFilesCourse" file-name="cache_miss_tips.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Cache Formulas">
+    <pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+</div>
+
+
+</pl-question-panel>
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+  <div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  <b>Part(a) </b>Suppose <code>SIZE = {{params.size0}}</code>. Calculate the approximate miss rate for array <code>A</code>.
+</p>
+<pl-number-input label="Miss Rate =" answers-name="parta" rtol=0.05></pl-number-input>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<br>
+<br>
+<br>
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(b) </b>Suppose <code>SIZE = {{params.size1}}</code>. Calculate the approximate miss rate for array <code>A</code>.
+</p>
+<pl-number-input label="Miss Rate =" answers-name="partb" rtol=0.05></pl-number-input>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<br>
+<br>
+<br>
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <b>Part(c) </b>Suppose <code>SIZE = {{params.size2}}</code>. Calculate the approximate miss rate for array <code>A</code>.
+</p>
+<pl-number-input label="Miss Rate =" answers-name="partc" rtol=0.05></pl-number-input>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->

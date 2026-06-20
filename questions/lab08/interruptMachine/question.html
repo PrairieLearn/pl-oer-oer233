@@ -1,0 +1,67 @@
+<pl-question-panel>
+<h1>Learning Objectives</h1>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<ol>
+<li>Understanding memory-mapped I/O in hardware</li>
+<li>Understanding interrupt handling in hardware</li>
+<li>Understanding the functioning of coprocessor 0</li>
+</ol>
+
+<p><iframe id="kmsembed-1_yt9erk62" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_yt9erk62/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Lab 8 Part 2 Q2"></iframe></p>
+<p>Video Credits: Gloria Li</p>
+
+<p>If you can't send and receive information from a computer, it's not particularly useful. We need input/output (I/O) to make sure that we can actually access the information locked away in our computers. We do that by interrupting programs and by sending and receiving information from "fake" memory addresses where we map specific I/O devices to these addresses. For this lab and future labs, you will be modifying the simplified MIPS datapath that we introduced in the modify the MIPS datapath quiz.</p>
+
+
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>machine.v</code>&nbsp;(compile and run using&nbsp;<code>make machine</code>)</li>
+    <li>You will need to copy-and-paste <code>cp0.v</code> and <code>timer.v</code> from the other workspaces over to test your circuit, but they will not be graded</li>
+</ul>
+<h2>Suggestions</h2>
+<ul>
+    <li><strong>Please read the entirety of the instructions carefully and make sure you understand the circuits before implementing them.</strong><span>&nbsp;</span>It'll make your life a lot easier and also help you debug and test your circuits.</li>
+    <li><strong>Look over the provided Verilog files.<span>&nbsp;</span>You don't need to understand the syntax used (since it's deliberately goofy), but you should be aware of what modules we provide, since you'll need to use some of them in your implementation. In particular, we've provided flip flops and registers with<span>&nbsp;</span>synchronous<span>&nbsp;</span>reset inputs, which will be used in our implementation.</strong></li>
+    <li><strong>This lab is more limited in scope than Lab 5.</strong><span>&nbsp;</span>In previous labs, we've built up the full, single-cycle datapath. To decrease complexity for this lab (and future labs), we've limited the functionality of the CPU to be similar to what you saw in the datapath modification quiz. Refer to Figures at the bottom of the instructions for the changes. Please take some time to understand the differences between Lab 5's diagram and this one (Lab 8's).</li>
+</ul>
+<h2>Putting it all together [35 points]</h2>
+<p>Now that we have our timer and coprocessor 0 circuits, we can combine them with the given single-cycle datapath (figure included below for reference) to support I/O and interrupts in our machine. The required additions are described in textual and via a circuit diagram.</p>
+<p>Our provided decoder (in <code>modules.v</code>) already supports the <code>mfc0</code>, <code>mtc0</code> and <code>eret</code> instructions, and outputs control signals for each of them.</p>
+<p>You'll connect the timer circuit's address and data inputs to the same sources as the data memory's address and write data inputs, respectively, the <code>MemRead</code> and <code>MemWrite</code> inputs to the corresponding control signals, and the <code>clock</code> and <code>reset</code> inputs to the corresponding signals. The <code>TimerAddress</code> output being 1 should force the data memory's read and write inputs to be 0 (through ANDing with the <code>NotIO</code> signal), and the cycle output should be connected directly to the same bus as the data memory's read data output (because of the internal tri-state buffers in both).</p>
+<p>Notice how <code>cycle</code> is connected directly to <code>load_data</code>. We can do this because of the tri-state buffers in <code>timer</code> and the data memory. You can just assign <code>cycle</code> to <code>load_data</code>, the tri-state buffers will keep the circuit from exploding.</p>
+<p>Coprocessor 0's <code>TimerInterrupt</code> input should be connected to the <code>TimerInterrupt</code> output from the timer circuit. The <code>MTC0</code> and <code>ERET</code> inputs should be connected to the corresponding decoder outputs, and <code>clock</code> and <code>reset</code> connected to the corresponding signals. The <code>regnum</code> input should be connected to <code>rd</code> and the cp0's <code>c0:wr_data</code> input to <code>R[rt]</code>, since those are the registers used by the <code>mfc0</code> and <code>mtc0</code> registers. The processor's <code>next_pc</code> input should be connected to the corresponding bus (to be precise, what that bus represents in the unmodified datapath). You'll need to write the cp0's c0:<code>rd_data</code> output to the register file on an <code>mfc0</code> instruction; the provided decoder already takes care of the control signals, so you just need to adjust the register file's <code>write data</code> input accordingly.</p>
+<p>Finally, you'll need to adjust control flow to account for interrupts and interrupt returns. When the <code>TakenInterrupt</code> output from coprocessor 0 is 1, the <code>PC</code> should be set to <code>0x80000180</code> (the MIPS interrupt handler address), and on an <code>eret </code>instruction, the <code>PC</code> should be set to the <code>EPC</code> output from coprocessor 0. <strong>Be careful; this machine uses a 30-bit <code>PC</code>, which means you cannot just use <code>0x80000180</code> without modification.</strong> Hint: How did we deal with a 30-bit PC in the datapath exam?</p>
+<p>Make all these changes to the single cycle datapath in <code>machine.v</code>, and then compile and run your circuit using <code>make machine</code>. You can modify <code>test.s</code> to change the assembly code being executed.</p>
+<h5>Datapath Before and After Extension</h5>
+<figure><pl-figure file-name="single_cycle.png"></pl-figure><figcaption>Single-cycle datapath as given<figcaption></figure>
+<figure><pl-figure file-name="single_cycle_w_cp0_timer.png"></pl-figure><figcaption>Single-cycle datapath extended so that it can be connected to the timer and co-processor 0 modules</figcaption></figure>
+
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

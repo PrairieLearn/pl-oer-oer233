@@ -1,0 +1,12 @@
+{
+  "uuid": "d9302602-0426-45dc-a53b-058e2b92cfe3",
+  "title": "Debugging with a waveform",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace"
+  }
+}

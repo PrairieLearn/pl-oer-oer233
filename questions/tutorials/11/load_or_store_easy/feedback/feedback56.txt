@@ -1,0 +1,1 @@
+Reading from a two-dimensional char array with constant sizes for ROW and COL can be performed with a single load byte using base+offset addressing and row-major ordering (i.e., load from (base pointer of x + 5*ROW*4 + COL*4), where the *4 is there because int are 4 Bytes)

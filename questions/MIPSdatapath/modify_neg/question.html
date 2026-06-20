@@ -1,0 +1,250 @@
+<pl-question-panel>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the Negate instruction: <pl-code language="bash">neg  rd, rt</pl-code>
+  </p>
+
+  <h2>Step 1: Find state and next-state</h2>
+
+</pl-question-panel>
+
+<p>
+    Click on the checkbox of the buses that MUST be used to implement the instruction. To do this, read the verilog code below and check only the boxes of the buses that correspond to the state information that is read or is written to. You will need to check multiple boxes. Negate must perform the following operation. Note that the program counter must always change for every instruction. By default, we increment the program counter by 4.
+</p>
+<div class="alert alert-danger" role="alert">
+  Example: If the Verilog statement said <code>R[rt] = R[rs] * SignExtImm</code>, you would need to check the boxes for the buses going into <code>A_addr</code> (<code>rs</code>) and <code>W_addr</code> (<code>rt</code>) and <code>W_data</code> (<code>R[rt]</code>) and the buses coming out of <code>A_data</code> (<code>R[rs]</code>), Sign Extender. You would NOT need to check the box for the bus going into <code>B_addr</code> (<code>rt</code>) or coming out of <code>B_data</code> (<code>R[rt]</code>), because you are not reading from <code>R[rt]</code> only writing to it.
+</div>
+
+<pl-code language="verilog">
+  R[rd] = -R[rt]
+  PC = PC + 4
+</pl-code>
+
+<pl-hide-in-panel answer="true">
+<pl-overlay width="700" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="datapath.png" directory="clientFilesQuestion" alt="See link below for full alt text. The check boxes to indicate which buses are associated with the states are over: nextPC, PC, rs, rt, W_addr, A_data, B_data, imm16, sign extended, zero extended."></pl-figure>
+    </pl-background>
+    <pl-location left="160" top="50">
+      <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{feedback.checkedPC}}></input>
+    </pl-location>
+    <pl-location left="72" top="35">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{feedback.checkednextPC}}></input>
+    </pl-location>
+    <pl-location left="275" top="150">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{feedback.checkedrs}}></input>
+    </pl-location>
+    <pl-location left="275" top="175">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{feedback.checkedrt}}></input>
+    </pl-location>
+    <pl-location left="325" top="200">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{feedback.checkedrd}}></input>
+    </pl-location>
+    <pl-location left="280" top="400">
+      <input type="checkbox" name="imm16" value="imm16" style="outline:1px solid #ff0000" {{feedback.checkedimm16}}></input>
+    </pl-location>
+    <pl-location left="490" top="150">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{feedback.checkedRrs}}></input>
+    </pl-location>
+    <pl-location left="490" top="175">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{feedback.checkedRrt}}></input>
+    </pl-location>
+    <pl-location left="465" top="399">
+      <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{feedback.checkedzext}}></input>
+    </pl-location>
+    <pl-location left="465" top="357">
+      <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{feedback.checkedsext}}></input>
+    </pl-location>
+    <pl-location left="375" top="233">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{feedback.checkedRrd}}></input>
+    </pl-location>
+</pl-overlay>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/arith_machine_full.html" target="_blank">Image description</a>
+</p>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+<p>{{{feedback.not_enough}}}</p>
+<p>{{{feedback.too_many}}}</p>
+</pl-submission-panel>
+
+<div class="alert alert-danger" role="alert">
+<p>We are going to show you two potential implementations of the <code>neg</code> instruction on the MIPS datapath. There is rarely only one way to implement new instructions on the MIPS datapath. It's not always clear if one implementation is clearly better than the other, so always go with whatever implementation style makes the most sense to you. We grade on correctness and not optimization. Optimization is HARD.</p>
+<p>One thing to notice though is that both implementations use the buses you checked above in the same way, but they use (or don't use) the buses you didn't check differently.</p>
+</div>
+
+<pl-question-panel>
+<h2>Step 2: Route your data</h2>
+<p>
+  One thing you might notice is that negate is the same thing as subtracting from 0 (i.e., R[rd] = 0 - R[rt]). If we can force rs to be 0, then R[rs] will be 0 (remember, register 0 always stores 0). We can then simply use our ALU to perform 0 - R[rt].
+</p>
+
+<h2>Step 3: Add multiplexer and set control signals</h2>
+<p>
+  In the diagram below, we have added a multiplexer on the rs bus so that we can select between rs (old behavior) and 0 (5'b0, our new behavior). In general, we recommend placing the old behavior on the 0 input of a multiplexer and new behavior on the 1 input of a multiplexer. Indicate what the control signals on the datapath should be to execute the Negate (<code>neg</code>) instruction. Be sure to specify all binary bits.
+</p>
+<div class="alert alert-danger" role="alert">
+Hint: Whenever you add a new multiplexer to implement a new instruction, we recommend putting the old (original) behavior into the 0 input of the multiplexer and the new instruction's behavior into the 1 input of the multiplexer.
+</div>
+</pl-question-panel>
+
+<pl-overlay width="700" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="neg_datapath.png" directory="clientFilesQuestion" alt="From the above datapath, one mux is added on the rs bus where the input 0 is rs, the input 1 is 5'b0, and the control signal is neg. There are text boxes to fill out the values for neg, rd_src (the mux that selects between rd and rt for W_addr), wr_enable (for the register file), alu_src2 (the mux that selects between B_data, sign extender, and zero extender), and alu_op (the ALU that outputs W_data)."></pl-figure>
+    </pl-background>
+    <pl-location left="295" top="90" halign="left">
+      <pl-string-embed answers-name="neg" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="270" top="250" halign="left">
+      <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="320" top="235" halign="left">
+      <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="520" top="322" halign="left">
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="590" top="310" halign="left">
+      <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+  <table style="width:100%" class="table table-bordered">
+    <tr>
+      <th>alu_op</th>
+      <td>3'b000</td>
+      <td>3'b001</td>
+      <td>3'b010</td>
+      <td>3'b011</td>
+      <td>3'b100</td>
+      <td>3'b101</td>
+      <td>3'b110</td>
+      <td>3'b111</td>
+    </tr>
+    <tr>
+      <th>Operation</th>
+      <td>undefined</td>
+      <td>undefined</td>
+      <td>ADD</td>
+      <td>SUB</td>
+      <td>AND</td>
+      <td>OR</td>
+      <td>NOR</td>
+      <td>XOR</td>
+    </tr>
+  </table>
+
+<h2>Step 2 v2: Route your data</h2>
+<p>
+  The previous implementation of the negate instruction is not the only way we could have added this instruction. Suppose you remembered that we can negate a 2's complement represented number by flipping the bits (bitwise complementing) and adding 1. You may notice one critical problem: we need to perform one arithmetic and one logical operation but have only one ALU. An ALU can perform only one operation per clock cycle. Fortunately, we can add as many ALUs as we need (like how we added an ALU to increment our program counter). We can use our original ALU to perform our bitwise complement and we can add another ALU to add 1 (32'b1). We have provided the basic datapath for you to make this work in the following figure.
+</p>
+
+<h2>Step 3 v2: Add multiplexer and set control signals</h2>
+<p>
+  In the diagram below, we have also added multiplexers to control our datapath. Notice how the old behaviors are on the 0 inputs and new behaviors are on the 1 inputs of these multiplexers. Indicate what the control signals on the datapath should be to execute the Negate instruction. Be sure to specify all binary bits. Hint: Which logical operation can be used to perform bitwise complement (i.e., x op x = x')?
+</p>
+</pl-question-panel>
+
+<pl-overlay width="700" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="neg_datapath1.png" directory="clientFilesQuestion" alt="From the first datapath, there are several additions. First, a mux is added to select between A_data and B_data with neg as the control signal. The output of this mux is the input A of the ALU. Additionally, we add an adder that takes the output of that ALU as one input and 32'b1 as the other. The output of the ALU and the output of the adder are the two inputs to another new mux whose control signal is neg. There are text boxes to fill out the values of rd_src, wr_enable, alu_src2, alu_op, and both places where neg is used."></pl-figure>
+    </pl-background>
+    <pl-location left="245" top="227" halign="left">
+      <pl-string-embed answers-name="2rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="290" top="215" halign="left">
+      <pl-string-embed answers-name="2wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="487" top="190" halign="left">
+      <pl-string-embed answers-name="2neg" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="475" top="295" halign="left">
+      <pl-string-embed answers-name="2alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="510" top="243" halign="left">
+      <pl-string-embed answers-name="2alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="525" top="284" halign="left">
+      <pl-string-embed answers-name="3neg" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<pl-question-panel>
+  <table style="width:100%" class="table table-bordered">
+    <tr>
+      <th>alu_op</th>
+      <td>3'b000</td>
+      <td>3'b001</td>
+      <td>3'b010</td>
+      <td>3'b011</td>
+      <td>3'b100</td>
+      <td>3'b101</td>
+      <td>3'b110</td>
+      <td>3'b111</td>
+    </tr>
+    <tr>
+      <th>Operation</th>
+      <td>undefined</td>
+      <td>undefined</td>
+      <td>ADD</td>
+      <td>SUB</td>
+      <td>AND</td>
+      <td>OR</td>
+      <td>NOR</td>
+      <td>XOR</td>
+    </tr>
+  </table>
+
+</pl-question-panel>
+
+<pl-answer-panel>
+  <pl-overlay width="700" height="500" clip="false">
+      <pl-background>
+        <pl-figure file-name="datapath.png" directory="clientFilesQuestion"></pl-figure>
+      </pl-background>
+      <pl-location left="160" top="50">
+        <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{correct_answers.PC}}></input>
+      </pl-location>
+      <pl-location left="72" top="35">
+        <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{correct_answers.nextPC}}></input>
+      </pl-location>
+      <pl-location left="275" top="150">
+        <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{correct_answers.rs}}></input>
+      </pl-location>
+      <pl-location left="275" top="175">
+        <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{correct_answers.rt}}></input>
+      </pl-location>
+      <pl-location left="325" top="200">
+        <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{correct_answers.rd}}></input>
+      </pl-location>
+      <pl-location left="280" top="400">
+        <input type="checkbox" name="imm16" value="imm16" style="outline:1px solid #ff0000" {{correct_answers.imm16}}></input>
+      </pl-location>
+      <pl-location left="490" top="150">
+        <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{correct_answers.Rrs}}></input>
+      </pl-location>
+      <pl-location left="490" top="175">
+        <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{correct_answers.Rrt}}></input>
+      </pl-location>
+      <pl-location left="465" top="399">
+        <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{correct_answers.zext}}></input>
+      </pl-location>
+      <pl-location left="465" top="357">
+        <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{correct_answers.sext}}></input>
+      </pl-location>
+      <pl-location left="375" top="233">
+        <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{correct_answers.Rrd}}></input>
+      </pl-location>
+  </pl-overlay>
+</pl-answer-panel>

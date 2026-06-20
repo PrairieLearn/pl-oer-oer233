@@ -1,0 +1,86 @@
+{
+  "uuid": "021517f3-96d1-48c9-a188-75418b9f59a9",
+  "type": "Homework",
+  "title": "More Cache Performance",
+  "module": "Week12",
+  "set": "HW",
+  "number": "12",
+  "multipleInstance": false,
+  "maxPoints": 150,
+  "maxBonusPoints": 30,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-11-12T00:30:00",
+      "endDate": "2026-11-18T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-11-18T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Total misses calculation: Each cache mit is a loss in performance",
+      "questions": [
+        {
+          "id": "cache_miss_count/1",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/7",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/8",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/9",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/2",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/3",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        },
+        {
+          "id": "cache_miss_count/6",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 30
+        }
+      ]
+    }
+  ]
+}

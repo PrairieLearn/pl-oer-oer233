@@ -1,0 +1,7 @@
+{
+  "uuid": "e1ae635d-d74a-4435-be78-3e21c7f4d335",
+  "title": "Pipeline Performance (Random Forwarding)",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"]
+}

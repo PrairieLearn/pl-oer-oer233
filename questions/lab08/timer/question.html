@@ -1,0 +1,148 @@
+<pl-question-panel>
+<h2>Learning Objectives</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<ol>
+<li>Understanding memory-mapped I/O (MMIO) in hardware</li>
+<li>Understanding interrupt handling in hardware</li>
+<li>Understanding the functioning of coprocessor 0</li>
+</ol>
+
+<p><iframe id="kmsembed-1_i2sugs72" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_i2sugs72/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Lab 8 Part 1"></iframe></p>
+<p>Video Credits: Gloria Li</p>
+
+<p>If you can't send and receive information from a computer, it's not particularly useful. We need input/output (I/O) to make sure that we can actually access the information locked away in our computers. We do that by interrupting programs and by sending and receiving information from "fake" memory addresses where we map specific I/O devices to these addresses. For this lab and future labs, you will be modifying the simplified MIPS datapath that we introduced in the modify the MIPS datapath quiz.</p>
+
+
+<h2>Big Picture</h2>
+<p>The timer circuit you are creating is external to the MIPS datapath. It can only interact with the processor through MMIO. The processor will perform <code>lw</code> instructions to get information from the timer and send information to the timer with <code>sw</code> instructions. The Timer lets the MIPS datapath know that the timer went off by sending a <code>TimerInterrupt</code>. In Part 2, you will modify the MIPS datapath to make this work properly.</p>
+
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>timer.v</code>&nbsp;(compile and run using&nbsp;<code>make timer</code>)</li>
+</ul>
+<h2>Suggestions</h2>
+<ul>
+    <li><strong>Please read the entirety of the instructions carefully and make sure you understand the circuits before implementing them.</strong> It'll make your life a lot easier and also help you debug and test your circuits.</li>
+    <li><strong>Look over the provided Verilog files.<strong> You don't need to understand the syntax used (since it's deliberately goofy), but you should be aware of what modules we provide, since you'll need to use some of them in your implementation. In particular, we've provided flip flops and registers with <strong>synchronous</strong> reset inputs, which will be used in our implementation.</strong></strong></li>
+    <li><strong>This lab is more limited in scope than Lab 5.</strong> In previous labs, we've built up the full, single-cycle datapath. To decrease complexity for this lab (and future labs), we've limited the functionality of the CPU to be similar to what you saw in the datapath modification quiz.</li>
+</ul>
+<h2>Instructions</h2>
+<h3>Equality Circuit</h3>
+<p>For our timer circuit, we'll need to compare addresses against known values. We'll use the following symbol to indicate this, where <code>A</code> and <code>B</code> can be any number of bits wide and <code>eq</code> is 1 if <code>A</code> and <code>B</code> are equal. In Verilog, you could simply write A == B.</p>
+<p><pl-figure file-name="equality.png" width="100"></pl-figure></p>
+
+<h2>Buses and tri-state buffers</h2>
+<p>All external hardware devices use the memory bus to communicate, which means all devices need to output to the data bus. So far, we've been using muxes to select between multiple sources for the same output line, but a more scalable (and realistic) solution is the <i>tri-state buffer</i>.</p>
+<p>A tri-state buffer has a data input <code>d</code>, a control input <code>c</code>, and an output <code>o</code>. If <code>c</code> is 1, the input is passed to the output, <i>i.e.,</i> <code>o = d</code>. If <code>c</code> is 0, however, the output is <i>high impedance</i>, which is essentially equivalent to it being disconnected. You can think of a tri-state buffer as a switch, where <code>c = 0</code> means the switch is off and <code>c = 1</code> means the switch is on. In Verilog, a high impedance value is represented as z, or as a yellow line in the waveform viewer.</p>
+<p><pl-figure file-name="tristate-table.png" width="300"></pl-figure></p>
+<p>A high impedance wire can be connected to other wires without affecting them. Tri-state buffers therefore allow multiple outputs to be connected to the same bus directly. Only one tri-state should be enabled at a time, and the output of the enabled tri-state becomes the output of the entire bus. For example, here's how to implement a 2-to-1 mux using tri-state buffers (and larger muxes are in fact usually made from tri-state buffers):</p>
+<p><pl-figure file-name="tristatemux.png" width="300"></pl-figure></p>
+<pl-code language="Verilog">
+   // Example implementation of tristate mux above
+   tristate t0(out, A, ~control);
+   tristate t1(out, B, control);
+</pl-code>
+<p>We've provided a parametrized tri-state buffer in <code>modules.v</code>. We've also modified our data memory such that when its read input is 0, its data output is high impedance (using a tri-state buffer). You'll use this to connect the data memory and the timer device to the same data bus.</p>
+
+<h2>ALU</h2>
+<p>We have also simplified the ALU and provide the following defined constants for accessing your ALU. (This is the same as the MIPS datapath modification quiz ALU)</p>
+
+<pl-code>
+`define ALU_ADD    3'h0
+`define ALU_SUB    3'h1
+`define ALU_AND    3'h2
+`define ALU_OR     3'h3
+`define ALU_SLT    3'h4
+</pl-code>
+<h3>The timer circuit [30 points]</h3>
+<p>The <code>timer</code> is a hardware device which allows the processor to read the number of clock cycles that have elapsed, as well as request an interrupt at a certain cycle.</p>
+<p>As with any hardware device, the processor communicates with the timer using memory-mapped I/O. It can load from address <code>0xffff001c</code> to get the current number of cycles, and it can store a value to this address to request an interrupt at that cycle. It can also store any value to address <code>0xffff006c</code> to acknowledge the timer interrupt.</p>
+
+  <table class="register-table" border = "1">
+    <tr>
+      <th>What</th>
+      <th>How</th>
+    </tr>
+    <tr>
+      <td>read the current time</td>
+      <td><code>lw</code> from <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>request a timer interrupt</td>
+      <td><code>sw</code> the desired (future) time to <code>0xffff001c</code></td>
+    </tr>
+    <tr>
+      <td>acknowledge a timer interrupt</td>
+      <td><code>sw</code> any value to <code>0xffff006c</code></td>
+    </tr>
+  </table>
+
+<p>Here's what our timer circuit will look like:</p>
+<p><pl-figure file-name="timer.png"></pl-figure></p>
+
+<h4>Inputs</h4>
+<ul>
+    <li><code>address</code> tells you whether the timer is the target of a <code>lw</code> or <code>sw</code> instruction. See the table/figure above for which addresses target the timer circuit.</li>
+    <li><code>data</code> is the data received from a <code>sw</code> instruction. Used when the MIPS datapath is acknowledging an interrupt or requesting a new interrupt at the indicated time.</li>
+    <li><code>MemRead</code> and <code>MemWrite</code> indicate that a <code>lw</code> or <code>sw</code> instruction was executed by the MIPS datapath, respectively.</li>
+</ul>
+<h4>Outputs</h4>
+<ul>
+    <li><code>TimerInterrupt</code> is 1 if the cycle counter register matched the interrupt cycle register more recently than <code>Acknowledge</code> or <code>reset</code> were 0. It is 0 otherwise.</li>
+    <li><code>TimerAddress</code> is 1 if <code>address</code> matches one of the timer's memory-mapped I/O addresses (so that data memory reads and writes can be disabled). It is 0 otherwise.</li>
+    <li><code>cycle</code> is the value of the cycle counter register if <code>TimerRead</code> is 1. It is z otherwise.</li>
+</ul>
+
+<p>The cycle counter register continuously counts up by 1 every clock cycle, effectively tracking time. The interrupt cycle register stores which cycle to interrupt the processor on, and when the current cycle matches the interrupt cycle, a timer interrupt is raised by enabling the interrupt line flip flop. Make your interrupt cycle register reset to 32'hffffffff using the reset_value parameter to prevent an interrupt being raised the very first cycle. The interrupt line stays asserted until the interrupt is acknowledged or the machine is reset.</p>
+
+<p>Make sure you understand how this circuit works, and then write the Verilog for it in <code>timer.v</code>. <strong>Your primary job is to implement the timer circuit as shown in the diagram. </strong>We've provided a basic test bench in <code>timer_tb.v</code>, which you should augment with your own test cases. You can use <code>make timer</code> to compile and run the test bench.</p>
+
+<h2>Testing/Debugging the Timer Circuit</h2>
+
+<p>To confirm that the timer circuit is working, you will want to check/test for at least the following behaviors. The provided test bench does not test all of these.</p>
+<ul>
+    <li><code>cycle</code> matches the value of the cycle counter register only when the MIPS datapath requests to read the current time.</li>
+    <li><code>TimerInterrupt</code> is 1 after the cycle counter register matches the interrupt cycle register and stays 1 until the interrupt is acknowledged or reset.</li>
+    <li><code>TimerAddress</code> is 1 only when the MIPS datapath requests to send or receive data to/from the timer.</li>
+    <li>The cycle counter register countinuously counts up, except when <code>reset</code> is 1.</li>
+    <li>The interrupt cycle register updates its value when a timer interrupt is requested.</li>
+</ul>
+
+<p>The length of the test bench's output will depend on the behavior of your timer circuit.</p>
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+    <div class="alert alert-danger" role="alert">
+If you get "Unable to parse grader results", that means that your circuit is running for more or fewer cycles than we were expecting, which makes grading very very hard.</div>
+
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+  .register-table {
+    width: 100%;
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+  }
+</style>

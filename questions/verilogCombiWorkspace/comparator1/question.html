@@ -1,0 +1,226 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+<h2>1-bit Comparator Specification</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<pl-hidden-hints>
+  <pl-hint hint-name="Modular Design (Comparator explanation)">
+<iframe id="kmsembed-1_pzz75ih7" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_pzz75ih7/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/modular_design.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>In the preflight, we introduced you to a 1-bit comparator. You can use the tutorial above to refresh your memory if you wish. We defined the expected or desired behavior of the 1-bit comparator with the truth table below.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<table class="table table-striped table-bordered table-condensed truth-table" border="1">
+    <tbody>
+        <tr>
+            <td>Input<br>Meaning</td>
+          <td><code>p<sub>i</sub>q<sub>i</sub></code></td>
+          <td><code>a<sub>i</sub>b<sub>i</sub></code></td>
+          <td>Output<br>Meaning</td>
+          <td><code>p<sub>o</sub>q<sub>o</sub></code></td>
+        </tr>
+        <tr>
+            <td>A=B</td>
+            <td>00</td>
+            <td>00</td>
+            <td>A=B</td>
+            <td>00</td>
+        </tr>
+        <tr>
+            <td>A=B</td>
+            <td>00</td>
+            <td>01</td>
+            <td>A&lt;B</td>
+            <td>01</td>
+        </tr>
+        <tr>
+            <td>A=B</td>
+            <td>00</td>
+            <td>10</td>
+            <td>A&gt;B</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>A=B</td>
+            <td>00</td>
+            <td>11</td>
+            <td>A=B</td>
+            <td>00</td>
+        </tr>
+        <tr>
+            <td>A&lt;B</td>
+            <td>01</td>
+            <td>00</td>
+            <td>A&lt;B</td>
+            <td>01</td>
+        </tr>
+        <tr>
+            <td>A&lt;B</td>
+            <td>01</td>
+            <td>01</td>
+            <td>A&lt;B</td>
+            <td>01</td>
+        </tr>
+        <tr>
+            <td>A&lt;B</td>
+            <td>01</td>
+            <td>10</td>
+            <td>A&lt;B</td>
+            <td>01</td>
+        </tr>
+        <tr>
+            <td>A&lt;B</td>
+            <td>01</td>
+            <td>11</td>
+            <td>A&lt;B</td>
+            <td>01</td>
+        </tr>
+        <tr>
+            <td>A&gt;B</td>
+            <td>10</td>
+            <td>00</td>
+            <td>A&gt;B</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>A&gt;B</td>
+            <td>10</td>
+            <td>01</td>
+            <td>A&gt;B</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>A&gt;B</td>
+            <td>10</td>
+            <td>10</td>
+            <td>A&gt;B</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>A&gt;B</td>
+            <td>10</td>
+            <td>11</td>
+            <td>A&gt;B</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>Error</td>
+            <td>11</td>
+            <td>00</td>
+            <td>Error</td>
+            <td>11</td>
+        </tr>
+        <tr>
+            <td>Error</td>
+            <td>11</td>
+            <td>01</td>
+            <td>Error</td>
+            <td>11</td>
+        </tr>
+        <tr>
+            <td>Error</td>
+            <td>11</td>
+            <td>10</td>
+            <td>Error</td>
+            <td>11</td>
+        </tr>
+        <tr>
+            <td>Error</td>
+            <td>11</td>
+            <td>11</td>
+            <td>Error</td>
+            <td>11</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+    <div class="col-sm-6">
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/1bit_comparator.png" width="500"></pl-figure>
+    </div>
+  </div>
+</div>
+
+<h2>Instructions</h2>
+<p>In the workspace below, we provide you with a buggy Verilog implementation of the 1-bit comparator (<code>comparator1.v</code>). Using the debugging resources and tools that we have taught you so far, debug the circuit. Try to make as few edits to the provided <code>comparator1.v</code> as possible. You will need to write your own test bench, but we provide some test cases to help you get started.</p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Error Cheat Sheet">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/verilog_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Example Bug Finding Using Waveform Viewer">
+<pl-template directory="clientFilesCourse" file-name="tutorials/verilog_bugs/waveform_bugs.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Waveform Viewer Primer">
+    <pl-template directory="clientFilesCourse" file-name="waveform_viewer.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+<h2>Compiling, Running and Testing</h2>
+<p>We provide a partial test bench. Add more test cases to your test bench to help you debug the code. You can compile your code with the test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o comparator1_exe comparator1.v comparator1_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'comparator1_exe' which can then be executed by the following command:</p>
+
+<pl-code language="text">
+     ./comparator1_exe
+</pl-code>
+
+<p>Alternatively, you can use the <code>Makefile</code> to do this all for you with the following command:</p>
+
+<pl-code language="text">
+     make comparator1
+</pl-code>
+
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

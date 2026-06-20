@@ -1,0 +1,96 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Videos">
+<iframe id="kmsembed-1_h0z03dxj" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_h0z03dxj/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_jufl7c73" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_jufl7c73/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_qsblz6oc" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_qsblz6oc/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-hint>
+<pl-hint hint-name="ISAs">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/ISAs.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="R-type instructions">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/r-type.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="I-type instructions">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/i-type.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Examples">
+<pl-template directory="clientFilesCourse" file-name="tutorials/07_MIPS/arith_machine_examples.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions_explainer.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p> 
+In this problem, you are given a MIPS instruction and the values that are stored in registers 1-7 (table below). Please enter the values that are on each labeled bus of the datapath. Enter register addresses in binary (why there are 5 '?'s for 5-bit unsigned binary) and all other data in hexadecimal (why there are 8 '?'s for 8 hexadecimal digits for 32-bit data):
+<p><pl-code language="tasm">{{params.inst}}</pl-code></p>
+</p>
+</pl-question-panel>
+<p>
+Format hexadecimal numbers without any prefixes (correct: 1A, incorrect: 0x1A).</p>
+<pl-overlay width="700" height="480" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_zext.png" directory="clientFilesCourse" alt="See link below for full alt text. There are text boxes over the image to fill in the values for the signals: A_addr, B_addr, W_addr, A_data, B_data, input B of the ALU, output of the ALU (W_data)."></pl-figure>
+    </pl-background>
+    <pl-location left="245" top="15" halign="left">
+      <pl-string-embed answers-name="rs" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="245" top="45" halign="left">
+      <pl-string-embed answers-name="rt" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="245" top="75" halign="left">
+      <pl-string-embed answers-name="rd" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="10" halign="left">
+      <pl-string-embed answers-name="Rrs" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="55" halign="left">
+      <pl-string-embed answers-name="Rrt" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="495" top="125" halign="left">
+      <pl-string-embed answers-name="alu_data2" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="630" top="100" halign="left">
+      <pl-string-embed answers-name="alu_out" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/arith_machine_zext.html" target="_blank">Image description</a>
+</p>
+<pl-question-panel>
+<table class="table table-striped table-bordered table-condensed" style="width:auto;  margin: 0 auto">
+  <tr>
+    <th>Reg Num</th><th>Value (R[Reg Num])</th><th></th><th>Reg Num</th><th>Value (R[Reg Num])</th>
+    <th></th><th>Reg Num</th><th>Value (R[Reg Num])</th><th></th><th>Reg Num</th><th>Value (R[Reg Num])</th>
+  </tr>
+  <tr>
+    <td><code>$0</code></td><td>0x00000000</td><td></td>
+    <td><code>$1</code></td><td>{{params.reg1}}</td><td></td>
+    <td><code>$2</code></td><td>{{params.reg2}}</td><td></td>
+    <td><code>$3</code></td><td>{{params.reg3}}</td>
+  </tr>
+  <tr>
+    <td><code>$4</code></td><td>{{params.reg4}}</td><td></td>
+    <td><code>$5</code></td><td>{{params.reg5}}</td><td></td>
+    <td><code>$6</code></td><td>{{params.reg6}}</td><td></td>
+    <td><code>$7</code></td><td>{{params.reg7}}</td>
+  </tr>
+</div>
+</table>
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>
+</pl-question-panel>
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_a2emc1xj">Example Solution Video</a></p>
+</pl-answer-panel>

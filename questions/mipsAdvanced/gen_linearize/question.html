@@ -1,0 +1,111 @@
+<pl-question-panel>
+<markdown>
+## Learning Objectives
+
+This lab involves writing MIPS procedures. Specifically, the concepts involved are:
+
+1. Arrays, pointers, and structures in MIPS  
+2. Writing recursive functions in MIPS
+</markdown>
+
+<strong>This lab reflects the format and structure you should expect in future quiz questions that have recursion or linked data structures!</strong>
+
+<div id="instructions">
+<h2>Instructions</h2>
+    <p>
+        Translate the C code below to MIPS assembly. You will need to follow MIPS calling conventions to implement the code correctly. We provide the MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger.
+
+    </p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="How to interpret/modify the test case">
+<markdown>
+`test0_array` is the space allocated for `array` and is where your final value should be stored. You need to allocate enough space here for your final `array`.
+
+`test0_length` is the length of `array`. This helps the debugger know how many values to print for `array`. It's value should correspond to the expected length of `array`.
+
+There are three nodes `test0_node`, `p0_2e90`, and `p0_2eb0`. `test0_node` is the head of a linked list, so the initial value of `node_t *next` is the address indicated by `test0_node`. Each node has five values. 
+
+<pl-figure file-name="list_diagram.png" directory="clientFilesQuestion"></pl-figure>
+The first value represent the address that is stored in the pointer (e.g., `p0_2eb0` or 0 for `NULL`). These pointer names are generated to reflect randomly generated pointers (except `NULL`). There is a label that matches each pointer (except `NULL`). This label is the address each pointer is pointing to. 
+
+The remaining values are four integers that are part of `data`. You should expect to see these values in the final value of `array`.
+
+Highly recommend that you try removing or adding nodes or modifying the contents of some nodes during your testing.
+</markdown>
+  </pl-hint>
+</pl-hidden-hints>
+
+
+<h4>C Code</h4>
+<pl-code language="c++">
+struct node_t {
+    node_t *next;
+    int data[4];
+};
+
+int *linearize(node_t *node, int *array) {
+   if (node == NULL) {
+       return NULL;
+   }
+
+   for (int i = 0; i < 4; i++) {
+       *array = node->data[i];
+       array++;
+   }
+
+   return linearize(node->next, array);
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+# Provided test cases build the nodes and allocates array with enough space.
+.align 2
+test0_array: .space 48      # space for array (4*12)
+test0_length: .word 12      # expected length of array
+.align 2
+test0_node:	.word	p0_2e90	18	85	8	86  # first node
+p0_2e90:	.word	p0_2eb0	31	7	50	64  # second node
+p0_2eb0:	.word	0	16	42	47	88      # final node
+
+.text
+.globl linearize
+linearize:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true" show-stack-panel="true">
+</pl-mips-debugger>
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the provided test case. The first integer is the return value of the function. The remaining value are the values of <code>array</code>. You can check your code with the debugger before submitting. You can also change the values for the provided test case to try out different test cases in the debugger.</p>
+</div>
+<pl-code>
+0 18 85 8 86 31 7 50 64 16 42 47 88 
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

@@ -1,0 +1,142 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+
+<pl-hint hint-name="New Instructions">
+<pl-template directory="clientFilesCourse" file-name="tutorials/08_MIPS_control/control_instructions.html" log-tag-warnings="false"></pl-template>
+pl-template>
+</pl-hint>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+  <p>
+    In this question, you will practice finding relevant components on the datapath to help you accomplish the first two steps. Below, you will find some Verilog that describes the functionality of a hypothetical new instruction that we might want to implement. A portion of the Verilog is highlighted in red (data) or green (address). Click the corresponding checkbox in the diagram that matches the highlighted text.
+  </p>
+  <p>
+    Note 1: It matters whether the red highlighted text is inside or includes a bracket. Inside the bracket is an address. Including the bracket makes something data. For example, R[<span style="color:#00ff00;">rs</span>] and <span style="color:#ff0000;">R[rs]</span> are different buses in the diagram.
+  </p>
+  <p>
+    Note 2: It matters what side of the equals sign a signal appears on. For example, <span style="color:#ff0000;">R[rt]</span> = X and X = <span style="color:#ff0000;">R[rt]</span> are different buses in the diagram!
+  </p>
+
+<p>
+    Click on the checkbox of the bus that corresponds to the highlighted text.
+</p>
+</pl-question-panel>
+<p>
+ <font size="5">{{{params.code}}}</font>
+</p>
+
+<pl-hide-in-panel answer="true">
+<pl-overlay width="700" height="500" clip="false">
+    <pl-background>
+      <pl-figure file-name="datapath.png" directory="clientFilesQuestion" alt="Full image description is available at the link below. Overlaid on the image are checkboxes for the following signals: PC, nextPC, inst, rs, rt, W_addr, W_data, A_data, B_data, imm16 (input to zero extender), sign extended immediate, zero extended immediate."></pl-figure>
+    </pl-background>
+    <pl-location left="160" top="50">
+      <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{feedback.checkedPC}}></input>
+    </pl-location>
+    <pl-location left="{{params.nextLeft}}" top="{{params.nextRight}}">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{feedback.checkednextPC}}></input>
+    </pl-location>
+    <pl-location left="160" top="205">
+      <input type="checkbox" name="address" value="address" style="outline:1px solid #ff0000" {{feedback.checkedaddress}}></input>
+    </pl-location>
+    <pl-location left="275" top="150">
+      <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{feedback.checkedrs}}></input>
+    </pl-location>
+    <pl-location left="275" top="175">
+      <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{feedback.checkedrt}}></input>
+    </pl-location>
+    <pl-location left="325" top="200">
+      <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{feedback.checkedrd}}></input>
+    </pl-location>
+    <pl-location left="280" top="400">
+      <input type="checkbox" name="imm16" value="imm16" style="outline:1px solid #ff0000" {{feedback.checkedimm16}}></input>
+    </pl-location>
+    <pl-location left="490" top="150">
+      <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{feedback.checkedRrs}}></input>
+    </pl-location>
+    <pl-location left="490" top="175">
+      <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{feedback.checkedRrt}}></input>
+    </pl-location>
+    <pl-location left="465" top="399">
+      <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{feedback.checkedzext}}></input>
+    </pl-location>
+    <pl-location left="465" top="357">
+      <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{feedback.checkedsext}}></input>
+    </pl-location>
+    <pl-location left="375" top="233">
+      <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{feedback.checkedRrd}}></input>
+    </pl-location>
+</pl-overlay>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/arith_machine_full.html" target="_blank">Image description</a>
+</p>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+<p>{{{feedback.not_enough}}}</p>
+<p>{{{feedback.too_many}}}</p>
+</pl-submission-panel>
+
+
+<pl-answer-panel>
+<p>{{{params.feedback}}}</p>
+
+  <pl-overlay width="700" height="500" clip="false">
+      <pl-background>
+        <pl-figure file-name="datapath.png" directory="clientFilesQuestion"></pl-figure>
+      </pl-background>
+      <pl-location left="160" top="50">
+        <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{correct_answers.PC}}></input>
+      </pl-location>
+    <pl-location left="{{params.nextLeft}}" top="{{params.nextRight}}">
+      <input type="checkbox" name="nextPC" value="nextPC" style="outline:1px solid #ff0000" {{correct_answers.nextPC}}></input>
+    </pl-location>
+    <pl-location left="160" top="205">
+      <input type="checkbox" name="address" value="address" style="outline:1px solid #ff0000" {{correct_answers.address}}></input>
+    </pl-location>
+      <pl-location left="275" top="150">
+        <input type="checkbox" name="rs" value="rs" style="outline:1px solid #ff0000" {{correct_answers.rs}}></input>
+      </pl-location>
+      <pl-location left="275" top="175">
+        <input type="checkbox" name="rt" value="rt" style="outline:1px solid #ff0000" {{correct_answers.rt}}></input>
+      </pl-location>
+      <pl-location left="325" top="200">
+        <input type="checkbox" name="rd" value="rd" style="outline:1px solid #ff0000" {{correct_answers.rd}}></input>
+      </pl-location>
+      <pl-location left="280" top="400">
+        <input type="checkbox" name="imm16" value="imm16" style="outline:1px solid #ff0000" {{correct_answers.imm16}}></input>
+      </pl-location>
+      <pl-location left="490" top="150">
+        <input type="checkbox" name="Rrs" value="Rrs" style="outline:1px solid #ff0000" {{correct_answers.Rrs}}></input>
+      </pl-location>
+      <pl-location left="490" top="175">
+        <input type="checkbox" name="Rrt" value="Rrt" style="outline:1px solid #ff0000" {{correct_answers.Rrt}}></input>
+      </pl-location>
+      <pl-location left="465" top="399">
+        <input type="checkbox" name="zext" value="zext" style="outline:1px solid #ff0000" {{correct_answers.zext}}></input>
+      </pl-location>
+      <pl-location left="465" top="357">
+        <input type="checkbox" name="sext" value="sext" style="outline:1px solid #ff0000" {{correct_answers.sext}}></input>
+      </pl-location>
+      <pl-location left="375" top="233">
+        <input type="checkbox" name="Rrd" value="Rrd" style="outline:1px solid #ff0000" {{correct_answers.Rrd}}></input>
+      </pl-location>
+  </pl-overlay>
+</pl-answer-panel>

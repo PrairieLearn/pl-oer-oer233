@@ -1,0 +1,22 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_lntqat9p" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_lntqat9p/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_9bn1ks60" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_9bn1ks60/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+
+<p>A true data dependency is created when an instruction writes to a register and a following instruction reads from that same register. When we add pipelining to a datapath, this data dependency can become a data hazard: A dependent instruction attempts to read from the register file before the desired data has been written to the register file. Previously, we used forwarding to resolve data hazards, but sometimes this solution is insufficient.</p>
+
+<p>Sometimes a data dependency cannot be resolved by forwarding alone because the value that we want to write to the register file (the desired data) is not created before dependent instructions need to perform calculations using the desired data. For example, in our 5-stage pipeline, this happens when a load instruction is followed by an arithmetic/logical operation that needs the data from data memory. In these situations, we need to stall the pipeline. We stall instructions in the decode stage until the data they need is stored somewhere in a pipeline register or the register file.</p>
+
+<p>Branches come in two forms: conditional (e.g., <code>beq</code> or <code>bne</code>) or unconditional (e.g., <code>j</code> and <code>jr</code>). Branch instructions can create control hazards in our datapath, that we can fix using flushes. We flush a pipeline when we realize that we fetched the wrong instruction after a branch (unconditional or conditional) instruction. Because we don't know what instruction is stored in instruction memory until we have decoded it, we need to predict which instruction we think is most likely to be executed next. Since most instructions increment the Program Counter (PC), the best prediction is to increment PC. When this prediction is wrong, we need to flush the erroneous instructions out of the pipeline. The number of instructions we flush will depend on how many cycles it takes for us to determine which instruction the branch instruction should have fetched originally. When we know which instruction should have been fetched, we call this <i>resolving</i> the branch.</p>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/15_stalls_flushes/stalling.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/15_stalls_flushes/flushing.html" log-tag-warnings="false"></pl-template>
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

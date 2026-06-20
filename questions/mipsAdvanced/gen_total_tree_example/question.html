@@ -1,0 +1,119 @@
+<pl-question-panel>
+<div id="instructions">
+<h2>Instructions</h2>
+    <p>
+        Translate the C code below to MIPS assembly. You will need to follow MIPS calling conventions to implement the code correctly. We provide the MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>. We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger.
+
+    </p>
+
+<h4>C Code</h4>
+<pl-code language="c++">
+struct node_t {
+    node_t *left;
+    node_t *right;
+    int *data;
+};
+int total_tree(node_t *root) {
+    if (root == NULL) {
+        return 0;
+    }
+
+    int total = 0;
+    if (root->data != NULL) {
+        total += *(root->data);
+    }
+
+    total += total_tree(root->left);
+    total += total_tree(root->right);
+
+    return total;
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+given_test0:  .word t0xe86050 t0xe86110 t0xe86030
+t0xe86030:  .word 22
+t0xe86050:  .word t0xe86090 t0xe860d0 t0xe86070
+t0xe86070:  .word 37
+t0xe86090:  .word 0 0 t0xe860b0
+t0xe860b0:  .word 4
+t0xe860d0:  .word 0 0 t0xe860f0
+t0xe860f0:  .word 10
+t0xe86110:  .word t0xe86150 t0xe86190 t0xe86130
+t0xe86130:  .word 45
+t0xe86150:  .word 0 0 t0xe86170
+t0xe86170:  .word 56
+t0xe86190:  .word 0 0 t0xe861b0
+t0xe861b0:  .word 18
+.align 2
+given_test1:  .word t0xe86210 t0xe863b0 t0xe861f0
+t0xe861f0:  .word 93
+t0xe86210:  .word t0xe86250 t0xe86310 t0xe86230
+t0xe86230:  .word 20
+t0xe86250:  .word t0xe86290 t0xe862d0 t0xe86270
+t0xe86270:  .word 5
+t0xe86290:  .word 0 0 t0xe862b0
+t0xe862b0:  .word 96
+t0xe862d0:  .word 0 0 t0xe862f0
+t0xe862f0:  .word 72
+t0xe86310:  .word t0xe86350 t0xe86370 t0xe86330
+t0xe86330:  .word 62
+t0xe86350:  .word 0 0 0
+t0xe86370:  .word 0 0 t0xe86390
+t0xe86390:  .word 54
+t0xe863b0:  .word t0xe863f0 t0xe86490 t0xe863d0
+t0xe863d0:  .word 21
+t0xe863f0:  .word t0xe86410 t0xe86450 0
+t0xe86410:  .word 0 0 t0xe86430
+t0xe86430:  .word 29
+t0xe86450:  .word 0 0 t0xe86470
+t0xe86470:  .word 69
+t0xe86490:  .word t0xe864d0 t0xe864f0 t0xe864b0
+t0xe864b0:  .word 97
+t0xe864d0:  .word 0 0 0
+t0xe864f0:  .word 0 0 t0xe86510
+t0xe86510:  .word 53
+
+.text
+.globl total_tree
+total_tree:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true" show-stack-panel="true">
+</pl-mips-debugger>
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the first two originally provided test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+</div>
+<pl-code>
+192 
+671 
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

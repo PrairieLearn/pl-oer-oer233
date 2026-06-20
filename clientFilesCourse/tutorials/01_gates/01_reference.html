@@ -1,0 +1,159 @@
+<pl-question-panel>
+<p><iframe id="kmsembed-1_onnp0w6w" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_onnp0w6w/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe id="kmsembed-1_rw8ocfrk" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_rw8ocfrk/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe style="width: 25vh;" src="https://www.youtube.com/embed/q1QwC3YlHG0" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe> <iframe style="width: 25vh;" src="https://www.youtube.com/embed/TtqZ-DwUYk4" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe> <iframe id="kmsembed-1_nk0f0mkr" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_nk0f0mkr/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe> <iframe id="kmsembed-1_sgbhvelb" class="kmsembed" style="width: 25vh;" title="Kaltura Player" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_sgbhvelb/uiConfId/26883701/pbc/99753341" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *; fullscreen *; encrypted-media *"></iframe></p>
+
+<h2>Learning Objectives</h2>
+
+<p>The central organizing concept of computer hardware is that we store state (e.g., in RAM) and then manipulate that state (i.e., perform calculations) at regular intervals. We store state information as 1s and 0s, which then requires us to use Boolean functions to perform our state manipulations. In this class, you will need to be able to fluently translate between four representations of Boolean functions: Boolean algebraic expressions, truth tables, circuit diagrams, and Verilog hardware description language. These four representations are mathematically equivalent but help us perform different tasks more easily.</p>
+
+<pl-figure file-name="4Booleans.png" alt="Boolean algebra, truth table, circuit diagram, and Verilog representations of the NOT, AND, OR, and XOR Boolean operators"></pl-figure>
+
+<p></p>
+<p>Because Boolean algebra represents everything in terms of the AND, OR, and NOT operators, those are the primary operations we use. We can construct an XOR function from these basic operators ($x \oplus y = x'\cdot y + x\cdot y'$). The XOR is very useful, providing a circuit that can act as an odd-even detection circuit (outputs 1 when the number of input bits that are 1 is odd) or a selective inverter circuit (for z = x XOR y, z = x when y = 0 and z = x' when y = 1).</p>
+
+<p>Bitwise logical operators (<code>&amp;</code>, <code>|</code>, <code>~</code>, and <code>^</code>) perform logical operations on pairs of bits. In contrast, logical operators (<code>&amp;&amp;</code>, <code>||</code>, and <code>!</code>) perform logical operations on entire bitstrings, treating 0 as <code>False</code> and everything that is not 0 as <code>True</code>.</p>
+
+
+<h2>Bitwise Logical Example (x = 89 &amp; 101 and y = 89 | 101)</h2>
+<p>Bitwise logical operators (a.k.a. Bitwise operators) treat variables as individual bits. Each individual bit of the output is a function of the two bits in the same bit position. For example, the two least-significant bits of 89 and 101 are both 1, so the least significant bit of the output is 1 &amp; 1 = 1.&nbsp; In contrast, the third least significant bits of 89 and 101 are 0 and 1 respectively, so 0 &amp; 1 = 0.</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>&amp;</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>
+Example 2, the two least-significant bits of 89 and 101 are both 1, so the least significant bit of the output is 1 | 1 = 1.&nbsp; The third least significant bits of 89 and 101 are 0 and 1 respectively, so 0 | 1 = 1.</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>|</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Logical Example&nbsp;(x = 89 &amp;&amp; 101)</h2>
+<p>Logical operations treat variables holistically as Boolean values (i.e., a single true or false). Anything that is not 0 is <code>True</code>. For example, the numbers 89 and 101 are both treated as <code>True</code> because they are not 0. If a logical expression evaluates to <code>False</code>, it outputs 0 (i.e., 00000000). If a logical expression evaluates to <code>True</code>, it outputs 1 (i.e., 00000001). In the example below, the operator is actually performing <code>True</code> &amp;&amp; <code>True</code>, which outputs <code>True</code> (00000001).</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>&amp;&amp;</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>=</p>
+<table style="border-collapse: collapse; width: 30%;" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">0</td>
+            <td style="width: 12.4869%; text-align: center;">1</td>
+        </tr>
+    </tbody>
+</table>
+<p>Supplemental Optional Reading: Mano &amp; Kime 4th Ed. , 2.1</p></pl-question-panel>
+<p>Mark as read</p>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

@@ -1,0 +1,78 @@
+{
+  "uuid": "92000e1f-db1c-47a3-be1f-bce94585b874",
+  "type": "Homework",
+  "title": "Review",
+  "module": "Week13",
+  "set": "HW",
+  "number": "13",
+  "multipleInstance": false,
+  "maxPoints": 75,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-11-19T00:00:00",
+      "endDate": "2026-12-02T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-12-02T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Review",
+      "questions": [
+        {
+          "id": "binary/Arithmetic_modulus",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "data_mem/load_or_store",
+          "points": 2,
+          "maxPoints": 20
+        },
+        {
+          "id": "mips_inbrowser/math_recursion_randmath",
+          "points": 10,
+          "maxPoints": 10,
+          "triesPerVariant": 20
+        },
+        {
+          "id": "cache/lru_data_6_mod",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/lru3_data_4_mod",
+          "points": 10,
+          "triesPerVariant": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/assoc_data_4",
+          "points": 10,
+          "triesPerVariant": 5,
+          "maxPoints": 20
+        }
+      ]
+    }
+  ]
+}

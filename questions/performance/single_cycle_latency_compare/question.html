@@ -1,0 +1,126 @@
+<pl-question-panel>
+  <p>Consider the single-cycle datapath below. The table below lists the component latencies of several components. Any components that are not listed (e.g., multiplexers) can be considered to be zero.</p>
+
+  <div class="center-container">
+    <pl-figure file-name="single_cycle_datapath.png" directory="clientFilesQuestion" width="600px"></pl-figure>
+  </div>
+  <br>
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Latency in ns</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td>${{params.inst_mem0}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>${{params.reg_read0}}$</td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td>${{params.alu0}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>${{params.data_mem0}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>${{params.reg_write0}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <p>
+    The shortest clock period for the single-cycle datapath is equal to the worst-case scenario path delay from a register read to a register write (note: this includes both registers in the register file and the program counter). The execution of every instruction starts by reading the address from the Program Counter Register. Use the component latencies above to determine a) the shortest clock period of the single-cycle datapath, b) the latency of the single-cycle datapath to run a single instruction, c) the amount of time it takes the single-cycle datapath to run 100 instructions, and d) the throughput of instructions in one second. Be careful to trace all possible pathways. The worst-case pathway may change based on the specific component latencies.
+  </p>
+</pl-question-panel>
+<p>Determine the following performance metrics of the datapath.</p>
+<div style="text-align: center;">
+  <p>Shortest clock period</p>
+  <p><pl-integer-input answers-name="sclock0" label = "Clock period = " suffix="ns"></pl-integer-input></p>
+  <p>Latency of executing one instruction</p>
+  <p><pl-integer-input answers-name="slatency0" label = "Latency = " suffix="ns/instruction"></pl-integer-input></p>
+  <p>Time to execute 100 instructions</p>
+  <p><pl-integer-input answers-name="s1000" label = "100 instructions =" suffix="ns"></pl-integer-input></p>
+  <p>Number of instructions that execute per second (round to nearest integer)</p>
+  <p><pl-integer-input answers-name="sthroughput0" label = "Throughput = " suffix="instructions/s"></pl-integer-input></p>
+</div>
+
+<pl-question-panel>
+<p>Repeat the same analysis as before with these new component latencies</p>
+<div class="alert alert-danger" role="alert">
+Remember to trace all possible paths to find the worst-case path delay. The scenario below will not use the same "formula" that you used in the scenario above, but it will use the same analysis process of calculating the path delays of multiple paths and finding the max(all path delays).
+</div>
+
+  <div class="center-container">
+    <h4>Component Latencies</h4>
+    <table class="table table-condensed table-striped table-bordered center-table table-sm" style="width: auto;" alt="List of Component Latencies. First column is a list of components. Second column is a list of Latencies in ns.">
+      <tr>
+        <th>Component</th>
+        <th>Latency in ns</th>
+      </tr>
+      <tr>
+        <td>Instruction Memory (read or write)</td>
+        <td>${{params.inst_mem1}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Read</td>
+        <td>${{params.reg_read1}}$</td>
+      </tr>
+      <tr>
+        <td>ALU or Adder</td>
+        <td>${{params.alu1}}$</td>
+      </tr>
+      <tr>
+        <td>Data Memory (read or write)</td>
+        <td>${{params.data_mem1}}$</td>
+      </tr>
+      <tr>
+        <td>Register File Write</td>
+        <td>${{params.reg_write1}}$</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+</pl-question-panel>
+<div style="text-align: center;">
+  <p>Shortest clock period</p>
+  <p><pl-integer-input answers-name="sclock1" label = "Clock period = " suffix="ns"></pl-integer-input></p>
+  <p>Latency of executing one instruction</p>
+  <p><pl-integer-input answers-name="slatency1" label = "Latency = " suffix="ns/instruction"></pl-integer-input></p>
+  <p>Time to execute 100 instructions</p>
+  <p><pl-integer-input answers-name="s1001" label = "100 instructions =" suffix="ns"></pl-integer-input></p>
+  <p>Number of instructions that execute per second (round to nearest integer)</p>
+  <p><pl-integer-input answers-name="sthroughput1" label = "Throughput = " suffix="instructions/s"></pl-integer-input></p>
+</div>
+
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+  }
+  .d-inline-block {
+    width: 70%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 30%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>

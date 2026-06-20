@@ -1,0 +1,20 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/parsons_store",
+    "example": false,
+    "function_name": "parsons_store",
+    "question_name": "store",
+    "s_name": ["word_soln", "byte_soln"],
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "length": 10,
+            "name": "test0",
+            "seed": 13
+        }
+    ]
+}

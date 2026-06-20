@@ -1,0 +1,59 @@
+<h2>Multiplication Circuit and FSM</h2>
+<p>The multiplication ASIC circuit (below) will consist of three parts: state storage, state manipulation, and control</p>
+
+<h3>State storage</h3>
+<p>The algorithm stores the value (or <span style="color:#ff0000;">data</span>) of 3 variables: <span style="color:#ff0000;">A</span> (2N bits), <span style="color:#ff0000;">B</span> (N bits), and <span style="color:#ff0000;">P</span> (2N bits). We use one register to store each variable. These registers have an <code style="color:#0000ff;">EN</code> to control when we write to them. We may not want to write to all of them at the same time, so they each get their own "load" signal, Load A (<span style="color:#0000ff;">LA</span>), Load B (<span style="color:#0000ff;">LB</span>), and Load P (<span style="color:#0000ff;">LP</span>).</p>
+
+<pl-figure file-name="tutorials/06_multiplication/registers.png" directory="clientFilesCourse" alt="Datapath of a Application Specific Integrated Circuit for multiplication"></pl-figure>
+
+<h3>State manipulations</h3>
+<p>Let's consider how each state variable can be manipulated individually.</p>
+
+<div class="alert alert-info" role="alert">
+Reminder: A<sup>+</sup> means the value is stored AFTER the next positive clock edge. For example, P<sup>+</sup> = P + A means that the sum of the current values of P and A will become the new value stored in P after the next positive clock edge.
+</div>
+
+<h5>State manipulations of A</h5>
+<p>We perform only two potential state manipulations to <span style="color:#ff0000;">A</span> (i.e., assign a new value to <span style="color:#ff0000;">A</span>).</p>
+<ol>
+	<li>Store a new, zero-extended multicand in <span style="color:#ff0000;">A</span>. The zero-extend operation is illustrated by appending <code>N'b0</code> to the left of a bus shown in the figure below. <code>A<sup>+</sup> = { N'b0, X }</code></li>
+	<li>Shift <span style="color:#ff0000;">A</span> to the left: <code>A<sup>+</sup> = A << 1;</code></li>
+</ol>
+
+<div class="alert alert-info" role="alert">
+(<code>{ }</code> means bundle the wires in-between into a new bus. Wires on the left are in the more significant bit positions. For example, if <code>X==0x4</code>, <code>{ N'b0, X } == 0x04</code> not <code>0x40</code>.
+</div>
+
+<p>Since we have two options for the next-state of A, we can use a multiplexer to <span style="color:#0000ff;">choose</span> between them, using a control signal Select A <code style="color:#0000ff;">SA</code>.</p>
+
+<h5>State manipulations of B</h5>
+<p>We perform only two potential state manipulations to B (i.e., assign a new value to B).</p>
+<ol>
+	<li>Store a new multicand in <span style="color:#ff0000;">B</span>: <code>B<sup>+</sup> = Y</code></li>
+	<li>Shift <span style="color:#ff0000;">B</span> to the right: <code>B<sup>+</sup> = B >> 1;</code></li>
+</ol>
+
+<p>Since we have two options for the next-state of <span style="color:#ff0000;">B</span>, we can use a multiplexer to <span style="color:#0000ff;">choose</span> between them, using a control signal Select B <code style="color:#0000ff;">SB</code>.</p>
+
+<h5>State manipulations of P</h5>
+<p>We perform only two potential state manipulations to <span style="color:#ff0000;">P</span> (i.e., assign a new value to <span style="color:#ff0000;">P</span>).</p>
+<ol>
+	<li>Initialize <span style="color:#ff0000;">P</span> to 0: <code>P<sup>+</sup> = 0;</code></li>
+	<li>Add the current value of <span style="color:#ff0000;">A</span> to <span style="color:#ff0000;">P</span>: <code>P<sup>+</sup> = P + A;</code></li>
+</ol>
+
+<p>Since we have two options for the next-state of <span style="color:#ff0000;">P</span>, we can use a multiplexer to <span style="color:#0000ff;">choose</span> between them. Since we also need an adder, we hide this multiplexer inside an ALU that outputs 0 when a <span style="color:#0000ff;">control</span> signal <span style="color:#0000ff;">OP</span>==0 and outputs addition when <span style="color:#0000ff;">OP</span>==1.</p>
+
+<p>Side note 1: The ALU module has its own inputs A and B. The A and B inside the ALU are NOT the same as the values stored in registers A and B. Every module can use whatever variable names it wants to internally. Similarly, registers A, B, and P all have their own D inputs, but each D input is a different instance of that variable in a different instance of the register module.</p>
+
+<pl-figure file-name="tutorials/06_multiplication/state manipulations.png" directory="clientFilesCourse" alt="Datapath of a Application Specific Integrated Circuit for multiplication"></pl-figure>
+
+<h3>Control</h3>
+<p>We need to make three major decisions about the behavior of our circuit: 1) when to wait or start a new calculation (i.e., our function is not called or called), 2) when to continue or stop a current calculation (i.e., <code>B != 0</code>), and 3) when to add A to P or not based on the least-significant bit of B (<code>(B & 1) == 1</code>). Our control FSM therefore needs three pieces of information to create the program that controls our circuit: When to <span style="color:#0000ff;">START (S)</span>, whether B is 0 (<span style="color:#0000ff;">Zero (Z)</span>) and the least-significant bit of B (<span style="color:#0000ff;">B_Q[0] (B)</span>. These three signals (SZB) are the inputs to our control FSM. The outputs of our control FSM are all of the control signals we identified earlier: <span style="color:#0000ff;">LA</span>, <span style="color:#0000ff;">LB</span>, <span style="color:#0000ff;">SA</span>, <span style="color:#0000ff;">SB</span>, and <span style="color:#0000ff;">OP</span>. We also need one more control signal <span style="color:#0000ff;">DONE (D)</span> to indicate that our computation is complete (this is what the <code style="color:#0000ff;">return</code> statement does in the C code.</p>
+
+<pl-figure file-name="tutorials/06_multiplication/mult_datapath.png" directory="clientFilesCourse" alt="Datapath of a Application Specific Integrated Circuit for multiplication"></pl-figure>
+
+<p>You will explore how to determine the states and state transitions of the FSM during class.</p>
+
+<h3>Datapath vs. Control</h3>
+<p>The circuit components described in State Storage and State Manipulations - registers, shifters, MUXes, and ALU - are the <span style="color:#ff0000;">datapath</span> of the ASIC. The FSM is the <span style="color:#0000ff;">control</span> part of the ASIC.</p>

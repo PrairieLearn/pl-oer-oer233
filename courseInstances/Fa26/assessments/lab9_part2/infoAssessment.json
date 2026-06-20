@@ -1,0 +1,119 @@
+{
+  "uuid": "eea17b29-2179-4cd5-9ccc-fa3d4e174dee",
+  "type": "Exam",
+  "title": "Lab 9 Part 2 (Done Individually, No Teams!)",
+  "module": "Week9",
+  "set": "Lab",
+  "number": "09.2",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 103,
+      "startDate": "2026-10-17T00:00:00",
+      "endDate": "2026-10-25T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-25T23:59:59",
+      "endDate": "2026-10-26T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 90,
+      "startDate": "2026-10-26T23:59:59",
+      "endDate": "2026-10-27T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-27T12:00:00",
+      "endDate": "2026-10-27T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 70,
+      "startDate": "2026-10-27T23:59:59",
+      "endDate": "2026-10-28T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 60,
+      "startDate": "2026-10-28T12:00:00",
+      "endDate": "2026-10-28T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-10-28T20:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the VM before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "9.2.1 Spimbot IO and interrupt handling",
+      "questions": [
+        {
+          "id": "lab09/sp26_part2",
+          "points": [
+            80,
+            80,
+            65,
+            50,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

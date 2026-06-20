@@ -1,0 +1,1 @@
+Reading from a local int does not require a load word.

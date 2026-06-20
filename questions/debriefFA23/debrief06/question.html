@@ -1,0 +1,33 @@
+<pl-question-panel>
+<pl-code language="c++">
+int shift_add_multiply(unsigned short X, unsigned short Y) {
+   unsigned int A = (unsigned int) X;
+   unsigned short B = Y;
+   unsigned int P = 0;
+
+   while (B != 0) {
+      if ((B & 1) == 1) {
+         P = P + A;
+      }
+      B = B >> 1;
+      A = A << 1;
+   }
+   return P;
+}
+</pl-code>
+
+<p>Why does the shift-add multiplication algorithm work?</p>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+<p>Press "Save & Grade" to submit. The TAs will review answers and award extra credit for thoughtful and accurate answers.</p>
+</pl-question-panel>
+
+<pl-answer-panel>
+
+<p>Thanks! Keep up the amazing work. You rock!</p>
+</pl-answer-panel>

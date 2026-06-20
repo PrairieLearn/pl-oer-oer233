@@ -1,0 +1,7 @@
+// Recursive sum of integers from n to k (inclusive)
+int mips_asm(int n, int k){
+  if (n == k)
+    return k;
+
+  return n + mips_asm(n+1, k);
+}

@@ -1,0 +1,64 @@
+<p> 
+In this problem, you are given a MIPS instruction and the values that are stored in registers 1-7 (table below). Please enter the values that are on each labeled bus of the datapath. Enter register addresses in binary (i.e., 5 '?'s for 5-bit unsigned binary) and all other data in hexadecimal (i.e., 8 '?'s for 8 hexadecimal digits for 32-bit data):
+<p><pl-code language="tasm">{{params.inst}}</pl-code></p>
+</p>
+<p>
+Format hexadecimal numbers without any prefixes (correct: 1A, incorrect: 0x1A).</p>
+<pl-overlay width="700" height="480" clip="false">
+    <pl-background>
+      <pl-figure file-name="arith_machine_zext.png" directory="clientFilesCourse" alt="See link below for full alt text. There are text boxes over the image to fill in the values for the signals: A_addr, B_addr, W_addr, A_data, B_data, input B of the ALU, output of the ALU (W_data)."></pl-figure>
+    </pl-background>
+    <pl-location left="245" top="15" halign="left">
+      <pl-string-embed answers-name="rs" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="245" top="45" halign="left">
+      <pl-string-embed answers-name="rt" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="245" top="75" halign="left">
+      <pl-string-embed answers-name="rd" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="10" halign="left">
+      <pl-string-embed answers-name="Rrs" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="450" top="55" halign="left">
+      <pl-string-embed answers-name="Rrt" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="495" top="125" halign="left">
+      <pl-string-embed answers-name="alu_data2" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+    <pl-location left="630" top="100" halign="left">
+      <pl-string-embed answers-name="alu_out" show-help-text="false" placeholder="????????" ignore-case="true" remove-leading-trailing="true" size="75"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<p>
+<pl-file-download file-name="alt_text/arith_machine_zext.html" directory="clientFilesCourse" force-download="false" label = "Image description"></pl-file-download>
+</p>
+
+<table class="table table-striped table-bordered table-condensed" style="width:auto;  margin: 0 auto">
+  <tr>
+    <th>Reg Num</th><th>Value (R[Reg Num])</th><th></th><th>Reg Num</th><th>Value (R[Reg Num])</th>
+    <th></th><th>Reg Num</th><th>Value (R[Reg Num])</th><th></th><th>Reg Num</th><th>Value (R[Reg Num])</th>
+  </tr>
+  <tr>
+    <td><code>$0</code></td><td>0x00000000</td><td></td>
+    <td><code>$1</code></td><td>{{params.reg1}}</td><td></td>
+    <td><code>$2</code></td><td>{{params.reg2}}</td><td></td>
+    <td><code>$3</code></td><td>{{params.reg3}}</td>
+  </tr>
+  <tr>
+    <td><code>$4</code></td><td>{{params.reg4}}</td><td></td>
+    <td><code>$5</code></td><td>{{params.reg5}}</td><td></td>
+    <td><code>$6</code></td><td>{{params.reg6}}</td><td></td>
+    <td><code>$7</code></td><td>{{params.reg7}}</td>
+  </tr>
+</div>
+
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_a2emc1xj">Example Solution Video</a></p>
+</pl-answer-panel>

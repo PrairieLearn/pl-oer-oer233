@@ -1,0 +1,31 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_5q413p5d" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_5q413p5d/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_mh9p4dvl" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_mh9p4dvl/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+<p>A statement T is said to be data dependent on statement S if</p>
+
+<ul>
+  <li>S executes before T in the original sequential/scalar program</li>
+  <li>S and T access the same data item</li>
+  <li>At least one of the accesses is a write.</li>
+</ul>
+
+<p>By this definition, we have three types of data dependencies</p>
+<ul>
+  <li>True Dependence: A Read After Write (RAW) dependency</li>
+  <li>Anti Dependence: A Write After Read (WAR) dependency</li>
+  <li>Output Dependence: A Write After Write (WAW) dependency</li>
+</ul>
+<p>When optimizing the performance of our code using various parallelism techniques, we can potentially change the order of execution of various statements in our programs. Dependencies indicate an execution order in our program that must be honored (i.e., if T is dependent on S, we cannot execute T before S). A true dependency is an integral part of the code and can not be removed. Anti-dependence and output dependencies are dependencies are called name dependencies because they can potentially be removed from the code by changing the name of a variable.</p>
+
+<p>Single-Instruction Multiple Data (SIMD) instructions take advantage of potential parallelism in our code by performing multiple loads or multiple arithmetic/logical operations with a single instruction. SIMD instructions use a separate datapath from the one we have discussed so far that has its own vector register file and its own vector ALU. In 32-bit Intel SSE processors, the vector registers store 128 bits and the vector ALU performs operations on 128 bits of data at a time. These vector registers/ALU can be parsed differently based on what data type we are working with. For example, if we were adding 1 to every element of an <code>int</code> (32 bit data type) array, we could load four elements (128/32 = 4) of the array at the same time, perform four integer additions at the same time, and store back to four elements of the array at the same time. In contrast, if we were adding 1 to every element of a <code>char</code> (8 bit data type) array, we could load 16 (128/8 = 16) elements of the array at the same time, perform 16 char additions at the same time, and store back to 16 elements of the array at the same time. We call this process, vectorizing our code.</p>
+
+<p>By performing multiple loads, adds, or stores at the same time, we are changing the execution order of a program. For example, if our original program had a load, add, store, load, add, store, the vectorized code would effectively perform load, load, add, add, store, store. Consequently, when vectorizing our code, we need to make sure that this reordering does not change the order of any dependencies.</p>
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

@@ -1,0 +1,27 @@
+<pl-question-panel>
+<p>
+  This question synthesizes the answers/explanations from the previous two questions. If you get stuck, review the explanations from the previous two questions and try substituting in different values for <code>k</code> into those explanations and see whether they still work.
+</p>
+<p>
+  Consider a system that supports vectorization using an 128-bit vector datapath. First, determine whether the given code can be vectorized for the value <code>k = {{params.k}}</code>. Second, determine the range of values of <code>k</code> for which the loop would be vectorizable. The variables <code>val</code> and <code>LEN2</code> are chosen so that the code does not go outside the array bounds.
+</p>
+
+<pl-code language="cpp">
+  {{params.code}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+
+<div class="alert alert-danger" role="alert">
+Pay attention to the datatype!
+</div>
+
+</pl-question-panel>
+
+Is the code above vectorizable when <code>k = {{params.k}}</code>?
+<pl-multiple-choice answers-name="acc" weight="1">
+  <pl-answer correct={{params.vector}}>Vectorizable</pl-answer>
+  <pl-answer correct={{params.no_vector}}>Not Vectorizable</pl-answer>
+</pl-multiple-choice>
+
+For what values of <code>k</code> is the code vectorizable?
+<pl-integer-input answers-name="low_value" size="3" label="$k \leq$"></pl-integer-input> or <pl-integer-input answers-name="high_value" size="3" label="$k \geq$"></pl-integer-input>

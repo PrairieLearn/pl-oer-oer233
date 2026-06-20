@@ -1,0 +1,174 @@
+{
+  "uuid": "75c765b5-6e09-4945-8311-4d446b10ab5b",
+  "type": "Homework",
+  "title": "Set Associative Caches",
+  "module": "Week10",
+  "set": "GA",
+  "number": "18",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-29T09:00:00",
+      "endDate": "2026-10-30T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-30T23:59:59",
+      "endDate": "2026-11-06T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-11-06T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objective</h2><p>The addresses that our programs access get mapped using a many-to-one mapping scheme. When our programs access multiple data structures, it becomes increasingly likely that the addresses from different data structures will collide due to the many-to-one mapping scheme. These collisions can hurt cache performance. We use set associativity to reduce the impact of these collisions. An n-way set associative collects n cache blocks into a set with the same set index.</p><p>For n-way set associative caches, where n&gt;1, we need a mechanism to decide which block in a set to replace on a cache miss. Because we want to maximize temporal locality, we replace the Least-Recently Used (LRU) cache block in a set. We keep track of which block in a set is the LRU using a finite-state machine.</p><h2>Useful Reminders</h2><ul><li>Number of bits in Block Offset: log<sub>2</sub>(Size of Cache Block in Bytes)</li><li>Number of bits in Set Index: log<sub>2</sub>(Size of Cache in Bytes/Number of Ways/Size of Cache Block in Bytes)</li><li>Block Index: Every block in a set has a block index that matches the set index. We're just changing the names to be slightly more precise.</li><li>Number of bits in main memory address: log<sub>2</sub>(Size of Main Memory in Bytes)</li><li>Number of bits in Tag: Number of bits in main memory address - Number of bits in set index - Number of bits in block offset</li></ul><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Warm-up FSM (new editor)",
+      "questions": [
+        {
+          "id": "fsm_new/lru",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Cache designs",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/components_intel",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "advanceScorePerc": 50,
+      "title": "Tracing changes in cache contents",
+      "questions": [
+        {
+          "id": "cache/lru_4_mod",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 5
+        },
+        {
+          "id": "cache/lru_data_6_mod",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/lru3_data_4_mod",
+          "points": 10,
+          "triesPerVariant": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/assoc_data_4",
+          "points": 5,
+          "triesPerVariant": 5,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Set associativity and mapping collisions",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/thrashing_example",
+          "points": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/thrashing_example2",
+          "points": 15
+        },
+        {
+          "id": "debriefFA21/thrashing",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief21",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

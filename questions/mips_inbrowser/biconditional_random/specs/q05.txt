@@ -1,0 +1,7 @@
+  if (value0 == 0 || value1 != 5)
+    value0 += value1;
+  
+  if (value != 0)
+  	value0 += value1;
+
+  out = value0 & value1;

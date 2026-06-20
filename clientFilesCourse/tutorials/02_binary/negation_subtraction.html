@@ -1,0 +1,25 @@
+<h2>Negating a N-bit two's complement represented number</h2>
+<p>To negate a N-bit two's complement represented number (i.e., multiply by -1), we can take the bitwise complement of the number (a.k.a. flip the bits) and add 1.</p>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/2s comp negation.png" width="500"></pl-figure>
+
+<p>Note: This operation negates numbers and does not convert numbers into two's complement representation.</p>
+
+<h4>N-bit Binary Subtraction</h4>
+<p>We can use this negation operation to perform subtraction (A-B = A+(-B)). Surprisingly, this technique can also be correctly used for modular subtraction for N-bit unsigned binary numbers, except both original number must be positive and you will get overflow if the difference is negative. This is an abuse of notation, but it works often enough </p>
+
+<p>Examples in 4-bit two's complement.</p>
+<ul>
+    <li>5-3 = 5+(-3) = 0101 + 1101 = 0010 = 2, No Overflow</li>
+    <li>3-5 = 3+(-5) = 0011 + 1011 = 1110 = -2, No Overflow</li>
+    <li>-3-6 = -3+(-6) = 1101 + 1010 = 0111 = 7, Overflow</li>
+    <li>15-3: Cannot be done, cannot represent 15.</li>
+</ul>
+
+<p>Examples in 4-bit unsigned binary.</p>
+<ul>
+    <li>5-3 = 5+(-3) = 0101 + 1101 = 0010 = 2, No Overflow</li>
+    <li>3-5 = 3+(-5) = 0011 + 1011 = 1110 = 14, Overflow</li>
+    <li>-3-6: Cannot be done, cannot represent -3</li>
+    <li>15-3 = 15+(-3) = 1111 + 1101 = 1100 = 12, No Overflow</li>
+</ul>

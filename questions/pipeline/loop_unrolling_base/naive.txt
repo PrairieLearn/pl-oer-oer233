@@ -1,0 +1,14 @@
+#Naive loop unrolling would replicate the mul in the loop:
+
+	li $t0, 0 	# i = 0
+	li $t1, 1 	# pow = 1
+	bge $t0, $a1, loop_done
+loop: 
+	mul $t1, $t1, $a0 # pow *= in
+	mul $t1, $t1, $a0 # pow *= in
+	add $t0, $t0, 2
+	blt $t0, $a1, loop
+loop_done:
+
+
+#This would take 7 + 6 ∗ 4 + 4 = 35 cycles

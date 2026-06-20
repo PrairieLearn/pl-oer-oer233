@@ -1,0 +1,181 @@
+{
+  "uuid": "9640e2b0-319c-4e38-9ec1-44a10e456017",
+  "type": "Homework",
+  "title": "Cache Basics",
+  "module": "Week10",
+  "set": "GA",
+  "number": "17",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-27T09:00:00",
+      "endDate": "2026-10-28T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-28T23:59:59",
+      "endDate": "2026-11-04T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 50,
+      "startDate": "2026-11-04T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<h2>Learning Objective</h2><p>Given a cache configuration, you will need to determine the number of bytes in a cache block and the number of cache blocks in the cache. From the number of bytes in a cache block, you can determine the number of bits you need for the block offset. From the number of blocks in the cache, you can determine the number of bits you need for the block index. Then, you have enough information to parse any address into it the tag, index, and offset.</p><p>When we access a memory address with a load or store instruction (e.g., <code>lw</code>, <code>sw</code>, <code>sb</code>, <code>lb</code>), we parse that address into the tag, index, and offset for the cache. If the tag stored at an index in the cache matches, then we get a cache hit. If not, then we get a cache miss. On a cache miss, we replace the entire cache block, updating the data and tag stored in the cache block.</p><h2>Definitions</h2><ul><li><strong>Main Memory</strong>: The large but slow memory (e.g., 4 GB memory for a 32-bit MIPS system that takes 100-200 cycles to provide information) that stores the data and instructions that our programs need to access.</li><li><strong>Cache</strong>: A small but fast memory (e.g., 32KB that takes 1-2 cycles to provide information) device where we store data or instructions that we recently accessed or predict that we will access soon).<li><strong>Cache Block</strong>: A group of bytes in a cache that are always copied as a unit to/from main memory. Bytes in a cache block are contiguous in memory.</li><li><strong>Block index</strong>: An i-bit unsigned binary code that encodes, which \"row\" of a cache a block is stored in. For a direct-mapped cache, the size n of a block index is calculated as log<sub>2</sub>(Number of Cache Blocks).</li><li><strong>Block Offset</strong>: An i-bit unsigned binary code that encodes which \"column\" of a cache block a byte of data is stored in. The block offset is the same as the o-least-significant bits of the main memory address that maps to that byte of the cache. The size o of a block offset is calculated as log<sub>2</sub>(Number of Bytes in a Cache Block).</li><li><strong>Tag</strong>: A t-bit unsigned binary code stored in a cache block that is the same as the t-most-significant bits of the main memory address that maps to that cache block. The size t of the tag is calculated as the size of the address - size of the index (i) - size of the offset (o).</li><li><strong>Valid bit</strong>: A bit stored in a cache block that indicates whether the data in the cache block belongs to the currently running program (i.e., valid = 1) or not (i.e., valid = 0).</li><li><strong>Cache hit</strong>: When a copy of the data we want to access from main memory is present in the cache. We can determine that a cache hit if both of the following statements are true: 1) there is a cache block whose tag/index combination matches the tag/index combination of the memory address being accessed and 2) that cache block is valid.</li><li><strong>Cache miss</strong>: When a copy of the data we want to access from main memory is NOT present in the cache. We can determine that a cache miss has happened if either of the following statements are true: 1) the cache block is invalid or 2) the tag/index combination in the cache matches the tag/index combination of the memory address being accessed.</li></ul><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Warmup Example",
+      "questions": [
+        {
+          "id": "debriefSP26/debrief17",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "advanceScorePerc": 50,
+      "title": "Cache design and basic behavior",
+      "questions": [
+        {
+          "id": "cache/address_parse_2by2",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/get_data",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/get_data_valid",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Tracking changes in the cache contents",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/direct_16_mod",
+          "points": 5,
+          "triesPerVariant": 3,
+          "maxPoints": 15
+        },
+        {
+          "id": "debriefFA21/spatial",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/load_blocks_6",
+          "points": 10,
+          "triesPerVariant": 3,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Connecting programs and data structures to caches",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "cache/array_to_tio_mod",
+          "points": 10,
+          "triesPerVariant": 5
+        },
+        {
+          "id": "debriefFA21/debrief20b",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief20",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

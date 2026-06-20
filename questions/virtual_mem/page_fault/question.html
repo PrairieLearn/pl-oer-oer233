@@ -1,0 +1,16 @@
+<pl-question-panel>
+<p>
+Suppose our program just started, meaning we have not accessed any data before and all of our data is still only on the hard drive (a.k.a. disk). Arrange the following actions based on the order in which they happen after the program's first data memory load instruction.
+</p>
+<p>If you get stuck, <a href="https://mediaspace.illinois.edu/media/t/1_z0mbtdux?st=217">this video</a> covers the relevant info.</p>
+</pl-question-panel>
+<pl-order-blocks answers-name="order-numbers" feedback="first-wrong" grading-method="dag">
+  <pl-answer correct="true" tag="1">The Translation Lookaside Buffer (TLB) is checked, but results in a miss</pl-answer>
+  <pl-answer correct="true" tag="2" depends="1">The Page Table is traversed to find the physical page number (PPN), but results in a page fault.</pl-answer>
+  <pl-answer correct="true" tag="3" depends="2">Data is copied from the disk to memory and a physical page number (PPN) is assigned in the page table</pl-answer>
+  <pl-answer correct="true" tag="4" depends="2">The physical page number (PPN) is copied to the Translation Lookaside Buffer (TLB)</pl-answer>
+  <pl-answer correct="true" tag="5" depends="3,4">The physical address is constructed from the physical page number (PPN) stored in the Translation Lookaside Buffer (TLB) and page offset</pl-answer>
+  <pl-answer correct="true" tag="6" depends="5">The cache is checked based on the physical address and results in a miss</pl-answer>
+  <pl-answer correct="true" tag="7" depends="6">Data is copied from the memory to the cache</pl-answer>
+  <pl-answer correct="true" tag="8" depends="7">Data is copied from the cache to the register file</pl-answer>
+</pl-order-blocks>

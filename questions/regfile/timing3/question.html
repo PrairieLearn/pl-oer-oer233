@@ -1,0 +1,37 @@
+<pl-question-panel>
+<p>A 4x4 register file has four, 4-bit registers. Complete the timing diagram below that displays the values of the inputs to the register file. The register file has an asynchronous reset signal.</p>
+
+<p>Enter answers as a single hex digit.</p>
+
+<p>The register file begins with the following inital values</p>
+<table class="table table-striped table-bordered table-condensed" style="width:50%;  margin: 0 auto">
+  <thead>
+  <tr>
+  <th style="width: 25%; text-align: center;">R[0]</th>
+  <th style="width: 25%; text-align: center;">R[1]</th>
+  <th style="width: 25%; text-align: center;">R[2]</th>
+  <th style="width: 25%; text-align: center;">R[3]</th>
+  </tr>
+  </thead>
+  <tr>
+  <td style="width: 25%; text-align: center;">{{params.reg0}}</td>
+  <td style="width: 25%; text-align: center;">{{params.reg1}}</td>
+  <td style="width: 25%; text-align: center;">{{params.reg2}}</td>
+  <td style="width: 25%; text-align: center;">{{params.reg3}}</td>
+  </tr>
+</table>
+</pl-question-panel>
+
+<pl-waveform
+    answers-name="regread"
+    label="Register read data"
+    hscale="4"
+    feedback="cell"
+    input-mode="text"
+    signals-param="signals">
+</pl-waveform>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_cqxtzu6d">Example Solution Video</a></p>
+</pl-answer-panel>

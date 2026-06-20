@@ -1,0 +1,10 @@
+<pl-question-panel>
+    <p>Consider the 5-stage pipelined architecture discussed in class below.</p>
+    <pl-figure file-name="forwarding_picture.png" directory="clientFilesQuestion"></pl-figure>
+    <p>In order to forward data from {{params.question}}, what should the control signal for Forward{{params.mux}} be?</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="acc" weight="1" inline="false" fixed-order="true">
+    <pl-answer correct={{params.answer0}}>0</pl-answer>
+    <pl-answer correct={{params.answer1}}>1</pl-answer>
+    <pl-answer correct={{params.answer2}}>2</pl-answer>
+</pl-multiple-choice>

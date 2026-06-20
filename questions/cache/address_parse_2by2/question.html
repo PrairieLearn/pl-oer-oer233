@@ -1,0 +1,40 @@
+<pl-question-panel>
+  <pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="direct_mapped_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+
+<p>
+	Suppose we want to load from address <code>{{params.address}}</code>. Determine how this address maps to the two cache configurations described below. Enter the values of the tag, index, and offset in hexadecimal for the given address with the specified cache configuration.
+</p> 
+
+</pl-question-panel>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+	A direct-mapped cache with 8 cache blocks and 2 bytes per block
+</p>
+<p><pl-string-input answers-name="small_tag" label="Tag = 0x" ignore-case="true"></pl-string-input>
+<p><pl-string-input answers-name="small_index" label="Index = 0x" ignore-case="true"></pl-string-input>
+<p><pl-string-input answers-name="small_offset" label="offset = 0x" ignore-case="true"></pl-string-input>
+
+<p>
+	A direct-mapped cache with 32 cache blocks and 8 bytes per block
+</p>
+<p><pl-string-input answers-name="large_tag" label="Tag = 0x" ignore-case="true"></pl-string-input>
+<p><pl-string-input answers-name="large_index" label="Index = 0x" ignore-case="true"></pl-string-input>
+<p><pl-string-input answers-name="large_offset" label="offset = 0x" ignore-case="true"></pl-string-input>
+<div class="alert alert-danger" role="alert">
+Remember to use the correct base! 32 is in DECIMAL.
+</div>
+    </div>
+    <div class="col-sm-3">
+      <pl-question-panel>
+        <pl-hex-calculator></pl-hex-calculator>
+      </pl-question-panel>
+    </div>
+  </div>
+</div>

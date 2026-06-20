@@ -1,0 +1,25 @@
+<markdown>
+<h2>Statically sized 2D arrays: A visual example</h2>
+<p>Our KenKen puzzle <code>struct cell_t *grid</code> is logically an NxN array, but it is implemented using a one-dimensional array.  We map the cells in the grid to indices in the one-dimensional array using the following relation: <code>width * i + j</code>.  (This is in fact how 2-dimensional arrays get mapped to memory in C/C++ and Java.)  So, the following <code>(i, j)</code> positions get mapped to indices as follows:</p>
+
+$$
+\begin{bmatrix}
+(0,0) & (0,1) & (0,2) & (0,3) \\
+(1,0) & (1,1) & (1,2) & (1,3) \\
+(2,0) & (2,1) & (2,2) & (2,3) \\
+(3,0) & (3,1) & (3,2) & (3,3) \\
+\end{bmatrix}
+$$
+
+$$
+\begin{bmatrix}
+(0) & (1) & (2) & (3) \\
+(4) & (5) & (6) & (7) \\
+(8) & (9) & (10) & (11) \\
+(12) & (13) & (14) & (15) \\
+\end{bmatrix}
+$$
+
+<p>The rows go from top to bottom, starting with index 0. The columns go from left to right, starting with index 0. </p>
+
+<p>In essence, declaring <code>int grid[4][4]</code> would be equivalent to <code>int grid[16]</code>.  So access an element in a 2D array, we can generically write the formula of <code>array[row][col]</code> as <code>array[row * NUM_COLUMNS + col]</code>. For example, accessing <code>grid[3][2]</code> would be the same as <code>grid[3*4 + 2]</code> or <code>grid[14]</code>. This will come in handy when converting the memory access in C to MIPS assembly.</p>

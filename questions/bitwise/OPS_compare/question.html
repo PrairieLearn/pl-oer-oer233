@@ -1,0 +1,28 @@
+<pl-question-panel>
+    <p>Consider the C code below, with <code>a</code> and <code>b</code> being assigned hexadecimal numbers. The comments show what 8-bit binary value is being assigned to <code>a</code> and <code>b</code>. The <code>0x</code> prefix indicates that a number should be interpreted as a hexadecimal number. The <code>0b</code> prefix indicates that a number should be interpreted as a binary number. The hexadecimal and binary numbers are the same. These prefixes are not part of the actual number, but are syntax to explain interpretation.</p>
+
+    <pl-code language="c++">
+        char a = {{params.A}};      // {{params.Abinary}}
+        char b = {{params.B}};      // {{params.Bbinary}}
+        char c = a {{{params.operation0}}} b;
+    </pl-code>
+    <p>What will be the value of <code>c</code> when the bitwise operation is performed in the code above? Include all 8 binary digits.</p>
+
+</pl-question-panel>
+<p><pl-string-input answers-name="out0" label="Final value of c = 0b" remove-spaces="true" placeholder="" show-help-text="false" ignore-case="true"></pl-string-input></p>
+
+<pl-question-panel>
+    <p>Consider the C code below, with <code>a</code> and <code>b</code> being assigned hexadecimal numbers:</p>
+
+    <pl-code language="c++">
+        char a = {{params.A}};      // {{params.Abinary}}
+        char b = {{params.B}};      // {{params.Bbinary}}
+        char c = a {{{params.operation1}}} b;
+    </pl-code>
+    <p>What will be the value of <code>c</code> when the logical operation is performed in the code above? Include all 8 binary digits.</p>
+
+
+</pl-question-panel>
+<p><pl-string-input answers-name="out1" label="Final value of c = 0b" remove-spaces="true" placeholder="" show-help-text="false" ignore-case="true"></pl-string-input></p>
+
+<pl-question-panel>

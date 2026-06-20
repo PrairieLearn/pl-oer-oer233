@@ -1,0 +1,123 @@
+<pl-question-panel>
+<div id="instructions">
+<h2>Instructions</h2>
+    <p>
+        Translate the C code below to MIPS assembly. Use code conventions to determine which registers to use. Do your best to follow the <pl-file-download file-name="mipsstyle.html" directory="clientFilesCourse" force-download="false" label = "MIPS Style Guide"></pl-file-download>. The MIPS Green sheet for your reference <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>.</p>
+    <p>
+      We provide two test cases for you in the editor. The expected outputs of the provided test cases appear below the debugger. The expected output prints the value pointed at by `data` pointers using an in-order traversal of the binary tree.
+    </p>
+
+<pl-hidden-hints>
+  <pl-hint hint-name="How to interpret test case 0">
+<pl-figure file-name="test0.png" directory="clientFilesQuestion" width="500"></pl-figure>
+<markdown>
+- Test case 0 is a binary tree with 3 nodes that start at addresses `test0_root`, `p0x55b0`, and `p0x55f0`.
+
+- `test0_root->left` points to `p0x55b0` and `test0_root->right` points to `p0x55f0`. `test0_root->data` points to an `int` with value 95.
+
+- `p0x55b0->left` and `p0x55b0->right` are both `NULL`. `p0x55b0->data` points to an `int` with value 4.
+
+- All pointers of `p0x55f0` are `NULL`.
+
+- `initialize(test0_root, 50)` will overwrite both 95 and 4 with 50. The console prints the binary tree in order (i.e., `*(p0x55b0->data)`, then `*(test0_root->data)`, and then `*(p0x55f0->data)`), which is 50, 50, `NULL`.
+</markdown>
+  </pl-hint>
+</pl-hidden-hints>
+
+    <p>
+      This question reflects the type of content you will be expected to have mastered by Quiz 5
+    </p>
+
+<h4>C Code</h4>
+<pl-code language="c++">
+struct node_t {
+   node_t *left;
+   node_t *right;
+   int *data;
+};
+
+void initialize(node_t *root, int value) {
+   if (root == NULL) {
+       return;
+   }
+
+   if (root->data != NULL) {
+       *(root->data) = value;
+   }
+
+   if (root->left != NULL) {
+       initialize(root->left, value);
+   }
+
+   if (root->right != NULL) {
+       initialize(root->right, value);
+   }
+}
+</pl-code>
+</div><!-- end instructions -->
+
+<div id="mips_asm"> 
+  <!-- Be sure to change the file name to match the function -->
+  <!-- The MIPS code below is what the student will see to start -->
+  <pl-file-editor
+    file-name="mips_asm.s"
+    ace-mode="ace/mode/tcl"
+    >
+.data
+.align 2
+test0_root:  .word p0x55b0 p0x55f0 p0x5590
+p0x5590:  .word 95
+p0x55b0:  .word 0 0 p0x55d0
+p0x55d0:  .word 4
+p0x55f0:  .word 0 0 0
+test0_value: .word 50
+.align 2
+test1_root:  .word p0x5f60 p0x6000 p0x5f40
+p0x5f40:  .word 37
+p0x5f60:  .word p0x5f80 p0x5fc0 0
+p0x5f80:  .word 0 0 p0x5fa0
+p0x5fa0:  .word 7
+p0x5fc0:  .word 0 0 p0x5fe0
+p0x5fe0:  .word 30
+p0x6000:  .word p0x6040 p0x6080 p0x6020
+p0x6020:  .word 74
+p0x6040:  .word 0 0 p0x6060
+p0x6060:  .word 38
+p0x6080:  .word 0 0 p0x60a0
+p0x60a0:  .word 28
+test1_value: .word 2
+
+.text
+.globl initialize
+initialize:
+
+  </pl-file-editor>
+</div>
+
+<div id="debugging">
+<pl-mips-debugger editor-id="mips_asm" show-data-panel="true" show-stack-panel="true">
+</pl-mips-debugger>
+<div style="padding-top: 1.5rem">
+<h4>Expected Output</h4>
+<p>Expected output for the first two originally provided test cases. You can check your code with the debugger before submitting. You can also change the values for the two provided test cases to try out different test cases in the debugger.</p>
+</div>
+<pl-code>
+50 50 (null) 
+2 (null) 2 2 2 2 2 
+</pl-code>
+</div><!-- end debugging -->
+
+<pl-split-view left-ids="instructions debugging" right-ids="mips_asm"></pl-split-view>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<script>
+  $(document).ready(() => {
+    $('#split-button').prependTo('#mips_asm .card .card-footer');
+  });
+</script>

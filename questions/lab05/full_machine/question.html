@@ -1,0 +1,129 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<h1>Learning Objectives</h1>
+<p>In Lab 4, you created an arithmetic machine by building an instruction decoder and a datapath. You will expand on this arithmetic machine by adding support for control instructions (i.e., branches and jumps) and data movement instructions (i.e., loads and stores). You will be able to</p>
+<ul>
+    <li>Build a full machine capable of running MIPS programs containing a variety of instructions. (part 2)</li>
+</ul>
+<p><iframe id="kmsembed-1_771j3wux" width="720" height="439" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_771j3wux/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="CS 233 Lab 5 Part 2 Overview"></iframe></p>
+<p>Video Credits: Lasya Neti</p>
+
+<h1>Instructions</h1>
+<p>With the Instruction Decoder finished from Part 1, you should be able to connect everything together to finish your MIPS datapath! As before, we have provided the implementations of many modules within the <code>rf.v</code> and <code>rom.v</code> files distributed with the lab.</p>
+
+<p>In addition to the datapath for the arithmetic machine connected by your previous <code>arith_machine.v</code>, you will need to connect the modules representing your data memory, also including the muxes (with control bits) to choose between the outputs properly.</p>
+
+<p>A few things to note: </p>
+<ol>
+<li>We have shorthanded the Zero Extension module as 16'b0 in the following diagram. It's still there though!</li>
+<li>Every label in the diagram is important! As a suggestion, look through each module individually and ensure the correct control bits/inputs/outputs are being passed in.</li>
+<li>If you're unsure of what wires need to be passed into a given module, look through <code>mux_lib.v</code>, <code>rom.v</code>, or <code>rf.v</code> for their verilog headers.</li>
+</ol>
+
+<p>And finally, don't panic! While there are many things to connect, you already know how to instantiate modules and wire them together. So long as you're careful, everything should fall into place.</p>
+<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse" alt="MIPS datapath with data memory and control instructions"></pl-figure>
+
+<p>The files that we provide for Lab 5 include many of those we provided from Lab 4, with the following notable additions/extension. None of these will be graded.</p>
+<ul>
+<li><code>rom.v</code>: has a data memory access in addition to the instruction memory from Lab 4.</li>
+<li><code>all.s</code> and <code>lwbr.s</code>: two example MIPS assembly programs for testing your code</li>
+<li><code>all.text.dat</code> and <code>lwbr.text.dat</code>: the machine language that corresponds to the two provided assembly programs.</li>
+<li><code>all.data.dat</code> and <code>lwbr.data.dat</code>: the data memory images that correspond to the two provided assembly programs.</li>
+</ul>
+
+<h2>Datapath modification for ISA extension (adding <code>ADDM</code>)</h2>
+
+<p>Modify the datapath and decoder to extend the current MIPS ISA with the new <code>addm</code> instruction.</p>
+
+<pl-code language="bash">
+    addm rd, rs, rt   # load word using contents of register rs
+                      # add the loaded value to the contents of register rt 
+                      # store the result of the sum in register rd  
+                      # uses R-type encoding
+</pl-code>
+
+<pl-code language="verilog">
+  R[rd] = M[R[rs]] + R[rt]
+</pl-code>
+
+<p>In <code>mips_defines.v</code>, the <code>addm</code> instruction is an R-Type instruction with function code <code>6'h2c</code>. <strong>You will need to add this instruction to your decoder</strong> and add the new parts of the datapath in <code>full_machine.v</code>.</p>
+
+<p>For this extension you can use the design that your group constructed during class.</p>
+
+<h2>Fixing <code>slt</code> (Extra Credit)</h2>
+<p>Our slt implementation, as discussed in class, won't always give correct results. Figure out why and put a corrected implementation in your <code>full_machine.v</code>
+to get 5 points of extra credit. Course staff will not provide office hours support in helping you figure this part out if office hours are packed since it is extra credit. If you want to check your intuitions or ideas, ask early!</p>
+
+<h1>Files That Will Be Graded</h1>
+<ul>
+    <li><p><code>full_machine.v</code>: This file contains the module <code>full_machine</code>, which implements the data path for all original instructions from Lab 4 (don't include shift instructions or not), plus the following instructions.</p><p><code>beq</code>, <code>bne</code>, <code>j</code>, <code>jr</code>, <code>lui</code>, <code>slt</code>, <code>lw</code>, <code>lbu</code>, <code>sw</code>, <code>sb</code>, <code>addm</code></p><p> Like Lab 4, we've provided all of the major components, so there will be little logic outside of wiring up these provided components and your MIPS decoder from Part 1 (which you will need to update slightly). There is significant overlap between this assignment and Lab 4, so you are free to <strong>reuse portions of your Lab 4
+    Verilog in this Lab.</strong></li>
+    <li><code>decoder.v</code>: We will replace your <code>decoder.v</code> with our own copy of the file for all test cases, except for when we grade whether you successfully added the <code>addm</code> instruction. Properly adding the <code>addm</code> instruction requires that you implement the instruction properly in the instruction decoder. We will grade your <code>decoder.v</code> when we grade your implementation of <code>addm</code>.
+    <li><code>fm.s</code>:  Additional tests for your full machine; The Compiling, Running, and Testing section has more details. Like <code>decoder_tb.v</code>, this will not be autograded but we can use it for partial credit for regrades</li>.
+</ul>
+
+<h1> Workspace </h1>
+<p> This question uses workspaces.  You can launch VSCode from the workspace.</p>
+
+<pl-workspace></pl-workspace>
+
+<h1>Compiling, Running, and Testing</h1>
+<p><strong>You will need to copy paste your <code>decoder.v</code> from part 1 in order to build the full machine; however, we will replace the decoder with our copy when the autograder runs. That means you won't get penalized for errors in the decoder twice.</strong></p>
+<p>We've provided a Makefile you can use for compiling and running your code. The main rules of interest are <code>make decoder</code> and <code>make full_machine</code>, for compiling your decoder and full machine modules respectively.</p>
+
+<p>Before you can run the full machine, <strong>you need to set up your own test case</strong>. We've provided two test cases in <code>lwbr.s</code> and <code>all.s</code>, which you can use by running <code>make lwbr_test</code> and <code>make all_test</code>, respectively. The assembly files contain comments specifying their expected behavior, which you
+can use to verify your implementation's correctness. <code>lwbr.s</code> is simpler, so we recommend getting that working first and then progressing to <code>all.s</code>.</p>
+
+<p>Our provided tests aren't comprehensive, and in particular, they don't test most of the instructions carried over from last week, so it's a good idea to write your own. To
+do so, add your test cases to <code>fm.s</code> and then run <code>make fm_test</code> to assemble this file. The program needed for this compilation is already present in the workspace.</p>
+
+<p>The full machine test bench will stop after 30 instructions by default. If you need to run more instructions, you should edit it accordingly.</p>
+
+<h1>Optional details, for those interested</h1>
+
+<p>Our simulated memories (instruction and data) get their initial values from loading files.  Specifically, the instruction memory loads a file called <code>memory.text.dat</code> and the data memory gets its value from loading <code>memory.data.dat</code>.</p>
+
+<p>Since we've provided two test cases, and neither of them are named <code>memory.text.dat</code> and <code>memory.data.dat</code>, you'll need copy or symbolic link one of the set of files.  Specifically, we'd recommend that you use symbolic links.  Symbolic links provide an alternate name for a given file.  For example:</p>
+
+<pl-code language="bash">
+ln -s lwbr.text.dat memory.text.dat
+ln -s lwbr.data.dat memory.data.dat
+</pl-code>
+
+<p>By typing <code>ls -l memory*</code>, we can see that now the <code>memory.*</code> files refer to their <code>lwbr</code> counterparts.</p>
+
+<pl-code language="bash">
+linux_machine$ ls -l memory*
+lrwxrwxrwx  1 prairielearner  prairielearner  14 Sep 29 13:00 memory.data.dat -> lwbr.data.dat
+lrwxrwxrwx  1 prairielearner  prairielearner  14 Sep 29 13:00 memory.text.dat -> lwbr.text.dat
+</pl-code>
+
+<p>We can switch to the <code>all.*</code> equivalents by removing the <code>memory.*</code> files and making new symbolic links.</p>
+<pl-code language="bash">
+rm memory.text.dat memory.data.dat
+ln -s all.text.dat memory.text.dat
+ln -s all.data.dat memory.data.dat
+</pl-code>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+<div class="alert alert-danger" role="alert">
+Due to limitations in PrairieLearn, we cannot display your Score out of 80. If you earn 80/85 points, you have earned full credit on this part of the lab. If you earned 85/85, you have earned 5 extra credit bonus points. Congrats!
+</div>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

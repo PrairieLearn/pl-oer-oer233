@@ -1,0 +1,18 @@
+{
+    "uuid": "37c39de5-d847-40e9-b58b-e6fdeb99134c",
+    "title": "Lab 6 Part 2: Board Done",
+    "type": "v3",
+    "topic": "MIPS Assembly",
+    "partialCredit": false,
+    "singleVariant": true,
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "prairielearn/centos7-python",
+        "serverFilesCourse": [
+            "mips_autograder3_uninformative/"
+        ],
+        "entrypoint": "/grade/serverFilesCourse/mips_autograder3_uninformative/run.sh"
+    },
+    "tags": ["zilles"]
+}

@@ -1,0 +1,44 @@
+<pl-question-panel>
+<p>Given a <b>{{params.cache_size}}B</b>, direct mapped cache that has <b>{{params.cache_sets}} sets</b> and <b>{{params.block_size}} Bytes</b> per cache block and a main memory that has <strong>{{params.addr_bits}}-bit addresses</strong>.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-8">
+      <pl-cache-table 
+            answers-name="{{params.answers_name}}"
+            set-bits = "{{params.set_bits}}"
+            num-ways = "{{params.num_ways}}"
+            block-bits = "{{params.block_bits}}"
+            display-base = "{{params.display_base}}"
+            show-valid = "{{params.show_valid}}"
+            is-material = "true"
+      ></pl-cache-table>
+    </div>
+    <div class="col-sm-4">
+      <div class="d-flex justify-content-center"><pl-hex-calculator></pl-hex-calculator></div>
+    </div>
+  </div>
+</div>
+
+<p>A load instruction is trying to load from address <code>{{correct_answers.cache_access.0.address}}</code>. If there is a cache hit, what data would be retrieved from the cache? If there is a cache miss, enter "miss" (without the quotation marks).</p>
+</pl-question-panel>
+<p></p>
+<p><pl-string-input label="Answer = " answers-name="ans" display="inline" remove-leading-trailing="true" remove-spaces="true" ignore-case="true"></pl-string-input></p>
+
+<pl-answer-panel>
+<div class="d-flex justify-content-center">
+<table class="cache-table table table-hover table-striped table-condensed overflow-hidden" border="1">
+  <caption style="caption-side: top">Tag/Index for each access</caption>
+  <thead>
+    <tr><th>Access</th><th>Tag</th><th>Index</th><th>Offset</th></tr>
+  </thead>
+  <tbody>
+    {{#params.tio_sequence}}
+    <tr>
+      <td>{{access}}</td><td>{{{tag}}}</td><td>{{{index}}}</td><td>{{{offset}}}</td>
+    </tr>
+    {{/params.tio_sequence}}
+  </tbody>
+</table>
+</div>
+</pl-answer-panel>

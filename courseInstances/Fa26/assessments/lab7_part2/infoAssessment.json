@@ -1,0 +1,119 @@
+{
+  "uuid": "14f12e81-5899-4377-bf3f-59d855bbaafc",
+  "type": "Exam",
+  "title": "Lab 7 Part 2 (Teams allowed)",
+  "module": "Week7",
+  "set": "Lab",
+  "number": "07.2",
+  "maxPoints": 80,
+  "multipleInstance": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 105,
+      "startDate": "2026-10-05T20:00:00",
+      "endDate": "2026-10-11T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-11T23:59:59",
+      "endDate": "2026-10-12T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 90,
+      "startDate": "2026-10-12T23:59:59",
+      "endDate": "2026-10-13T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-13T12:00:00",
+      "endDate": "2026-10-13T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 70,
+      "startDate": "2026-10-13T23:59:59",
+      "endDate": "2026-10-14T12:00:00"
+    },
+    {
+      "mode": "Public",
+      "credit": 60,
+      "startDate": "2026-10-14T12:00:00",
+      "endDate": "2026-10-14T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-10-14T20:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "7.2.1 C code to translate to MIPS assembly",
+      "questions": [
+        {
+          "id": "lab07/sp26_part2_solve",
+          "points": [
+            80,
+            80,
+            64,
+            48,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

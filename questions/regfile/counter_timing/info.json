@@ -1,0 +1,11 @@
+{
+  "uuid": "dbc82625-be11-4f39-88b0-37cf7ef95b01",
+  "title": "Mystery circuit timing diagram",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"],
+  "singleVariant": true
+}

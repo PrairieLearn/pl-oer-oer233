@@ -1,0 +1,63 @@
+<h1>Spiral Rule</h1>
+<p>For complex variable declarations, use the spiral rule to determine what the variable actually is. Starting at the variable name, spiral in a clockwise manner, expanding outward, and appending each new symbol to the type of the variable. The spiral must touch everything inside a paranthesis before spiraling out of it.</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-figure file-name="tutorials/11_MIPS_misc/array.png" directory="clientFilesCourse"></pl-figure>
+<p>Spiral encounters</p>
+<ol>
+    <li>array bracket</li>
+    <li>int</li>
+</ol>
+<p><code>x</code> is an array of <code>int</code></p>
+        </div>
+        <div class="col-sm-6">
+<pl-figure file-name="tutorials/11_MIPS_misc/array of pointers.png" directory="clientFilesCourse"></pl-figure>
+<p>Spiral encounters</p>
+<ol>
+    <li>array bracket</li>
+    <li>pointer declaration</li>
+    <li>int</li>
+</ol>
+<p><code>x</code> is an array of pointers to <code>int</code></p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+<pl-figure file-name="tutorials/11_MIPS_misc/pointer to array.png" directory="clientFilesCourse"></pl-figure>
+<p>Spiral encounters</p>
+<ol>
+    <li>pointer declaration</li>
+    <li>array bracket</li>
+    <li>int</li>
+</ol>
+<p><code>y</code> is a pointer to an array of <code>int</code></p>
+        </div>
+        <div class="col-sm-6">
+<pl-figure file-name="tutorials/11_MIPS_misc/function return pointer.png" directory="clientFilesCourse"></pl-figure>
+<ol>
+    <li>function arguments</li>
+    <li>pointer declaration</li>
+    <li>int</li>
+</ol>
+<p><code>f</code> is a function that takes no arguments and returns a pointer to an <code>int</code>
+        </div>
+    </div>
+</div>
+
+<style>
+    .memory-data{
+        border-style: solid;
+        border-color: black;
+        border-left-width: 1pt;
+        border-right-width: 1pt;
+        border-top-width: 1pt;
+        border-bottom-width: 1pt;
+        color: red;
+        text-align: center;
+    }
+</style>

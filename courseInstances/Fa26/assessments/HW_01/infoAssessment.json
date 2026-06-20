@@ -1,0 +1,217 @@
+{
+  "uuid": "294e1861-1254-4ef9-8135-1f3681f588fd",
+  "type": "Homework",
+  "title": "Boolean Functions and Binary Arithmetic",
+  "module": "Week1",
+  "set": "HW",
+  "number": "1",
+  "multipleInstance": false,
+  "maxPoints": 200,
+  "maxBonusPoints": 50,
+  "allowIssueReporting": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 101,
+      "startDate": "2026-08-27T00:00:00",
+      "endDate": "2026-09-02T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-09-02T23:59:59",
+      "endDate": "2026-09-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-09-09T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "text": "Problems to help you practice core concepts. Highly recommended!",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Boolean Functions",
+      "questions": [
+        {
+          "id": "digital_logic/c3e_1",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "digital_logic/c3t_1",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "digital_logic/e3t_1",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "digital_logic/v3e_1",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "verilogCombi/bool2verilog_3var",
+          "points": 10,
+          "triesPerVariant": 10,
+          "maxPoints": 30
+        },
+        {
+          "id": "bitwise/OPS_binary",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "verilogCombiWorkspace/sop_debug",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Binary Representations",
+      "questions": [
+        {
+          "id": "binary/numberOfBits",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "binary/maxOfBits",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "conversion/u2d_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/u2h_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/d2u_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/h2u_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/h2d_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/d2h_v3",
+          "points": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Two's Complement Representation",
+      "questions": [
+        {
+          "id": "binary/zeroExtend",
+          "points": 1,
+          "maxPoints": 2
+        },
+        {
+          "id": "binary/signExtend",
+          "points": 1,
+          "maxPoints": 3
+        },
+        {
+          "id": "binary/numberOfBits_tsc",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "binary/maxOfBits_tscp",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "binary/maxOfBits_tscn",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "conversion/t2d_v3",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "conversion/d2t_v3",
+          "points": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Binary Arithmetic",
+      "questions": [
+        {
+          "id": "binary/Arithmetic_modulus",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Addition_decimal",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Subtraction_u_decimal",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Addition_t_decimal",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Subtraction_t_decimal",
+          "points": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Bit Shifting",
+      "questions": [
+        {
+          "id": "bitshifts/shifting2",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "bitshifts/shiftWriting_c",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    }
+  ]
+}

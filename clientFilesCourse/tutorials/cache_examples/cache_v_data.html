@@ -1,0 +1,1171 @@
+<h2>Cache vs. Data Size (Example)</h2>
+<p>When a program reuses data, we ideally want to get a cache hit on the re-use of that data. In this example, we will explore how cache size affects cache hits and misses when reusing data.</p>
+
+<pl-code language="c++">
+#define N 1000
+char A[N]; // A and B filled in elsewhere
+int total = 0;
+for (int i = 0; i < N; ++i) { // Loop 1
+  for (int j = 0; j < N; ++j) { // Loop 2
+    total += A[j];
+  }
+}
+</pl-code>
+
+<p>Assume that only array A is allocated to a data memory with 16-bit addresses. The cache is direct-mapped with 2B cache blocks. Assume that the first element of A is allocated to address 0x125c. These caches are MUCH smaller than we would want in real life to help you see the main point faster.</p>
+
+<table class="table table-striped table-bordered table-condensed example-table">
+    <thead>
+        <tr>
+            <th>4B Cache</th>
+            <th>8B Cache</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="2">Step 1: Determine the number of Bytes per way: cache size in Bytes / number of ways</td>
+        </tr>
+        <tr>
+            <td>4B / 1 way = 4B per way</td>
+            <td>8B / 1 way = 8B per way</td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 2: Determine the number of sets (i.e., number of blocks per way): Bytes per way / Bytes per block</td>
+        </tr>
+        <tr>
+            <td>4B / 2B = 2 sets</td>
+            <td>8B / 2B = 4 sets</td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 3: Determine the hashing function for the block offset: addr % Bytes per block</td>
+        </tr>
+        <tr>
+            <td>Block offset = addr % 2</td>
+            <td>Block offset = addr % 2</td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 4: Determine the hashing function for the set index: addr / Bytes per block % number of sets</td>
+        </tr>
+        <tr>
+            <td>Set index = addr / 2 % 2</td>
+            <td>Set index = addr / 2 % 4</td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 5: Determine the function for the tag: addr / Bytes per block / number of sets</td>
+        </tr>
+        <tr>
+            <td>Tag = addr / 2 / 2</td>
+            <td>Tag = addr / 2 / 4</td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 6 (if you want): Use the information above to visualize the cache.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 2 sets that we illustrate as 2 rows labeled with the 1-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 4 sets that we illustrate as 4 rows labeled with the 2-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+        </div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 7: Determine the sequence of memory addresses accessed by the code <br>For this code, each element of A is 1B and each element is in consecutive order. Therefore each next element of A is 0x125c plus the array index.</td>
+        </tr>
+        <tr>
+            <td>  <div><table class="tight-table">
+        <tr class="tight-table">
+            <th class="tight-table">Array Access</th>
+            <th class="tight-table">Mem Addr</th>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[0]</td>
+            <td class="tight-table">0x125c+0 = 0x125c</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[1]</td>
+            <td class="tight-table">0x125c+1 = 0x125d</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[2]</td>
+            <td class="tight-table">0x125c+2 = 0x125e</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[3]</td>
+            <td class="tight-table">0x125c+3 = 0x125f</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[4]</td>
+            <td class="tight-table">0x125c+4 = 0x1260</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[5]</td>
+            <td class="tight-table">0x125c+5 = 0x1261</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[6]</td>
+            <td class="tight-table">0x125c+6 = 0x1262</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table" class="tight-table">A[7]</td>
+            <td class="tight-table">0x125c+7 = 0x1263</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[0]</td>
+            <td class="tight-table">0x125c</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[1]</td>
+            <td class="tight-table">0x125d</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[2]</td>
+            <td class="tight-table">0x125e</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[3]</td>
+            <td class="tight-table">0x125f</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[4]</td>
+            <td class="tight-table">0x1260</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[5]</td>
+            <td class="tight-table">0x1261</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[6]</td>
+            <td class="tight-table">0x1262</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[7]</td>
+            <td class="tight-table">0x1263</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">Repeat</td>
+            <td class="tight-table">998x more times</td>
+        </tr>
+</table></div>
+</td>
+            <td>  <div><table class="tight-table">
+        <tr class="tight-table">
+            <th class="tight-table">Array Access</th>
+            <th class="tight-table">Mem Addr</th>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[0]</td>
+            <td class="tight-table">0x125c+0 = 0x125c</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[1]</td>
+            <td class="tight-table">0x125c+1 = 0x125d</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[2]</td>
+            <td class="tight-table">0x125c+2 = 0x125e</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[3]</td>
+            <td class="tight-table">0x125c+3 = 0x125f</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[4]</td>
+            <td class="tight-table">0x125c+4 = 0x1260</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[5]</td>
+            <td class="tight-table">0x125c+5 = 0x1261</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[6]</td>
+            <td class="tight-table">0x125c+6 = 0x1262</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table" class="tight-table">A[7]</td>
+            <td class="tight-table">0x125c+7 = 0x1263</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[0]</td>
+            <td class="tight-table">0x125c</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[1]</td>
+            <td class="tight-table">0x125d</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[2]</td>
+            <td class="tight-table">0x125e</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[3]</td>
+            <td class="tight-table">0x125f</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[4]</td>
+            <td class="tight-table">0x1260</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[5]</td>
+            <td class="tight-table">0x1261</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[6]</td>
+            <td class="tight-table">0x1262</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">A[7]</td>
+            <td class="tight-table">0x1263</td>
+        </tr>
+        <tr class="tight-table">
+            <td class="tight-table">Repeat</td>
+            <td class="tight-table">998x more times</td>
+        </tr>
+</table></div></td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 8: Map each memory address to tag, set index and block offset</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">Offset = addr % 2, the least significant bit of the address<br>Index = addr / 2 % 2, the next least-significant bit<br>Tag = addr / 2 / 2, the remaining bits<br><table class="tight-table">
+    <tr class="tight-table">
+        <td class="tight-table">Addr</td>
+        <td class="tight-table">Tag</td>
+        <td class="tight-table">Index</td>
+        <td class="tight-table">Offset</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125c</td>
+        <td class="tight-table">0x0497</td>
+        <td class="tight-table">0</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125d</td>
+        <td class="tight-table">0x0497</td>
+        <td class="tight-table">0</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125e</td>
+        <td class="tight-table">0x0497</td>
+        <td class="tight-table">1</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125f</td>
+        <td class="tight-table">0x0497</td>
+        <td class="tight-table">1</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1260</td>
+        <td class="tight-table">0x0498</td>
+        <td class="tight-table">0</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1261</td>
+        <td class="tight-table">0x0498</td>
+        <td class="tight-table">0</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1262</td>
+        <td class="tight-table">0x0498</td>
+        <td class="tight-table">1</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1263</td>
+        <td class="tight-table">0x0498</td>
+        <td class="tight-table">1</td>
+        <td class="tight-table">1</td>
+    </tr>
+</table></td>
+            <td style="vertical-align:top;">Offset = addr % 2, the least significant bit of the address <br> Index = addr / 2 % 4, the next two least-significant bits<br>Tag = addr / 2 / 4, the remaining bits<br><table class="tight-table">
+    <tr class="tight-table">
+        <td class="tight-table">Addr</td>
+        <td class="tight-table">Tag</td>
+        <td class="tight-table">Index</td>
+        <td class="tight-table">Offset</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125c</td>
+        <td class="tight-table">0x024B</td>
+        <td class="tight-table">10</td>
+        <td class="tight-table">10</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125d</td>
+        <td class="tight-table">0x024B</td>
+        <td class="tight-table">10</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125e</td>
+        <td class="tight-table">0x024B</td>
+        <td class="tight-table">11</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x125f</td>
+        <td class="tight-table">0x024B</td>
+        <td class="tight-table">11</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1260</td>
+        <td class="tight-table">0x024C</td>
+        <td class="tight-table">00</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1261</td>
+        <td class="tight-table">0x024C</td>
+        <td class="tight-table">00</td>
+        <td class="tight-table">1</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1262</td>
+        <td class="tight-table">0x024C</td>
+        <td class="tight-table">01</td>
+        <td class="tight-table">0</td>
+    </tr>
+    <tr class="tight-table">
+        <td class="tight-table">0x1263</td>
+        <td class="tight-table">0x024C</td>
+        <td class="tight-table">01</td>
+        <td class="tight-table">1</td>
+    </tr>
+</table></td>
+        </tr>
+        <tr>
+            <td colspan="2">Step 9: Determine whether the next memory access is a hit or miss. Using the last cache visualization, see if the data you want is in the cache. If the data is in the cache, the next memory access is a hit. Hurray! You are done with that access. If the data you want is not in the cache, that memory access is a miss. Bring an entire cache block of data into the cache, using the memory access&rsquo;s index and offset mapping. Be sure to consider the size of the data elements. Note, on your first memory access, you may assume that the cache is initially full of garbage values (a.k.a., empty). <strong>Repeat Step 9 for all remaining accesses</strong></td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[0] maps to index 10, offset 0. It's tag (0x024B) is not stored in index 10, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+        </div>
+        <div class="cell">11</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td>A[1] maps to index 0, offset 1. It's tag (0x0497) is not stored in index 0, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[1] maps to index 10, offset 1. It's tag (0x024B) is not stored in index 10, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not stored in index 1, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[2] maps to index 11, offset 0. It's tag (0x024B) is not stored in index 11, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+        </div>
+        <div class="cell">11</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td>A[3] maps to index 1, offset 1. It's tag (0x0497) is in index 1, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[3] maps to index 11, offset 1. It's tag (0x024B), is in index 11, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not stored in index 0, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[4] maps to index 00, offset 0. It's tag (0x024C) is not in index 00, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x024C</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">?</div>
+        <div class="blck">?</div>
+        <div class="cell"><code>0x????</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+        </div>
+        <div class="cell">11</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td>A[5] maps to index 0, offset 1. It's tag (0x0498) is in index 0, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[5] maps to index 00, offset 1. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[6] maps to index 01, offset 0. It's tag (0x024C) is not in index 01, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell">00</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x024C</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">01</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="cell"><code>0x024C</code></div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">10</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+        </div>
+        <div class="cell">11</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x024B</code></div>
+    </div>
+</div></td>
+        </tr>
+        <tr>
+            <td>A[7] maps to index 1, offset 1. It's tag (0x0498) is in index 1, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[7] maps to index 01, offset 1. It's tag (0x024C) is in index 01, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+          <td colspan="2"></td>
+        </tr>
+        <tr>
+          <td colspan="2">The code now starts traversing the code again. Pay attention to how the misses and hits change (or stay the same) even though we are accessing the same data again.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[0] maps to index 10, offset 0. It's tag (0x024B) is in index 10, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td>A[1] maps to index 0, offset 1. It's tag (0x0497) is in index 0, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[1] maps to index 10, offset 1. It's tag (0x024B) is in index 10, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not in index 1. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[0]</div>
+        <div class="blck">A[1]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[2] maps to index 11, offset 0. It's tag (0x024B) is in index 11, so it is a hit. Hurray! Cache looks the same</td>
+        </tr>
+        <tr>
+            <td>A[3] maps to index 1, offset 1. It's tag (0x0497) is in index 1, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[3] maps to index 11, offset 1. It's tag (0x024B) is in index 11, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[2]</div>
+        <div class="blck">A[3]</div>
+        <div class="cell"><code>0x0497</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[4] maps to index 00, offset 0. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td>A[5] maps to index 0, offset 1. It's tag (0x0498) is in index 0, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[5] maps to index 00, offset 1. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
+    <div class="headerrow">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"><strong>block</strong></div>
+        <div class="cell"><strong>offset</strong></div>
+        <div class="cell"></div>
+    </div>
+    <div class="row">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell">0</div>
+        <div class="cell">1</div>
+        <div class="cell">tag</div>
+    </div>
+    <div class="row">
+        <div class="cell">
+          <div id="rotate-text">
+            <strong>index</strong>
+          </div>
+        </div>
+        <div class="cell">0</div>
+        <div class="blck">A[4]</div>
+        <div class="blck">A[5]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+    <div class="row">
+        <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
+          <div id="rotate-text">
+            <strong>set</strong>
+          </div>
+        </div>
+        <div class="cell">1</div>
+        <div class="blck">A[6]</div>
+        <div class="blck">A[7]</div>
+        <div class="cell"><code>0x0498</code></div>
+    </div>
+</div></td>
+            <td style="vertical-align:top;">A[6] maps to index 01, offset 0. It's tag (0x024C) is in index 01, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+        <tr>
+            <td>A[7] maps to index 1, offset 1. It's tag (0x0498) is in index 1, so it is a hit. Hurray! Cache looks the same.</td>
+            <td>A[7] maps to index 01, offset 1. It's tag (0x024C) is in index 01, so it is a hit. Hurray! Cache looks the same.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The last 8 memory accesses will repeat exactly the same way 998 more times. This means that the same code will perform better (have more hits) on the larger cache because of the relative size of the data we were manipulating. For the 4B cache, array A was twice as large as the cache, so that elements were getting kicked out before they were re-used. Only the multi-Byte cache blocks improved performance, giving a miss rate 4000/8000 = 1/2 [miss/access]. For the 8B cache, array A was the same size as the cache, so elements remained in the cache for their re-use, giving a miss rate of 4/8000 [miss/access] or roughly 0.</p>
+
+<table class="tight-table table-bordered">
+    <tr>
+        <td>Access</td>
+        <td>Addr</td>
+        <td>hit/miss?<br>4B</td>
+        <td>hit/miss?<br>8B</td>
+    </tr>
+    <tr>
+        <td>A[0]</td>
+        <td>0x125c</td>
+        <td>miss</td>
+        <td>miss</td>
+    </tr>
+    <tr>
+        <td>A[1]</td>
+        <td>0x125d</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[2]</td>
+        <td>0x125e</td>
+        <td>miss</td>
+        <td>miss</td>
+    </tr>
+    <tr>
+        <td>A[3]</td>
+        <td>0x125f</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[4]</td>
+        <td>0x1260</td>
+        <td>miss</td>
+        <td>miss</td>
+    </tr>
+    <tr>
+        <td>A[5]</td>
+        <td>0x1261</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[6]</td>
+        <td>0x1262</td>
+        <td>miss</td>
+        <td>miss</td>
+    </tr>
+    <tr>
+        <td>A[7]</td>
+        <td>0x1263</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[0]</td>
+        <td>0x125c</td>
+        <td>miss</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[1]</td>
+        <td>0x125d</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[2]</td>
+        <td>0x125e</td>
+        <td>miss</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[3]</td>
+        <td>0x125f</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[4]</td>
+        <td>0x1260</td>
+        <td>miss</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[5]</td>
+        <td>0x1261</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[6]</td>
+        <td>0x1262</td>
+        <td>miss</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>A[7]</td>
+        <td>0x1263</td>
+        <td>hit</td>
+        <td>hit</td>
+    </tr>
+    <tr>
+        <td>Repeat</td>
+        <td>998 more</td>
+        <td>time</td>
+        <td></td>
+    </tr>
+</table>
+
+<style>
+  .example-table th, .example-table td {
+    text-align: center;
+    vertical-align:middle;
+  }
+  .tight-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+    background-color: white;
+  }
+  .tight-table tr {
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .tight-table th, .tight-table td {
+    text-align: left;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+
+  #rotate-text {
+     transform: rotate(270deg);
+  }
+
+  .tabl {
+    display:table;text-align:center; 
+    margin: 0 auto;
+  }
+  .headerrow {
+    height:15;
+    display:table-row
+  }
+  .row {
+    height:50px;
+    display:table-row
+  }
+  .cell {
+    width:33px;
+    border:None;
+    display:table-cell;
+    vertical-align:middle;
+  }
+  .blck {
+    width:50px;
+    border:1px solid black;
+    display:table-cell;
+    vertical-align:middle;
+  }
+</style>

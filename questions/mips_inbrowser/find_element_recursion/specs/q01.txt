@@ -1,0 +1,13 @@
+/* Recursive function that looks for a desired element in a sorted array and
+ * returns the index if the element is in the list, -1 otherwise
+ */
+int mips_asm(int item, int array[], int start, int end){
+  if (start &gt; end)
+    return -1;
+  else if (array[start] == item)
+    return start;
+  else if (array[end] == item)
+    return end;
+  
+  return mips_asm(item, array, start + 1, end - 1);
+}

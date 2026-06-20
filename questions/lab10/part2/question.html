@@ -1,0 +1,104 @@
+<pl-question-panel>
+<h2>Learning Objectives</h2>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<ol>
+    <li>Learn the fundamentals of pipelining implementation, including <strong>data forwarding</strong>, <strong>stalling</strong>, and <strong>control hazards</strong>.</li>
+</ol>
+<h2>Files that will be graded</h2>
+<ul>
+    <li><code>pipelined_machine.v</code>, A 3-stage pipelined implementation of a MIPS ISA subset machine.</li>
+</ul>
+<h2>Reminders</h2>
+<ul>
+    <li>As always, make sure to read over the instructions carefully to understand the circuit before attempting to implement it. Take special note of the diagrams provided, as they may give clues into necessary additions/modifications.</li>
+    <li>Alongside the diagrams, note that the starter files implement an unpiped version of their respective circuits. Your code will need to interact and build off the existing code; use it to help in accomplishing your goals.</li>
+    <li>You worked on this 3-stage pipeline during class! You should already have partial or complete solutions from GA15 (Stalls and Flushes)</li>
+    <li>Partners are allowed for this lab.</li>
+</ul>
+<h2>A 3-stage pipelined MIPS machine</h2>
+<p><pl-figure file-name="3stage.png" alt="3-stage pipelined simplified MIPS datapath"></pl-figure></p>
+
+<p>Using the provided Verilog code for a single-cycle machine, implement the 3-stage pipeline shown above in Verilog.</p>
+
+<h3>Forwarding, stalling and flushing</h3>
+
+<p>Forwarding, stalling, and flushing all work similarly to the 5 stage pipeline from lecture, but we will have to make some logical modifications for a 3 stage pipline.</p>
+<p>For forwarding, unlike the 5 stage pipeline from lecture, we don&rsquo;t implement register file writes in the first half and reads in the second half. (Doing so would require the clock cycle to be significantly extended). Therefore, we need a forwarding path from the DE/MW pipeline register providing inputs to the ALU. Additionally, with only one forwarding path, our forwarding unit will consist of only the boolean expressions for control signals <code>ForwardA</code> and <code>ForwardB</code>.</p>
+<div class="alert alert-danger" role="alert">
+Because we can never actually write to <code>$0</code>, make sure your expressions guard against forwarding <code>$0</code>.
+</div>
+<p>For stalling, we&rsquo;ll stall in the same situations that the 5-stage pipeline from class does. In these cases, we&rsquo;ll need to repeat the IF and DE stages in the next cycle and convert the MW stage of the next cycle to a NOP. Our register modules have enable and synchronous reset inputs, which will come in handy for repeating and NOPing stages, respectively. The hazard unit will consist solely of the boolean expression for the <code>Stall</code> signal.</p>
+<div class="alert alert-danger" role="alert">
+Remember to check for <code>Rt</code> being a source in your expression and guard against stalling for <code>$0</code>.
+</div>
+
+<p>For flushing, we just need to convert the DE stage of the next cycle to a NOP, since branches are resolved in the DE stage. Once again, the synchronous reset input of our register modules will come in handy.</p>
+<h2>Implementation Details</h2>
+<ol>
+    <li>We suggest that you implement this assignment in four steps, and we&rsquo;ve provided test cases to facilitate testing each of these steps. Feel free to modify any of the assembly files to add your own test cases, and they&rsquo;ll get reassembled the next time you run the appropriate <code>make</code> command (see the last section). 
+        <ol style="list-style-type: lower-alpha; padding-bottom: 0;">
+            <li>Pipeline the datapath ignoring data dependences, stalls, and branches. Don&rsquo;t worry about adding the forwarding or stalling logic yet and don&rsquo;t worry about flushing for the moment (since the first input doesn&rsquo;t have any hazards or branches). Just implement the pipeline registers and make sure your code works for the <code>no_hazards_or_flushing.s</code> input. Once this is working, save a copy, so if you have a later bug you can always revert to this version.</li>
+            <li>Implement forwarding. You can test this code using <code>forwarding.s</code>. Save a copy.</li>
+            <li>Implement stalling. You can test it using <code>stalling.s</code>. Save a copy.</li>
+            <li>Implement flushing. Test this code using <code>flushing.s</code>. Again, save a copy.</li>
+            <li>Finally, test using <code>pipeline_test.s</code> which includes both data hazards and taken branches</li>
+        </ol>
+    </li>
+    <li>Although the pipeline registers are drawn as monolithic entities, we&rsquo;d suggest breaking this into a collection of smaller registers, one for each signal.</li>
+    <li>Since some signals will exist in multiple pipeline stages (<i>e.g.</i>, <code>wr_regnum</code>) you should develop a naming scheme that allows you to distinguish the names of the signals. One suggestion is to append <code>_MW</code> to the end of all the signals in the MW stage.</li>
+    <li>To test if your pipelining is working correctly, <strong>reduce the clock period in the test bench from 12 to 4</strong> and check if your code is still producing the right outputs; an incorrectly pipelined machine will not. (Something to think about: why does the DE stage only need 4 time units and not 5?)</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+    <li>The Verilog provided implements a single-cycle MIPS machine which supports the following instructions: <code>add</code>, <code>sub</code>, <code>and</code>, <code>or</code>, <code>slt</code>, <code>lw</code>, <code>sw</code>, <code>beq</code></li>
+    <li>There are some differences between this machine and the one that we implemented in Lab 6, including:</li>
+    <ul>
+        <li>We&rsquo;re providing a totally different ALU, which implements <code>slt</code> internally and has a different encoding for its control inputs.</li>
+        <li>We&rsquo;ve provided discrete adders so that we didn&rsquo;t have to use ALUs for computing the next PC.</li>
+        <li>The registers have a <strong>synchronous</strong> reset. This can be useful for implementing stalling and flushing.</li>
+        <li>When reset, the registers (except register 0) all start with the value <code>0x10010000</code>, which is the base address of the <code>.data</code> segment.</li>
+        <li>We&rsquo;ve provided a working decoder; this code uses some goofy Verilog syntax, so don&rsquo;t be distressed if it doesn&rsquo;t make sense to you. You don&rsquo;t need to change it.</li>
+        <li>The control for the next PC mux (<code>PCSrc</code>) is provided outside the decoder.</li>
+    </ul>
+    <li>Also, we&rsquo;ve added delays to all of the major components, using Verilog&rsquo;s delay notation: #N means the output should be updated N time units after its input changes. The latencies are as follows: instruction and data memories (3), adders/ALUs (2), register file read/write (1), decoder (2). Thus the baseline machine needs a clock period &ge; 11 time units. Hence, in <code>pipelined_machine_tb.v</code>, the clock alternates every 6 time units, giving a 12 time unit clock period.</li>
+</ul>
+<h2>Compiling, Running and Testing</h2>
+<p>We have given you a Makefile for setting up the test cases we have provided and compiling and running your machine.</p>
+<p><strong>Before you compile your code, you need to set up the test case you want to use.</strong> To do that, use one of the following:</p>
+<ul>
+    <li><code>make no_hazards_or_flushing</code></li>
+    <li><code>make forwarding</code></li>
+    <li><code>make stalling</code></li>
+    <li><code>make flushing</code></li>
+    <li><code>make pipeline_test</code></li>
+</ul>
+<p>Then, compile and run your code using the command <code>make pipelined_machine</code>. Notice that the assembly programs that we provide contain comments that specify the behavior of the program. You can use these comments to verify that your pipelined machine has indeed the expected behavior.</p>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Information about the test cases is suppressed here. We will release information about the test cases after the submission deadline. One of the learning objectives of this class is that you will learn how to test and debug your own code against a specification without being given the test suite.
+</div>
+  <pl-file-preview></pl-file-preview>
+
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>
+
+<style>
+figcaption {
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+}
+</style>

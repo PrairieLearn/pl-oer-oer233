@@ -1,0 +1,23 @@
+<pl-question-panel>
+
+<p>The Surprise Me smoothie shop is opening on campus. The smoothie shop has no menu, customers can only specify up to three rules for what smoothies they would find acceptable. The shop takes these rules and then randomly chooses one smoothie to give a customer on each visit. You are responsible for building a prototype for Suprise Me that includes four ingredients: Apples, Bananas, Chocolate, and Dairy. The first step in building this prototype is to convert one customer's rule list into a truth table so that you can build a circuit that will control the smoothie maker. Your circuit will have four inputs.</p>
+<ul>
+	<li>A = 1, when the smoothie includes Apples, and 0 otherwise</li>
+	<li>B = 1, when the smoothie includes Bananas, and 0 otherwise</li>
+	<li>C = 1, when the smoothie includes Chocolate, and 0 otherwise</li>
+	<li>D = 1, when the smoothie includes Dairy, and 0 otherwise</li>
+</ul>
+
+<p>A customer has the following two rules that must both be satisfied for the smoothie to satisfy their requirements. Note: It's entirely possible that a customer creates non-sensical rules.</p>
+{{{params.question}}}
+<hr>
+</pl-question-panel>
+<p>Complete the truth table for $F(A,B,C,D)$ to indicate which smoothies would meet the customer's requirements.</p>
+
+<pl-truth-table 
+    answers-name="tt"
+    input-name="[A,B,C,D]"
+    output-name="F"
+    show-cell-score="true"
+    >
+</pl-truth-table>

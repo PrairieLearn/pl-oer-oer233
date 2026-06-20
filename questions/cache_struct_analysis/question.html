@@ -1,0 +1,119 @@
+<style>
+  table label > span.badge-danger { display: None; }
+  table label > span.badge-success { display: None; }
+</style>
+
+
+<pl-question-panel>
+<pl-hidden-hints>
+	<pl-hint hint-name="Recommended Steps for Solving this Problem">
+		<pl-template file-name="cache_miss_tips.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+
+<p>For a {{params.sizeName}} {{params.assoName}}, write-back cache with {{params.bsize}}B blocks on a machine
+   with {{params.addressbits}}-bit address spaces (both virtual and physical), consider the following code:</p>
+
+<pl-code language="cpp">
+{{params.q1}}
+</pl-code>
+
+<div class="alert alert-danger" role="alert">
+The <code>enum</code> means that <code>RED==0</code>, <code>BLUE==1</code>, ..., <code>NUM_COLORS==4</code>
+</div>
+
+<p>Assume that integers and pointers are 4 bytes. Assume that <code>color</code> and <code>i</code> are register allocated.
+  <code>things</code> starts at address <code>{{params.thingsAddress}}</code> and
+  <code>how_heavy_are_things_this_color</code> starts at address <code>{{params.heavyAddress}}</code>.</p>
+
+<p>
+    You may also assume that expressions in C code get evaluated in the order from left to right - e.g.
+    <code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>.
+  </p>
+<p>
+  <b>Part(a):</b> Write down the first 6 addresses accessed if the <code>Color Matching</code> condition (i.e., Loop 1 <code>if</code>) is
+    <code>False</code> for the first few iterations.
+</p>
+<div class="alert alert-danger" role="alert">
+Don't forget to consider the total size of <code>struct thing</code> and the relative offset of each element in the struct. Keep a mental tally of which accesses will be hits/misses so you can start detecting patterns that you can extrapolate.
+</div>
+</pl-question-panel>
+  <table class="table table-striped table-bordered table-condensed" summary="">
+    <tbody>
+      <tr> <th>Address</th> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra0"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra1"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra2"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra3"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra4"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addra5"></pl-string-input> </td> </tr>
+    </tbody>
+  </table>
+<pl-question-panel>
+<p>
+  <b>Part(b):</b> Write down the first 6 addresses accessed if the <code>Color Matching</code> condition is
+  <code>True</code> for the first few iterations.
+</p>
+<div class="alert alert-danger" role="alert">
+<code>a += b * c</code> accesses <code>a</code> then <code>b</code> then <code>c</code> then <code>a</code>. Keep a mental tally of which accesses will be hits/misses so you can start detecting patterns that you can extrapolate.
+</div>
+</pl-question-panel>
+  <table class="table table-striped table-bordered table-condensed" summary="">
+    <tbody>
+      <tr> <th>Address</th> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb0"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb1"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb2"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb3"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb4"></pl-string-input> </td> </tr>
+      <tr> <td> <pl-string-input ignore-case=true label="0x" remove-leading-trailing=true answers-name="addrb5"></pl-string-input> </td> </tr>
+    </tbody>
+  </table>
+<pl-question-panel>
+<p>
+  <b>Part(c) </b>Assuming no hardware prefetching, compute how many cache misses would occur for <code>Loop 1</code>.
+  Answers within 5% of the actual number of misses are considered correct.
+</p>
+<div class="alert alert-danger" role="alert">
+<p>Each <code>thing</code> has only one <code>color</code>, so the <code>Color Matching</code> condition can be true for each element of <code>things</code> only one time over the four iterations of the outer loop. So while you cannot predict which iterations will have misses, you can accurately predict the total number of misses. Make whatever simplifying assumption you need to about when those misses will occur.
+</p>
+<p>HINT: You have two data structures that can create misses <code>things</code> and <code>how_heavy_are_things_this_color</code>. The addresses you calculated in Part A can help you calculate the number of misses for <code>things[i].color</code> (and by proxy the number of misses for <code>things[i].weight</code>). Break your addresses from Part A into tag and index and you will see a very clear pattern. The addresses you calculated in Part B can help you calculate the number of misses for <code>how_heavy_are_things_this_color</code>. The tag and index of these addresess will also reveal a clear pattern.</p>
+</div>
+</pl-question-panel>
+  <pl-number-input label="Number of Misses:" show-placeholder=false rtol=0.05 weight=12 answers-name="num_misses"></pl-number-input>
+
+<p></p>
+<pl-question-panel>
+  <p>
+  <b>Part(d) </b>How would the number of misses in Part(c) change if some form of hardware prefetching was implemented? Estimate the likely
+number of cache misses.</p>
+<div class="alert alert-danger" role="alert">
+Hardware pre-fetching can track the sequence of addresses that a specific load or store instruction accesses. Think about how the code would convert to MIPS assembly. Which load or store instruction(s) would have a highly predictable address sequence that we could start predicting after a few iterations? Once the sequence is predictable, any future access that is pre-fetched would count as a hit rather than a miss.
+</div>
+</pl-question-panel>
+  <pl-number-input label="Number of Misses with Hardware Prefetching:" show-placeholder=false atol=2 weight=6 answers-name="num_misses_prefetch"></pl-number-input>
+<p></p>
+<pl-question-panel>
+<p>
+  <b>Part(e) </b>Estimate the number of misses for <code>loop 2</code> when a match is never found (i.e., when the loop does all
+  100 iterations). Assumptions:</p>
+<ul>
+  <li>No hardware prefetching and the cache starts empty.</li>
+  <li><code>“foobar”</code> maps to a different part of the cache than the array <code>things</code> or the <code>name</code> strings (i.e., has no mapping collisions to cause thrashing).</li>
+  <li>The array <code>things</code> and the <code>name</code> strings might collide with each other.</li>
+  <li>Each <code>name</code> string is completely contained within one cache block and they are equally likely to map to any index of the cache.</li>
+</ul>
+<div class="alert alert-danger" role="alert">
+<p>Try calculating the number of misses for each data structure separately.</p>
+<p>Don't forget that each <code>name</code> string can be randomly allocated an address.</p>
+<p>You can calculate the percentage chance that a collision might occur between a <code>name</code> string and an element of <code>things</code>.</p>
+<p>The <code>strcmp</code> function compares two strings: <code>foobar</code> and <code>things[i].name</code>. <code>things[i].name</code> is a pointer. To compare the strings, you will need to dereference the pointer to compare the strings!</p>
+</div>
+</pl-question-panel>
+  <pl-number-input label="Estimated Number of Misses:" show-placeholder=false rtol=0.05 weight=6 answers-name="num_misses_loop_2"></pl-number-input>
+<p></p>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

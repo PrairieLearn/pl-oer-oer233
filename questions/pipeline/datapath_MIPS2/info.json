@@ -1,0 +1,8 @@
+{
+  "uuid": "5ba5730a-566b-49eb-8e1c-110788bfbf8d",
+  "title": "MIPS Datapath Pipeline Instructions (Cycle 2)",
+  "type": "v3",
+  "topic": "Pipeline/Datapath",
+  "tags": ["datapath", "processor", "glherman", "bjtu2"],
+  "singleVariant": true
+}

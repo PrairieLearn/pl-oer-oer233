@@ -1,0 +1,44 @@
+<h2>FSM circuits: One-hot encoding</h2>
+<p>There are many approaches to converting state diagrams into sequential circuits, we will teach you only the easiest to do reliably: One-hot encoding. This design paradigm does not optimize the size of the circuit, but it does optimize how quickly you can implement and prototype the circuit. We will illustrate how to do this with a more complicated example FSM for a sequential addition circuit.</p>
+
+<pl-figure file-name="adder_fsm.png" directory="clientFilesCourse"></pl-figure>
+
+<h4>Number of D flip-flops</h4>
+<p>In one-hot encoding, each state corresponds to exactly one D flip-flop in the circuit. If we are in a state, its corresponding D flip-flop is 1, otherwise it is 0. Since we have 4 states in this example, we need 4 D flip-flops. We will name these flip-flops to correspond to the state names in the state diagram Cout0,Sum0 (<code>C0S0</code>), Cout0,Sum1 (<code>C0S1</code>), Cout1,Sum0 (<code>C1S0</code>), and Cout1,Sum1 (<code>C1S1</code>).</p>
+
+<h4>Next-state table</h4>
+<p>If you find it helpful, you can translate the state diagram into a next-state table (on the right in the figure above). To fill out the table, you would systematically progress through each state and each of the state transitions <strong>leaving</strong> each state. For example, when in state <code>C0S0</code> and inputs <code>ab==00</code>, the next state is <code>C0S0</code>. When in state <code>C0S0</code> and inputs <code>ab==01</code>, the next state is <code>C0S1</code>. You can repeat this analysis to complete the next-state table.</p> 
+
+<h4>Next-state logic</h4>
+<p>The D inputs to our flip-flops represent what state we want to enter next. The next state equation for each flip-flop corresponds to all of the state transition arrows <strong>entering</strong> a state or all of the rows of the next-state table that match the next state. You need to AND the name of the origin state with value of the inputs on the transition arrow and then OR these product terms together to create a Sum-of-Products expression. For example, State <code>C0S0</code> has two transitions entering it: when the current state is C0S0 and a and b are both 0 and when the current state is C0S1 and a and b are both 0. This would create a Boolean expression <strong>C0S0<sup>+</sup> = C0S0*a'*b' + C0S1*a'*b'</strong>. The <sup>+</sup> means the value of a signal after a positive clock edge (i.e., the next state).  We can derive similar Boolean expressions for all other next states.</p>
+
+<ul>
+	<li>C0S0<sup>+</sup> = C0S0*a'*b' + C0S1*a'*b'</li>
+	<li>C0S1<sup>+</sup> = C0S0*a'*b + C0S0*a*b' + C0S1*a'*b + C0S1*a*b' + C1S0*a'*b' + C1S1*a'*b'</li>
+	<li>C1S0<sup>+</sup> = C0S0*a*b + C0S1*a*b + C1S0*a'*b + C1S0*a*b' + C1S1*a*b' + C1S1*a'*b</li>
+	<li>C1S1<sup>+</sup> = C1S0*a*b + C1S1*a*b</li>
+</ul>
+
+<h4>Output logic</h4>
+<p>The output logic is determined by just the current state information. Whichever current states result in an output of 1 should be OR'd together.</p>
+
+<ul>
+	<li>s = C0S1 + C1S1</li>
+</ul>
+
+<h4>Start state reset</h4>
+<p>The arrow without a label indicates the "start state," the state our FSM should return to when the system is reset. We want our FSM to return to the start state when <code>reset==1</code> and should just follow the next-state transitions when <code>reset==0</code>. We can get that behavior by ORing the start state next-state expression with <code>reset</code> and ANDing the other next-state expressions with <code>reset'</code></p>
+
+<pl-code language="text">
+-  C0S0_next = (C0S0*a'*b' + C0S1*a'*b') + reset
+-  C0S1_next = (C0S0*a'*b + C0S0*a*b' + C0S1*a'*b + C0S1*a*b' + C1S0*a'*b' + C1S1*a'*b') * reset'
+-  C1S0_next = (C0S0*a*b + C0S1*a*b + C1S0*a'*b + C1S0*a*b' + C1S1*a*b' + C1S1*a'*b) * reset'
+-  C1S1_next = (C1S0*a*b + C1S1*a*b) * reset'
+</pl-code>
+
+<h4>Verilog code implementation</h4>
+<p>Using the information above, we can translate the Boolean expressions into Verilog code to simulate the circuit. Read the comments to see how everything corresponds to what we described above.</p>
+
+<pl-code language="Verilog" directory="clientFilesCourse" source-file-name="tutorials/04_FSMs/adder.v">
+</pl-code>
+</pl-question-panel>

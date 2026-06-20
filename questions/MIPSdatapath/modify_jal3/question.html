@@ -1,0 +1,84 @@
+<pl-question-panel>
+  <p>
+    We can use three steps to modify the MIPS datapath to add new instructions and functionality to the datapath.
+  </p>
+    <ol>
+      <li>Use verilog to find your state/data sources (current state) and destinations (next state)</li>
+      <li>Route your data through the component that can perform your desired state manipulations</li>
+      <li>Add multiplexers and their control signals as needed to choose between existing state manipulations and new ones that conflict.</li>
+    </ol>
+
+  <p>
+    In this problem, you will implement the <b><code>Jump and Link</code></b> instruction:
+  </p>
+  <p>
+   <pl-code language="bash">jal  target        # uses a J-type encoding</pl-code>
+  </p>
+
+  <h2>Step 3: Add multiplexers and their control signals</h2>
+
+<p>
+    Below is a proposed implementation of the <code>Jump and Link</code> instruction.
+</p>
+
+</pl-question-panel>
+
+<p>Please enter the control signal values <b>in binary</b> in the highlighted boxes. If the value of a control signal can be any value without negatively affecting the functionality of an instruction, enter an 'x' for each bit. The control signal <code>jal</code> will be 1 for this instruction.</p>
+
+<pl-code language="verilog">
+  R[31] = PC + 4
+  PC = { PC+4[31:28], address, 2'b0 }
+     // address comes from inst[25:0] since jal is a J-type instruction
+</pl-code>
+
+
+<pl-overlay width="750" height="550" clip="false">
+    <pl-background>
+      <pl-figure file-name="mod_jal.png" directory="clientFilesQuestion"></pl-figure>
+    </pl-background>
+    <pl-location left="350" top="265" halign="left">
+      <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="250" top="300" halign="left">
+      <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="575" top="405" halign="left">
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+    </pl-location>
+    <pl-location left="640" top="385" halign="left">
+      <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</div>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+</p>
+
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>

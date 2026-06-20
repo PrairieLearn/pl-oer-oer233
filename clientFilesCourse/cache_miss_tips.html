@@ -1,0 +1,8 @@
+<ul>
+	<li>Determine the dimensions of the cache (e.g., number of Bytes per block, number of sets)</li>
+	<li>Trace the C code to identify the order of addresses it accesses</li>
+	<li>Map the sequence of accesses to their tag, set index, and block offset  (note: once you determine the set index and block offset of an element of an array, <code>A[0]</code> for example, it will always have the same index and offset for each iteration)</li>
+	<li>Keep track of the number of hits/misses for each iteration of a loop</li>
+	<li>If there are multiple traversals over the same data structure, pay attention to what data is left in the cache after a traversal</li>
+	<li>After tracing several iterations, find a pattern and extrapolate</li>
+</ul>

@@ -1,0 +1,39 @@
+<h1>Exceptions</h1>
+<p>An exception is an error.</p>
+
+<p>Exceptions are caused by a program trying to do something it is not allowed to. For example, an overflow flag of 1 during an <code>add</code> instruction would raise an arithmetic overflow exception. Similarly, an opcode that does not match a known instruction (the <code>except</code> output of the MIPS instruction decoder you implemented in Lab 5) would raise a reserved instruction exception.</p>
+
+<p>Exceptions in MIPS are encoded with a 5-bit unsigned binary number. Some example exceptions (non-exhaustive).</p>
+
+<table class="table-condensed table-striped table-bordered">
+<tr>
+   <th>Number</th><th>Binary</th><th>Name</th><th>Cause of Exception</th>
+</tr>
+<tr>
+   <td>0</td><td>00000</td><td>Int</td><td>No exception occurred. An hardware interrupt possible.</td>
+</tr>
+<tr>
+   <td>4</td><td>00100</td><td><code>AdEL</code></td><td>Address error exception (load or instruction fetch). Usually an unaligned address error such as trying to perform a <code>lw</code> from an address that is not divisible by 4.</td>
+</tr>
+<tr>
+   <td>5</td><td>00101</td><td><code>AdES</code></td><td>Address error exception (store). Usually an unaligned address error such as trying to perform a <code>sw</code> from an address that is not divisible by 4.</td>
+</tr>
+<tr>
+   <td>6</td><td>00110</td><td><code>IBE</code></td><td>Bus error on instruction fetch. Usually caused by trying to read an instruction from a restricted or non-existent address such as 0x00000000.</td>
+</tr>
+<tr>
+   <td>7</td><td>00111</td><td><code>DBE</code></td><td>Bus error on data load or store. Usually caused by trying to read or write to an address in the data memory that is restricted or non-existent address such as 0x00000000.</td>
+</tr>
+<tr>
+   <td>9</td><td>01001</td><td><code>Bp</code></td><td>Breakpoint exception</td>
+</tr>
+<tr>
+   <td>10</td><td>01010</td><td><code>RI</code></td><td>Reserved instruction exception. An opcode in the machine code was encountered that is not implemented by the datapath. Most likely happens when code was compiled for a newer version of the ISA and is then attempted to be run on an older processor.</td>
+</tr>
+<tr>
+   <td>12</td><td>01100</td><td><code>Ov</code></td><td>Arithmetic overflow exception. Addition or subtraction resulted in overflow for instructions that allow the overflow exception. See the footnotes on the reference guide to figure out which ones can result in an overflow exception</td>
+</tr>
+<tr>
+   <td>13</td><td>01101</td><td><code>Tr</code></td><td>It's a trap!</td>
+</tr>
+</table>

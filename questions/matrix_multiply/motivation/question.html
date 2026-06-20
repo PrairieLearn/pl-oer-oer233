@@ -1,0 +1,95 @@
+<pl-question-panel>
+<div class="alert alert-danger" role="alert">
+You are not expected to know the answer to this question yet, though we hope you have some intuitions about it given your background in CS 173. Don't stress but do try your best.
+</div>
+    
+<p>Matrix multiplication is a common task needed in many high performance computing tasks from computing graphics, scientific simulations, to data analytics. Suppose that we want to implement the matrix multiplication below, where <code>A</code>, <code>B</code>, and <code>C</code> are LARGE <code>nxn</code> matrices, where LARGE implies that the matrix is likely larger than 1000x1000 (or a million elements).</p>
+
+<pl-code>C = A*B </pl-code>
+
+<p>Consider the following three pieces of code that implement the desired matrix multiplication. Yes, each piece of code equivalently and accurately computes the matrix multiplication.</p>
+
+<p><b>CODE A</b></p>
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+  for (j = 0; j < n; j++) {
+    sum = 0.0;
+    for (k = 0; k < n; k++) {
+      sum += a[i][k] * b[k][j];
+    }
+    c[i][j] = sum;
+  }
+} 
+</pl-code>
+
+<p><b>CODE B</b></p>
+<pl-code language="c++">
+for (k = 0; k < n; k++) {
+  for (i = 0; i < n; i++) {
+    r = a[i][k];
+    for (j = 0; j < n; j++) {
+      c[i][j] += r * b[k][j];   
+    }
+  }
+}
+</pl-code>
+
+<p><b>CODE C</b></p>
+<pl-code language="c++">
+for (j = 0; j < n; j++) {
+  for (k = 0; k < n; k++) {
+    r = b[k][j];
+    for (i = 0; i < n; i++) {
+      c[i][j] += a[i][k] * r;
+    }
+  }
+}
+</pl-code>
+<p>Which variation(s) of the matrix multiplication code will execute fastest?</p>
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer correct="false">A</pl-answer>
+  <pl-answer correct="true">B</pl-answer>
+  <pl-answer correct="false">C</pl-answer>
+  <pl-answer correct="false">They are all approximately the same speed</pl-answer>
+  <pl-answer correct="false">B and C are faster than A</pl-answer>
+  <pl-answer correct="false">A and B are faster than C</pl-answer>
+  <pl-answer correct="false">A and C are faster than B</pl-answer>
+</pl-multiple-choice>
+
+<pl-hide-in-panel answer="true">
+<div class="alert alert-danger" role="alert">
+  Manager: Make sure all team members are contributing.<br>
+  Reflector: Help your team come to a consensus and make sure everyone understands the consensus.<br>
+  Recorder: Chose the answer and then write up your team's consensus to the following questions.
+</div>
+<p>Why did your team choose the answer you chose? What features of the code were important/relevant to you?</p>
+</pl-hide-in-panel>
+
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain-text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+    
+  <div class="alert alert-primary" role="alert">
+      We awarded full points for any answer because you are not expected to fully understand this question yet
+  </div>
+
+  <div class="alert alert-warning" role="alert">
+    Your background in discrete mathematics will help with this problem a little, but theory (i.e., Big O) is insufficient to fully explain why these algorithms behave the way they do. You are NOT expected to fully understand this question yet, but we promise that you will understand it by the end of the semester.
+  </div>
+
+
+<iframe id="kmsembed-1_ea3pvhyx" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_ea3pvhyx/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-submission-panel>
+
+<pl-answer-panel>
+
+    
+</pl-answer-panel>

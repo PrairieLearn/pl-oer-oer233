@@ -1,0 +1,19 @@
+#Naive loop unrolling would replicate the mul in the loop:
+
+	li $t0, 0 	# i = 0
+	li $t1, 1 	# pow = 1
+	bge $t0, $a1, loop_done
+loop: 
+	mul $t1, $t1, $a0 # pow *= in
+	mul $t1, $t1, $a0 # pow *= in
+	add $t0, $t0, 2
+	blt $t0, $a1, loop
+loop_done:
+
+
+#This would take 
+#Fill the pipeline: 4
+#Initial instructions: 3
+#First 4 iterations: 4 instructions per iteration, 0 stalls per iteration, 2 flushes per iteration
+#Last iteration: 4 instructions, 0 stalls, 0 flushes
+#4 + 3 + 6*4 + 4 = 35 cycles

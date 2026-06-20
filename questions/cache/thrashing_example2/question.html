@@ -1,0 +1,527 @@
+<pl-question-panel>
+<p>
+This question uses the <strong>{{params.cache_size}}KB L1 cache with  {{params.block_size}}B cache blocks</strong> that you worked with on the previous question.
+</p>
+
+<h2>Mapping data to the cache</h2>
+<div class="alert alert-danger" role="alert">
+Reminder: <code>float</code> are 4B
+</div>
+<p>
+Suppose you are running the program below (which implements <a href="https://en.wikipedia.org/wiki/Convolution">convolution</a>).
+</p>
+<pl-code language="c++">
+  for (i = 0; i < 2047; i++)
+  {
+    start = MAX(0,i-1024+1);
+    end = MIN(i+1,1024);
+    filter_start = MIN(i,1024-1);
+    for(j = start; j < end; j++)
+    {
+      output[i] += signal[j] * filter[filter_start--];
+    }
+  }
+</pl-code>
+
+<p>
+The arrays in the program each start at the stated starting addresses indicated in the table below. The addresses were chosen to make parsing the addresses a bit easier for you, but they are somewhat realistic addresses that could be allocated for these arrays.
+</p>
+
+<table class="table table-striped table-bordered table-condensed cache-entry" style="width:50%;  margin: 0 auto">
+  <tr>
+    <th>Array</th>
+    <th>Base Address</th>
+  </tr>
+  <tr>
+    <td>
+      <code>float signal[1024];</code>
+    </td>
+    <td>
+      <code>{{{params.base_signal}}}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>float filter[1024];</code>
+    </td>
+    <td>
+      <code>{{{params.base_filter}}}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>float output[1024];</code>
+    </td>
+    <td>
+      <code>{{{params.base_output}}}</code>
+    </td>
+  </tr>
+</table>
+<br>
+<p>
+The program will first access the following elements of each array in the following order for the first two iterations of the outer loop. Assuming the cache is <strong>direct-mapped</strong> and using the mapping functions for each of the tag, index, and offset that you determined in the previous question, determine the tag, index, and offset of each access (in hexadecimal) of each element the program accesses. Determine whether each access is a hit or a miss, assuming that <strong>all cache blocks start as invalid</strong>.
+</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-8">
+      <div class="alert alert-danger" role="alert">
+      The table will not give you feedback on which hit/miss determinations are correct (i.e., no pretty green check mark), but it will award points for correct determinations.
+      </div>
+
+      <div class="alert alert-danger" role="alert">
+      You should be able to use a good bit of copy-paste. For example, the tag, index, and offset should be the same both times you access <code>output[0]</code>.
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <pl-hex-calculator></pl-hex-calculator>
+    </div>
+  </div>
+</div>
+</pl-question-panel>
+
+<br>
+  <table class="table table-striped table-bordered table-condensed cache-entry" summary="">
+    <tbody>
+      <tr>
+        <th width="20%">Access</th>
+        <th width="15%">Address</th>
+        <th width="15%">Tag</th>
+        <th width="10%">Index</th>
+        <th width="10%">Offset</th>
+        <th width="30%">Hit/Miss</th>
+      </tr>
+      <tr>
+        <td>
+          load <code>output[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection0" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>signal[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_signal}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection1" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>filter[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_filter}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="dfilter0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dfilter0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dfilter0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection2" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          store <code>output[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput0_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection3" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>output[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection4" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>signal[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_signal}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dsignal0_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection5" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>filter[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_filter}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="dfilter1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dfilter1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="dfilter1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection6" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          store <code>output[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_output}}}</code>
+        </td>
+        <td width=>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="doutput1_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="selection7" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+<br><br>
+<pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-8">
+      <p>
+      Repeat the previous analysis, but assuming the cache is <strong>2-way set associative</strong>. Using the number of bits for each of the tag, index, and offset that you determined in the previous question, determine the tag, index, and offset of each access (in binary, indicating all bits) of each element the program accesses. Determine whether each access is a hit or a miss, assuming that <strong>all cache blocks start as invalid</strong>.
+      </p>
+      <div class="alert alert-danger" role="alert">
+      Your answer should be quite similar to the answers above (more copy-paste might speed things up), except for the hits/misses.
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <pl-hex-calculator></pl-hex-calculator>
+    </div>
+  </div>
+</div>
+</pl-question-panel>
+
+
+  <table class="table table-striped table-bordered table-condensed cache-entry" summary="">
+    <tbody>
+      <tr>
+        <th width="20%">Access</th>
+        <th width="15%">Address</th>
+        <th width="15%">Tag</th>
+        <th width="10%">Index</th>
+        <th width="10%">Offset</th>
+        <th width="30%">Hit/Miss</th>
+      </tr>
+      <tr>
+        <td>
+          load <code>output[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1output0_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output0_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output0_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection0" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>signal[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_signal}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection1" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>filter[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_filter}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1filter0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1filter0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1filter0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection2" fixed-order="true" inline="true">
+            <pl-answer>Hit</pl-answer>
+            <pl-answer correct="true">Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          store <code>output[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1output0_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output0_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output0_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection3" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>output[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1output1_0_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output1_0_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output1_0_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection4" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>signal[0]</code>
+        </td>
+        <td>
+          <code>{{{params.base_signal}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1signal0_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection5" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          load <code>filter[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_filter}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1filter1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1filter1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1filter1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection6" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          store <code>output[1]</code>
+        </td>
+        <td>
+          <code>{{{params.1_output}}}</code>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=45 remove-leading-trailing=true remove-spaces=true answers-name="1output1_1_tag"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output1_1_index"></pl-string-embed>
+        </td>
+        <td>
+          0x<pl-string-embed  display="inline" ignore-case=true size=30 remove-leading-trailing=true remove-spaces=true answers-name="1output1_1_offset"></pl-string-embed>
+        </td>
+        <td class="mcq">
+          <pl-multiple-choice answers-name="1selection7" fixed-order="true" inline="true">
+            <pl-answer correct="true">Hit</pl-answer>
+            <pl-answer>Miss</pl-answer>
+          </pl-multiple-choice>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+<pl-question-panel>
+<p>
+<br><br>
+
+Repeat the previous analysis, but assuming the cache is <strong>8-way set associative</strong>.
+</p>
+<p>
+Just kidding... We want to respect your time.
+</p>
+</pl-question-panel>
+
+<style>
+  .cache-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .cache-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .cache-entry th, .cache-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+
+</style>

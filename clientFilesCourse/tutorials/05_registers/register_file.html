@@ -1,0 +1,23 @@
+<h2>Register File</h2>
+<p>A register file is an array of registers that we index with addresses or register numbers. We generally use the register file to temporarily store variables in our programs that have limited or local scope. For example, in the C code snippet below, we could store each variable <code>x</code>, <code>y</code>, and <code>z</code> in a separate register in a register file.</p>
+
+<pl-code language="c++">
+int main() {
+	int x, y, z;
+
+	x = y + z;  // x+ = y + z (x changes after the next positive clock edge)
+
+	return 0;
+}
+</pl-code>
+
+<h4>Register File Dimensions</h4>
+<p>Each register in a register file is composed of N bits. These N bits are the <span style="color:#ff0000;">data</span> we store. Like software arrays where all elements have to have the same type, a register file is array where all elements have to have the same number of bits.</p>
+
+<p>Like software arrays where we <span style="color:#00aa00;">index</span> elements of the array with a number, we <span style="color:#00aa00;">address</span> elements (registers) of a register file with a number. A register file that has 2<sup>k</sup> registers will encode the <span style="color:#00aa00;">addresses</span> of its registers as a k-bit unsigned binary number. For example, if a register file had 16 registers, it would have 4-bit addresses ($log_2 16 = 4$).</p>
+
+<p>Like how we describe the dimensions of a 2D array in software as "row x col", we describe the dimensions of a 2D array as 2<sup>k</sup> x N, where we think of each register as a row and each flip-flop in those registers as a column. These dimensions tell us the total number of bits stored by a register file. For example a 2<sup>2</sup> x 8 register file would store a total of 32 bits.</p>
+
+<pl-figure file-name="tutorials/05_registers/register_file.png" directory="clientFilesCourse" alt="MIPS register file with 2 read ports and 1 write port"></pl-figure>
+
+<p>Like software arrays where we indicate which element we want to access using <code>[]</code> notation, we indicate which register we want to access using <code>[]</code> notation. We use the array name <code>R</code> for a register file. For example, if we wanted to access register 6 in a 2<sup>5</sup> x 8 register file, we would write <code>R[6]</code>, where 6 would be a 5-bit unsigned binary number 00110.</p>

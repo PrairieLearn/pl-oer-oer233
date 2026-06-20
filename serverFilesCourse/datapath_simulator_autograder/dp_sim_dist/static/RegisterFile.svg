@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 150 270" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-770,-40)">
+        <g id="Shape-7" transform="matrix(1,0,0,1,10,0)">
+            <rect x="770" y="50" width="130" height="250" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+        <g id="Register-File-1" transform="matrix(1,0,0,1,802.986,70)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">R<tspan x="10.25px 18.176px 26.103px 29.353px 36.493px 40.523px 48.449px 53.251px 57.281px 65.972px 69.223px 72.473px " y="0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px ">egister File</tspan></text>
+        </g>
+        <g id="Shape-8" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,89.989C773.002,88.331 771.659,86.988 770.001,86.988C768.344,86.988 767,88.331 767,89.989C767,91.646 768.344,92.99 770.001,92.99C771.659,92.99 773.002,91.646 773.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-9" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,119.989C773.002,118.331 771.659,116.988 770.001,116.988C768.344,116.988 767,118.331 767,119.989C767,121.646 768.344,122.99 770.001,122.99C771.659,122.99 773.002,121.646 773.002,119.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-10" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,179.989C773.002,178.331 771.659,176.988 770.001,176.988C768.344,176.988 767,178.331 767,179.989C767,181.646 768.344,182.99 770.001,182.99C771.659,182.99 773.002,181.646 773.002,179.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-11" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,199.989C773.002,198.331 771.659,196.988 770.001,196.988C768.344,196.988 767,198.331 767,199.989C767,201.646 768.344,202.99 770.001,202.99C771.659,202.99 773.002,201.646 773.002,199.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-12" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,219.989C773.002,218.331 771.659,216.988 770.001,216.988C768.344,216.988 767,218.331 767,219.989C767,221.646 768.344,222.99 770.001,222.99C771.659,222.99 773.002,221.646 773.002,219.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="rsNum" transform="matrix(1,0,0,1,789.251,94)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rsAddr</text>
+        </g>
+        <g id="Shape-13" transform="matrix(1,0,0,1,10,0)">
+            <path d="M903.002,89.989C903.002,88.331 901.659,86.988 900.001,86.988C898.344,86.988 897,88.331 897,89.989C897,91.646 898.344,92.99 900.001,92.99C901.659,92.99 903.002,91.646 903.002,89.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="rsData" transform="matrix(1,0,0,1,859.517,94)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rsData</text>
+        </g>
+        <g id="Shape-14" transform="matrix(1,0,0,1,10,0)">
+            <path d="M903.002,119.989C903.002,118.331 901.659,116.988 900.001,116.988C898.344,116.988 897,118.331 897,119.989C897,121.646 898.344,122.99 900.001,122.99C901.659,122.99 903.002,121.646 903.002,119.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="rtData" transform="matrix(1,0,0,1,862.627,124)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rtData</text>
+        </g>
+        <g id="rtNum" transform="matrix(1,0,0,1,789.251,123.5)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rtAddr</text>
+        </g>
+        <g id="rdNum" transform="matrix(1,0,0,1,789.751,183.5)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rdAddr</text>
+        </g>
+        <g id="rdData" transform="matrix(1,0,0,1,789.751,223.5)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rdData</text>
+        </g>
+        <g id="Shape-15" transform="matrix(1,0,0,1,10,0)">
+            <path d="M773.002,279.989C773.002,278.331 771.659,276.988 770.001,276.988C768.344,276.988 767,278.331 767,279.989C767,281.646 768.344,282.99 770.001,282.99C771.659,282.99 773.002,281.646 773.002,279.989Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:1.2px;"/>
+        </g>
+        <g id="Shape-16" transform="matrix(1,0,0,1,10,0)">
+            <path d="M780,260L770,250L770,270L780,260Z" style="fill:white;fill-rule:nonzero;stroke:black;stroke-width:2px;"/>
+        </g>
+        <g id="reset" transform="matrix(1,0,0,1,789.751,283.5)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">reset</text>
+        </g>
+        <g id="rdWriteEnable" transform="matrix(1,0,0,1,789.951,203.5)">
+            <text x="0px" y="0px" style="font-family:'Helvetica';font-size:14px;">rdWriteEnable</text>
+        </g>
+        <g id="newInput">
+        </g>
+        <g id="newInput1" serif:id="newInput">
+        </g>
+        <g id="newInput2" serif:id="newInput">
+        </g>
+        <g id="newInput3" serif:id="newInput">
+        </g>
+        <g id="newInput4" serif:id="newInput">
+        </g>
+    </g>
+</svg>

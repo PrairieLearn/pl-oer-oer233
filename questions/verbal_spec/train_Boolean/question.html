@@ -1,0 +1,47 @@
+<pl-question-panel>
+    
+    
+    <h4>Modular Design</h4>
+    <p>You are building a system to help avoid collisions on subways. All trains in this subway travel in the same direction on a giant loop. Sensors are evenly spaced along the tracks, effectively dividing the track into N segments. If a train is on a segment,
+        that segment’s sensor $T$ is one, else it is 0. Each segment also has a traffic light to communicate whether the train on the segment should keep going (Green), slow down (Yellow) or stop (red). To keep the trains from colliding, we need to make
+        sure that there is sufficient space between trains. Consequently, we will enforce the following rules:</p>
+
+    <ul>
+        <li>If a train is more than two segments behind a train, it should receive a green light (G=1)</li>
+        <li>If a train is two segments behind a train, it should receive a yellow light (Y=1)</li>
+        <li>If a train is one segment behind a train, it should receive a red light (R=1)</li>
+        <li>A segment should always display exactly one color of light</li>
+        <li>The red light has precedence over the yellow light and the yellow light has precedence over the green light</li>
+    </ul>
+
+
+    <p>To make this system work, information from each segment must be transmitted from one segment to the next segment. Each segment will have two outputs (C and D) that become the inputs for the next segment (A and B). For this problem, you can assume that A and B have the following meanings:
+        <ul>
+            <li>A = another train is 1 segment ahead</li>
+            <li>B = another train is 2 segments ahead</li>
+        </ul>
+        <p>An example, scenario is illustrated below.</p>
+        <pl-figure file-name="train_module.png" directory="clientFilesQuestion" alt="There are three of the train track segments and the train is on the leftmost segment. Each segment has inputs A, B, and T, then outputs C, D, R, Y, and G. The outputs C and D of each segment are the inputs A and B of the segment directly to its right."></pl-figure>
+        <p>We will design a single module that can be copy-and-pasted to each segment. Design the module by using the truth tables below.</p>
+        <p>Consider the following question as you fill out the truth table below: if there are two segments on consectuive segments of the track, what happens on the third, following segment?</p>
+
+    </pl-question-panel>
+    
+    <pl-truth-table
+        answers-name="out"
+        input-name="[T, A, B]"
+        output-name='[<span style="color:#ee0000;">Red</span>, <span style="color:#ffd900;">Yellow</span>, <span style="color:#00ee00;">Green</span>, C, D]'
+        show-cell-score="false"
+        show-column-score="true">
+    </pl-truth-table>
+
+    
+<pl-question-panel>
+    <p>Derive Boolean expressions for each of the output variables. <b>Make sure you use capital letters for the variable names.</b> <i>Your answer should use only the following symbols: ABT+*'()</i></p>
+</pl-question-panel>
+
+    <p><pl-string-input answers-name="red" label="Red = " remove-spaces="True" allow-blank="true"></pl-string-input></p>
+    <p><pl-string-input answers-name="yellow" label="Yellow = " remove-spaces="True" allow-blank="true"></pl-string-input></p>
+    <p><pl-string-input answers-name="green" label="Green = " remove-spaces="True" allow-blank="true"></pl-string-input></p>
+    <p><pl-string-input answers-name="C" label="C = " remove-spaces="True" allow-blank="true"></pl-string-input></p>
+    <p><pl-string-input answers-name="D" label="D = " remove-spaces="True" allow-blank="true"></pl-string-input></p>

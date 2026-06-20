@@ -1,0 +1,1 @@
+Writing to a dereferenced int pointer requires a store word.

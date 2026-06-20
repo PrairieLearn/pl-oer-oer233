@@ -1,0 +1,7 @@
+<pl-question-panel>
+  <p>A matrix representation stores matrices such that the offset address of the element in row $i$ and column $j$ can be calculated by concatenating the binary representations of $i$ and $j$ where row and column indicies start from $0$. The size of the bit fields for row and column number should be big enough to accommodate the highest possible row and column numbers. <!--The offset must also be a multiple of the size of the matrix data type so additional $0's$ may need to be added. --> </p>
+  <p>For example: A $3 \times 3$ matrix, $A$, will have row and column field widths of $2$ bits each. The element in row $2$ and column $1$ will have an offset address $1001$.</p>
+  <p> A matrix, $M$, has ${{params.M}}$ rows and ${{params.N}}$ columns. Find the offset address of the element in row ${{params.r}}$ and column ${{params.c}}$.</p>
+</pl-question-panel>
+
+<pl-string-input answers-name="answer"></pl-string-input>

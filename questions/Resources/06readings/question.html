@@ -1,0 +1,21 @@
+<pl-question-panel>
+<h2>Videos</h2>
+<iframe id="kmsembed-1_blcxyb1z" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_blcxyb1z/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe><iframe id="kmsembed-1_0e0kj97w" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_0e0kj97w/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<p>Video credits: Geoffrey Herman, Text credits: Geoffrey Herman</p>
+
+<h2>The Big Picture</h2>
+<p>We have now taught you about each of the modules that we can use to build an entire working processor. In other words, we can combine registers, multiplexers, arithmetic logic units, and finite state machines to create a fully functioning processor. This preflight and GA are here as a checkpoint/review to help you make sure you understand how these components work together before we start building a computer processor next class.</p>
+
+<p>We will show you an example of an "Application Specific Integrated Circuit" (<a href="https://en.wikipedia.org/wiki/Application-specific_integrated_circuit">ASIC</a>): a multiplication circuit. These types of circuits are used when you need to create a circuit where speed or low power are the most important goals and flexible programmability is not important. We use the FSM to "program" (i.e., <span style="color:#0000ff;">control</span>) the behavior and the other circuit components (i.e., the <span style="color:#ff0000;">datapath</span>). While we are "programming" this circuit with a FSM, we cannot write software for this ASIC.</p>
+
+<p>The binary multiplication circuit is just an extended example to illustrate the relationship between the core concepts of <span style="color:#ff0000;">datapaths</span> and <span style="color:#0000ff;">control</span>. Binary multiplication and the multiplication circuit are not integral to the class. Our hope/goal is that you will be able to reason about complex circuits and their timing.</p>
+
+<pl-template directory="clientFilesCourse" file-name="tutorials/06_multiplication/multiplication.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/06_multiplication/multiplication_code.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/06_multiplication/multiplication_circuit.html" log-tag-warnings="false"></pl-template>
+<pl-template directory="clientFilesCourse" file-name="tutorials/06_multiplication/multiplication_examples.html" log-tag-warnings="false"></pl-template>
+
+<h2>Mark as read</h2>
+<pl-checkbox answers-name="read" weight="1">
+  <pl-answer correct="true">I've read this!</pl-answer>
+</pl-checkbox>

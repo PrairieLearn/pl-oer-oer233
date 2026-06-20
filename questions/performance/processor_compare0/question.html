@@ -1,0 +1,29 @@
+<pl-question-panel>
+<p>Consider two x86-based processors. Note M = $10^6$, G = $10^9$ and Hz = 1/second.</p>
+<ul>
+  <li>An 800 MHz AMD Duron, with a Cycles Per Instruction (CPI) of 1.2</li>
+  <li>A 1 GHz Pentium III with a CPI of 1.5</li>
+</ul>
+
+<p>Both processors are running a program that compresses audio into an mp3. The program is compiled to x86 assembly and executes 500 million instructions.</p>
+
+<p>Determine the CPU time (in seconds) it takes for each processor to execute the program.</p>
+</pl-question-panel>
+
+<pl-number-input answers-name="cpu0" label="AMD CPU time =" suffix="seconds"></pl-number-input>
+<pl-number-input answers-name="cpu1" label="Intel CPU time =" suffix="seconds"></pl-number-input>
+
+<pl-question-panel>
+<p>Which processor is faster</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="compare" weight="1">
+  <pl-answer correct="false">Intel</pl-answer>
+  <pl-answer correct="true">They are the same</pl-answer>
+  <pl-answer correct="false">AMD</pl-answer>
+</pl-multiple-choice>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+Higher clock speed does not necessarily mean a faster processor! One reason Intel came out on top for a long time is that they prioritized clock speed to improve performance. Turns out the average consumer only cares about that one number. But now you know better!
+</div>
+</pl-submission-panel>

@@ -1,0 +1,174 @@
+<h2>Modular Design</h2>
+<p>In modern architectures, we typically work with 32-bit or even 64-bit variables and numbers. For example, suppose we want to compare whether <code>int A</code> or <code>int B</code> is greater. Because <code>int</code> are 32-bit variables, we would have $2^{32}*2^{32} = 18,446,744,073,709,551,616$ combinations of numbers to compare. We cannot design for this many combinations and testing all combinations would be prohibitively expensive. Rather than design the whole circuit at once, we want to build small modules that can be put together to create the bigger behavior that we want to see. </p>
+
+<p>For the comparator circuit described earlier, we can determine whether <code>A</code> or <code>B</code> is greater by making comparisons of pairs of bits starting with the most-significant bits (See the 4-bit examples below). We start with an assumption that the two numbers are equal until either <code>A</code> or <code>B</code> differ by a bit. Once they differ by a bit, we know that one of the numbers is greater regardless of the value of the remaining bits. If their bits always match, then we know that the two numbers are equal.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/compare_greater.png" width="500"></pl-figure>
+    </div>
+    <div class="col-sm-6">
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/compare_less.png" width="500"></pl-figure>
+    </div>
+  </div>
+</div>
+
+<p>This leads to a small subset of possibilities for comparing each pair of bits from <code>A</code> and <code>B</code>.</p>
+<ul>
+	<li>All prior bit comparisons of <code>A</code> and <code>B</code> are equal, the current bit of <code>A</code> (<code>a<sub>i</sub></code>) and the current bit of <code>B</code> (<code>b<sub>i</sub></code>) are equal, so <code>A</code> and <code>B</code> are still equal up to this comparison.</li>
+	<li>All prior bit comparisons of <code>A</code> and <code>B</code> are equal, <code>a<sub>i</sub> == 1</code> and <code>b<sub>i</sub> == 0</code> so <code>A</code> &gt; <code>B</code>.</li>
+	<li>All prior bit comparisons of <code>A</code> and <code>B</code> are equal, <code>a<sub>i</sub> == 0</code> and <code>b<sub>i</sub> == 1</code> so <code>A</code> &lt; <code>B</code>.</li>
+	<li>Prior bit comparisons of <code>A</code> and <code>B</code> indicate that <code>A</code> &gt; <code>B</code>, so <code>A</code> &gt; <code>B</code>.</li>
+	<li>Prior bit comparisons of <code>A</code> and <code>B</code> indicate that <code>A</code> &lt; <code>B</code>, so <code>A</code> &lt; <code>B</code>.</li>
+</ul>
+
+<p>We therefore have 3 possibilities of outputs for each bit comparison (<code>A</code>&gt;<code>B</code>, <code>A</code>&lt;<code>B</code>, and <code>A</code>=<code>B</code>). These outputs become the information the next bit comparison will use to determine its output. We can encode the 3 possibile outputs with 2 bits (say <code>p<sub>o</sub></code> and <code>q<sub>o</sub></code>). We can arbitrarily assign meanings for different encodings. For example, <code>p<sub>o</sub>q<sub>o</sub>==00</code> (<code>A</code>=<code>B</code>), <code>p<sub>o</sub>q<sub>o</sub>==01</code> (<code>A</code>&lt;<code>B</code>), and <code>p<sub>o</sub>q<sub>o</sub>==10</code> (<code>A</code>&gt;<code>B</code>). We can use identical encodings for the inputs of our comparisons <code>p<sub>i</sub>q<sub>i</sub>==00</code> (<code>A</code>=<code>B</code>), <code>p<sub>i</sub>q<sub>i</sub>==01</code> (<code>A</code>&lt;<code>B</code>), and <code>p<sub>i</sub>q<sub>i</sub>==10</code> (<code>A</code>&gt;<code>B</code>). We don't need the <code>p<sub>i</sub>q<sub>i</sub>==11</code> or <code>p<sub>o</sub>q<sub>o</sub>==11</code> encodings, and they should ideally never happen, so we'll consider that encoding to represent an error.</p>
+
+<p>With this information when comparing each pair of bits from <code>A</code> and <code>B</code>, we have 4 inputs (<code>p<sub>i</sub>q<sub>i</sub></code> and <code>a<sub>i</sub>b<sub>i</sub></code>) and 2 outputs (<code>p<sub>o</sub>q<sub>o</sub></code>). Consequently, we have only $2^4 = 16$ input combinations, which is much easier to design and test. We can then design one small circuit that we can re-use many times to create our desired N-bit comparator (see below for a 1-bit comparator truth table and a 4-bit comparator circuit diagram).</p>
+
+<table class="table table-striped table-bordered table-condensed truth-table" border="1">
+    <tbody>
+        <tr>
+        	<td>Meaning<br>of <code>p<sub>i</sub>q<sub>i</sub></code></td>
+          <td><code>p<sub>i</sub>q<sub>i</sub></code></td>
+          <td><code>a<sub>i</sub>b<sub>i</sub></code></td>
+          <td>Meaning<br>of <code>p<sub>o</sub>q<sub>o</sub></code></td>
+          <td><code>p<sub>o</sub>q<sub>o</sub></code></td>
+        </tr>
+        <tr>
+        	<td>A=B</td>
+        	<td>00</td>
+        	<td>00</td>
+        	<td>A=B</td>
+        	<td>00</td>
+        </tr>
+        <tr>
+        	<td>A=B</td>
+        	<td>00</td>
+        	<td>01</td>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        </tr>
+        <tr>
+        	<td>A=B</td>
+        	<td>00</td>
+        	<td>10</td>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        </tr>
+        <tr>
+        	<td>A=B</td>
+        	<td>00</td>
+        	<td>11</td>
+        	<td>A=B</td>
+        	<td>00</td>
+        </tr>
+        <tr>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        	<td>00</td>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        </tr>
+        <tr>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        	<td>01</td>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        </tr>
+        <tr>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        	<td>10</td>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        </tr>
+        <tr>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        	<td>11</td>
+        	<td>A&lt;B</td>
+        	<td>01</td>
+        </tr>
+        <tr>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        	<td>00</td>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        </tr>
+        <tr>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        	<td>01</td>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        </tr>
+        <tr>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        	<td>10</td>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        </tr>
+        <tr>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        	<td>11</td>
+        	<td>A&gt;B</td>
+        	<td>10</td>
+        </tr>
+        <tr>
+        	<td>Error</td>
+        	<td>11</td>
+        	<td>00</td>
+        	<td>Error</td>
+        	<td>11</td>
+        </tr>
+        <tr>
+        	<td>Error</td>
+        	<td>11</td>
+        	<td>01</td>
+        	<td>Error</td>
+        	<td>11</td>
+        </tr>
+        <tr>
+        	<td>Error</td>
+        	<td>11</td>
+        	<td>10</td>
+        	<td>Error</td>
+        	<td>11</td>
+        </tr>
+        <tr>
+        	<td>Error</td>
+        	<td>11</td>
+        	<td>11</td>
+        	<td>Error</td>
+        	<td>11</td>
+        </tr>
+    </tbody>
+</table>
+
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/4-bit comparator.png" width="500"></pl-figure>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

@@ -1,0 +1,69 @@
+<h3>Forwarding</h3>
+
+<p>Sometimes if there is a data hazard in a pipeline, the correct value that we need to resolve the dependency has been calculated but just hasn't been stored back into the register file. For example, in the code below, we want to add the value 42 that will eventually be stored into <code>$t2</code>.</p>
+
+<pl-code language="bash" show-line-numbers="true">
+add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
+add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
+add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) but won't because of a data hazard
+add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
+</pl-code>
+
+<p>Unfortunately, during cycle 5 of the program the third instruction has already read the incorrect value of 22 from the register file, giving the wrong data to the ALU for the calculation. Fortunately, the correct value of 42 from the second instruction's calculation is actually available from the EX/MEM pipeline register.</p>
+<pl-figure file-name="tutorials/14_pipelines/cycle5_noforwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 5"></pl-figure>
+
+<p>We can route the correct data (42) from the EX/MEM register to the ALU to perform the correct calculation. To successfully route this data, we need to add forwarding muxes wherever data from <code>R[rs]</code> or <code>R[rt]</code> is used (i.e., the data that is read from the register file that might be affected by dependencies). In this 5-stage pipeline, we add a forwarding mux (called <code>ForwardA</code>) to select the A input of the ALU: this mux chooses between <code>R[rs]</code> from the EX stage, the data that was calculated by the ALU from the MEM stage (blue bus), and the data that should be written back to the register file in the WB stage (the green bus). Similarly, we add a <code>ForwardB</code> mux that selects from the same data sources, except <code>R[rs]</code> is replaced by <code>R[rt]</code>. Finally, we add a <code>ForwardC</code> mux that selects between <code>R[rt]</code> and the data that should be written back to the register file in the WB stage (the green bus).</p>
+
+<pl-figure file-name="tutorials/14_pipelines/forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the paragraph above"></pl-figure>
+
+<p>We'll repeat the same example from the data hazards example, except we'll trace what happens now that the forwarding muxes have been added.</p>
+
+<p><b>Cycle 1</b></p>
+<p>Our first <code>add</code> instruction is getting fetched from the instruction memory, but we don't know yet what instruction it is because we won't have time to decode it before the clock cycle is done.</p>
+
+<p><b>Cycle 2</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the decode stage and the value 21 is correctly read from both read ports of the register file.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/cycle2_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 2"></pl-figure>
+
+<p><b>Cycle 3</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the execute stage and the value 42 is correctly calculated by the ALU (21+21). We set <code>ForwardA</code> and <code>ForwardB</code> to 0 because there are no data hazards that require forwarding resolve.</li>
+	<li><code>add $t2, $t1, $t1</code> is in the decode stage and the value 21 is correctly read from both read ports of the register file.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/cycle3_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 3"></pl-figure>
+
+<p><b>Cycle 4</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the memory stage and the correct value 42 is passed along. <code>ForwardC</code> is irrelevant as we are not writing <code>R[rt]</code> to the data memory, so we set it to 0.</li>
+	<li><code>add $t2, $t1, $t1</code> is in the execute stage and the value 42 is correctly calculated by the ALU (21+21). We set <code>ForwardA</code> and <code>ForwardB</code> to 0 because there are no data hazards that require forwarding resolve.</li>
+	<li><code>add $t3, $t2, $t1</code> is in the decode stage and the value 22 is incorrectly read from <code>$t2</code> because 42 has not yet been written back to <code>$t2</code>. The value 21 is correctly read from <code>$t1</code> because there is no dependency.</li>
+</ul>
+
+<p><b>The third instruction read the wrong value from the register file: this is a data hazard!</b></p>
+
+<pl-figure file-name="tutorials/14_pipelines/cycle4_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 4"></pl-figure>
+
+<p><b>Cycle 5</b></p>
+<ul>
+	<li><code>add $t0, $t1, $t1</code> is in the writeback stage and the correct value 42 is written to <code>$t0</code>.</li>
+	<li><code>add $t2, $t1, $t1</code> is in the memory stage and the value 42 is passed along. <code>ForwardC</code> is irrelevant as we are not writing <code>R[rt]</code> to the data memory, so we set it to 0.</li>
+	<li><code>add $t3, $t2, $t1</code> is in the execute stage. Becaues of the data hazard, we need to set <code>ForwardA</code> to 2 so that the correct value of 42 for <code>R[rs]</code> (i.e., <code>$t2</code>) from the MEM stage gets sent to the ALU. There is no dependency for <code>$t1</code>, so <code>ForwardB</code> is set to 0. The value 63 is correctly calculated by the ALU (42+21).</li>
+	<li><code>add $t0, $t0, $t0</code> is in the decode stage and the value 42 is correctly read from both read ports of the register file, because 42 was just written back to the register file.</li>
+</ul>
+
+<p>The fourth instruction had a dependency but still read the correct data from the register file because enough cycles had passed. We say that the dependency <b>resolved</b> in time, so we won't need to use forwarding to fix a data hazard.</p>
+
+<pl-figure file-name="tutorials/14_pipelines/cycle5_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 5"></pl-figure>
+
+<p><b>Cycle 6</b></p>
+<ul>
+	<li><code>add $t2, $t1, $t1</code> is in the writeback stage and the correct value 42 is written to <code>$t2</code>.</li>
+	<li><code>add $t3, $t2, $t1</code> is in the memory stage and the correct value 63 is passed along. This correct value will eventually get written back to the register file. <code>ForwardC</code> is irrelevant as we are not writing <code>R[rt]</code> to the data memory, so we set it to 0. Also, notice that we don't need to forward from the WB stage to the MEM stage even though there is a dependency because we already did the forwarding in the previous cycle.</li>
+	<li><code>add $t0, $t0, $t0</code> is in the execute stage and the value 84 is correctly calculated by the ALU (42+42). This correct value will eventually get written back to the register file.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/cycle6_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 6"></pl-figure>

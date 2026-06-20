@@ -1,0 +1,11 @@
+loop    rs, rt
+Decrement and jump register if counter is greater than or equal to zero.
+Useful for implementing counted loops.
+R-type
+opcode: 6'h00	funct: 6'h2c
+
+`define OP0_LOOP    6'h2c  # You will want to copy this line into machine.v.
+
+if R[rs] - 1 >= 0:
+   PC = R[rt]
+R[rs] = R[rs] - 1

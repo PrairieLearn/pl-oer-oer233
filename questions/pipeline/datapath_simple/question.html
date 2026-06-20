@@ -1,0 +1,79 @@
+<pl-question-panel>
+<p> 
+The following instruction is in the {{params.stage}} stage:
+</p>
+<p> 
+<code>{{params.inst}}</code><br>
+<b>{{params.message}}</b>
+</p>
+<p> 
+Please set the control signal values (in binary) for the {{params.stage}} stage.  Leave the control signals of all other stages blank. If the value of a signal does not matter (i.e., will not affect the computation) enter 'x' or any value.
+</p>
+<p>
+Make sure you fill in all bits for the boxes you modify.
+</p>
+</pl-question-panel>
+<pl-overlay width="850" height="510" clip="false">
+    <pl-background>
+      <pl-figure file-name="pipeline.png" directory="clientFilesCourse"></pl-figure>
+    </pl-background>
+    <pl-location left="160" top="230" halign="left">
+      <pl-string-embed answers-name="rs" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="160" top="265" halign="left">
+      <pl-string-embed answers-name="rt" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="435" top="390" halign="left">
+      <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="407" top="350" halign="left">
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="500" top="348" halign="left">
+      <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="620" top="242" halign="left">
+      <pl-string-embed answers-name="word_we" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="620" top="395" halign="left">
+      <pl-string-embed answers-name="mem_read" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="747" top="310" halign="left">
+      <pl-string-embed answers-name="mem_to_reg" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="160" top="310" halign="left">
+      <pl-string-embed answers-name="rd" show-help-text="false" placeholder="?????" ignore-case="true" remove-leading-trailing="true" size="50" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+    <pl-location left="245" top="192" halign="left">
+      <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline" qpanel-badges="true"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+<table style="width:100%" class="table table-bordered">
+  <tr>
+    <th>alu_op</th>
+    <td>3'b000</td>
+    <td>3'b001</td> 
+    <td>3'b010</td>
+    <td>3'b011</td> 
+    <td>3'b100</td>
+    <td>3'b101</td> 
+    <td>3'b110</td>
+    <td>3'b111</td> 
+  </tr>
+  <tr>
+    <th>Operation</th>
+    <td>undefined</td> 
+    <td>undefined</td>
+    <td>ADD</td>
+    <td>SUB</td> 
+    <td>AND</td> 
+    <td>OR</td>
+    <td>NOR</td>
+    <td>XOR</td> 
+  </tr>
+</table>
+
+<p>
+A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
+</p>

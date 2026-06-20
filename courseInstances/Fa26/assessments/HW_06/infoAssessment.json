@@ -1,0 +1,117 @@
+{
+  "uuid": "8265a862-08d3-42ec-9298-a226bf43d747",
+  "type": "Homework",
+  "title": "Pointers and More Assembly",
+  "module": "Week6",
+  "set": "HW",
+  "number": "6",
+  "maxPoints": 110,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "requireHonorCode": false,
+  "allowAccess": [
+    {
+      "mode": "Public",
+      "credit": 100,
+      "startDate": "2026-10-01T00:00:00",
+      "endDate": "2026-10-07T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 80,
+      "startDate": "2026-10-07T23:59:59",
+      "endDate": "2026-12-09T23:59:59"
+    },
+    {
+      "mode": "Public",
+      "credit": 0,
+      "startDate": "2026-12-09T23:59:59",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Review",
+      "questions": [
+        {
+          "id": "binary/representation_matrix_1",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "delay/ALU",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "regfile/timing3",
+          "points": 4,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        }
+      ]
+    },
+    {
+      "title": "MIPS programming",
+      "questions": [
+        {
+          "id": "data_mem/load_or_store",
+          "points": 2,
+          "maxPoints": 20
+        },
+        {
+          "id": "mips_inbrowser/func_2arg",
+          "points": 10,
+          "maxPoints": 20,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/func_stack",
+          "points": 10,
+          "maxPoints": 20,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/foobar",
+          "points": 10,
+          "maxPoints": 20,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/array_traversals",
+          "points": 10,
+          "maxPoints": 20,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/double_pointer",
+          "points": 10,
+          "maxPoints": 20,
+          "triesPerVariant": 10
+        }
+      ]
+    },
+    {
+      "title": "Structs",
+      "questions": [
+        {
+          "id": "data_mem/map_struct_to_mem",
+          "points": 2,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        },
+        {
+          "id": "data_mem/struct_size",
+          "points": 2,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        }
+      ]
+    }
+  ]
+}

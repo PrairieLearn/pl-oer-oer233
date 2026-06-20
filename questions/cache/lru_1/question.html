@@ -1,0 +1,62 @@
+<pl-question-panel>
+  <pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+<p>The table shows the initial state of a <b>{{params.cache_size}}B</b>, direct mapped cache that has <b>{{params.cache_sets}} sets</b> and <b>{{params.block_size}} Bytes</b> per cache block. The data in the offsets are not shown. You can use the "reset cache" button to return the cache to its initial state for this problem.</p>
+
+</pl-question-panel>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-5">
+      <pl-question-panel>
+        <p>Suppose a program accesses the following series of addresses, where the top-most address is accessed first. Indicate whether each access is a hit or miss. </p>
+      </pl-question-panel>
+
+      <pl-cache-access-table answers-name="{{params.answers_name}}_access"></pl-cache-access-table>
+      <pl-answer-panel>
+        <div class="d-flex justify-content-center">
+        <table class="cache-table table table-hover table-striped table-condensed overflow-hidden" border="1">
+          <caption style="caption-side: top">Tag/Index for each access</caption>
+          <thead>
+            <tr><th>Access</th><th>Tag</th><th>Index</th></tr>
+          </thead>
+          <tbody>
+            {{#params.tio_sequence}}
+            <tr>
+              <td>{{access}}</td><td>{{{tag}}}</td><td>{{{index}}}</td>
+            </tr>
+            {{/params.tio_sequence}}
+          </tbody>
+        </table>
+        </div>
+      </pl-answer-panel>
+    </div>
+    </pl-question-panel>
+    <div class="col-sm-7">
+      <pl-cache-table 
+            answers-name="{{params.answers_name}}"
+            set-bits = "{{params.set_bits}}"
+            num-ways = "{{params.num_ways}}"
+            block-bits = "{{params.block_bits}}"
+            weight = "3"
+            display-base = "{{params.display_base}}"
+            show-valid = "{{params.show_valid}}"
+            show-data = "false"
+            grade-mode = "cells"
+            tag-width="{{params.tag_width}}"
+      ></pl-cache-table>
+      <pl-question-panel>
+        <div class="d-flex justify-content-center"><pl-hex-calculator></pl-hex-calculator></div>
+      </pl-question-panel>
+    </div>
+  </div>
+</div>
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<p><iframe id="kmsembed-1_kc26qlj1" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_kc26qlj1/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</p>
+</pl-answer-panel>

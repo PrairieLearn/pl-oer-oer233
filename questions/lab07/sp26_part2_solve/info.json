@@ -1,0 +1,16 @@
+{
+  "uuid": "dcb4cc9d-ff13-4710-81f9-e40f18468a4e",
+  "title": "Lab 7 Part 2: Solve",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": ["mips_autograder3_uninformative/"],
+    "entrypoint": ["/grade/serverFilesCourse/mips_autograder3_uninformative/run.sh"]
+  },
+  "tags": ["zilles"]
+}

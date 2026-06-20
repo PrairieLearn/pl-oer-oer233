@@ -1,0 +1,24 @@
+{
+  "uuid": "9aac5b79-ca6f-48e0-8b8a-0938a3e1b4d1",
+  "title": "Full Machine",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_fullMachine/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_fullMachine/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "full_machine.v", "fm.s", "decoder.v", "decoder_tb.v", "full_machine_tb.v"
+      ]
+  }
+}

@@ -1,0 +1,132 @@
+<h2>Hexadecimal Representation</h2>
+<p>Hexadecimal is a base 16 positional notation that uses the symbols 0-9, A-F. Hexadecimal is useful because \(16 = 2^4\), meaning that four bits directly translate to one hexdecimal digit. You can use the table below (recommend memorizing it) to help you with conversions. We preface hexadecimal numbers with <code>0x</code> to indicate the base.</p>
+<table class="table table-striped table-bordered table-condensed truth-table" border="1">
+    <tbody>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">Decimal</td>
+            <td style="width: 14.2702%; text-align: center;">Binary</td>
+            <td style="width: 14.2702%; text-align: center;">Hex</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">Decimal</td>
+            <td style="width: 14.2702%; text-align: center;">Binary</td>
+            <td style="width: 14.2743%; text-align: center;">Hex</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">0</td>
+            <td style="width: 14.2702%; text-align: center;">0000</td>
+            <td style="width: 14.2702%; text-align: center;">0</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">8</td>
+            <td style="width: 14.2702%; text-align: center;">1000</td>
+            <td style="width: 14.2743%; text-align: center;">8</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">1</td>
+            <td style="width: 14.2702%; text-align: center;">0001</td>
+            <td style="width: 14.2702%; text-align: center;">1</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">9</td>
+            <td style="width: 14.2702%; text-align: center;">1001</td>
+            <td style="width: 14.2743%; text-align: center;">9</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">2</td>
+            <td style="width: 14.2702%; text-align: center;">0010</td>
+            <td style="width: 14.2702%; text-align: center;">2</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">10</td>
+            <td style="width: 14.2702%; text-align: center;">1010</td>
+            <td style="width: 14.2743%; text-align: center;">A</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">3</td>
+            <td style="width: 14.2702%; text-align: center;">0011</td>
+            <td style="width: 14.2702%; text-align: center;">3</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">11</td>
+            <td style="width: 14.2702%; text-align: center;">1011</td>
+            <td style="width: 14.2743%; text-align: center;">B</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">4</td>
+            <td style="width: 14.2702%; text-align: center;">0100</td>
+            <td style="width: 14.2702%; text-align: center;">4</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">12</td>
+            <td style="width: 14.2702%; text-align: center;">1100</td>
+            <td style="width: 14.2743%; text-align: center;">C</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">5</td>
+            <td style="width: 14.2702%; text-align: center;">0101</td>
+            <td style="width: 14.2702%; text-align: center;">5</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">13</td>
+            <td style="width: 14.2702%; text-align: center;">1101</td>
+            <td style="width: 14.2743%; text-align: center;">D</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">6</td>
+            <td style="width: 14.2702%; text-align: center;">0110</td>
+            <td style="width: 14.2702%; text-align: center;">6</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">14</td>
+            <td style="width: 14.2702%; text-align: center;">1110</td>
+            <td style="width: 14.2743%; text-align: center;">E</td>
+        </tr>
+        <tr>
+            <td style="width: 14.2702%; text-align: center;">7</td>
+            <td style="width: 14.2702%; text-align: center;">0111</td>
+            <td style="width: 14.2702%; text-align: center;">7</td>
+            <td style="width: 5%; text-align: center;"></td>
+            <td style="width: 14.2702%; text-align: center;">15</td>
+            <td style="width: 14.2702%; text-align: center;">1111</td>
+            <td style="width: 14.2743%; text-align: center;">F</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Converting between hexadecimal and decimal</h4>
+<p>Use positional notation interpretations to do the conversion.</p>
+<p>0x514 = $5*16^2 + 1*16^1 + 4*16^0 = (1300)_{10}$</p>
+<p>0xE2B = $14*16^2 + 2*16^1 + 11*16^0 = (3627)_{10}$</p>
+
+<h4>Converting between hexadecimal and binary</h4>
+<p>You can use the table as a look-up table to convert between binary and hexadecimal. Cluster binary bits into groups of 4 starting from the least significant bit (adding extra leading zeros if needed). You can also reverse the process.</p>
+
+<table style="border-collapse: collapse; width: 100%;" border="1">
+    <tbody>
+        <tr><td></td><td style="text-align: center;">Bin to Hex</td><td style="text-align: center;">Hex to Bin</td></tr>
+        <tr>
+            <td>Example 1:</td>
+            <td>100101010 => 0001 0010 1010 => 0x12A</td>
+            <td>0xC1D => 1100 0001 1101 => 110000011101</td>
+        </tr>
+        <tr>
+            <td>Example 2:</td>
+            <td>11110110 => 1111 0110 => 0xF6</td>
+            <td>0x30B => 0011 0000 1011 => 1100001011</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: 50%;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+</style>

@@ -1,0 +1,130 @@
+<pl-question-panel>
+<p>Consider the datapath below. It has a small register file and a register named MIN. Each register is 8-bits wide. The 8-bit 2's complement comparator outputs 1 when its input X is greater than its input Y.</p>
+
+<div style="float: left; width: 66%">  
+   <pl-figure file-name="min_datapath.png" directory="clientFilesQuestion" alt="The 8-bit input to the datapath is taken as the write data input to a 4 by 8 register file. The read and write addresses of the register are both the 2-bit signal IDX, and the write enable is the wr_enable signal. The output is RData. RData is the input to an 8-bit register whose enable signal is the result of a mux. This mux takes 0 as the 0 input, 1 as the 1 input, and the result of the 8-bit 2's complement comparator as the 2 input. The selection control is the 2-bit signal EN_sel. The output of this 8-bit register is Q, which is the output of the datapath as well as the X input to the 8-bit 2's complement comparator. The Y input to the comparator is RData (the output from the 4 by 8 register file). The output of the comparator is 1 if X> Y and 0 otherwise."></pl-figure>
+</div>
+<div style="float: left; width: 34%">  
+   <p>Data inputs</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Input Name</th>
+      <th style="text-align: center">Value</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">Input</th>
+      <th style="text-align: center">${{params.input}}$</th>
+   </tr>
+   </table>
+   <p> </p>
+
+   <p>Register states</p>
+   <table border = "1"> 
+   <tr>
+      <th style="text-align: center">Register Name</th>
+      <th style="text-align: center">State</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">R[0]</th>
+      <th style="text-align: center">${{params.R0}}$</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">R[1]</th>
+      <th style="text-align: center">${{params.R1}}$</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">R[2]</th>
+      <th style="text-align: center">${{params.R2}}$</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">R[3]</th>
+      <th style="text-align: center">${{params.R3}}$</th>
+   </tr>
+   <tr>
+      <th style="text-align: center">MIN</th>
+      <th style="text-align: center">${{params.MIN}}$</th>
+   </tr>
+   </table>
+<p> </p>
+   <p>Control signals</p>
+   <table border = "1">
+   <tr>
+      <th style = "text-align:center">Control Signal</th>
+      <th style = "text-align:center">Value</th>
+   </tr> 
+
+   <tr>
+      <th style = "text-align:center">Enable Select (EN_sel)</th>
+      <th style = "text-align:center">${{params.en_sel}}$</th>
+   </tr> 
+   <tr>
+      <th style = "text-align:center">Write Enable (wr_enable)</th>
+      <th style = "text-align:center">${{params.wr_enable}}$</th>
+   </tr> 
+   </table>
+
+   <p> </p>
+   <p>Addresses</p>
+   <table border = "1">
+   <tr>
+      <th style = "text-align:center">Address Signal</th>
+      <th style = "text-align:center">Value</th>
+   </tr> 
+
+   <tr>
+      <th style = "text-align:center">Index (IDX)</th>
+      <th style = "text-align:center">${{params.IDX}}$</th>
+   </tr> 
+   </table>
+   <p></p>
+</div>
+
+<div>
+   <p>Assuming that the datapath has the input data, addresses, state values stored in the registers, and control signals shown on the right, what state will be stored in the registers after the next positive clock edge?
+   </p>
+   <p>Provide your answers in hexadecimal. Add the prefix "0x" in front of your answer. Make sure that you have the right number of bits in your final answer.</p>
+</div>
+
+
+
+<!--Uncomment this for error checking-->
+<!--<p>Final Register states</p>
+<table style = "width: 40%" border = "1"> 
+<tr>
+   <th style="text-align: center">Register Name</th>
+   <th style="text-align: center">State</th>
+</tr>
+<tr>
+   <th style="text-align: center">R[0]</th>
+   <th style="text-align: center">${{params.R0_final}}$</th>
+</tr>
+<tr>
+   <th style="text-align: center">R[1]</th>
+   <th style="text-align: center">${{params.R1_final}}$</th>
+</tr>
+<tr>
+   <th style="text-align: center">R[2]</th>
+   <th style="text-align: center">${{params.R2_final}}$</th>
+</tr>
+<tr>
+   <th style="text-align: center">R[3]</th>
+   <th style="text-align: center">${{params.R3_final}}$</th>
+</tr>
+<tr>
+   <th style="text-align: center">MIN</th>
+   <th style="text-align: center">${{params.MIN_final}}$</th>
+</tr>
+</table>
+<p> </p>-->
+</pl-question-panel>
+
+<p>Final state of R[0] = <pl-string-input answers_name="R0_final" display="inline" ignore-case="true" placeholder="0x"></pl-string-input></p>
+<p>Final state of R[1] = <pl-string-input answers_name="R1_final" display="inline" ignore-case="true" placeholder="0x"></pl-string-input></p>
+<p>Final state of R[2] = <pl-string-input answers_name="R2_final" display="inline" ignore-case="true" placeholder="0x"></pl-string-input></p>
+<p>Final state of R[3] = <pl-string-input answers_name="R3_final" display="inline" ignore-case="true" placeholder="0x"></pl-string-input></p>
+<p>Final state of MIN = <pl-string-input answers_name="MIN_final" display="inline" ignore-case="true" placeholder="0x"></pl-string-input></p>
+
+<pl-answer-panel>
+<iframe id="kmsembed-1_gj5whlvk" "width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_gj5whlvk/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+

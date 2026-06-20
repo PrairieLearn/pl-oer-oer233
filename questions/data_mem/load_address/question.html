@@ -1,0 +1,78 @@
+<pl-question-panel>
+    
+<h3>This exercise will help you understand the test cases for Lab 5.2 if you are still struggling with it</h3>
+  <pl-code language="bash">
+    la   $2, array    # $2 = address associated with the label "array"
+  </pl-code>
+
+  <p>
+    Reminder: the code in the above example will translate into something like:
+  </p>
+  <pl-code language="bash">
+    lui  $1, upper_address      # where upper_address are the highest 16 bits in address
+    ori  $2, $1, lower_address  # where lower_address are the lowest 16 bits in address
+  </pl-code>
+
+  <p><b>What will be the final state of each register after this code executes?</b> You may add extra spaces as needed, they will be removed.</b></p>
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-7">
+      <pl-code language="bash">
+.data   # data segment begins at address 0x10010000
+array:  .word   1       255      1024
+# array is the starting address of an array of words 
+# that has 3 elements 1, 255, and 1024
+# Each word is 4 bytes (or 4 addresses) large
+# Therefore, 1 would start at address 0x10010000
+# 255 would start at address 0x10010004
+# 1024 would start at address 0x10010008
+
+.text
+main:
+   addi    $6, $0, 255    
+   la      $2, array         # See explanation above
+   lw      $3, 0($2)   
+   lw      $4, 4($2)   
+   beq     $4, $6, equal    
+        
+   addi    $7, $0, 1    
+   j       end         
+
+equal:
+   addi    $8, $0, 2    
+end:
+   addi    $9, $0, 3    
+      </pl-code>
+    </div>
+    <div class="col-sm-5">
+      <pl-array-input
+        answers-name="reg"
+        index="[R[0], R[1], R[2], R[3], R[4], R[5], R[6], R[7], R[8], R[9]]"
+        column-names="[Register Name, State]"
+        prefill="0x00000000"
+        data-base="hex"
+        show-partial-score="true"
+      ></pl-array-input>
+    </div>
+  </div>
+</div>
+
+<style>
+  .register-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .register-table th, .register-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .register-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto
+  }
+</style>

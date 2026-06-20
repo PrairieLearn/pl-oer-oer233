@@ -1,0 +1,40 @@
+<pl-question-panel>
+<p>A one-time pad is a simple, yet powerful encryption method. If you want to send a message ($m$), you can encrypt the message by bitwise XORing the message with a key ($k$). This encrypted message will be unintelligible to any observers who do not have the key. If your intended recipient has the same key ($k$) to your encrypted message, they will be able to decrypt your message by once again bitwise XORing the encrypted message with the key. </p>
+
+<p>Suppose that you want to send the letter '{{params.message_ascii}}'' as a message, which is encoded as the following 8-bits $m = {{params.message}}$ using ASCII. Let's observe what happens when we encrypt this message with different keys.</p>
+
+<p><b>A)</b> Encrypt the message with key 0, $k0 = {{params.k0}}$ (i.e., $em0 = m \oplus k0$).
+
+<p>Encrypted Message 0 $em0 = {{params.message}} \oplus {{params.k0}} = {{params.em0}}$</p>
+
+<p><b>B)</b> Encrypt the message with key 1, $k1 = {{params.k1}}$ (i.e., $em1 = m \oplus k1$).
+
+<pl-string-input answers-name="em1" label="Encrypted Message 1 ($em1$)=" placeholder="00000000"></pl-string-input></p>
+
+<div class="alert alert-warning" role="alert">
+Use your answers from parts A and B to solve parts C-F.
+</div>
+
+<p>Let's explore what happens when you try to decrypt the message with the different keys. Remember, you can try to decrypt an encoded message by once again bitwise XORing the encrypted message with a key, pay attention to which encrypted message/key combos correctly recover the original message.</p>
+
+<p><b>C)</b> Decrypt the encrypted message 0 ($em0$) with key 0 ($k0 = {{params.k0}}$).
+
+<p>Decrypted Message 0,0 $m00 = {{params.em0}} \oplus {{params.k0}} = {{params.message}}$</p>
+
+<p><b>D)</b> Decrypt the encrypted message 0 ($em0$) with key 1 ($k1 = {{params.k1}}$).
+
+<pl-string-input answers-name="m01" label="Decrypted Message 0,1 ($m01$)=" placeholder="00000000"></pl-string-input></p>
+
+<p><b>E)</b> Decrypt the encrypted message 1 ($em1$) with key 0 ($k0 = {{params.k0}}$).
+
+<pl-string-input answers-name="m10" label="Decrypted Message 1,0 ($m10$)=" placeholder="00000000"></pl-string-input></p>
+
+<p><b>F)</b> Decrypt the encrypted message 1 ($em1$) with key 1 ($k1 = {{params.k1}}$).
+
+<pl-string-input answers-name="m11" label="Decrypted Message 1,1 ($m11$)=" placeholder="00000000"></pl-string-input></p>
+
+<div class="alert alert-warning" role="alert">
+Review your answers for parts C-F to determine under which circumstances you are able to recover the original message $m$. You will reflect on this answer in the following debrief question.
+</div>
+
+</pl-question-panel>

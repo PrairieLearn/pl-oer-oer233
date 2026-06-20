@@ -1,0 +1,38 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+  <p>
+    The C code below hashes a small array <code>src</code> into a larger array <code>dst</code> using an unknown hashing function. The hashing function will always produce a valid <code>index</code> for <code>dst</code>.
+  </p>
+
+<pl-code language="c++">
+void hash_copy(int *src, int slen, int *dst) {
+    for (int i = 0; i < slen; i++) {
+        int index = hash(src[i]);
+        dst[index] = src[i];
+    }
+}</pl-code>
+
+<h2>Predict the bug</h2>
+<markdown>
+A student has implemented the `hash_copy` C function in MIPS assembly and tries the following test cases
+  - `src = [1, 2, 25]` results in <br>
+  `0 -559038737 -559038737 0 0 0 -559038737 0 0 0 0 0 0 0 0 0 0 0 0 ` rather than <br>
+  `0 1 2 0 0 0 25 0 0 0 0 0 0 0 0 0 0 0 0 `
+  - `array = [22, 484, 135, 1150]` results in <br>`0 0 -559038737 -559038737 0 0 0 0 0 -559038737 -559038737 0 0 0 0 0 0 0 0 ` rather than <br>`0 0 135 22 0 0 0 0 0 484 1150 0 0 0 0 0 0 0 0 `
+
+Help the student hypothesize about what might be causing the bug in their MIPS implementation. Discuss with your group and generate as many testable hypotheses as possible for why those test cases incorrectly modify the array. A testable hypothesis (e.g., "used the condition less than 5 (`blt $a0, 5, elseif`) instead of less than or equal to 5 (`ble $a0, 5, elseif`)") is something that could be inserted into an if/then statement like the following.
+</markdown>
+ 
+<pl-code language="text">If the student used the condition less than 5 (blt $a0, 5, elseif) 
+instead of less than or equal to 5 (ble $a0, 5, elseif), 
+then they might always end up returning -5.</pl-code>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

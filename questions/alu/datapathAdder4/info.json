@@ -1,0 +1,7 @@
+{
+  "uuid": "057dda20-fda9-4aba-91ed-acccc62181ef",
+  "title": "4-bit Adder Datapath",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": ["adder", "datapath", "zilles"]
+}

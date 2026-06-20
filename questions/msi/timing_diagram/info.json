@@ -1,0 +1,10 @@
+{
+  "uuid": "5ffd2e84-d586-4177-afa7-a0cdfd1105e3",
+  "title": "MSI protocol timing diagram question",
+  "type": "v3",
+  "topic": "Coherence",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"]
+}

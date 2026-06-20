@@ -1,0 +1,88 @@
+<pl-question-panel>
+
+<style>
+    .input-group-append {
+        display: None;
+    }
+	  table td > .badge {
+      display: None;
+    }
+</style>
+<p>
+  The picture below is a finite state diagram for the MSI protocol of cache coherence.
+</p>
+<img style="width:80%" src="{{ options.client_files_question_url }}/msi.PNG"></img>
+
+<p>
+  The timing diagram below shows the commands that are sent to the cache.
+  Inputs can come from the processor or the bus.
+</p>
+
+</pl-question-panel>
+
+<script>$(() => WaveDrom.ProcessAll());</script>
+
+<pl-overlay width="600" height="225" clip="false">
+    <pl-background>
+<script type="WaveDrom">
+{{{params.waveform}}}
+</script>
+    </pl-background>
+    <!--cycle0-->
+    <pl-location left="212" top="156">
+        <pl-string-embed answers-name="curr_state0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="212" top="186">
+        <pl-string-embed answers-name="writeback0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="212" top="216">
+        <pl-string-embed answers-name="source0" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="290" top="156">
+        <pl-string-embed answers-name="curr_state1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="290" top="186">
+        <pl-string-embed answers-name="writeback1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="290" top="216">
+        <pl-string-embed answers-name="source1" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="370" top="156">
+        <pl-string-embed answers-name="curr_state2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="370" top="186">
+        <pl-string-embed answers-name="writeback2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="370" top="216">
+        <pl-string-embed answers-name="source2" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="451" top="156">
+        <pl-string-embed answers-name="curr_state3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="451" top="186">
+        <pl-string-embed answers-name="writeback3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="451" top="216">
+        <pl-string-embed answers-name="source3" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="531" top="156">
+        <pl-string-embed answers-name="curr_state4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="531" top="186">
+        <pl-string-embed answers-name="writeback4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+    <pl-location left="531" top="216">
+        <pl-string-embed answers-name="source4" show-help-text="false" remove-leading-trailing="true" ignore-case="true" size="70" weight="1" placeholder="?"></pl-string-embed>
+    </pl-location>
+</pl-overlay>
+
+
+
+<p></p>
+<p>
+  Provide the current state (represented by M, S, or I) and values (1 or 0) 
+  of writeback and source immediately after the positive clock edge.
+</p>
+<!--
+{{{params.question_table}}}
+-->

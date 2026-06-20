@@ -1,0 +1,162 @@
+<pl-question-panel>
+  <p>Consider the 3-stage pipelined datapath below. We will ask you a series of questions about this datapath.</p>
+  <div class="center-container">
+    <pl-figure file-name="pipeline_datapath.png" directory="clientFilesQuestion"></pl-figure>
+  </div>
+  <br>
+  <br>
+  <p>
+      1. For the following MIPS code, compute the value of the forwarding signals.</p>
+<div class="alert alert-danger" role="alert">
+<ol>
+  <li>Assume that the datapath stalls if needed. If the datapath stalls, that will affect whether you need to forward!</li>
+  <li>Assume the branch is not taken (i.e., <code>PC = PC + 4</code> and no flush is needed).</li>
+  <li>The timing considerations for this 3-stage pipeline are different from the timing considerations for the 5-stage pipeline. Do not assume that you can read and write from the register file in the same clock cycle.</li>
+</ol>
+</div>
+</pl-question-panel>
+    <div class="center-container">
+        <table class="center-table" border = "1">
+            <tr>
+                <th>Instruction</th>
+                <th>ForwardA</th>
+                <th>ForwardB</th>
+            </tr>
+            <tr>
+                <td><pl-code language="tasm">add $8, $5, $5</pl-code></td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            
+            <tr>
+                <td><pl-code language="tasm">add $2, $5, $8</pl-code></td>
+                <td><pl-integer-input answers-name="a2" show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b2"  show-help-text="false"></pl-integer-input></td>
+            </tr>            
+            <tr>
+                <td><pl-code language="tasm">sub $3, $8, $4</pl-code></td>
+                <td><pl-integer-input answers-name="a3"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b3"  show-help-text="false"></pl-integer-input></td>
+            </tr>
+            <tr>
+                <td><pl-code language="tasm">lw $2, 0($3)</pl-code></td>
+                <td><pl-integer-input answers-name="a4"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b4"  show-help-text="false"></pl-integer-input></td>
+            </tr>
+            <tr>
+                <td><pl-code language="tasm">beq $8, $2, target</pl-code></td>
+                <td><pl-integer-input answers-name="a5"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b5"  show-help-text="false"></pl-integer-input></td>
+            </tr>            
+            <tr>
+                <td><pl-code language="tasm">and $7, $2, $8</pl-code></td>
+                <td><pl-integer-input answers-name="a6"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b6"  show-help-text="false"></pl-integer-input></td>
+            </tr>
+            <tr>
+                <td><pl-code language="tasm">sw $7, 0($2)</pl-code></td>
+                <td><pl-integer-input answers-name="a7"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b7"  show-help-text="false"></pl-integer-input></td>
+            </tr>
+            <tr>
+                <td><pl-code language="tasm">or $9, $7, $2</pl-code></td>
+                <td><pl-integer-input answers-name="a8"  show-help-text="false"></pl-integer-input></td>
+                <td><pl-integer-input answers-name="b8"  show-help-text="false"></pl-integer-input></td>
+            </tr>            
+        </table>
+  </div>
+<pl-question-panel>
+  </br>
+<div class="alert alert-danger" role="alert">
+Big idea: We need to forward when the register we want to write to in the MW stage matches the register we want to read from in the DE stage.
+</div>
+  <p>
+  2. Write some verilog code to implement the <code>forwardA</code> control signal. Hint: Your code should include a subset of the signals <code>regWrite_MW</code>, <code>wr_regnum_MW</code>, <code>Rs_DE</code>, and <code>Rt_DE</code> (You can use this code on Lab 10). We provide you with an example solution after you submit your answer.
+  </p>
+</pl-question-panel>
+<p><pl-file-editor
+    file-name="forwardA_expression.v" 
+    ace-mode="ace/mode/verilog"
+>
+assign forwardA = 
+</pl-file-editor></p>
+
+<pl-question-panel>
+<br>
+<p>3. In what pipeline stage are branches resolved? "Resolved" means we know which instruction to execute next. In other words, when do we know whether we should have chosen to do <code>PC=PC+4</code> or <code>PC=PC+4+BranchAddr</code>?</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer correct="false">IF</pl-answer>
+  <pl-answer correct="true">DE</pl-answer>
+  <pl-answer correct="false">MW</pl-answer>
+</pl-multiple-choice>
+<pl-question-panel>
+  </br>
+<p>4. Because a conditional branch must  choose one of two instructions to execute next, we might need to flush an incorrectly fetched instruction. Does this machine have to flush an instruction when a branch is taken (i.e., taken means <code>PC=PC+4+BranchAddr</code>)? If so (or not), how many cycles are flushed when a branch is taken?</p>
+</pl-question-panel>
+<pl-multiple-choice answers-name="acc2" weight="1" fixed-order="true">
+  <pl-answer correct="false">0</pl-answer>
+  <pl-answer correct="true">1</pl-answer>
+  <pl-answer correct="false">2</pl-answer>
+</pl-multiple-choice>
+<pl-question-panel>
+  </br>
+<div class="alert alert-danger" role="alert">
+A flush must happen when a branch prediction is wrong. We always predict that a branch is not taken (i.e., <code>PC=PC+4</code> or we execute the instruction immediately below the branch instruction), but sometimes we do want to take a branch (i.e., <code>PC=PC+4+BranchAddr</code> or branch to the label). We use an ALU flag to determine whether we should take the branch. 
+</div>
+<p>5. Write some verilog code to implement the <code>Flush</code> control signal. That datapath should flush on two conditions: 1) when the global <code>reset</code> signal is 1 (the <code>reset</code> should clear all registers, including the pipeline registers) and 2) when there is a branch misprediction. You can use this code on Lab 10 and an example solution is provided after you submit.</p>
+<div class="alert alert-danger" role="alert">
+There is one control signal on the datapath that will tell you exactly when you should flush during normal operation already.
+</div>
+</pl-question-panel>
+<p><pl-file-editor
+    file-name="flush.v" 
+    ace-mode="ace/mode/verilog"
+>
+assign flush = 
+</pl-file-editor></p>
+<style>
+  .center-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-table th, .center-table td {
+    text-align: center;
+    width: 33%;
+  }
+  @media all and (max-width: 991px) {
+    .d-inline-block {
+      width: 100%;
+    }
+  }
+  .input-group-prepend {
+    width: 50%;
+  }
+  .input-group-prepend > .input-group-text {
+    width: 100%;
+  }
+</style>
+
+<pl-submission-panel>
+  Example solution for <code>forwardA</code>
+<pl-code language="verilog">
+forwardA = RegWrite_MW & (wr_regnum_MW == Rs_DE) & (wr_regnum_MW != 0)
+</pl-code>
+  Example solution for <code>Flush</code>
+<pl-code language="verilog">
+Flush = reset | PCSrc
+</pl-code>    
+</pl-submission-panel>
+
+<pl-answer-panel>
+  Example solution for <code>forwardA</code>
+<pl-code language="verilog">
+forwardA = RegWrite_MW & (wr_regnum_MW == Rs_DE) & (wr_regnum_MW != 0)
+</pl-code>
+  Example solution for <code>Flush</code>
+<pl-code language="verilog">
+Flush = reset | PCSrc
+</pl-code>
+</pl-answer-panel>

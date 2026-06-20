@@ -1,0 +1,69 @@
+<h2>Positive-Edge Triggered D Flip-Flop</h2>
+<p>Because different pathways through circuits take different amounts of time, we need a way to make sure that we only update the state of our computers (i.e., assign new values to variables in our programs) when we know for certain that all computations have fully propagated. If we know the worst-case propagation delay, we can set a system clock with a period that is greater than or equal to the worst-case propagation delay. The clock's period is how long it takes for the clock to cycle its value from 1 to 0 and back to 1 again. We can use that clock to indicate when our computations are complete. If you've ever bought a computer, it tells you the processor speed as a measure of Hz (typically GHz - Gigahertz). That speed measure is roughly 1 / (worst-case propagation delay). This system is ultimately used to synchronize all computations in a processor by controlling D flip-flops.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/dff.png" width="200" alt="Digital Logic Circuit" directory="clientFilesCourse"></pl-figure>
+
+<p>The Positive-Edge Triggered D flip-flop (D flip-flop for short) is a small circuit that can update its value only when the system clock changes its value from 0 to 1 (called the positive-edge). The value of the D input just before the the positive clock edge should be the value of a calculation after its propagation delay. The positive edge of the clock indicates that all computations are done. If the D input to the D flip-flop is 0 just before a positive edge, it stores a 0 as its state (<code>Q<sup>+</sup> = 0</code>). If the D input to the D flip-flop is 1 just before a positive edge, it stores a 1 (<code>Q<sup>+</sup> = 1</code>). The <code><sup>+</sup></code> means that the value of Q becomes the assigned value after a positive clock edge.</p>
+
+<p>Below are two examples of timing diagrams from a D flip-flop. Each row of the timing diagram indicates whether the value for a signal is 1 (high or above the variable name) or 0 (low or below the variable name). The top row is the system clock (<code>clk</code>). Notice how the clock consistently switches from 0 to 1 and 1 to 0. The second row shows the value of the D input of the D flip-flop. The third row shows the value of the state Q of the D flip-flop.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/04_FSMs/dff_timing1.png" alt="Positive-edge triggered D flip-flop timing diagram" directory="clientFilesCourse"></pl-figure>
+<ul>
+	<li>Just before clock edge 1, D has value 0, so Q will stay 0 until clock edge 2.</li>
+	<li>Just before clock edge 2, D has value 1, so Q will stay 1 until clock edge 3. Notice that there is a small propagation delay from Q to change from 0 to 1.</li>
+	<li>Just before clock edge 3, D has value 1, so Q will stay 1 until clock edge 4.</li>
+	<li>Just before clock edge 4, D has value 0, so Q will stay 0 until clock edge 5. Notice how Q stays 0 until after clock edge 5 even though D changes its value well before clock edge 5.</li>
+	<li>Just before clock edge 5, D has value 1, so Q will stay 1 until clock edge 6.</li>
+</ul>
+    </div>
+    <div class="col-sm-6">
+        <pl-figure file-name="tutorials/04_FSMs/dff_timing2.png" alt="Positive-edge triggered D flip-flop timing diagram" directory="clientFilesCourse"></pl-figure>
+<ul>
+	<li>Just before clock edge 1, D has value 1, so Q will stay 1 until clock edge 2. Notice that there is a small propagation delay from Q to change from 0 to 1.</li>
+	<li>Just before clock edge 2, D has value 1, so Q will stay 1 until clock edge 3. Notice how Q stays 1 even though D changes from 1 to 0 and back.</li>
+	<li>Just before clock edge 3, D has value 0, so Q will stay 0 until clock edge 4.</li>
+	<li>Just before clock edge 4, D has value 0, so Q will stay 0 until clock edge 5. </li>
+	<li>Just before clock edge 5, D has value 1, so Q will stay 1 until clock edge 6.</li>
+</ul>
+    </div>
+  </div>
+</div>
+<p style="text-align: center;"><strong>D flip-flop behavior table</strong></p>
+<table class="table-striped table-bordered truth-table">
+  <thead>
+	<tr>
+		<th><code>clk</code></th><th>Behavior</th>
+	</tr>
+  </thead>
+  <tbody>
+	<tr>
+		<td>Not Positive Edge</td><td><code>Q = Q</code></td>
+	</tr>
+	<tr>
+		<td>Positive Edge</td><td><code>Q<sup>+</sup> = D</code></td>
+	</tr>
+  </tbody>
+</table>
+
+<style>
+  .truth-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .truth-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .truth-table th, .truth-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 10px 0px 10px;
+    margin: 0px;
+  }
+</style>

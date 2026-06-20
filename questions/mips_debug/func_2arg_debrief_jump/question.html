@@ -1,0 +1,38 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<pl-code language="c++">
+int mips_asm(int arg0, int arg1){
+  if (arg0 > 5) {
+    arg1 = 5;
+  } else if (arg1 < 10) {  
+    return arg1; 
+  } else {
+    arg1 *= 2;
+  }
+  return arg0 * arg0 * arg1;
+}
+</pl-code>
+
+
+<h2>Debrief the bug</h2>
+<markdown>
+A student tries the following test cases
+  - `arg0 = 1` and `arg1 = 10` returns 20
+  - `arg0 = 10` and `arg1 = 1` returns 5
+  - `arg0 = 3` and `arg1 = 3` returns 3
+  - `arg0 = 10` and `arg1 = 10` returns 5
+
+Did you correctly predict the bug? If you didn't predict the bug, what surprised you about the bug?
+
+In plain English, what was the nature of the bug you found? What might you look for in future code to identify similar bugs?
+</markdown>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="test_case1.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>
+<p></p>

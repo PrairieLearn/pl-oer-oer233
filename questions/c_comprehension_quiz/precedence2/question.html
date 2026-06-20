@@ -1,0 +1,27 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="C Operator Precedence">
+<pl-template directory="clientFilesCourse" file-name="C_precedence_table.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+  <p>
+    Determine the final value of <code>m</code>, <code>n</code>, <code>p</code>, and <code>q</code>, given the initial values of <code>m = 5</code>, <code>n = 6</code>, <code>p = 7</code>, and <code>q = 8</code>.
+  </p>
+
+<pl-code language="c++">
+m = n - p++ * q;
+</pl-code>
+
+</pl-question-panel>
+
+<pl-integer-input answers-name="m" label="m =" correct-answer="-50"></pl-integer-input>
+<pl-integer-input answers-name="n" label="n =" correct-answer="6"></pl-integer-input>
+<pl-integer-input answers-name="p" label="p =" correct-answer="8"></pl-integer-input>
+<pl-integer-input answers-name="q" label="q =" correct-answer="8"></pl-integer-input>

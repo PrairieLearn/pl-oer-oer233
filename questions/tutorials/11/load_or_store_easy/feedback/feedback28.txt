@@ -1,0 +1,2 @@
+Reading from a global char requires a load byte.
+Writing to a global char requires a store byte.

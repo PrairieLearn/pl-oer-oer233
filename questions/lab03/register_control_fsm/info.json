@@ -1,0 +1,27 @@
+{
+  "uuid": "fba3f848-7179-4956-9fc3-632fbe5fb419",
+  "title": "Create a Register and control writing to a Register File",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/ubuntu:verilog",
+    "serverFilesCourse": ["verilog_lab3_autograder/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_lab3_autograder/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "syncIgnore": [
+          ".local/share/code-server"
+      ],
+      "gradedFiles": [
+          "register.v", "reg_writer.v"
+      ]
+  }
+}

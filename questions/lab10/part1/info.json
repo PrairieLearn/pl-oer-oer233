@@ -1,0 +1,24 @@
+{
+  "uuid": "01d27d00-7891-40d6-bcc9-89af0df6762b",
+  "title": "Lab 10 Part 1: Pipelined Adding Machine (old workspace)",
+  "topic": "Verilog",
+  "tags": ["glherman"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_pipelinedAddingMachine/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_pipelinedAddingMachine/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-vscode-wave",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "pipelined_adding_machine.v", "pipelined_adding_machine_tb.v"
+      ]
+  }
+}

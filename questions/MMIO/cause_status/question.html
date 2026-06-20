@@ -1,0 +1,75 @@
+<pl-question-panel>
+<p>The first table represents the bits stored in the status register of co-processor 0.</p>
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" class="int-exc-reg-basic">Interrupt Mask</th>
+    <th class="int-exc-reg-edge">Interrupt Enable</th>
+  </tr>
+  <tr>
+    <td class="int-exc-reg-basic">{{params.mask7}}</td>
+    <td class="int-exc-reg-basic">{{params.mask6}}</td>
+    <td class="int-exc-reg-basic">{{params.mask5}}</td>
+    <td class="int-exc-reg-basic">{{params.mask4}}</td>
+    <td class="int-exc-reg-basic">{{params.mask3}}</td>
+    <td class="int-exc-reg-basic">{{params.mask2}}</td>
+    <td class="int-exc-reg-basic">{{params.mask1}}</td>
+    <td class="int-exc-reg-basic">{{params.mask0}}</td>
+    <td class="int-exc-reg-edge">{{params.enable}}</td>
+  </tr>
+</table>
+</div>
+<br>
+<p>The second table represents the bits stored in the cause register of co-processor 0.</p>
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" class="int-exc-reg-basic">Pending Interrupts</th>
+    <th colspan="5" class="int-exc-reg-edge">Exception Code</th>
+  <tr>
+    <td class="int-exc-reg-basic">{{params.pending7}}</td>
+    <td class="int-exc-reg-basic">{{params.pending6}}</td>
+    <td class="int-exc-reg-basic">{{params.pending5}}</td>
+    <td class="int-exc-reg-basic">{{params.pending4}}</td>
+    <td class="int-exc-reg-basic">{{params.pending3}}</td>
+    <td class="int-exc-reg-basic">{{params.pending2}}</td>
+    <td class="int-exc-reg-basic">{{params.pending1}}</td>
+    <td class="int-exc-reg-basic">{{params.pending0}}</td>
+    <td class="int-exc-reg-edge">{{params.except4}}</td>
+    <td class="int-exc-reg-basic">{{params.except3}}</td>
+    <td class="int-exc-reg-basic">{{params.except2}}</td>
+    <td class="int-exc-reg-basic">{{params.except1}}</td>
+    <td class="int-exc-reg-basic">{{params.except0}}</td>
+  </tr>
+</table>
+</div>
+
+</pl-question-panel>
+<p>Based on the status and cause registers, what should the processor do next?</p>
+
+<pl-multiple-choice answers-name="acc" weight="1" fixed-order="true">
+  <pl-answer {{{params.int}}}>Handle an Interrupt</pl-answer>
+  <pl-answer {{{params.exc}}}>Handle an Exception</pl-answer>
+  <pl-answer correct="false">Both</pl-answer>
+  <pl-answer {{{params.neither}}}>Neither</pl-answer>
+</pl-multiple-choice>
+
+
+<pl-answer-panel>
+<h4>Example Solution Video</h4>
+<iframe id="kmsembed-1_7ndma5en" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_7ndma5en/uiConfId/26883701/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-answer-panel>
+
+<style>
+.int-exc-reg-basic {
+  text-align: center;
+  border: 1px solid;
+}
+
+.int-exc-reg-edge {
+  text-align: center;
+  border: 1px solid;
+  border-left: 2px solid;
+}
+
+</style>

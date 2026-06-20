@@ -1,0 +1,23 @@
+<h2>Sequential Circuit Timing Diagrams</h2>
+<p>Because the behavior of sequential circuits depends on a sequence of inputs across time, we use timing diagrams to analyze and debug the behavior of sequential circuits like FSMs. The timing diagram below reflects what we might expect after trying to implement the sequence detector FSM.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/seen001_done.png" alt="FSM timing diagram" directory="clientFilesCourse"></pl-figure>
+
+<p>The top row of the timing diagram is the system clock, which just oscillates between 0 and 1. We are especially interested in when the clock transitions from 0 to 1, a.k.a., the positive edge. The second row of the timing diagram is the <code>reset</code> signal. The third row is the input of the FSM, <code>i</code>. The fourth row is the state of the FSM. The fifth row is the output. In a waveform viewer, you will get to choose which signals you view and in which order.</p>
+
+<p>Because <code>reset</code> is 1 before the 0th clock edge (not shown), the timing diagram starts with the FSM in the start or "Seen -" state with output <code>o==0</code>. We ignore the input until the first positive clock edge (labeled 1). Just before the first positive clock edge, <code>i==1</code>, we transition back to the start state, which matches our state diagram. Just before the second positive clock edge, <code>i==0</code>, so we transition to the "Seen 0" state, which matches our state diagram. The output is also correct: <code>o==0</code>. Just before the third positive clock edge, <code>i==1</code>, and the FSM transitions to the "Seen 00" state, which does not match our state diagram. With this information, we know that we would want to look at the next-state transition logic of the "Seen -" and "Seen 00" states.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/fsm_timing1.png" alt="FSM timing diagram" directory="clientFilesCourse"></pl-figure>
+
+<p>After some debugging, the same input sequence would yield the desired timing diagram.</p>
+
+<pl-figure file-name="tutorials/04_FSMs/fsm_timing2.png" alt="FSM timing diagram" directory="clientFilesCourse"></pl-figure>
+
+<h4>Misc. Notes on timing diagrams</h4>
+<ul>
+	<li>Only the clock changes close to instantly, all other signals have some slight propagation delay.</li>
+	<li>For single wire signals like <code>reset</code>, <code>i</code>, and <code>o</code>, a value below the signal name is 0 and a value above the signal name is 1.</li>
+	<li>For signals that comprise multiple wires like <code>State</code>, we indicate the composite value as text. The crosses indicate that the composite value changed.</li> 
+	<li>Notice that <code>reset</code> and <code>i</code> can change at any time because they are inputs that are not controlled by the clock (i.e., they are asynchronous). In contrast, <code>State</code> and <code>o</code> change only right at the clock edge (with a little delay), because these signals are determined by D flip-flops, which are controlled by the clock (i.e., they are synchronous). While <code>i</code> and <code>reset</code> are asynchronous signal they affect <code>State</code> only right on the clock edge, forcing them to act synchronously.</li>
+	<li>We say that <code>State</code>'s value is "Seen 0" in between clock edges 2 and 3 because that is its value after the small propagation delay. Likewise, <code>o</code> is 1 in between clock edges 7 and 8, because we ignore the slight propagation delay.</li>
+</ul>

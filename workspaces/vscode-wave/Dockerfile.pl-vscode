@@ -1,0 +1,2 @@
+# This is for taking a versioned snapshot of the PL vscode image.
+FROM prairielearn/workspace-vscode

@@ -1,0 +1,5 @@
+  // Recursive sum for positive integers
+  if (n &lt= 0)
+    return 0;
+  
+  return n + mips_asm(n - 1);

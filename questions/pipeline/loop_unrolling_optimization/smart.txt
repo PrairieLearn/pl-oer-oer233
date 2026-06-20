@@ -1,0 +1,14 @@
+#A more optimal solution is to square once outside the loop and then multiply by the square inside:
+
+	li $t0, 0 	# i = 0
+	li $t1, 1 	# pow = 1
+	mul $a0, $a0, $a0
+	bge $t0, $a1, loop_done
+loop: 
+	mul $t1, $t1, $a0 # pow *= in
+	add $t0, $t0, 2
+	blt $t0, $a1, loop
+loop_done:
+
+
+#This would take 4 + 4 + 5 ∗ 4 + 3 = 31 cycles

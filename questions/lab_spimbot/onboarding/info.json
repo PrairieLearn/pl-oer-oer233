@@ -1,0 +1,16 @@
+{
+  "uuid": "6912a6e2-4b73-400b-b207-b070c654a096",
+  "title": "Spimbot Onboarding",
+  "topic": "MIPS Assembly",
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "cs233illinois/grader-spimbot",
+    "serverFilesCourse": ["sp26spimbot_autograder/"],
+    "entrypoint": ["/grade/serverFilesCourse/sp26spimbot_autograder/run.sh"],
+    "timeout": 30,
+    "enableNetworking": true
+  }
+}

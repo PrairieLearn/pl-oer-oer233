@@ -1,0 +1,69 @@
+<pl-question-panel>
+<p><a href="https://en.wikipedia.org/wiki/Encryption">Encryption</a> is the process of encoding messages or information in such a way that only authorized parties can read it. Here, we will look at a simple method of ``encrypting'' a text message as an encoded string.  Your task is to write a C++ function to decode these encoded messages.</p>
+
+<p>For this problem, messages are encoded/decoded according to the following scheme:</p>
+
+<ol>
+<li>First, each character in the message is encoded in 1 byte (8 bits) according to its <a href="http://www.asciitable.com">ASCII code</a>. For encoding/decoding purposes, the length of the message must be a multiple of 8 bytes.  The length of the message must be provided to the encoder/decoder along with the message itself.</li>
+<li>Each group of 8 bytes is encoded/decoded independently.</li>
+<li>Within each group of 8 bytes, we're going to "reflect" the bits, so that the bits of the $i$th byte of the input becomes the $i$th bit of each of the 8 bytes of the output, with the LSB of the $i$th byte becoming the $i$th bit of the 0th byte of the group.  (Alternatively, you could view this as  least significant bits (LSbs) of each group of 8 input bytes containing the bits of the first character of the group of 8 output bytes, the second LSbs containing the bits of the second character, ..., the most significant bits (MSbs) of the 8 characters containing the bits of the 8th character.)</li>
+</ol>
+
+<p>As an example, say we're given the message: <code>Hello World!</code></p>
+<p>If we represent this string as a set of bits in ASCII, pad it with the null characters to a length that is a multiple of 8, and perform the scheme above, the transformation will look like this:</p>
+
+<pl-figure file-name="hello_world.png" directory="clientFilesQuestion"></pl-figure>
+
+<p>
+  <a href="{{ options.client_files_question_url }}/alttext.html" target="_blank">Image description</a>
+</p>
+
+<p>The transformation for a group of 8 bytes ($8X8$ matrix) is a transpose function, where a bit at location $(i,j)$ is stored at location $(7-j,7-i)$. For example, notice how the last column of the encoded message on the right matches the first row of the original message on the left. Notice how we need a second encoded message starting with the letter r and then r becomes the last column of the encoded message on the right right, which matches the first row of the second-half of the original message on the left.</p>
+
+<p>The <code>extractMessage_main.cpp</code> contains the following message encoded according to the above scheme:</p>
+
+<pl-code language="text">
+Knock knock.
+Race Condition.
+Who's there?
+</pl-code>
+
+<h2>What you need to do</h2>
+
+<div class="alert alert-success">
+The C++ function <code>extractMessage</code> in the file <code>extractMessage.cpp</code> accepts two parameters, a pointer to a character array and the length of that character array; Complete it so that it extracts the encoded message according to the scheme just described into the provided character array and returns a pointer to it. To do this, your code must use bitwise logical and shifting operations in C++.
+</div>
+<div class="alert alert-danger" role="alert">
+You may not use any additional libraries.
+</div>
+<div class="alert alert-danger" role="alert">
+You may not use any other functions in the <code>std</code> <code>namespace</code> other than those already used (i.e., no <code>bitset</code>, <code>tostring</code>, or <code>stoi</code>). Don't include them, even in comments.
+</div>
+<div class="alert alert-success">
+If you get stuck, the extra problems at the end of the lab can help you practice and breakdown smaller parts of the problem that you will need
+</div>
+
+<h4>Instructions for testing your code</h4>
+
+<p> We have included a <code>Makefile</code> in the workspace that facilitates compilation. Example commands you can use
+
+<pl-code>
+     make extractMessage - compiles the extractMessage program
+     make clean          - removes all compiled files
+</pl-code>
+
+<!--
+  <pl-file-editor file-name="extractMessage.cpp" ace-mode="ace/mode/c_cpp" >
+    {{params.code_sub}}
+  </pl-file-editor>
+-->
+<h4>Workspace</h4>
+  <pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+
+</pl-submission-panel>

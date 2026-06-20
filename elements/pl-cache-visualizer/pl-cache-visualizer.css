@@ -1,0 +1,15 @@
+.cachevis-header .expand-icon {
+  transition: transform 400ms;
+}
+
+.cachevis-header .expand-icon-container::before {
+  content: "Hide History";
+}
+
+.cachevis-header .collapsed .expand-icon {
+  transform: rotateX(180deg);
+}
+
+.cachevis-header .collapsed.expand-icon-container::before {
+  content: "Show History";
+}

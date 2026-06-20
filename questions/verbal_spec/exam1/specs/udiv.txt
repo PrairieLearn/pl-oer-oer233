@@ -1,0 +1,4 @@
+Design a circuit that performs integer division, and divides a 2-bit 
+unsigned binary number ('a') by another 2-bit unsigned binary number ('b') 
+to produce a 2-bit output ('out').  
+When dividing by 0, set the output to all ones.

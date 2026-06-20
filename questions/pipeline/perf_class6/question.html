@@ -1,0 +1,161 @@
+<pl-question-panel>
+<p>Consider the 5-stage pipeline discussed in class  (i.e., component latencies are such that we can write to, and read from, the register file in the same clock cycle), with the following pipeline stages:</p>
+<ul>
+	<li><code>Fetch (f)</code></li>
+	<li><code>Decode (d)</code></li>
+	<li><code>Execute (e)</code></li>
+	<li><code>Memory (m)</code></li>
+	<li><code>Writeback (w)</code></li>
+</ul>
+
+<p>Fill out the table below, indicating which stage each instruction is in each clock cyle using the letters in parentheses above</p>
+<p>This pipeline <b>{{params.forwarding}}</b>.</p>
+
+<p>In the following diagrams, we will trace what happens both when the following branch is taken and when the following branch is not taken.</p>
+<pl-code language="asm">
+   lw    $t4, 0($t2)
+   beq   $t4, $s1, else
+   add   $t2, $t2, 4
+   add   $v0, $s1, 0
+   j     end_if
+else:
+   add   $t2, $t2, 8
+   sw    $t4, 0($t2)
+end_if:
+   add   $t0, $t0, -1
+</pl-code>
+<p>First, consider what happens when the conditional branch is <b>not taken</b>.</p>
+</pl-question-panel>
+
+<div class="alert alert-danger" role="alert">
+A <code>j</code> instruction always predicts that the branch is not taken, but because it is unconditional, the branch is always taken. Consequently, the <code>j</code> always mispredicts the branch and results in some instructions being flushed from the pipeline. The <code>j</code> instruction resolves in the decode stage, meaning that it will cause one instruction to get flushed.
+</div>
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{params.questions_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+<pl-question-panel>
+  <p>Next, consider what happens when the conditional branch is <b>taken</b>. Remember, there are two flushed instructions that are not shown in the list of instructions.</p>
+</pl-question-panel>
+
+<pl-hide-in-panel submission="true">
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table1}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels1}}}
+        {{{params.questions_tablerows1}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-hide-in-panel>
+
+<pl-question-panel>
+  <p>Suppose that the branch gets taken 50% of the time. What is the average number of cycles that the program takes to run?</p>
+</pl-question-panel>
+
+<pl-number-input answers-name="avg_cycles" label="Average Cycles ="></pl-number-input>
+
+<pl-submission-panel>
+  <p>{{{feedback.first_error0}}}</p>
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels}}}
+        {{{feedback.submitted_tablerows}}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  <p>{{{feedback.first_error1}}}</p>
+<div class="container">
+  <div class="row">
+    <div class="inst-list" style="overflow-x:auto; width:{{{params.inst_width}}};">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.inst_width}}}; display: block; padding:0px" id="instructions">
+      <tbody>
+        {{{params.instructions_table1}}}
+      </tbody>
+      </table>
+    </div>
+    <div class="stage-entry" style="overflow-x:auto; width: 575px;">
+      <table class="table table-striped table-bordered table-condensed" style="width:{{{params.stage_width}}}; display: block; padding:0px" id="pipeline">
+      <!--<table class="table table-striped table-bordered table-condensed" style="width:auto; display: block; overflow-x: scroll;" id="pipeline">-->
+      <tbody>
+        {{{params.tablelabels1}}}
+        {{{feedback.submitted_tablerows1 }}}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</pl-submission-panel>
+
+<style>
+  .inst-list {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .inst-list tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .inst-list th, .inst-list td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .stage-entry th, .stage-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+    style="width:35px;"
+  }
+</style>

@@ -1,0 +1,62 @@
+<pl-question-panel>
+<p>In the previous question, we showed you two potential implementations of the MIPS datapath for the <code>neg</code> instruction. You determined the control signals that would make the datapath work. You also previously debugged an implementation of the MIPS datapath. In this question, we will give you a bug-free version of the MIPS datapath in <code>arith_machine.v</code>. You will implement the simpler version of the <code>neg</code> instruction.</p>
+
+<pl-figure file-name="neg_datapath.png"></pl-figure>
+
+<p>We also provide the following supporting files that SHOULD NOT be modified.</p>
+<ul>
+    <li><span><code>alu32.v</code></span>: provides an ALU.</li>
+    <li><span><code>mux_lib.v</code></span>: implementations of muxes.</li>
+    <li><span><code>rf.v</code></span>: a 2<sup>5</sup> x 32b MIPS register file.</li>
+</ul>
+
+<p>
+<h1>Files That Will Be Graded</h1>
+<ul>
+    <li><code>arith_machine.v</code>: This file contains the module <code>arith_machine</code>, which implements the data path for the arithmetic machine.</li>
+</ul>
+
+<h3>What we've done for you</h3>
+<p>We have added the <code>NEG</code> signal to the module header for the <code>arith_machine</code> module in both <code>arith_machine.v</code> and <code>arith_machine_tb.v</code>. We have also added the <code>NEG</code> signal to the example test cases in <code>arith_machine_tb.v</code>.</p>
+
+<h3>What you still need to do</h3>
+<p>You will need to make the remaining edits that are needed in <code>arith_machine.v</code> and you will need to create new test cases in <code>arith_machine_tb.v</code></p>
+
+<h1>Compiling, Running, and Testing</h1>
+<p>We've provided a Makefile you can use for compiling and running your code. You can compile and run your arithmetic machine with the following command</p>
+<pl-code>
+  make arith_machine
+</pl-code>
+
+<h2>Using the test bench</h2>
+<p>The test bench (<code>arith_machine_tb.v</code>) is just like the previous debugging question. It is essentially just manually inputting the register numbers and control signals that would normally be created by the datapath wiring and the MIPS instruction decoder. Use your control signal table from a previous problem and the <code>neg</code> datapath you annotated last problem to help you create more test cases. A test case should have the following structure.</p>
+
+<pl-code language="Verilog">
+// try ori $5, $1, 0x0005 to fill another register, rd value does not matter
+# 10 rd_src = 1; wr_enable = 1; alu_src2 = 2'b10; alu_op = 3'b101; imm16 = 16'h5; rs = 5'd1; rt = 5'd5; rd = 5'd0; NEG = 0;
+</pl-code>
+
+<h2>Things to do/test</h2>
+<ul>
+    <li>Resolve all error messages and warnings.</li>
+    <li>Make sure that your datapath modifications don't break the original instructions.</li>
+    <li>Make sure the <code>neg</code> instruction works for both positive and negative numbers.</li>
+</ul>
+
+<h1> Workspace </h1>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 33%.
+</div>
+
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

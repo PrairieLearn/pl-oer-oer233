@@ -1,0 +1,29 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The <strong>REFLECTOR</strong> should guide the team in discussing and then write up and submit the team's response.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+  <p>
+  <p>Describe a general strategy for converting numbers from decimal representation to an n-bit two's complement representation. Make sure your strategy can handle positive and negative numbers.</p>
+<pl-hide-in-panel answer="true">
+<p><pl-file-editor
+    file-name="2sComp_explanation.txt" 
+    ace-mode="ace/mode/plain-text"
+>
+</pl-file-editor></p>
+</pl-hide-in-panel>
+
+</pl-question-panel>
+
+<pl-answer-panel>
+    <p>One potential approach.</p>
+    <ul>
+        <li>Make sure that the decimal number fits in the range that the n-bit two's complement can represent. In other words $-2^{n-1} &lt;$ decimal number $&lt; 2^{n-1} - 1$. If it does not fit in the range, stop, you're done.</li>
+        <li>Convert only the magnitude of the decimal number to n-bit unsigned binary.</li>
+        <li>If the decimal number was positive, stop, you're done. If the decimal number was negative, flip the bits and add one. </li>
+    </ul>
+</pl-answer-panel>
+

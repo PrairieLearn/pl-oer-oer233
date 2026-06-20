@@ -1,0 +1,1 @@
+Reading from a dereferenced pointer to a pointer requires a load word.

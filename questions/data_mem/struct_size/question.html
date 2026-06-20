@@ -1,0 +1,27 @@
+<pl-question-panel>
+  <p>
+    Compute the size of the C language structure:
+  </p>
+<pl-code language="c++">
+struct my_structure_t {
+{{params.structure}}
+};
+</pl-code>
+  <p>
+    Assume a machine where <code>char</code> are 1 byte, <code>short</code> are 2 bytes, <code>int</code>, <code>unsigned</code>, and <code>float</code> are 4 bytes, and <code>long long</code>, <code>long long int</code>, and <code>double</code> are 8 bytes (<code>float</code> and <code>double</code> are standard IEEE 754 sizes). The system has 32-bit addresses.
+  </p>
+</pl-question-panel>
+<p>
+How big is this data structure (in bytes) = <pl-number-input answers_name="size"></pl-number-input>
+</p>
+<pl-hex-calculator></pl-hex-calculator>
+<pl-answer-panel>
+  <p>
+    Structure size is {{params.size}} bytes.
+  </p>
+  <p>
+  <pl-code language="c++">
+{{params.solution}}
+  </pl-code>
+  </p>
+</pl-answer-panel>

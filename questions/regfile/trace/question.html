@@ -1,0 +1,84 @@
+<pl-question-panel>
+<p>Below is a 2x4 register file - it has 2, 4-bit registers. The value of all inputs overlay the diagram and the current state of the registers overlay the registers (i.e., Q = 0x?). All current input values will remain the same until at least the next positive clock edge. All sets of signals (e.g., <code>wdata[3:0]</code> or <code>D3-D0</code>) order bits from most- to least-significant in hex. The value of the registers can change only when their individual <code>enable</code> signal is 1 and on the positive clock edge (when the clock rises from 0 to 1). Because of the 1-to-2 to binary decoder, at most one register's state can change at a positive clock edge. The multiplexers are asynchronous and can change their output value at any time in response to any change from either the register's state or in a change in the address bits.</p>
+<p>Determine the output of the register file (i.e., <code>rdataA[3:0]</code> and <code>rdataB[3:0]</code>) immediately <b>after the next positive clock edge.<b></p>
+</pl-question-panel>
+
+<pl-overlay width="750" height="680" clip="false">
+    <pl-background>
+    <pl-figure file-name="2x4regfile.png" directory="clientFilesQuestion" width="750" alt="The full alt text is linked below. The overlay on the images gives the values of some of the signals. wdata (4-bit) is {{params.wdata3}}{{params.wdata2}}{{params.wdata1}}{{params.wdata0}}, reset is {{params.reset}}, waddr is {{params.waddr}}, w_en is {{params.w_en}}, raddrA is {{params.raddrA}}, and raddrB is {{params.raddrB}}. Additionally, it gives the current values of Q in the registers. Q for the top register is {{params.reg0}} and for the bottom is {{params.reg1}}."></pl-figure>
+    </pl-background>
+    <!--wdata-->
+    <pl-location left="75" top="25">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata3}}</b></span></font>
+    </pl-location>
+    <pl-location left="75" top="45">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata2}}</b></span></font>
+    </pl-location>
+    <pl-location left="75" top="65">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata1}}</b></span></font>
+    </pl-location>
+    <pl-location left="75" top="85">
+        <font size="5"><span style="color:#ff0000;"><b>{{params.wdata0}}</b></span></font>
+    </pl-location>
+    <!--reset-->
+    <pl-location left="75" top="147">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.reset}}</b></span></font>
+    </pl-location>
+    <!--waddr-->
+    <pl-location left="15" top="330">
+        <font size="5"><span style="color:#00aa00;"><b>{{params.waddr}}</b></span></font>
+    </pl-location>
+    <!--w_en-->
+    <pl-location left="35" top="393">
+        <font size="5"><span style="color:#0000ff;"><b>{{params.w_en}}</b></span></font>
+    </pl-location>
+    <!--raddrA and raddrB-->
+    <pl-location left="75" top="560">
+        <font size="5"><span style="color:#00aa00;"><b>{{params.raddrA}}</b></span></font>
+    </pl-location>
+    <pl-location left="75" top="590">
+        <font size="5"><span style="color:#00aa00;"><b>{{params.raddrB}}</b></span></font>
+    </pl-location>
+    <!--registers-->
+    <pl-location left="360" top="113">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg0}}</b></span></font>
+    </pl-location>
+    <pl-location left="360" top="295">
+        <font size="5"><span style="color:#ff0000;"><b>Q={{params.reg1}}</b></span></font>
+    </pl-location>
+    <!--rdataA and rdataB-->
+    <pl-location left="680" top="0">
+        <pl-string-input answers-name="dataA3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="60">
+        <pl-string-input answers-name="dataA2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="125">
+        <pl-string-input answers-name="dataA1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="190">
+        <pl-string-input answers-name="dataA0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <!--rdataA and rdataB-->
+    <pl-location left="680" top="260">
+        <pl-string-input answers-name="dataB3" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="329">
+        <pl-string-input answers-name="dataB2" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="398">
+        <pl-string-input answers-name="dataB1" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+    <pl-location left="680" top="468">
+        <pl-string-input answers-name="dataB0" show-help-text="false" size="1" weight="1"></pl-string-input>
+    </pl-location>
+</pl-overlay>
+
+<p>
+    <a href="{{ options.client_files_course_url }}/alt_text/regfile_trace.html" target="_blank">Image description</a>
+</p>
+
+<pl-answer-panel>
+    <h2>Example</h2>
+    <p><a href="https://mediaspace.illinois.edu/media/t/1_o28vgkmh">Example Solution Video</a></p>
+</pl-answer-panel>

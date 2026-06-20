@@ -1,0 +1,2 @@
+Reading from a local int does not require a load word.
+Writing to a local int does not require a store word.

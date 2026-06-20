@@ -1,0 +1,19 @@
+<pl-question-panel>
+
+  <p><code>uint32_t z</code> is an unsigned 32-bit integer ($z_{31}z_{30}\cdots z_2z_1z_0$). The bit at $z_{position}$ indicated by <code>uint32_t position</code> is guaranteed to always be a 0. Write code that will set the bit at $z_{position}$ to either a 1 or 0 depending on the value of <code>uint32_t value</code>, which will always be a 1 or 0.</p>
+
+  <p>For example, if <code>z = 8</code>, <code>position = 2</code>, and <code>value = 1</code>, then <code>output</code> should be 12. If <code>z = 8</code>, <code>position = 2</code>, and <code>value = 0</code>, then <code>output</code> should be 8. You will not be given a situation where <code>z = 8</code> and <code>position = 3</code> because that would violate the assumptions above. You do not need to check for this assumption, we promise that it will be true.</p>
+
+  <p>Hint: You can solve this using only one bit shift and one bitwise operation</p>
+
+  <pl-file-editor file-name="submission.cpp" ace-mode="ace/mode/c_cpp" >
+    {{params.code_sub}}
+  </pl-file-editor>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+
+</pl-submission-panel>

@@ -1,0 +1,8 @@
+{
+  "uuid": "1359c7ec-eedd-422c-a096-86845d0e97d7",
+  "title": "Substituting Arithmetic Operations for Control Flow",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["MIPS", "pipeline", "glherman", "zilles"],
+  "singleVariant": true
+}

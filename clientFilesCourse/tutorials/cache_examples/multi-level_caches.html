@@ -1,0 +1,33 @@
+<p>Cache is helpful only if the needed data is available there. On a cache miss, the processor still needs to access memory to retrieve the data. Each memory access is slow and results in high miss penalty. There are two ways to lower the amount of time lost on cache misses:</p>
+<ol>
+    <li>Decrease the <strong>miss rate</strong>. This implies building larger caches. But as the size of the cache increases, so<br />does the average time to access it.</li>
+    <li>Decrease the <strong>miss penalty</strong>. We can&rsquo;t just make memory faster, but we can put another, larger layer<br />of cache on top of the slow memory. Even a very large cache is much faster than memory. This concept,<br />called <strong>multi-level cache</strong>, is illustrated below.</li>
+</ol>
+<p><pl-figure directory="clientFilesCourse" file-name="tutorials/cache_examples/multi-level caches.png"></pl-figure></p>
+<p>On each load and store, the processor needs to access data in memory.</p>
+<ul>
+    <li>First, it checks Level 1 cache (L1).
+        <ul>
+            <li>If the data is found, it is read or written there.</li>
+            <li><strong>On L1 cache miss, the processor accesses Level 2 cache (L2) instead of memory</strong>.
+                <ul>
+                    <li>Since L2 is large, it is very likely that the data can be found there. If the data is found, it is read or written there.</li>
+                    <li>On L2 cache miss, the processor accesses main memory
+                        <ul>
+                            <li>The data is almost certainly found in main memory, if not, well, you'll have to wait and see until we discuss virtual memory.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+<p>For L2 cache, read/write time is longer than L1 but much shorter than memory. Thus the overall memory access time is lower.</p>
+<p>With this cache hierarchy, we achieve good balance between size and speed:</p>
+<ol>
+    <li>By keeping the size of L1 cache small, we retain the high speed memory access to keep the CPU busy.</li>
+    <li>Enlarging the overall cache size by having large L2 cache provides a good backup for L1 cache misses without slowing down the response time on L1 cache hits.</li>
+</ol>
+<p>Thus we can avoid the worst case: memory access on a cache miss.</p>
+<h2>Can we add more levels of cache to achieve even better performance?</h2>
+<p>The optimum number of levels of cache is determined by the trade-off between cache size and access latency. In practice, 3 levels is pretty common in modern designs with L1=32-64KB, L2=256KB-2MB, and L3=2MB-32MB.</p>

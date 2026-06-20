@@ -1,0 +1,34 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Delay">
+<iframe style="width: 25vh;" src="https://www.youtube.com/embed/IX4aK7Buv_Y" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    <pl-template directory="clientFilesCourse" file-name="tutorials/04_FSMs/delay.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+    <p>
+        Compute the delays from <b>{{ params.from }}</b> to the output:
+    </p>
+    <pl-figure file-name="figure.png" type="dynamic"></pl-figure>
+</pl-question-panel>
+<pl-hide-in-panel answer="true">
+    <pl-integer-input answers-name="minval" label="minimum delay = "></pl-integer-input>
+    <pl-integer-input answers-name="maxval" label="maximum delay = "></pl-integer-input>
+</pl-hide-in-panel>
+<pl-answer-panel>
+    <p>
+        The minimum delay is {{correct_answers.minval}}.  The maximum delay is {{correct_answers.maxval}}.  
+    </p>
+
+    <p>
+        
+    Want to watch a <a href="https://mediaspace.illinois.edu/media/t/1_d9ewbyvn" target="_blank">video demonstrating how to solve this kind of problem</a>?
+    </p>
+</pl-answer-panel>
+    

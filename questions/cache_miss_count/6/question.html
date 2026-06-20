@@ -1,0 +1,59 @@
+<pl-question-panel>
+<p>
+  For a <strong>{{params.size}}</strong>, direct-mapped cache with <strong>{{params.bsize}}</strong>-byte blocks, consider the
+  following code snippet.
+</p>
+
+<pl-code language="cpp">
+  {{params.code}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+<p>
+  Only array <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored
+  starting at address <code>{{params.addrA}}</code>. The cache uses a Least
+  Recently Used replacement policy. <i>Note: The memory is byte addressable as always and data is
+  stored in row-major order. Assume that the cache is initially empty.</i>
+</p>
+
+</pl-question-panel>
+
+<pl-hide-in-panel answer="true">
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  <b>Part(a) </b>Calculate the number of misses for array <code>A</code>.
+  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesA">
+</p>
+
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART B ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <!-- modify variable names after changing C code -->
+  <b>Part(b) </b>Calculate the number of misses for array <code>A</code> if
+  <strong><code>M = {{params.M2}}</code></strong>.
+  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesB">
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+<!-- ─── PART C ───────────────────────────────────────────────────────────────────── -->
+<p>
+  <!-- modify variable names after changing C code -->
+  <b>Part(c) </b>Calculate the number of misses for array <code>A</code> if
+  <strong><code>M = {{params.M1}}</code></strong>.
+  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesC">
+</p>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</pl-hide-in-panel>
+
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

@@ -1,0 +1,146 @@
+<pl-question-panel>
+<pl-hidden-hints>
+  <pl-hint hint-name="Comparator">
+  <pl-template directory="clientFilesCourse" file-name="tutorials/02_binary/modular_design.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+
+<p>In the pre-flight, we introduced you to a N-bit comparator that compares two N-bit unsigned binary integers starting from the most-significant bits. We showed you how to build a 1-bit comparator that we could chain together to build this comparator. Let's repeat this design task, except let's have the comparator start by comparing the least-significant bits first. </p>
+
+<div class="alert alert-info" role="alert">
+Aside: Counter-intuitively, comparing two numbers starting from the least-significant bits is just as fast in hardware as comparing starting from the most-significant bits. We cannot shut off circuits the same way that we can terminate software algorithms. Starting with the most-significant bits requires us to still make all N comparisons in hardware. Same thing with starting with the least-significant bits. Consequently both approaches are just as fast! In software, your intuitions would be correct. It is best to terminate an algorithm once we know its result. In hardware there is no easy way to "terminate" or shut off circuits. You will find many situations in designing hardware where the best design is counter-intuitive because hardware typically operates many circuits in parallel whereas software executes algorithms sequentially.
+</div>
+
+<pl-figure directory="clientFilesQuestion" file-name="LSB_comparator.png" width="500"></pl-figure>
+
+<p>We have 3 possibilities of outputs for each bit comparison (<code>A</code>&gt;<code>B</code>, <code>A</code>&lt;<code>B</code>, and <code>A</code>=<code>B</code>). These outputs become the information the next bit comparison will use to determine its output. We can encode the 3 possibile outputs with 2 bits (<code>p<sub>o</sub></code> and <code>q<sub>o</sub></code>). We can arbitrarily assign meanings for different encodings. For example, <code>p<sub>o</sub>q<sub>o</sub>==00</code> (<code>A</code>=<code>B</code>), <code>p<sub>o</sub>q<sub>o</sub>==01</code> (<code>A</code>&lt;<code>B</code>), and <code>p<sub>o</sub>q<sub>o</sub>==10</code> (<code>A</code>&gt;<code>B</code>). We can use identical encodings for the inputs of our comparisons <code>p<sub>i</sub>q<sub>i</sub>==00</code> (<code>A</code>=<code>B</code>), <code>p<sub>i</sub>q<sub>i</sub>==01</code> (<code>A</code>&lt;<code>B</code>), and <code>p<sub>i</sub>q<sub>i</sub>==10</code> (<code>A</code>&gt;<code>B</code>). We don't need the <code>p<sub>i</sub>q<sub>i</sub>==11</code> or <code>p<sub>o</sub>q<sub>o</sub>==11</code> encodings, and they should ideally never happen, so we'll consider that encoding to represent an error.</p>
+
+<p>Design this comparator using the bit encodings described above.</p>
+</pl-question-panel>
+
+<table class="table table-striped table-bordered truth-table" border="1">
+    <tbody>
+        <tr>
+          <td>Meaning<br>of <code>p<sub>i</sub>q<sub>i</sub></code></td>
+          <td><code>p<sub>i</sub>q<sub>i</sub></code></td>
+          <td><code>a<sub>i</sub>b<sub>i</sub></code></td>
+          <td><code>p<sub>o</sub>q<sub>o</sub></code></td>
+        </tr>
+        <tr>
+          <td>A=B</td>
+          <td>00</td>
+          <td>00</td>
+          <td><pl-string-embed answers-name="ans0000" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="00"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A=B</td>
+          <td>00</td>
+          <td>01</td>
+          <td><pl-string-embed answers-name="ans0001" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="01"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A=B</td>
+          <td>00</td>
+          <td>10</td>
+          <td><pl-string-embed answers-name="ans0010" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="10"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A=B</td>
+          <td>00</td>
+          <td>11</td>
+          <td><pl-string-embed answers-name="ans0011" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="00"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&lt;B</td>
+          <td>01</td>
+          <td>00</td>
+          <td><pl-string-embed answers-name="ans0100" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="01"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&lt;B</td>
+          <td>01</td>
+          <td>01</td>
+          <td><pl-string-embed answers-name="ans0101" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="01"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&lt;B</td>
+          <td>01</td>
+          <td>10</td>
+          <td><pl-string-embed answers-name="ans0110" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="10"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&lt;B</td>
+          <td>01</td>
+          <td>11</td>
+          <td><pl-string-embed answers-name="ans0111" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="01"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&gt;B</td>
+          <td>10</td>
+          <td>00</td>
+          <td><pl-string-embed answers-name="ans1000" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="10"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&gt;B</td>
+          <td>10</td>
+          <td>01</td>
+          <td><pl-string-embed answers-name="ans1001" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="01"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&gt;B</td>
+          <td>10</td>
+          <td>10</td>
+          <td><pl-string-embed answers-name="ans1010" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="10"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>A&gt;B</td>
+          <td>10</td>
+          <td>11</td>
+          <td><pl-string-embed answers-name="ans1011" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="10"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>Error</td>
+          <td>11</td>
+          <td>00</td>
+          <td><pl-string-embed answers-name="ans1100" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="11"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>Error</td>
+          <td>11</td>
+          <td>01</td>
+          <td><pl-string-embed answers-name="ans1101" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="11"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>Error</td>
+          <td>11</td>
+          <td>10</td>
+          <td><pl-string-embed answers-name="ans1110" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="11"></pl-string-embed></td>
+        </tr>
+        <tr>
+          <td>Error</td>
+          <td>11</td>
+          <td>11</td>
+          <td><pl-string-embed answers-name="ans1111" ignore-case="true" remove-spaces="true" display="inline" size="35" show-help-text="false" qpanel-badges="true" placeholder="??" correct-answer="11"></pl-string-embed></td>
+        </tr>
+    </tbody>
+</table>
+
+<style>
+  .tt-table {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin: 0 auto;
+    width: auto;
+  }
+  .tt-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .tt-table th, .tt-table td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 5px 0px 5px;
+    margin: 0px;
+  }
+</style>

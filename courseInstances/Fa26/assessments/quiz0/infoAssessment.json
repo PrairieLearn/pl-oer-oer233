@@ -1,0 +1,149 @@
+{
+  "uuid": "c5f2e321-7f3c-4692-9974-26ad61300a7b",
+  "type": "Exam",
+  "title": "C Comprehension Quiz",
+  "module": "Quiz0",
+  "set": "Quiz",
+  "number": "0",
+  "allowAccess": [
+    {
+      "mode": "Exam",
+      "examUuid": "a8f2fa4b-561e-4117-836f-c0c5041b20c4",
+      "credit": 100
+    }
+  ],
+  "text": "<p>This pre-test is here to help us gauge how much students know about C code before taking CS 233. This will help us determine if we need to provide more exercises on how C code works to help you.",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "C code comprehension 1",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/precedence0",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 2",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/precedence1",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 3",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/precedence2",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 4",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/array_manipulation0",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 5",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/array_manipulation1",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 6",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/array_manipulation2",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 7",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/index_sequence0",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 8",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/index_sequence1",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 9",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/index_sequence2",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 10",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/index_sequence3",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 11",
+      "questions": [
+        {
+          "id": "c_code/mc_spiral0",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 12",
+      "questions": [
+        {
+          "id": "c_code/mc_spiral1",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 13",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/double_pointer0",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "C code comprehension 14",
+      "questions": [
+        {
+          "id": "c_comprehension_quiz/double_pointer1",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

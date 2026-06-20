@@ -1,0 +1,169 @@
+<h4>0. Video Guide on how to setup Spimbot locally</h4>
+
+<p>credit:  Jenny Shaughnessy</p>
+
+<iframe id="kmsembed-1_r4ff9574" style="max-width: 100%;" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_zbtbqaaw/" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="CS233 Windows Spimbot Setup"></iframe>
+
+<p>Please see the text version below for clarifications and commands.</p>
+
+<hr >
+
+<h4>1. Enabling WSL 2</h4>
+
+<p>Credit: <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsfot Learn</a></p>
+
+<p>Note: You must be running Windows 10 version 2004 and higher (Build 19041 and higher) or Windows 11 to use the
+  commands below.</p>
+
+<p>Open <b>PowerShell</b> (not a command prompt) in <b>administrator</b> mode by right-clicking and selecting "Run as
+  administrator", enter the
+  following command and then restart your machine.
+  <pl-code>wsl --install Ubuntu-24.04</pl-code>
+  Once restarted, you can access your Linux subsystem by opening up a <b>PowerShell</b> and type:
+  <pl-code>wsl</pl-code>
+  once you are in the subsystem, use the following command to check if docker integration has been successfully enabled:
+  <pl-code>docker --version</pl-code>
+  If you something like <code>Docker version 28.5.2, build ecc6942</code> then you may skip to step 3, otherwise please
+  contiunue to the next section.
+</p>
+
+<h4>2. Enable Docker WSL integration</h4>
+
+<p>Credit: <a href="https://docs.docker.com/desktop/features/wsl/">Docker Docs</a></p>
+
+<ol>
+  <li>Start Docker Desktop from the Windows Start menu.</li>
+  <li>Navigate to <b>Settings</b>.</li>
+  <li>From the <b>General</b> tab, select <b>Use WSL 2 based engine</b></li>
+  <li>Select <b>Apply</b></li>
+  <li>go to <b>Settings</b> > <b>Resources</b> > <b>WSL Integration</b>.</li>
+  <li>Under <b>Resource</b>, make sure the following are enabled:
+    <code>Enable integration with my default WSL distro</code>
+    and enable integration for Ubuntu if you have multiple WSL distros installed.
+  </li>
+</ol>
+
+<h4>3. Downloading Spimbot Starter files</h4>
+
+<p>
+  The link to download the docker spimbot release is here:
+  <a
+    href="https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip">https://github.com/cs233/spimbot-binaries/releases/latest/download/spimbot_release.zip</a>
+</p>
+<p>
+  From WSL, You may wish to <code>git clone</code> the repo, e.g. with
+  <pl-code>git clone https://github.com/cs233/spimbot_release</pl-code>
+
+  then <code>cd</code> into the directory using:
+  <pl-code>cd spimbot_release</pl-code>
+</p>
+
+<p>
+  In the future, it would be best practice if you could run <code>git pull origin master</code> before starting each lab to make sure that you are using the
+  latest starting files. 
+</p>
+
+<div class="alert alert-warning" role="alert">
+  <p>
+    Once you’ve downloaded the spimbot release and unziped it (e.g. by <code>unzip spimbot_release.zip -d .</code>)
+    The <code>spimbot_release</code> directory is where you'll be working on for Spimbot related labs.
+  </p>
+  <p> The structure of the folder:
+  <pl-code>
+  spimbot_release
+  ├── bots
+  │   ├── onboarding.s
+  │   ├── part1.s
+  │   └── part2.s
+  ├── docker-compose.yaml
+  └── README.md
+  </pl-code>
+  </p>
+  <p>
+    In that folder, there is <code>docker-compose.yaml</code> used for running the docker container. Pay attention
+    to the <code>bots/</code> folder: we've provided templates for each part of the lab. You can
+    work on these files locally, using whatever editor you prefer.
+  </p>
+</div>
+
+<div class="alert alert-danger" role="alert">
+  <b>Make sure to keep the files in this folder</b> - when you run the docker container in the
+  next step, it will place this folder inside of your container.
+</div>
+
+<h4>4. Open Spimbot</h4>
+
+<p> Every time you want to test your code, you will have to have Docker Desktop open. Open the application before doing
+  anything. Docker Desktop may take about a minute before it's ready to use, so wait a moment before continuing. </p>
+
+<p> Once you open WSL, change directories to your spimbot folder. You'll need to run: </p>
+
+<pl-code>
+docker compose pull
+docker compose up -d
+</pl-code>
+
+
+<p>You will see the following output: </p>
+
+<pl-code>
+[+] Running 1/1
+✔ Container webtop-spimbot  Started
+</pl-code>
+
+<p>The docker container is now accessible at <a href="http://localhost:3000">localhost:3000</a></p>
+
+<p>
+    Note: The first time you run this, it will have to download the docker image, which will take a few minutes.
+</p>
+<p>
+    This container will have a terminal window open for you to use, and a <code>shared</code> folder will appear on the
+    desktop. This folder is synced automatically with the <code>spimbot_release</code> folder you've previously opened.
+</p>
+
+<h4>5. Accessing WSL folders on windows using VS Code</h4>
+<p>This section explains how to open and access WSL directories from Windows using VS Code with the WSL extension.</p>
+<p> All information found in this guide is available in more depth in the official 
+<a href="https://code.visualstudio.com/docs/remote/wsl" target="_blank"> VSCode documentation </a>.
+
+<p><strong>Please have WSL installed on your device prior to following the guide.</strong></p>
+
+<h5>1. Install the WSL Extension from for VS Code</h5>
+<ol>
+  <li>Open VS Code.</li>
+  <li>Click the Extensions icon in the Activity Bar on the left.</li>
+  <li>In the search bar, type:
+    <code>WSL</code> or <code>ms-vscode-remote.remote-wsl</code>
+  </li>
+  <li>Click <strong>Install</strong>.</li>
+</ol>
+<p>After installation, reload VS Code.</p>
+
+<h5>2. Access WSL Folders on Windows Using VS Code</h5>
+
+<h6>Method 1: Open a WSL Folder from the WSL Terminal (Recommended)</h6>
+<ol>
+  <li>Open a WSL terminal (either with the start menu or by typing <code>wsl</code> from the PowerShell)</li>
+  <li>Navigate to the Spimbot directory</li>
+  <li>Run:
+    <code>code .</code>
+  </li>
+  <li>A new VS Code window will open connected to WSL</li>
+  <li>You should see WSL indicated in the bottom left corner</li>
+</ol>
+
+<h6>Method 2: Open WSL Folder Directly from VS Code</h6>
+<ol>
+  <li>Open VS Code (Windows version) and press <strong>F1</strong> to open the Command Palette</li>
+  <li>Select:
+    <ul>
+      <li><code>WSL: Connect to WSL</code> (default distribution), or</li>
+      <li><code>WSL: Connect to WSL using Distro</code></li>
+    </ul>
+  </li>
+  <li>Once connected, go to <strong>File - Open Folder</strong></li>
+  <li>Select the Spimbot directory</li>
+  <li>You should see WSL indicated in the bottom left corner</li>
+  <li>Note: if you already have the directory open, you can also use the WSL: Reopen Folder in WSL command</li>
+
+</ol>

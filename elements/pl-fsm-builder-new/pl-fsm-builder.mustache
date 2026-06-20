@@ -1,0 +1,176 @@
+{{#question}}
+<div>
+    <details class="instructions rounded">
+
+        <summary> FSM Builder Instructions </summary>
+        <ul>
+            <li> <b>Double Click</b> on an empty area to create a state. </li>
+            <ul>
+                <li> Enter a binary string representing the output value of the state inside the state bubble. The binary bits should correspond to the order of the output variables (<code>{{{outputs_chars}}}</code>). </li>
+                <li> Label your state with a unique and meaningful name under the state bubble. </li>
+            </ul>
+            <li> <b>Double Click</b> on a state or use the <b>Start State</b> tool to set it as the <b>start state</b>. </li>
+            <li> Use the <b>Transition</b> tool (or <b>Shift + Drag</b>) to create a transition between states. </li>
+            <ul>
+                <li> Start and end well inside a state when creating a transition to ensure selection of the intended targets. </li>
+                <li> You can adjust the curvature of a transition by dragging it. </li>
+            </ul>
+            <li> <b>Click</b> on a state or transition and <b>Drag</b> to move it. </li>
+            <li> Hold <b>Cmd/Ctrl</b> and <b>Click</b> on states to select multiple states. Drag any selected state to move them all together. </li>
+            <li> <b>Drag</b> on an empty area to draw a selection box around multiple states. Hold <b>Cmd/Ctrl</b> while dragging to add to the current selection. </li>
+            <li> Use the <b>Move</b> tool (or <b>Cmd/Ctrl + Shift + Drag</b>) to pan the canvas. </li>
+            <li> Use <b>Cmd/Ctrl + Z</b> to undo and <b>Cmd/Ctrl + Shift + Z</b> (or <b>Cmd/Ctrl + Y</b>) to redo. </li>
+            <li> Use the <b>Remove</b> tool, <b>Right Click</b>, or select and press <b>Delete</b> to remove a state or transition. </li>
+            <li> Use the <b>Validate</b> button to check your FSM for errors before submitting.{{#semantic_validation}} Validation runs live and catches missing or duplicate transitions, invalid Boolean expressions, and missing start states as you edit.{{/semantic_validation}} </li>
+            {{#simulation}}
+            <li> Use the <b>Simulate</b> panel to test your FSM with input sequences and verify the output before submitting. </li>
+            {{/simulation}}
+        </ul>
+        <p>
+          Your FSM will be graded {{#verify_equivalence}}by <b>exhaustive equivalence verification</b> against the reference FSM — if yours is equivalent on all possible input sequences, you get full credit; otherwise the feedback shows the shortest input sequence that exposes the difference.{{/verify_equivalence}}{{^verify_equivalence}}against a suite of test cases.{{/verify_equivalence}} Your FSM must also meet the following criteria:
+        </p>
+        <ul>
+            <li> Every state must be uniquely named. </li>
+            <li> Every possible input combination for a transition must exist for each state exactly once.</li>
+            <li>
+              Every transition should be labeled with a Boolean expression using the input variables <pl-code>{{{inputs_list}}}</pl-code> and the operators <code>+</code> (OR), <code>'</code> (NOT), and parentheses <code>()</code>. The constant <code>1</code> is also allowed.
+            </li>
+            <li>
+              The FSM expects transitions for the product terms <code>{{{display_input_comb}}}</code>.
+            </li>
+            <li> There is exactly one start state (indicated by a start arrow).</li>
+        </ul>
+    </details>
+  <p>The input bits are <code>{{#inputs_chars}}{{.}}{{/inputs_chars}}</code>. The output bits are <code>{{#outputs_chars}}{{.}}{{/outputs_chars}}</code> and must be listed in that order in states.</p>
+  </div>
+
+<div id="{{{answers_name}}}-fsm-container" class="fsm-builder" style="width: 100%; height: {{height}}px;">
+    <input id="{{{answers_name}}}-raw-json" name="{{{answers_name}}}-raw" type="hidden" {{#readonly}}disabled{{/readonly}}>
+</div>
+<div id="{{{answers_name}}}-fsm-validation" style="height: fit-content;"> </div>
+<script type="module">
+import { createFSMBuilder, parseBooleanExpression } from '@zojize/fsm-builder'
+{{#semantic_validation}}
+import { checkNodeTransitionCoverage, findParentNode } from 'fsm-validate'
+
+const semanticInputsList = {{{inputs_list}}}
+const semanticAllowedComb = {{{allowed_input_comb}}}
+{{/semantic_validation}}
+
+const rawJsonInput = document.getElementById("{{{answers_name}}}-raw-json");
+const initialState = {{{initial_fsm}}}
+const defaultAlphabet = 'abcdefghijklmnopqrstuvwxyz'
+
+rawJsonInput.value = JSON.stringify(initialState)
+
+createFSMBuilder({
+  container: "#{{{answers_name}}}-fsm-container",
+  initialState,
+  onChange(fsmState) {
+    rawJsonInput.value = JSON.stringify(fsmState)
+  },
+  validate: {{#validate}}{
+    edge: {
+      validate(value, fsmState, transition) {
+        if (value === "") return 'Transition condition cannot be empty'
+        try {
+          parseBooleanExpression(value, { alphabet: defaultAlphabet })
+        }
+        catch (e) {
+          return e?.message ?? `Unknown error while parsing: ${e}`
+        }
+        {{#semantic_validation}}
+        const parentNode = findParentNode(fsmState, transition)
+        if (parentNode) {
+          const coverageError = checkNodeTransitionCoverage(parentNode, semanticInputsList, semanticAllowedComb)
+          if (coverageError) return coverageError
+        }
+        {{/semantic_validation}}
+        return true
+      },
+      inputAttributes: {
+        pattern: "{{{edge_pattern}}}"
+      }
+    },
+    innerNode: {
+      validate(value) {
+        if (!value) return 'State output cannot be empty'
+        return true
+      },
+      inputAttributes: {
+        pattern: "^[01]{0,{{num_outputs}}}$"
+      }
+    },
+    outerNode: {
+      validate(value, state) {
+        if (!value) return 'State label cannot be empty'
+        const count = Object.values(state.nodes)
+          .reduce((acc, node) => acc + (node.label === value ? 1 : 0), 0)
+        if (count > 1) return `State label '${value}' is not unique`
+        return true
+      }
+    },
+    container: "#{{{answers_name}}}-fsm-validation",
+    {{#highlight_on_hover}}highlightOnHover: true,{{/highlight_on_hover}}
+  }{{/validate}}{{^validate}}false{{/validate}},
+  autoValidate: {{auto_validate}},
+  fontSizeBreakpoints: JSON.parse(`{{{font_size_breakpoints}}}`),
+  readonly: {{#readonly}}true{{/readonly}}{{^readonly}}false{{/readonly}},
+  debug: {{debug}},
+  sidebar: {{sidebar}},
+  scale: {{scale}},
+  simulation: {{#simulation}}{ variables: {{{inputs_list}}}.join("") }{{/simulation}}{{^simulation}}false{{/simulation}},
+})
+</script>
+{{/question}}
+
+{{#submission}}
+<div>
+  <details class="instructions rounded">
+    <summary> How to interpret the test case </summary>
+    <p>The first set of output bits (starting on the left) are generated by the start state. The FSM then transitions to a next state based on the first set of input bits. The second set of output bits is generated from this next state. The final set of output bits corresponds to the state that the FSM enters based on the final set of input bits.</p>
+  </details>
+</div>
+{{{feedback}}}
+{{#parse_errors}}
+  <p><b>Error: </b>{{{message}}}</p>
+  <ul>
+  {{#displayStates}}
+    {{#stateNames}}
+      {{#name}}
+      <li><b>{{name}}</b></li>
+      {{/name}}
+    {{/stateNames}}
+  {{/displayStates}}
+
+  {{#displayTransitions}}
+    {{#transitions}}
+      {{#startState}}
+        {{#endState}}
+        <li>
+          <b>{{startState}}</b> to <b>{{endState}}</b> {{#char}} on ${{char}}$ {{/char}}
+        </li>
+        {{/endState}}
+        {{^endState}}
+          {{#char}}
+            <li>
+              ${{char}}$ out of <b>{{startState}}</b>
+            </li>
+          {{/char}}
+        {{/endState}}
+      {{/startState}}
+      {{^startState}}
+        {{#endState}}
+          {{^char}}
+            <li>
+              <b>{{endState}}</b>
+            </li>
+          {{/char}}
+        {{/endState}}
+      {{/startState}}
+    {{/transitions}}
+  {{/displayTransitions}}
+  </ul>
+{{/parse_errors}}
+
+{{/submission}}

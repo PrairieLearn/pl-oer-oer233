@@ -1,0 +1,22 @@
+{
+    "all": true,
+    "cbtf": false,
+    "cross": true,
+    "directory": "out_soln/sum_array",
+    "example": false,
+    "function_name": "sum_array",
+    "question_name": "sum_array",
+    "second_chance": false,
+    "skip": false,
+    "soln": true,
+    "tests": [
+        {
+            "name": "test0",
+            "len": 5
+        },
+        {
+            "name": "test1",
+            "len": 0
+        }
+    ]
+}
