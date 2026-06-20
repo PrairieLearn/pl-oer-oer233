@@ -8,5 +8,6 @@
     "number",
     "two's complement"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

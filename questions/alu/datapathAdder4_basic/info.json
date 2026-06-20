@@ -14,5 +14,6 @@
     "answer.html",
     "adder4.png"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

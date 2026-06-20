@@ -9,5 +9,6 @@
     "subtraction"
   ],
   "partialCredit": false,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

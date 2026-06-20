@@ -8,5 +8,6 @@
     "datapath",
     "zilles"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

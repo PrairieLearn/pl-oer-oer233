@@ -13,5 +13,6 @@
       "registerFile_c2d.css"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

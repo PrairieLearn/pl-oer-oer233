@@ -7,5 +7,6 @@
     "adder",
     "implementation"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -17,5 +17,6 @@
     "timeout": 30,
     "enableNetworking": true
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

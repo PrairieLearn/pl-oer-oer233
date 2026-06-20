@@ -3,5 +3,6 @@
   "title": "Decimal to Unsigned Binary Conversion",
   "type": "v3",
   "topic": "Number Representations",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -10,5 +10,6 @@
     "bjtu2"
   ],
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

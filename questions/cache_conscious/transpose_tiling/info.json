@@ -29,5 +29,6 @@
     "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
   },
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

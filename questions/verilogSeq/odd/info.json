@@ -25,5 +25,6 @@
       "odd_counter.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -14,5 +14,6 @@
     "home": "/home/coder/workspace"
   },
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

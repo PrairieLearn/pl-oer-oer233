@@ -9,5 +9,6 @@
   ],
   "template": "digital_logic",
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

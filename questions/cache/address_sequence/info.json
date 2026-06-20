@@ -7,5 +7,6 @@
     "zilles"
   ],
   "comment": "Check question.html and server.py for details on template usage",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

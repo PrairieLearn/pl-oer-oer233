@@ -26,5 +26,6 @@
       "logicunit.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -25,5 +25,6 @@
       "sequence3.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

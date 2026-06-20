@@ -13,5 +13,6 @@
     "timeout": 30,
     "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -11,5 +11,6 @@
     "port": 8080,
     "home": "/home/coder/workspace"
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

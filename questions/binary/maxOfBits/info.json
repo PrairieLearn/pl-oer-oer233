@@ -8,5 +8,6 @@
     "unsigned",
     "value range"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

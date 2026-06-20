@@ -26,5 +26,6 @@
       "sc2_block.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

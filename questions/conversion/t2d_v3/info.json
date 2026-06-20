@@ -3,5 +3,6 @@
   "title": "Two's Complement Binary to Decimal Conversion",
   "type": "v3",
   "topic": "Number Representations",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

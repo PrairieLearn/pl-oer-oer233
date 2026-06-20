@@ -7,5 +7,6 @@
     "glherman",
     "rs20"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

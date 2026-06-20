@@ -27,5 +27,6 @@
       "alu32.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

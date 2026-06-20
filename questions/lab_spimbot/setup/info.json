@@ -4,5 +4,6 @@
   "topic": "MIPS Assembly",
   "type": "v3",
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

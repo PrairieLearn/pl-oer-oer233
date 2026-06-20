@@ -19,5 +19,6 @@
       "extractMessage.cpp"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

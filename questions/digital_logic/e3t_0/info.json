@@ -8,5 +8,6 @@
     "truth tables"
   ],
   "template": "digital_logic_e2t_0",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

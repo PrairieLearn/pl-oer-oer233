@@ -17,5 +17,6 @@
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
     "timeout": 30
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

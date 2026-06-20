@@ -3,5 +3,6 @@
   "title": "Parse address into tag, index, offset",
   "type": "v3",
   "topic": "Cache",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

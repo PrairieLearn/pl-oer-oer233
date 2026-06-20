@@ -6,5 +6,6 @@
   "tags": [
     "mips"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -8,5 +8,6 @@
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "Manual",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

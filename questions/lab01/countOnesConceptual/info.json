@@ -4,5 +4,6 @@
   "topic": "Bit Shift",
   "type": "v3",
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

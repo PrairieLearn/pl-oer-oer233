@@ -6,5 +6,6 @@
   "tags": [
     "delay"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

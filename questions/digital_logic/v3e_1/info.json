@@ -7,5 +7,6 @@
     "expression",
     "verilog"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

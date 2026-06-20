@@ -7,5 +7,6 @@
     "circuit",
     "expression"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

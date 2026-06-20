@@ -6,5 +6,6 @@
     "glherman"
   ],
   "type": "v3",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

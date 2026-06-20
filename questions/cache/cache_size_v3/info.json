@@ -7,5 +7,6 @@
     "cache",
     "glherman"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

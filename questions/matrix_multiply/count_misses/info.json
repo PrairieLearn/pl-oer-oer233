@@ -4,5 +4,6 @@
   "type": "v3",
   "topic": "Cache",
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

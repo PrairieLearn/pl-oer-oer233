@@ -7,5 +7,6 @@
     "glherman"
   ],
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

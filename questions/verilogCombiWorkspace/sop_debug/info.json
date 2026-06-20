@@ -25,5 +25,6 @@
       "sop_circuit_tb.v"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

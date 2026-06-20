@@ -7,5 +7,6 @@
     "mux"
   ],
   "topic": "Combinational Logic",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

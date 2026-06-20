@@ -7,5 +7,6 @@
     "circuit",
     "truth tables"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

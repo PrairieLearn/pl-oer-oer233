@@ -17,5 +17,6 @@
     "glherman",
     "msm6"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -26,5 +26,6 @@
     "entrypoint": "/grade/serverFilesCourse/lab12_autograder/run.sh"
   },
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

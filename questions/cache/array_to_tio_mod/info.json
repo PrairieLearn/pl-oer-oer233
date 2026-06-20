@@ -3,5 +3,6 @@
   "title": "Spatial Locality of Arrays",
   "type": "v3",
   "topic": "Cache",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

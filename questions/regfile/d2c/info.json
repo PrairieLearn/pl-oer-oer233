@@ -13,5 +13,6 @@
       "registerFile_d2c.css"
     ]
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

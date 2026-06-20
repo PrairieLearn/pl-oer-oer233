@@ -4,5 +4,6 @@
   "topic": "Modular Design",
   "type": "v3",
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -16,5 +16,6 @@
     "timeout": 30,
     "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

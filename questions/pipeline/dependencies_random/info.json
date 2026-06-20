@@ -6,5 +6,6 @@
   "tags": [
     "tag"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

@@ -3,5 +3,6 @@
   "title": "Decimal to Hexadecimal Conversion",
   "topic": "Number Representations",
   "type": "v3",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

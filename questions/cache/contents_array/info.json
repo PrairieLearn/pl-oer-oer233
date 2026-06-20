@@ -8,5 +8,6 @@
     "cache_container.js",
     "lodash.min.js"
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

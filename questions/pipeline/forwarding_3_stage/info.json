@@ -8,5 +8,6 @@
     "rs20"
   ],
   "singleVariant": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

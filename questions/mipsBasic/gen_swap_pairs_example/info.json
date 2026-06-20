@@ -17,5 +17,6 @@
     ],
     "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
   },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }

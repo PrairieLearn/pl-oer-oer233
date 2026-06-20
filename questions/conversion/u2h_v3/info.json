@@ -3,5 +3,6 @@
   "title": "Unsigned Binary to Hexadecimal Conversion",
   "type": "v3",
   "topic": "Number Representations",
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "sharePublicly": true
 }
