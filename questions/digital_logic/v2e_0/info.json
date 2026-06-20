@@ -5,7 +5,8 @@
   "topic": "Combinational Logic",
   "tags": [
     "expression",
-    "verilog"
+    "verilog",
+    "glherman"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

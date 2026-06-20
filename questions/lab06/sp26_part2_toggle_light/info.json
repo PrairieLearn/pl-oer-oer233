@@ -15,7 +15,8 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder3_uninformative/run.sh"
   },
   "tags": [
-    "zilles"
+    "zilles",
+    "glherman"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

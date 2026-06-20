@@ -4,7 +4,8 @@
   "topic": "Cache",
   "type": "v3",
   "tags": [
-    "workspace"
+    "workspace",
+    "glherman"
   ],
   "workspaceOptions": {
     "image": "prairielearn/workspace-cs233-vscode-spim",

@@ -6,7 +6,8 @@
   "tags": [
     "adder",
     "datapath",
-    "zilles"
+    "zilles",
+    "glherman"
   ],
   "clientFiles": [
     "client.js",

@@ -4,5 +4,8 @@
   "type": "v3",
   "topic": "Cache",
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "tags": [
+    "glherman"
+  ]
 }

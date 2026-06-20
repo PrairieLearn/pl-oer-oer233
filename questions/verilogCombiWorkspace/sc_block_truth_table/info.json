@@ -3,7 +3,8 @@
   "title": "SC Block Truth Table",
   "topic": "Verilog",
   "tags": [
-    "truth tables"
+    "truth tables",
+    "glherman"
   ],
   "type": "v3",
   "singleVariant": true,

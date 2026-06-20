@@ -15,7 +15,8 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
   },
   "tags": [
-    "rs20"
+    "rs20",
+    "glherman"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

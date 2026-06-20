@@ -14,5 +14,8 @@
     "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
   },
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "tags": [
+    "glherman"
+  ]
 }

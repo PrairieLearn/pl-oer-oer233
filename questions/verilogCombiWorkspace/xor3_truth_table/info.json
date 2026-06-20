@@ -5,7 +5,8 @@
   "topic": "Verilog Logic",
   "tags": [
     "expression",
-    "truth tables"
+    "truth tables",
+    "glherman"
   ],
   "template": "digital_logic",
   "singleVariant": true,

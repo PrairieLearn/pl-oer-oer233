@@ -3,7 +3,8 @@
   "title": "Logic Unit",
   "type": "v3",
   "tags": [
-    "MSI"
+    "MSI",
+    "glherman"
   ],
   "topic": "Combinational Logic",
   "shareSourcePublicly": true,

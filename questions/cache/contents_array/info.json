@@ -9,5 +9,8 @@
     "lodash.min.js"
   ],
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "tags": [
+    "glherman"
+  ]
 }

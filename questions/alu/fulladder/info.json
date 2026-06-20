@@ -5,7 +5,8 @@
   "topic": "Combinational Logic",
   "tags": [
     "adder",
-    "implementation"
+    "implementation",
+    "glherman"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

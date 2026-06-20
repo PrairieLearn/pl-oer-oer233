@@ -5,5 +5,8 @@
   "type": "v3",
   "singleVariant": true,
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "tags": [
+    "glherman"
+  ]
 }
