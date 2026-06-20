@@ -3,5 +3,8 @@
   "title": "Prefetch analysis",
   "topic": "Cache",
   "type": "v3",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

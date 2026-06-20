@@ -1,8 +1,11 @@
 {
-    "uuid": "d0d4b49e-cc13-4bbe-b1e5-b88f5f9569cd",
-    "title": "Calling Conventions in the Interrupt Handler",
-    "singleVariant": true,
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"]
+  "uuid": "d0d4b49e-cc13-4bbe-b1e5-b88f5f9569cd",
+  "title": "Calling Conventions in the Interrupt Handler",
+  "singleVariant": true,
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

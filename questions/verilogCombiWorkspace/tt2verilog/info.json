@@ -2,13 +2,19 @@
   "uuid": "24460ac9-3734-45e8-86a5-7423825f2da0",
   "title": "Truth Table to Combinational Design",
   "topic": "Verilog",
-  "tags": ["glherman", "truth tables"],
+  "tags": [
+    "glherman",
+    "truth tables"
+  ],
   "type": "v3",
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2_strict/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder2_strict/",
+      "shared/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2_strict/run.sh",
     "timeout": 30
   },
@@ -19,5 +25,6 @@
     "gradedFiles": [
       "tt.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,10 @@
   "title": "Pipelined Machine Datapath",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["datapath", "processor", "zilles"]
+  "tags": [
+    "datapath",
+    "processor",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

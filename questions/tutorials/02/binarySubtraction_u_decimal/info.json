@@ -1,8 +1,13 @@
 {
-    "uuid": "ce3fc24a-6e5d-4f15-9608-43d048151727",
-    "title": "Unsigned Subtraction Problem",
-    "type": "v3",
-    "topic": "Binary Arithmetic",
-    "tags": ["arithmetic", "unsigned", "subtraction"],
-    "partialCredit": false
+  "uuid": "ce3fc24a-6e5d-4f15-9608-43d048151727",
+  "title": "Unsigned Subtraction Problem",
+  "type": "v3",
+  "topic": "Binary Arithmetic",
+  "tags": [
+    "arithmetic",
+    "unsigned",
+    "subtraction"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

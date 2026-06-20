@@ -3,5 +3,8 @@
   "title": "Determine ALU flags",
   "type": "v3",
   "topic": "Datapath/Control",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

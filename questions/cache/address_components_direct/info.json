@@ -1,9 +1,10 @@
 {
-    "uuid": "41a8e7fb-ce78-4d10-a938-28fdfc3c3caa",
-    "title": "Determining the div-mod hash function",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": [
-        "glherman"
-    ]
+  "uuid": "41a8e7fb-ce78-4d10-a938-28fdfc3c3caa",
+  "title": "Determining the div-mod hash function",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

@@ -6,5 +6,6 @@
   "tags": [
     "glherman"
   ],
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

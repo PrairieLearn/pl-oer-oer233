@@ -1,9 +1,12 @@
 {
-    "uuid": "6b3b0d30-a193-4fc0-a8d0-b8db257b620b",
-    "title": "Hit/Miss Estimation Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "6b3b0d30-a193-4fc0-a8d0-b8db257b620b",
+  "title": "Hit/Miss Estimation Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

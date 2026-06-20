@@ -3,5 +3,9 @@
   "title": "Combinational Logic: Verilog to Expression (2 variables, level 0)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["expression", "verilog"]
+  "tags": [
+    "expression",
+    "verilog"
+  ],
+  "shareSourcePublicly": true
 }

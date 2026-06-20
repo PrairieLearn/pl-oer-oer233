@@ -3,6 +3,12 @@
   "title": "MIPS Datapath Pipeline Instructions (Cycle 2)",
   "type": "v3",
   "topic": "Pipeline/Datapath",
-  "tags": ["datapath", "processor", "glherman", "bjtu2"],
-  "singleVariant": true
+  "tags": [
+    "datapath",
+    "processor",
+    "glherman",
+    "bjtu2"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,8 @@
   "title": "True / False: Memory Image / Object File Format",
   "type": "v3",
   "topic": "Misc Software",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,7 +1,12 @@
 {
-    "uuid": "e63b0a61-0ef5-4fb8-a7d9-a2a4852631dd",
-    "title": "Reading Shifting and Masking Expressions",
-    "type": "v3",
-    "topic": "Bit-wise Logical and Shifting",
-    "tags": ["shifting", "masking", "zilles"]
+  "uuid": "e63b0a61-0ef5-4fb8-a7d9-a2a4852631dd",
+  "title": "Reading Shifting and Masking Expressions",
+  "type": "v3",
+  "topic": "Bit-wise Logical and Shifting",
+  "tags": [
+    "shifting",
+    "masking",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

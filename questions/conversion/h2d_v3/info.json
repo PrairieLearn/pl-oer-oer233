@@ -2,5 +2,6 @@
   "uuid": "d74b34e3-22c1-4ff0-bbf2-6d13fc25ab7b",
   "title": "Hexadecimal to Decimal Conversion",
   "type": "v3",
-  "topic": "Number Representations"
+  "topic": "Number Representations",
+  "shareSourcePublicly": true
 }

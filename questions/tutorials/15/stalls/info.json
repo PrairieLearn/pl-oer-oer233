@@ -3,5 +3,9 @@
   "title": "Identify Data Hazards (Tutorial)",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["mips", "glherman"]
+  "tags": [
+    "mips",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

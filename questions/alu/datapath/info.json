@@ -3,5 +3,11 @@
   "title": "1-bit ALU Datapath",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["datapath", "decoder", "glherman", "zilles"]
+  "tags": [
+    "datapath",
+    "decoder",
+    "glherman",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

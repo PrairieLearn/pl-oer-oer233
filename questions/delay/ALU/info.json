@@ -3,5 +3,9 @@
   "title": "Computing Propogation Delay for ALU",
   "type": "v3",
   "topic": "Delay",
-  "tags": ["ALU", "delay"]
+  "tags": [
+    "ALU",
+    "delay"
+  ],
+  "shareSourcePublicly": true
 }

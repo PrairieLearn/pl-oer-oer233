@@ -3,5 +3,9 @@
   "title": "Combinational Logic: Expressions to Truth Tables (2 variables, level 1)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["expression", "truth tables"]
+  "tags": [
+    "expression",
+    "truth tables"
+  ],
+  "shareSourcePublicly": true
 }

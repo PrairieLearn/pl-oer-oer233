@@ -3,6 +3,9 @@
   "title": "State tables to Boolean expression",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

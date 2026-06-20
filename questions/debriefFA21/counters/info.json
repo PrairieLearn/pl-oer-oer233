@@ -1,9 +1,12 @@
 {
-    "uuid": "5a4eda2c-c94e-4a12-8703-f890a43a16a2",
-    "title": "Mystery circuit debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "5a4eda2c-c94e-4a12-8703-f890a43a16a2",
+  "title": "Mystery circuit debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

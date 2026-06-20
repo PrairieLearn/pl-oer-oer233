@@ -3,5 +3,9 @@
   "title": "Execution Time - Instructions",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["MIPS", "glherman"]
+  "tags": [
+    "MIPS",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

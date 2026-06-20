@@ -1,9 +1,11 @@
 {
-    "uuid": "337c5e8b-f5f0-4a9b-87d8-28b7a1940868",
-    "title": "Matrix Multiplication w/ Loop Inversions, Part 1 (ijk)",
-    "singleVariant": true,
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "337c5e8b-f5f0-4a9b-87d8-28b7a1940868",
+  "title": "Matrix Multiplication w/ Loop Inversions, Part 1 (ijk)",
+  "singleVariant": true,
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

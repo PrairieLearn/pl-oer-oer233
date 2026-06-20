@@ -1,8 +1,11 @@
 {
-    "uuid": "56758d4e-2ee8-4766-bfb1-dc89a3f3686a",
-    "title": "MIPS Reference Guide",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "56758d4e-2ee8-4766-bfb1-dc89a3f3686a",
+  "title": "MIPS Reference Guide",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

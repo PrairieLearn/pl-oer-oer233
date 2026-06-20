@@ -3,5 +3,9 @@
   "title": "Verbal Specification to Truth Table (Seven-segment display)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["truth tables", "glherman"]
+  "tags": [
+    "truth tables",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

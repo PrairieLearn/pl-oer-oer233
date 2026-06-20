@@ -3,6 +3,9 @@
   "title": "Fun with IP addresses",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

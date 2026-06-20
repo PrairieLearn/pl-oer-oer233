@@ -2,14 +2,19 @@
   "uuid": "5c8193f2-d0c5-479d-9107-13d78ebd4cef",
   "title": "Logic Unit Behavior Table to Verilog",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2_strict/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder2_strict/",
+      "shared/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2_strict/run.sh",
     "timeout": 30
   },
@@ -20,5 +25,6 @@
     "gradedFiles": [
       "lu.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

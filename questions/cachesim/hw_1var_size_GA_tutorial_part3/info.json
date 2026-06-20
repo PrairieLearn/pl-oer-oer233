@@ -1,8 +1,11 @@
 {
-    "uuid": "77721309-8e8e-4ffa-9086-4e26a2763ab5",
-    "title": "Miss rate estimation tutorial - Data Size Part 3",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "77721309-8e8e-4ffa-9086-4e26a2763ab5",
+  "title": "Miss rate estimation tutorial - Data Size Part 3",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

@@ -1,9 +1,12 @@
 {
-    "uuid": "46ab368b-1b55-4601-a30c-686deca4d757",
-    "title": "addm debrief/look forward",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "46ab368b-1b55-4601-a30c-686deca4d757",
+  "title": "addm debrief/look forward",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

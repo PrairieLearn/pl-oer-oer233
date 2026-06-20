@@ -3,5 +3,9 @@
   "title": "Three Stage Pipeline Latency",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["glherman", "rs20"]
+  "tags": [
+    "glherman",
+    "rs20"
+  ],
+  "shareSourcePublicly": true
 }

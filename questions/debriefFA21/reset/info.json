@@ -1,9 +1,12 @@
 {
-    "uuid": "4f34f5fa-f542-4af4-bcc9-c0d0dbf2646a",
-    "title": "Async vs. Sync Reset Debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "4f34f5fa-f542-4af4-bcc9-c0d0dbf2646a",
+  "title": "Async vs. Sync Reset Debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

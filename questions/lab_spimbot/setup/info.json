@@ -3,5 +3,6 @@
   "title": "Spimbot Setup",
   "topic": "MIPS Assembly",
   "type": "v3",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

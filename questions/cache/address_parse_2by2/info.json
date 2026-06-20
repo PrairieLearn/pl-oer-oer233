@@ -1,6 +1,7 @@
 {
-    "uuid": "6b2a1424-1b78-449d-92f9-640b1183fb14",
-    "title": "Parse address into tag, index, offset",
-    "type": "v3",
-    "topic": "Cache"
+  "uuid": "6b2a1424-1b78-449d-92f9-640b1183fb14",
+  "title": "Parse address into tag, index, offset",
+  "type": "v3",
+  "topic": "Cache",
+  "shareSourcePublicly": true
 }

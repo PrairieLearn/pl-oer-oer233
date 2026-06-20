@@ -1,18 +1,21 @@
 {
-    "uuid": "48f66468-e565-4ea8-b69c-9f3f8964e76c",
-    "title": "String Length (char array)",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman"]
+  "uuid": "48f66468-e565-4ea8-b69c-9f3f8964e76c",
+  "title": "String Length (char array)",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

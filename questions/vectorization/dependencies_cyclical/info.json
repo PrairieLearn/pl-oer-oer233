@@ -1,7 +1,10 @@
 {
-    "uuid": "c027f98f-0c31-4717-86ea-2b42d518063c",
-    "title": "Dependencies",
-    "type": "v3",
-    "topic": "Vectorizability",
-    "tags": ["glherman"]
+  "uuid": "c027f98f-0c31-4717-86ea-2b42d518063c",
+  "title": "Dependencies",
+  "type": "v3",
+  "topic": "Vectorizability",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,28 +1,30 @@
 {
-   "uuid": "d310c9a7-d246-4686-8e34-f4d7fa15ccf5",
-   "title": "Lab 12 Part 2",
-   "topic": "Cache",
-   "type": "v3",
-   "workspaceOptions": {
-       "image": "suleman23/vscode12",
-       "port": 8080,
-       "args": "--auth none",
-       "home": "/home/coder",
-       "gradedFiles": [
-           "filter_submission.cpp"
-       ],
-       "syncIgnore": [
-           ".local/share/code-server/"
-       ]
-   },
-
-   "gradingMethod": "External",
-   "externalGradingOptions": {
-       "enabled": true,
-       "image": "suleman23/ubuntu18-cs233:clang6",
-       "serverFilesCourse": ["lab12_autograder/"],
-       "timeout": 30,
-       "entrypoint": "/grade/serverFilesCourse/lab12_autograder/run.sh"
-   },
-   "singleVariant": true
+  "uuid": "d310c9a7-d246-4686-8e34-f4d7fa15ccf5",
+  "title": "Lab 12 Part 2",
+  "topic": "Cache",
+  "type": "v3",
+  "workspaceOptions": {
+    "image": "suleman23/vscode12",
+    "port": 8080,
+    "args": "--auth none",
+    "home": "/home/coder",
+    "gradedFiles": [
+      "filter_submission.cpp"
+    ],
+    "syncIgnore": [
+      ".local/share/code-server/"
+    ]
+  },
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/ubuntu18-cs233:clang6",
+    "serverFilesCourse": [
+      "lab12_autograder/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/lab12_autograder/run.sh"
+  },
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

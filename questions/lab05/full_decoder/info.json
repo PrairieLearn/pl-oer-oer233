@@ -2,24 +2,30 @@
   "uuid": "1a625d95-0227-4f13-8288-12f042a9ddce",
   "title": "Full Machine Decoder",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder_fullDecoder/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder_fullDecoder/",
+      "shared/"
+    ],
     "entrypoint": "grade/serverFilesCourse/verilog_autograder_fullDecoder/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-      "gradedFiles": [
-          "decoder.v",
-          "decoder_tb.v"
-      ]
-  }
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "decoder.v",
+      "decoder_tb.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,9 @@
   "title": "Combinational Logic: Circuit to Truth Tables (3 variables, level 0)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["circuit", "truth tables"]
+  "tags": [
+    "circuit",
+    "truth tables"
+  ],
+  "shareSourcePublicly": true
 }

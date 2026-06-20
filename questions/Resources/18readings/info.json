@@ -1,8 +1,11 @@
 {
-    "uuid": "08571bca-abc0-91bf-b67e-a55d105ce4ac",
-    "title": "18 Text and Videos",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "08571bca-abc0-91bf-b67e-a55d105ce4ac",
+  "title": "18 Text and Videos",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

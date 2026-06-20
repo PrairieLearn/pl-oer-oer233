@@ -1,15 +1,21 @@
 {
-    "uuid": "2736972f-44e9-4aac-84b1-33678f4bd5e8",
-    "title": "Cache Miss Count: Fixed size 1D array sequential access",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"],
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "suleman23/cachesim:pytcc",
-        "serverFilesCourse": ["cachesim/"],
-        "timeout": 30,
-        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-    }
+  "uuid": "2736972f-44e9-4aac-84b1-33678f4bd5e8",
+  "title": "Cache Miss Count: Fixed size 1D array sequential access",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

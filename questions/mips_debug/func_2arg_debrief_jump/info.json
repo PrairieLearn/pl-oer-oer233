@@ -3,7 +3,10 @@
   "title": "Debrief on the bug",
   "type": "v3",
   "topic": "MIPS assembly",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "gradingMethod": "Manual",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

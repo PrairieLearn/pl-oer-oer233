@@ -1,7 +1,12 @@
 {
-    "uuid": "343c9b2f-d960-4eeb-9224-b49200c81503",
-    "title": "MIPS Datapath data movement instructions",
-    "type": "v3",
-    "topic": "Control/Datapath",
-    "tags": ["processor", "datapath", "glherman"]
+  "uuid": "343c9b2f-d960-4eeb-9224-b49200c81503",
+  "title": "MIPS Datapath data movement instructions",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": [
+    "processor",
+    "datapath",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

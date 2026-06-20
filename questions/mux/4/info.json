@@ -3,5 +3,9 @@
   "title": "Multiplexer (4-to-1)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["MSI", "mux"]
+  "tags": [
+    "MSI",
+    "mux"
+  ],
+  "shareSourcePublicly": true
 }

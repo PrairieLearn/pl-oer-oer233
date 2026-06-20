@@ -3,6 +3,15 @@
   "title": "Register File Components to Description",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["ports", "registerFile", "zilles"],
-  "dependencies": { "clientFilesQuestionStyles": ["registerFile_c2d.css"] }
+  "tags": [
+    "ports",
+    "registerFile",
+    "zilles"
+  ],
+  "dependencies": {
+    "clientFilesQuestionStyles": [
+      "registerFile_c2d.css"
+    ]
+  },
+  "shareSourcePublicly": true
 }

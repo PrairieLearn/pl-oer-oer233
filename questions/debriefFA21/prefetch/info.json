@@ -1,9 +1,12 @@
 {
-    "uuid": "55e3bbf9-dee7-4139-9083-fc32cfd309ff",
-    "title": "Prefetching Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "55e3bbf9-dee7-4139-9083-fc32cfd309ff",
+  "title": "Prefetching Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

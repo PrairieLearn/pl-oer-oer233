@@ -1,9 +1,12 @@
 {
-    "uuid": "57e5b739-edee-4f3d-8791-2b816e988beb",
-    "title": "Pipeline Performane Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "57e5b739-edee-4f3d-8791-2b816e988beb",
+  "title": "Pipeline Performane Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

@@ -1,15 +1,21 @@
 {
-   "uuid": "c78b6f10-de01-4d5d-8a18-734e92d923a5",
-   "title": "Cache Optimization Question",
-   "topic": "Cache",
-   "type": "v3",
-   "gradingMethod": "External",
-   "externalGradingOptions": {
-       "enabled": true,
-       "image": "suleman23/ubuntu18-cs233:clang6",
-       "serverFilesCourse": ["cache_autograder2/"],
-       "timeout": 30,
-       "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
-   },
-    "tags": ["glherman","msm6"]
+  "uuid": "c78b6f10-de01-4d5d-8a18-734e92d923a5",
+  "title": "Cache Optimization Question",
+  "topic": "Cache",
+  "type": "v3",
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/ubuntu18-cs233:clang6",
+    "serverFilesCourse": [
+      "cache_autograder2/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
+  },
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "shareSourcePublicly": true
 }

@@ -2,13 +2,17 @@
   "uuid": "688910cb-f605-4d87-9c63-b34778b33fb3",
   "title": "Debug the Sum-of-Products circuit",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder_debug/"],
+    "serverFilesCourse": [
+      "verilog_autograder_debug/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder_debug/run.sh",
     "timeout": 30
   },
@@ -20,5 +24,6 @@
       "sop_circuit.v",
       "sop_circuit_tb.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

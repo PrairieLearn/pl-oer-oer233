@@ -3,6 +3,9 @@
   "title": "State diagram to state tables",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

@@ -2,16 +2,23 @@
   "uuid": "c32a5ca6-8ff6-4fd9-8daf-04c0139fae33",
   "title": "Lab 9 Part 1",
   "topic": "MIPS Assembly",
-  "tags": ["peter"],
+  "tags": [
+    "peter"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "cs233illinois/grader-spimbot",
-    "serverFilesCourse": ["sp26spimbot_autograder/"],
-    "entrypoint": ["/grade/serverFilesCourse/sp26spimbot_autograder/run.sh"],
+    "serverFilesCourse": [
+      "sp26spimbot_autograder/"
+    ],
+    "entrypoint": [
+      "/grade/serverFilesCourse/sp26spimbot_autograder/run.sh"
+    ],
     "timeout": 30,
     "enableNetworking": true
-  }
+  },
+  "shareSourcePublicly": true
 }

@@ -1,6 +1,7 @@
 {
-    "uuid": "9d714c63-b1af-4e1a-bb52-c60557c16e87",
-    "title": "Spatial Locality of Arrays",
-    "type": "v3",
-    "topic": "Cache"
+  "uuid": "9d714c63-b1af-4e1a-bb52-c60557c16e87",
+  "title": "Spatial Locality of Arrays",
+  "type": "v3",
+  "topic": "Cache",
+  "shareSourcePublicly": true
 }

@@ -3,6 +3,9 @@
   "title": "Controlling the forwarding MUXes",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

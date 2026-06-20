@@ -3,5 +3,8 @@
   "title": "Trace values in a register file",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

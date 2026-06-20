@@ -3,5 +3,8 @@
   "title": "Pipeline Optimization Merge (5-stage)",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

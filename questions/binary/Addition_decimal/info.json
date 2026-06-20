@@ -3,6 +3,11 @@
   "title": "Unsigned Addition Problem",
   "type": "v3",
   "topic": "Binary Arithmetic",
-  "tags": ["addition", "arithmetic", "unsigned"],
-  "partialCredit": false
+  "tags": [
+    "addition",
+    "arithmetic",
+    "unsigned"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

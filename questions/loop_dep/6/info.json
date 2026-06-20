@@ -1,7 +1,10 @@
 {
-    "uuid": "f620af71-0d66-4578-b195-cd1316acc67a",
-    "title": "Identify Loop Carried Dependences",
-    "type": "v3",
-    "topic": "Vectorizability",
-    "tags": ["zilles"]
+  "uuid": "f620af71-0d66-4578-b195-cd1316acc67a",
+  "title": "Identify Loop Carried Dependences",
+  "type": "v3",
+  "topic": "Vectorizability",
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,10 @@
   "title": "Zero Extension (Unsigned)",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["extension", "number", "unsigned"]
+  "tags": [
+    "extension",
+    "number",
+    "unsigned"
+  ],
+  "shareSourcePublicly": true
 }

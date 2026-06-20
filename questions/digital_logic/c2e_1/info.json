@@ -3,5 +3,9 @@
   "title": "Combinational Logic: Circuit to Expression (2 variables, level 1)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["circuit", "expression"]
+  "tags": [
+    "circuit",
+    "expression"
+  ],
+  "shareSourcePublicly": true
 }

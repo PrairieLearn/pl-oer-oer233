@@ -9,8 +9,15 @@
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-python",
-    "serverFilesCourse": ["mips_autograder3_uninformative/"],
-    "entrypoint": ["/grade/serverFilesCourse/mips_autograder3_uninformative/run.sh"]
+    "serverFilesCourse": [
+      "mips_autograder3_uninformative/"
+    ],
+    "entrypoint": [
+      "/grade/serverFilesCourse/mips_autograder3_uninformative/run.sh"
+    ]
   },
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

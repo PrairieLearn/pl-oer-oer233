@@ -1,18 +1,22 @@
 {
-    "uuid": "01107cda-3ac5-4d66-9b49-81188ad69176",
-    "title": "Traversing Arrays 2",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "singleVariant": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman", "fcifuen1"]
+  "uuid": "01107cda-3ac5-4d66-9b49-81188ad69176",
+  "title": "Traversing Arrays 2",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman",
+    "fcifuen1"
+  ],
+  "shareSourcePublicly": true
 }

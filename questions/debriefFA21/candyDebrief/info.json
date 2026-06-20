@@ -1,9 +1,12 @@
 {
-    "uuid": "edd1253f-31b4-4a70-817f-f3673bdca1ab",
-    "title": "Candy debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "edd1253f-31b4-4a70-817f-f3673bdca1ab",
+  "title": "Candy debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

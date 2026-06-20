@@ -3,5 +3,10 @@
   "title": "Maximum Unsigned Binary Value",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["number", "unsigned", "value range"]
+  "tags": [
+    "number",
+    "unsigned",
+    "value range"
+  ],
+  "shareSourcePublicly": true
 }

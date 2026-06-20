@@ -1,9 +1,12 @@
 {
-    "uuid": "f0a43e63-1bc6-4a6f-bb99-2de4e7ca106d",
-    "title": "Branchless Coding Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "f0a43e63-1bc6-4a6f-bb99-2de4e7ca106d",
+  "title": "Branchless Coding Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

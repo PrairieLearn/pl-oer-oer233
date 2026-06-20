@@ -3,5 +3,8 @@
   "title": "Iron Law of CPU performance",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

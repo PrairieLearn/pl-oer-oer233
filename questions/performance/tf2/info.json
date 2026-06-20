@@ -3,5 +3,8 @@
   "title": "Disks True/False",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

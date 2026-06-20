@@ -8,9 +8,14 @@
   "externalGradingOptions": {
     "enabled": true,
     "image": "cs233illinois/grader-spimbot",
-    "serverFilesCourse": ["sp26spimbot_autograder/"],
-    "entrypoint": ["/grade/serverFilesCourse/sp26spimbot_autograder/run.sh"],
+    "serverFilesCourse": [
+      "sp26spimbot_autograder/"
+    ],
+    "entrypoint": [
+      "/grade/serverFilesCourse/sp26spimbot_autograder/run.sh"
+    ],
     "timeout": 30,
     "enableNetworking": true
-  }
+  },
+  "shareSourcePublicly": true
 }

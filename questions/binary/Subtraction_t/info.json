@@ -3,6 +3,11 @@
   "title": "Two's Complement Binary Subtraction Problem",
   "type": "v3",
   "topic": "Binary Arithmetic",
-  "tags": ["arithmetic", "subtraction", "two's complement"],
-  "partialCredit": false
+  "tags": [
+    "arithmetic",
+    "subtraction",
+    "two's complement"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

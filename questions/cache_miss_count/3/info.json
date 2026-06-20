@@ -1,15 +1,21 @@
 {
-    "uuid": "9eb4bca9-ebce-47fb-b159-20769d102acd",
-    "title": "Cache Miss Count: Variable size 2D array row access with direct-mapped cache",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"],
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "suleman23/cachesim:pytcc",
-        "serverFilesCourse": ["cachesim/"],
-        "timeout": 30,
-        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-    }    
+  "uuid": "9eb4bca9-ebce-47fb-b159-20769d102acd",
+  "title": "Cache Miss Count: Variable size 2D array row access with direct-mapped cache",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

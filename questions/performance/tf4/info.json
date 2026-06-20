@@ -3,5 +3,8 @@
   "title": "True / False: Performance",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

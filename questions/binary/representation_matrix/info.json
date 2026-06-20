@@ -2,6 +2,9 @@
   "uuid": "e5992248-1235-4d19-b54e-2a1316b011a8",
   "title": "Matrix Addressing",
   "topic": "Number Representations",
-  "tags": ["binary"],
-  "type": "v3"
+  "tags": [
+    "binary"
+  ],
+  "type": "v3",
+  "shareSourcePublicly": true
 }

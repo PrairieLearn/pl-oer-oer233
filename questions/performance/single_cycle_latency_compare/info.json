@@ -3,6 +3,9 @@
   "title": "Single-cycle Datapath Latency and Throughput",
   "type": "v3",
   "topic": "MIPS Datapath",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

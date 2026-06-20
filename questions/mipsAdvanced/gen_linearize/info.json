@@ -1,20 +1,21 @@
 {
-    "uuid": "6093ac02-6674-4c29-a3df-fd8a19840bcd",
-    "title": "MIPS programming (linearize)",
-    "topic": "MIPS Assembly",
-    "tags": [
-        "jbbaile2",
-        "generated"
+  "uuid": "6093ac02-6674-4c29-a3df-fd8a19840bcd",
+  "title": "MIPS programming (linearize)",
+  "topic": "MIPS Assembly",
+  "tags": [
+    "jbbaile2",
+    "generated"
+  ],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder/"
     ],
-    "type": "v3",
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
-    }
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+  },
+  "shareSourcePublicly": true
 }

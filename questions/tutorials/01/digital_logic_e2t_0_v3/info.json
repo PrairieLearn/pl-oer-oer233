@@ -1,7 +1,11 @@
 {
-    "uuid": "7e5ec331-baf8-4f04-9029-c8a8555d79ce",
-    "title": "Boolean Expressions to Truth Tables (tutorial)",
-    "type": "v3",
-    "topic": "Combinational Logic",
-    "tags": ["expression", "truth tables"]
+  "uuid": "7e5ec331-baf8-4f04-9029-c8a8555d79ce",
+  "title": "Boolean Expressions to Truth Tables (tutorial)",
+  "type": "v3",
+  "topic": "Combinational Logic",
+  "tags": [
+    "expression",
+    "truth tables"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,9 +1,12 @@
 {
-    "uuid": "cc2010eb-a93f-40a4-9a7b-efdeff840e11",
-    "title": "Name Dependency Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "cc2010eb-a93f-40a4-9a7b-efdeff840e11",
+  "title": "Name Dependency Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

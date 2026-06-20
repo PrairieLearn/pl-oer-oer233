@@ -1,9 +1,12 @@
 {
-    "uuid": "0b1dde05-0856-492b-b9b3-5706056467f7",
-    "title": "Overflow Overflows debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "0b1dde05-0856-492b-b9b3-5706056467f7",
+  "title": "Overflow Overflows debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

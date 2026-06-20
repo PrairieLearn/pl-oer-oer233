@@ -3,6 +3,9 @@
   "title": "Build ALU flags",
   "type": "v3",
   "topic": "Binary Arithmetic",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

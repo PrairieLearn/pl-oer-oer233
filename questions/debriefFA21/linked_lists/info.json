@@ -1,9 +1,12 @@
 {
-    "uuid": "7424b58a-ca55-4452-a83f-3bdecb2fbfb2",
-    "title": "Linked Lists Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "7424b58a-ca55-4452-a83f-3bdecb2fbfb2",
+  "title": "Linked Lists Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

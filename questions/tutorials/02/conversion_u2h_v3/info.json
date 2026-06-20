@@ -1,6 +1,7 @@
 {
-    "uuid": "6dad6cae-ccc3-4bfd-a245-e920262f1798",
-    "title": "Unsigned Binary to Hexadecimal Conversion (Tutorial)",
-    "type": "v3",
-    "topic": "Number Representations"
+  "uuid": "6dad6cae-ccc3-4bfd-a245-e920262f1798",
+  "title": "Unsigned Binary to Hexadecimal Conversion (Tutorial)",
+  "type": "v3",
+  "topic": "Number Representations",
+  "shareSourcePublicly": true
 }

@@ -1,7 +1,10 @@
 {
-    "uuid": "37820948-7b8d-400e-805c-4f65976874c9",
-    "title": "Fully associative cache (6 accesses)",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"]
+  "uuid": "37820948-7b8d-400e-805c-4f65976874c9",
+  "title": "Fully associative cache (6 accesses)",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

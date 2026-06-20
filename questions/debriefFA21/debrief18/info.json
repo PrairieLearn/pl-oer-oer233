@@ -1,9 +1,12 @@
 {
-    "uuid": "042100d2-4e45-4b12-b154-722be3b59e52",
-    "title": "Loop Unrolling Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "042100d2-4e45-4b12-b154-722be3b59e52",
+  "title": "Loop Unrolling Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

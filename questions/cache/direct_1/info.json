@@ -1,9 +1,10 @@
 {
-    "uuid": "2b3caf8e-2ec0-490f-a11c-74cc9adcf93e",
-    "title": "Direct mapped cache, 1 access",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": [
-        "glherman"
-    ]
+  "uuid": "2b3caf8e-2ec0-490f-a11c-74cc9adcf93e",
+  "title": "Direct mapped cache, 1 access",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

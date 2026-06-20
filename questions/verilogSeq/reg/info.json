@@ -2,23 +2,28 @@
   "uuid": "17850540-aa36-4856-a6dc-092469c580f1",
   "title": "4-bit register",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2/"],
+    "serverFilesCourse": [
+      "verilog_autograder2/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
     "gradedFiles": [
-        "reg.v"
+      "reg.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

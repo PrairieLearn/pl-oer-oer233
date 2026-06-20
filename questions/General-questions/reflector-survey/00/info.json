@@ -1,10 +1,12 @@
 {
-    "uuid": "64432d32-23d1-40fe-a175-26ceadf197d7",
-    "title": "How did the activity go? (Reflector Survey)",
-    "topic": "GeneralQuestions",
-    "singleVariant": true,
-    "tags": [
-        "sp21", "mfsilva"
-    ],
-    "type": "v3"
+  "uuid": "64432d32-23d1-40fe-a175-26ceadf197d7",
+  "title": "How did the activity go? (Reflector Survey)",
+  "topic": "GeneralQuestions",
+  "singleVariant": true,
+  "tags": [
+    "sp21",
+    "mfsilva"
+  ],
+  "type": "v3",
+  "shareSourcePublicly": true
 }

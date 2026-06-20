@@ -1,8 +1,11 @@
 {
-    "uuid": "bc664066-472d-45d2-81c0-4df25453faa9",
-    "title": "Code to Address Sequence (Structs)",
-    "type": "v3",
-    "topic": "Cache",
-    "template": "address_sequence",
-    "tags": ["zilles"]
+  "uuid": "bc664066-472d-45d2-81c0-4df25453faa9",
+  "title": "Code to Address Sequence (Structs)",
+  "type": "v3",
+  "topic": "Cache",
+  "template": "address_sequence",
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

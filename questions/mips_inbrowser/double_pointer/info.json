@@ -1,19 +1,20 @@
 {
-    "uuid": "8721c569-e1f8-4bef-967a-bb853428e315",
-    "title": "Double Pointer",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": [
-        "glherman"
-    ]
+  "uuid": "8721c569-e1f8-4bef-967a-bb853428e315",
+  "title": "Double Pointer",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

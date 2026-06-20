@@ -3,6 +3,9 @@
   "title": "Comparing performance of processors",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

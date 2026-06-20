@@ -1,9 +1,12 @@
 {
-    "uuid": "1da44338-abc6-4aa2-99b8-334179929aa2",
-    "title": "Warmup Exercise",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "1da44338-abc6-4aa2-99b8-334179929aa2",
+  "title": "Warmup Exercise",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

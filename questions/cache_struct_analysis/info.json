@@ -1,16 +1,22 @@
 {
-   "uuid": "ec942d67-d865-4779-9bae-fbde233578c0",
-   "title": "Cache Code struct analysis (Example type of question you can expect on the quiz)",
-   "topic": "Cache",
-   "type": "v3",
-   "tags": ["glherman","msm6"],
-   "singleVariant": true,
-   "gradingMethod": "External",
-   "externalGradingOptions": {
-       "enabled": true,
-       "image": "suleman23/cachesim:pytcc",
-       "serverFilesCourse": ["cachesim/"],
-       "timeout": 30,
-       "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-   }
+  "uuid": "ec942d67-d865-4779-9bae-fbde233578c0",
+  "title": "Cache Code struct analysis (Example type of question you can expect on the quiz)",
+  "topic": "Cache",
+  "type": "v3",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,8 @@
   "title": "C/C++ memory segments and allocation",
   "type": "v3",
   "topic": "Misc Software",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

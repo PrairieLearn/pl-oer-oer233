@@ -1,14 +1,17 @@
 {
-   "uuid": "02015c81-b14d-41c5-8e32-9574601f9bc7",
-   "title": "C autograder with shifting question",
-   "topic": "Bit Shift",
-   "type": "v3",
-   "gradingMethod": "External",
-   "externalGradingOptions": {
-       "enabled": true,
-       "image": "cs233illinois/ubuntu20:c",
-       "serverFilesCourse": ["C_autograder/"],
-       "timeout": 30,
-       "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
-   }
+  "uuid": "02015c81-b14d-41c5-8e32-9574601f9bc7",
+  "title": "C autograder with shifting question",
+  "topic": "Bit Shift",
+  "type": "v3",
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "cs233illinois/ubuntu20:c",
+    "serverFilesCourse": [
+      "C_autograder/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
+  },
+  "shareSourcePublicly": true
 }

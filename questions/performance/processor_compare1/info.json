@@ -4,5 +4,8 @@
   "singleVariant": true,
   "type": "v3",
   "topic": "Performance",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

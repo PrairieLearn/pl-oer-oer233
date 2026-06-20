@@ -1,9 +1,12 @@
 {
-    "uuid": "c6db5bcc-ee89-4800-b7c7-fe75101c3abe",
-    "title": "Cache Code Struct Analysis Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "c6db5bcc-ee89-4800-b7c7-fe75101c3abe",
+  "title": "Cache Code Struct Analysis Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

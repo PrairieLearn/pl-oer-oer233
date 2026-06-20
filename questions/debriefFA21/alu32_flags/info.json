@@ -1,9 +1,12 @@
 {
-    "uuid": "20190157-5811-42ec-bc6b-4291c593ca5a",
-    "title": "32-bit ALU Flags Debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "20190157-5811-42ec-bc6b-4291c593ca5a",
+  "title": "32-bit ALU Flags Debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

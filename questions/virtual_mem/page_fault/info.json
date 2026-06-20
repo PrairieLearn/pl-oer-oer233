@@ -1,8 +1,11 @@
 {
-    "uuid": "9ae972df-066b-4ad9-b607-e69ab21bb44b",
-    "title": "What happens on a page fault?",
-    "type": "v3",
-    "topic": "virtual mem",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "9ae972df-066b-4ad9-b607-e69ab21bb44b",
+  "title": "What happens on a page fault?",
+  "type": "v3",
+  "topic": "virtual mem",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

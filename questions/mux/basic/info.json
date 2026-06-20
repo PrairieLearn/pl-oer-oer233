@@ -2,6 +2,10 @@
   "uuid": "f70403a4-0ca9-4b5e-ba04-778e589ca8f7",
   "title": "Multiplexer (2-to-1)",
   "type": "v3",
-  "tags": ["MSI", "mux"],
-  "topic": "Combinational Logic"
+  "tags": [
+    "MSI",
+    "mux"
+  ],
+  "topic": "Combinational Logic",
+  "shareSourcePublicly": true
 }

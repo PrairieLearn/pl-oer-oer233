@@ -3,6 +3,9 @@
   "title": "Exception or interrupt?",
   "topic": "MIPS Datapath",
   "type": "v3",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

@@ -2,5 +2,6 @@
   "uuid": "315527c8-8c66-4627-8332-a6eb9bd4e74f",
   "title": "Hexadecimal to Unsigned Binary Conversion",
   "type": "v3",
-  "topic": "Number Representations"
+  "topic": "Number Representations",
+  "shareSourcePublicly": true
 }

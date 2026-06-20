@@ -1,7 +1,8 @@
 {
-    "uuid": "9fa256df-e7d6-4b33-aa7f-d9e8c43e4989",
-    "title": "Real cache specs",
-    "type": "v3",
-    "topic": "Cache",
-    "singleVariant": true
+  "uuid": "9fa256df-e7d6-4b33-aa7f-d9e8c43e4989",
+  "title": "Real cache specs",
+  "type": "v3",
+  "topic": "Cache",
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

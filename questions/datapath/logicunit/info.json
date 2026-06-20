@@ -2,6 +2,9 @@
   "uuid": "90ef1f9d-df52-473f-8fbc-2027126014f4",
   "title": "Logic Unit",
   "type": "v3",
-  "tags": ["MSI"],
-  "topic": "Combinational Logic"
+  "tags": [
+    "MSI"
+  ],
+  "topic": "Combinational Logic",
+  "shareSourcePublicly": true
 }

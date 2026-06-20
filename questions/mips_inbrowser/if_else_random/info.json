@@ -1,17 +1,20 @@
 {
-    "uuid": "24730c30-4a48-4fc0-990e-a48c70dc8f31",
-    "title": "C to MIPS (If-else)",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman"]
+  "uuid": "24730c30-4a48-4fc0-990e-a48c70dc8f31",
+  "title": "C to MIPS (If-else)",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

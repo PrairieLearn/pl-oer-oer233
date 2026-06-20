@@ -1,15 +1,21 @@
 {
-    "uuid": "b9958eb5-4d5a-4498-923b-2b119ab5b866",
-    "title": "Loop inversion comparisons",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"],
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "suleman23/cachesim:pytcc",
-        "serverFilesCourse": ["cachesim/"],
-        "timeout": 30,
-        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-    }
+  "uuid": "b9958eb5-4d5a-4498-923b-2b119ab5b866",
+  "title": "Loop inversion comparisons",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

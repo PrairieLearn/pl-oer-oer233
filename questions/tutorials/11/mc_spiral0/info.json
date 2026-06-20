@@ -1,7 +1,12 @@
 {
-    "uuid": "cfd6d8c7-859d-4d80-ae75-68c64c6e368f",
-    "title": "Spiral Rule (Tutorial)",
-    "type": "v3",
-    "topic": "Misc Software",
-    "tags": ["spiral", "pointer","zilles"]
+  "uuid": "cfd6d8c7-859d-4d80-ae75-68c64c6e368f",
+  "title": "Spiral Rule (Tutorial)",
+  "type": "v3",
+  "topic": "Misc Software",
+  "tags": [
+    "spiral",
+    "pointer",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

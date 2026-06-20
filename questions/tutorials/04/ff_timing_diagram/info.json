@@ -1,7 +1,10 @@
 {
-    "uuid": "96a27946-1ebe-1983-8db7-a217080ac331",
-    "title": "Flip-flop timing diagram",
-    "type": "v3",
-    "topic": "Finite State Machine",
-    "tags": ["glherman"]
+  "uuid": "96a27946-1ebe-1983-8db7-a217080ac331",
+  "title": "Flip-flop timing diagram",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

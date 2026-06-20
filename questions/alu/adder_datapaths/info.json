@@ -4,5 +4,6 @@
   "type": "v3",
   "topic": "Binary Arithmetic",
   "tags": ["glherman"],
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

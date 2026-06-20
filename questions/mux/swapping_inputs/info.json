@@ -3,6 +3,9 @@
   "title": "Swapping inputs on a 4-to-1 MUX",
   "type": "v3",
   "topic": "Datapath/Control",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

@@ -2,15 +2,20 @@
   "uuid": "fc720ddf-d975-44d4-9680-f7d91a20f92f",
   "title": "Boolean Expression to Verilog (tutorial)",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": false,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2/"],
+    "serverFilesCourse": [
+      "verilog_autograder2/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
     "timeout": 30
-  }
+  },
+  "shareSourcePublicly": true
 }

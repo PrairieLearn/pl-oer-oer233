@@ -1,9 +1,13 @@
 {
-    "uuid": "e721b7a1-637f-42f6-8069-0101933be0b1",
-    "title": "Verilog Modules Truth Table (Odd/Even Detector)",
-    "type": "v3",
-    "topic": "Verilog Logic",
-    "tags": ["expression", "truth tables"],
-    "template": "digital_logic",
-    "singleVariant": true
+  "uuid": "e721b7a1-637f-42f6-8069-0101933be0b1",
+  "title": "Verilog Modules Truth Table (Odd/Even Detector)",
+  "type": "v3",
+  "topic": "Verilog Logic",
+  "tags": [
+    "expression",
+    "truth tables"
+  ],
+  "template": "digital_logic",
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

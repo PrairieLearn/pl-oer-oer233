@@ -1,7 +1,11 @@
 {
-    "uuid": "0cef9dbe-1f8c-44d1-805c-71d044a599f3",
-    "title": "Circuit to Boolean Expression (tutorial)",
-    "type": "v3",
-    "topic": "Combinational Logic",
-    "tags": ["expression", "circuit"]
+  "uuid": "0cef9dbe-1f8c-44d1-805c-71d044a599f3",
+  "title": "Circuit to Boolean Expression (tutorial)",
+  "type": "v3",
+  "topic": "Combinational Logic",
+  "tags": [
+    "expression",
+    "circuit"
+  ],
+  "shareSourcePublicly": true
 }

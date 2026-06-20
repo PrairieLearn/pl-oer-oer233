@@ -2,5 +2,6 @@
   "uuid": "4f302b6c-1b68-4daf-9c0c-ed34c2652aa3",
   "title": "Decimal to Two's Complement Binary Conversion",
   "type": "v3",
-  "topic": "Number Representations"
+  "topic": "Number Representations",
+  "shareSourcePublicly": true
 }

@@ -1,21 +1,22 @@
 {
-    "uuid": "2ce98788-9b8f-4a98-bb16-96323124ac3c",
-    "title": "Sum Recursion",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "singleVariant": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": [
-        "glherman",
-        "fcifuen1"
-    ]
+  "uuid": "2ce98788-9b8f-4a98-bb16-96323124ac3c",
+  "title": "Sum Recursion",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman",
+    "fcifuen1"
+  ],
+  "shareSourcePublicly": true
 }

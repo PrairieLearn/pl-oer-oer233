@@ -2,23 +2,28 @@
   "uuid": "001f24db-2dec-4c8d-9433-80a51b65cf3a",
   "title": "Sequence FSM to Verilog",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2/"],
+    "serverFilesCourse": [
+      "verilog_autograder2/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
     "gradedFiles": [
-        "sequence3.v"
+      "sequence3.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

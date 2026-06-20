@@ -3,5 +3,9 @@
   "title": "True / False: ALU",
   "type": "v3",
   "topic": "Binary Arithmetic",
-  "tags": ["ALU", "zilles"]
+  "tags": [
+    "ALU",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

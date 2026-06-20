@@ -1,7 +1,10 @@
 {
-    "uuid": "aa89919b-ae17-4587-ad71-808fd392e0a6",
-    "title": "Virtual address components",
-    "type": "v3",
-    "topic": "virtual mem",
-    "tags": ["glherman"]
+  "uuid": "aa89919b-ae17-4587-ad71-808fd392e0a6",
+  "title": "Virtual address components",
+  "type": "v3",
+  "topic": "virtual mem",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

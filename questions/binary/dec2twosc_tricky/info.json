@@ -3,6 +3,9 @@
   "title": "Decimal to Two's Complement Representation",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

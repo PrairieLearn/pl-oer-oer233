@@ -3,5 +3,8 @@
   "title": "Encoding question",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "tags": ["bjtu2"]
+  "tags": [
+    "bjtu2"
+  ],
+  "shareSourcePublicly": true
 }

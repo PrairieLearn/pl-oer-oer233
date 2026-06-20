@@ -1,8 +1,11 @@
 {
-    "uuid": "f19e5817-78e1-4fc3-9550-7b9fe2abbc2c",
-    "title": "Array manipulations",
-    "type": "v3",
-    "topic": "C code",
-    "partialCredit": false,
-    "tags": ["glherman"]
+  "uuid": "f19e5817-78e1-4fc3-9550-7b9fe2abbc2c",
+  "title": "Array manipulations",
+  "type": "v3",
+  "topic": "C code",
+  "partialCredit": false,
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

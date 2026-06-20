@@ -2,24 +2,30 @@
   "uuid": "c985c5b1-a4e0-4a10-bec0-3920c35b52ff",
   "title": "Debug an Arithmetic Machine",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder_strict/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder_strict/",
+      "shared/"
+    ],
     "entrypoint": "grade/serverFilesCourse/verilog_autograder_strict/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-      "gradedFiles": [
-          "arith_machine.v",
-          "arith_machine_tb.v"
-      ]
-  }
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "arith_machine.v",
+      "arith_machine_tb.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

@@ -4,5 +4,8 @@
   "type": "v3",
   "topic": "MIPS Datapath",
   "partialCredit": true,
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

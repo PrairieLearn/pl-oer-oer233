@@ -1,15 +1,18 @@
 {
-   "uuid": "0207edf3-10dc-46df-87a7-bb8b072a3fbd",
-   "title": "1-bit bitset",
-   "topic": "Bit Shift",
-   "type": "v3",
-   "gradingMethod": "External",
-   "singleVariant": true,
-   "externalGradingOptions": {
-       "enabled": true,
-       "image": "cs233illinois/ubuntu20:c",
-       "serverFilesCourse": ["C_autograder/"],
-       "timeout": 30,
-       "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
-   }
+  "uuid": "0207edf3-10dc-46df-87a7-bb8b072a3fbd",
+  "title": "1-bit bitset",
+  "topic": "Bit Shift",
+  "type": "v3",
+  "gradingMethod": "External",
+  "singleVariant": true,
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "cs233illinois/ubuntu20:c",
+    "serverFilesCourse": [
+      "C_autograder/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/C_autograder/run.sh"
+  },
+  "shareSourcePublicly": true
 }

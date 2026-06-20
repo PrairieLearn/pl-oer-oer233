@@ -1,7 +1,10 @@
 {
-    "uuid": "6276b112-c4c1-431e-b7c9-ec80da676005",
-    "title": "2-way set associative cache (6 accesses)",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"]
+  "uuid": "6276b112-c4c1-431e-b7c9-ec80da676005",
+  "title": "2-way set associative cache (6 accesses)",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

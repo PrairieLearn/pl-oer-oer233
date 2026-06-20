@@ -1,8 +1,13 @@
 {
-    "uuid": "95d8bb01-6dbf-442a-bcfd-4f0a2673adda",
-    "title": "Analyzing dependencies and vectorization",
-    "topic": "Vectorizability",
-    "type": "v3",
-    "tags": ["tag", "hlwang3", "glherman"],
-    "singleVariant": true
+  "uuid": "95d8bb01-6dbf-442a-bcfd-4f0a2673adda",
+  "title": "Analyzing dependencies and vectorization",
+  "topic": "Vectorizability",
+  "type": "v3",
+  "tags": [
+    "tag",
+    "hlwang3",
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

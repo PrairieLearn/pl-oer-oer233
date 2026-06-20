@@ -3,5 +3,8 @@
   "title": "True / False: ISA and abstraction",
   "type": "v3",
   "topic": "Misc Software",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

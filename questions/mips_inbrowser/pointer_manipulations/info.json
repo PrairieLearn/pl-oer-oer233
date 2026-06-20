@@ -1,17 +1,20 @@
 {
-    "uuid": "829484e0-f674-4168-8178-a31702b7d632",
-    "title": "Pointer Manipulation",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman"]
+  "uuid": "829484e0-f674-4168-8178-a31702b7d632",
+  "title": "Pointer Manipulation",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

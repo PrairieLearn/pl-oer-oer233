@@ -1,9 +1,12 @@
 {
-    "uuid": "ecf1952a-9e3c-4411-86ed-a4e1777332a2",
-    "title": "Negation debrief",
-    "gradingMethod": "Manual",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "ecf1952a-9e3c-4411-86ed-a4e1777332a2",
+  "title": "Negation debrief",
+  "gradingMethod": "Manual",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

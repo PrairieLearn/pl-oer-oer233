@@ -1,7 +1,11 @@
 {
-    "uuid": "b3ad3b8d-9f70-4424-8ac5-db5631380fac",
-    "title": "Miss rate estimation - Stride length",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"]
+  "uuid": "b3ad3b8d-9f70-4424-8ac5-db5631380fac",
+  "title": "Miss rate estimation - Stride length",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "shareSourcePublicly": true
 }

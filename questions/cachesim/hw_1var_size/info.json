@@ -1,15 +1,21 @@
 {
-    "uuid": "68df3462-563d-4fcc-b536-b8c16d803226",
-    "title": "Miss rate estimation - Data size",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"],
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "suleman23/cachesim:pytcc",
-        "serverFilesCourse": ["cachesim/"],
-        "timeout": 30,
-        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-    }
+  "uuid": "68df3462-563d-4fcc-b536-b8c16d803226",
+  "title": "Miss rate estimation - Data size",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

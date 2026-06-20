@@ -3,5 +3,12 @@
   "title": "Pipeline Performance (Flushes, with forwarding)",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"]
+  "tags": [
+    "MIPS",
+    "datapath",
+    "pipeline",
+    "glherman",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -2,23 +2,30 @@
   "uuid": "d34830b2-24a9-494b-a6d8-778ab1e4e229",
   "title": "Lab 8 Part 2: Interrupt Machine",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder_interruptMachine/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder_interruptMachine/",
+      "shared/"
+    ],
     "entrypoint": "grade/serverFilesCourse/verilog_autograder_interruptMachine/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-      "gradedFiles": [
-          "machine.v", "machine_tb.v"
-      ]
-  }
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "machine.v",
+      "machine_tb.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

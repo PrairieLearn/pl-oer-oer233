@@ -3,6 +3,13 @@
   "title": "Pipeline Performance (Question 1)",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["MIPS", "datapath", "pipeline", "glherman", "zilles"],
-  "singleVariant": true
+  "tags": [
+    "MIPS",
+    "datapath",
+    "pipeline",
+    "glherman",
+    "zilles"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

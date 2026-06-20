@@ -4,5 +4,8 @@
   "type": "v3",
   "singleVariant": true,
   "topic": "Bit-wise Logical and Shifting",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

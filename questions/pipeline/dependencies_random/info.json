@@ -3,5 +3,8 @@
   "title": "Identifying Dependencies (Random)",
   "topic": "topic",
   "type": "v3",
-  "tags": ["tag"]
+  "tags": [
+    "tag"
+  ],
+  "shareSourcePublicly": true
 }

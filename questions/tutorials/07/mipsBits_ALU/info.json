@@ -1,8 +1,11 @@
 {
-    "uuid": "2cb4fce6-f13d-4da1-bb06-00e4bdc68d52",
-    "title": "MIPS assembly to machine code",
-    "type": "v3",
-    "topic": "MIPS Datapath",
-    "partialCredit": false,
-    "tags": ["glherman"]
+  "uuid": "2cb4fce6-f13d-4da1-bb06-00e4bdc68d52",
+  "title": "MIPS assembly to machine code",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "partialCredit": false,
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,20 +1,21 @@
 {
-    "uuid": "aacf4a7e-75ca-450d-a109-c7d9f170c955",
-    "title": "MIPS programming (quad_foobar example)",
-    "topic": "MIPS Assembly",
-    "tags": [
-        "jbbaile2",
-        "generated"
+  "uuid": "aacf4a7e-75ca-450d-a109-c7d9f170c955",
+  "title": "MIPS programming (quad_foobar example)",
+  "topic": "MIPS Assembly",
+  "tags": [
+    "jbbaile2",
+    "generated"
+  ],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder/"
     ],
-    "type": "v3",
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
-    }
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+  },
+  "shareSourcePublicly": true
 }

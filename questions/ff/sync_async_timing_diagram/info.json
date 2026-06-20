@@ -3,5 +3,8 @@
   "title": "Flip-flop w/ reset and enable timing diagrams",
   "type": "v3",
   "topic": "Finite State Machine",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

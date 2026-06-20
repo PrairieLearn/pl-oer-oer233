@@ -2,8 +2,11 @@
   "uuid": "bae71117-9b4a-4874-87cc-46fc831d7e03",
   "title": "Lab Spimbot",
   "topic": "MIPS Assembly",
-  "tags": [""],
+  "tags": [
+    ""
+  ],
   "type": "v3",
   "singleVariant": true,
-  "gradingMethod": "Manual"
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

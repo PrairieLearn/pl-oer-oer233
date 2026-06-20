@@ -3,5 +3,8 @@
   "title": "Disks Multiple-Choice",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,20 +1,21 @@
 {
-    "uuid": "7b69d609-88fc-4c11-88a7-4dee19c4185a",
-    "title": "MIPS programming (swap_pairs example)",
-    "topic": "MIPS Assembly",
-    "tags": [
-        "jbbaile2",
-        "generated"
+  "uuid": "7b69d609-88fc-4c11-88a7-4dee19c4185a",
+  "title": "MIPS programming (swap_pairs example)",
+  "topic": "MIPS Assembly",
+  "tags": [
+    "jbbaile2",
+    "generated"
+  ],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder/"
     ],
-    "type": "v3",
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
-    }
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
+  },
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,6 @@
   "title": "Finite State Machine (Twice in a Row) - New",
   "type": "v3",
   "topic": "Finite State Machine",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

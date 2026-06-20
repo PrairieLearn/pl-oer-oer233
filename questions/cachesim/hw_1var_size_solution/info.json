@@ -3,5 +3,9 @@
   "title": "Miss rate estimation - Data size",
   "type": "v3",
   "topic": "Cache",
-  "tags": ["glherman", "msm6"]
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "shareSourcePublicly": true
 }

@@ -4,7 +4,13 @@
   "type": "v3",
   "topic": "Finite State Machine",
   "dependencies": {
-    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+    "clientFilesCourseScripts": [
+      "wavedrom/default.js",
+      "wavedrom/wavedrom.min.js"
+    ]
   },
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

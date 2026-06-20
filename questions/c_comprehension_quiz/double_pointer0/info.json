@@ -1,8 +1,11 @@
 {
-    "uuid": "01ebe74a-d5ad-4b12-a998-2056ef2bd887",
-    "title": "Double Pointers",
-    "type": "v3",
-    "topic": "C code",
-    "partialCredit": false,
-    "tags": ["glherman"]
+  "uuid": "01ebe74a-d5ad-4b12-a998-2056ef2bd887",
+  "title": "Double Pointers",
+  "type": "v3",
+  "topic": "C code",
+  "partialCredit": false,
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

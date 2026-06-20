@@ -3,6 +3,11 @@
   "title": "Loop Unrolling with Fowarding (Optimization)",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["MIPS", "pipeline", "zilles"],
-  "singleVariant": true
+  "tags": [
+    "MIPS",
+    "pipeline",
+    "zilles"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

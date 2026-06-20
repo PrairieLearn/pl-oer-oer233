@@ -1,8 +1,11 @@
 {
-    "uuid": "8c8a257b-5df2-4c9b-b879-c38d3d56a5a6",
-    "title": "Spimbot Documentation",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "8c8a257b-5df2-4c9b-b879-c38d3d56a5a6",
+  "title": "Spimbot Documentation",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

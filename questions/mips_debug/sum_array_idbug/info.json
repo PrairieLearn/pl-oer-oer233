@@ -3,6 +3,9 @@
   "title": "Sum Array Identify Useful Test Cases",
   "type": "v3",
   "topic": "MIPS assembly",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

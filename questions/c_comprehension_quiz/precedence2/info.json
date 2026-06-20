@@ -1,9 +1,12 @@
 {
-    "uuid": "854e4fe9-1696-46db-804c-89908fdb9138",
-    "title": "Interpreting C code",
-    "type": "v3",
-    "topic": "C code",
-    "partialCredit": false,
-    "singleVariant": false,
-    "tags": ["glherman"]
+  "uuid": "854e4fe9-1696-46db-804c-89908fdb9138",
+  "title": "Interpreting C code",
+  "type": "v3",
+  "topic": "C code",
+  "partialCredit": false,
+  "singleVariant": false,
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

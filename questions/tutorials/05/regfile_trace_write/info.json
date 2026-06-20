@@ -1,7 +1,10 @@
 {
-    "uuid": "57f73a01-19ba-91bd-8b40-7ab021aa23a3",
-    "title": "Trace values in a register file",
-    "type": "v3",
-    "topic": "Control/Datapath",
-    "tags": ["glherman"]
+  "uuid": "57f73a01-19ba-91bd-8b40-7ab021aa23a3",
+  "title": "Trace values in a register file",
+  "type": "v3",
+  "topic": "Control/Datapath",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

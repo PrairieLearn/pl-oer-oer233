@@ -1,7 +1,11 @@
 {
-    "uuid": "68df3462-9843-4fcc-b536-b8c16d803226",
-    "title": "Miss rate estimation - Data size",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman", "msm6"]
+  "uuid": "68df3462-9843-4fcc-b536-b8c16d803226",
+  "title": "Miss rate estimation - Data size",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman",
+    "msm6"
+  ],
+  "shareSourcePublicly": true
 }

@@ -3,7 +3,10 @@
   "title": "Sum Array Predict Errors",
   "type": "v3",
   "topic": "MIPS assembly",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "singleVariant": true,
-  "gradingMethod": "Manual"
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

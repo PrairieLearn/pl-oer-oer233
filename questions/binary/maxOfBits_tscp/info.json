@@ -3,5 +3,10 @@
   "title": "Maximum Positive Two's Complement Binary Value",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["number", "two's complement", "value range"]
+  "tags": [
+    "number",
+    "two's complement",
+    "value range"
+  ],
+  "shareSourcePublicly": true
 }

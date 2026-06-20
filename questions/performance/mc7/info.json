@@ -3,5 +3,9 @@
   "title": "Performance",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["cache", "zilles"]
+  "tags": [
+    "cache",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

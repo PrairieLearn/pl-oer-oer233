@@ -1,7 +1,10 @@
 {
-    "uuid": "be2dad16-27b1-495e-aefe-ddf6809c55d5",
-    "title": "Register Naming",
-    "topic": "MIPS Assembly",
-    "type": "v3",
-    "tags": ["glherman"]
+  "uuid": "be2dad16-27b1-495e-aefe-ddf6809c55d5",
+  "title": "Register Naming",
+  "topic": "MIPS Assembly",
+  "type": "v3",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

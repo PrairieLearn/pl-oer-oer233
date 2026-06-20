@@ -3,5 +3,8 @@
   "title": "True / False: Linking and Loading",
   "type": "v3",
   "topic": "Misc Software",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

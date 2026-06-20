@@ -3,5 +3,8 @@
   "title": "Breaking Addresses into Tag, Index, and Block Offset",
   "type": "v3",
   "topic": "Cache",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

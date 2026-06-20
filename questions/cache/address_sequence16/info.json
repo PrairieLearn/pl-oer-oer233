@@ -1,8 +1,11 @@
 {
-    "uuid": "ab1a46b8-a85f-4f30-8776-aefbbd67613d",
-    "title": "Code to Address Sequence (Two-dimensional Array)",
-    "type": "v3",
-    "topic": "Cache",
-    "template": "address_sequence",
-    "tags": ["zilles"]
+  "uuid": "ab1a46b8-a85f-4f30-8776-aefbbd67613d",
+  "title": "Code to Address Sequence (Two-dimensional Array)",
+  "type": "v3",
+  "topic": "Cache",
+  "template": "address_sequence",
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

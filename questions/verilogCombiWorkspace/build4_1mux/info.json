@@ -2,14 +2,18 @@
   "uuid": "82855e62-495d-44c1-bf14-bd65ede5ad68",
   "title": "Build 4:1 MUX from 2:1 MUXes",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder2/"],
+    "serverFilesCourse": [
+      "verilog_autograder2/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/verilog_autograder2/run.sh",
     "timeout": 30
   },
@@ -20,5 +24,6 @@
     "gradedFiles": [
       "mux.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

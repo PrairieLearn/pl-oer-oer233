@@ -1,7 +1,10 @@
 {
-    "uuid": "875965a0-e270-4242-a570-8a0d10e71de6",
-    "title": "3-way set associative cache (1 access)",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"]
+  "uuid": "875965a0-e270-4242-a570-8a0d10e71de6",
+  "title": "3-way set associative cache (1 access)",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

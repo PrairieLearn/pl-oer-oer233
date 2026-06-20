@@ -3,5 +3,8 @@
   "title": "Min in array datapath and control",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

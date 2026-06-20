@@ -1,8 +1,13 @@
 {
-    "uuid": "8fc4996f-05e9-49b9-9377-6ac203b96c95",
-    "title": "Unsigned Addition Problem",
-    "type": "v3",
-    "topic": "Binary Arithmetic",
-    "tags": ["arithmetic", "unsigned", "addition"],
-    "partialCredit": false
+  "uuid": "8fc4996f-05e9-49b9-9377-6ac203b96c95",
+  "title": "Unsigned Addition Problem",
+  "type": "v3",
+  "topic": "Binary Arithmetic",
+  "tags": [
+    "arithmetic",
+    "unsigned",
+    "addition"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

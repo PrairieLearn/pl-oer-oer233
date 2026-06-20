@@ -3,6 +3,16 @@
   "title": "4-bit Adder Datapath",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["adder", "datapath", "zilles"],
-  "clientFiles": ["client.js", "question.html", "answer.html", "adder4.png"]
+  "tags": [
+    "adder",
+    "datapath",
+    "zilles"
+  ],
+  "clientFiles": [
+    "client.js",
+    "question.html",
+    "answer.html",
+    "adder4.png"
+  ],
+  "shareSourcePublicly": true
 }

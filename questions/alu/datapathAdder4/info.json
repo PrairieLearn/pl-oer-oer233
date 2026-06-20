@@ -3,5 +3,10 @@
   "title": "4-bit Adder Datapath",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["adder", "datapath", "zilles"]
+  "tags": [
+    "adder",
+    "datapath",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

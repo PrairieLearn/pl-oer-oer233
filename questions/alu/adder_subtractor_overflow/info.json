@@ -3,5 +3,8 @@
   "title": "Adder/Subtractor Overflow",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

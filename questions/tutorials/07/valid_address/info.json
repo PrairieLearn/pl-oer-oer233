@@ -1,7 +1,10 @@
 {
-    "uuid": "26e681d3-76c8-487e-ad1f-b8fc5b250edd",
-    "title": "Instruction Alignment",
-    "type": "v3",
-    "topic": "MIPS Datapath",
-    "tags": ["glherman"]
+  "uuid": "26e681d3-76c8-487e-ad1f-b8fc5b250edd",
+  "title": "Instruction Alignment",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

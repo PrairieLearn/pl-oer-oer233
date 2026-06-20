@@ -1,20 +1,21 @@
 {
-    "uuid": "0e296aed-c509-4284-a959-97422ca57c71",
-    "title": "LinkedList Increment - Recursive",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": [
-        "rs20"
-    ]
+  "uuid": "0e296aed-c509-4284-a959-97422ca57c71",
+  "title": "LinkedList Increment - Recursive",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "rs20"
+  ],
+  "shareSourcePublicly": true
 }

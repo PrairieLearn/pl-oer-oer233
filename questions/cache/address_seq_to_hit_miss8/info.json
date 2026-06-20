@@ -1,7 +1,10 @@
 {
-    "uuid": "ec4bff17-3bb3-45b4-92b8-a1860b7e8dcd",
-    "title": "32-bit address sequence to hit/miss (longer)",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"]
+  "uuid": "ec4bff17-3bb3-45b4-92b8-a1860b7e8dcd",
+  "title": "32-bit address sequence to hit/miss (longer)",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

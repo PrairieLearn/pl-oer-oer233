@@ -1,18 +1,22 @@
 {
-    "uuid": "f661a396-d55b-4801-9f85-fa37930e02bd",
-    "title": "Introduction to MIPS assembly",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "singleVariant": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman", "fcifuen1"]
+  "uuid": "f661a396-d55b-4801-9f85-fa37930e02bd",
+  "title": "Introduction to MIPS assembly",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "singleVariant": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman",
+    "fcifuen1"
+  ],
+  "shareSourcePublicly": true
 }

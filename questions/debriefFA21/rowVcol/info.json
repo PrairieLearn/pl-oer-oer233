@@ -1,9 +1,12 @@
 {
-    "uuid": "fefb320e-918a-5100-b643-3a504d438c02",
-    "title": "Cache Miss Count Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "fefb320e-918a-5100-b643-3a504d438c02",
+  "title": "Cache Miss Count Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

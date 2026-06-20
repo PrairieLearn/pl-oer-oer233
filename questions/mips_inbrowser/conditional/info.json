@@ -1,17 +1,20 @@
 {
-    "uuid": "1f32dfe8-f792-45fd-93ef-8f0dce8a28e6",
-    "title": "Branches in MIPS assembly",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman"]
+  "uuid": "1f32dfe8-f792-45fd-93ef-8f0dce8a28e6",
+  "title": "Branches in MIPS assembly",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

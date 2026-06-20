@@ -3,5 +3,8 @@
   "title": "Flip-flop w/ asynchronous reset timing diagram",
   "type": "v3",
   "topic": "Finite State Machine",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

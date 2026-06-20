@@ -3,5 +3,11 @@
   "title": "Unsigned Binary Length",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["number", "unsigned", "value range", "zilles"]
+  "tags": [
+    "number",
+    "unsigned",
+    "value range",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,10 @@
   "title": "Spiral Rule (Harder)",
   "type": "v3",
   "topic": "Misc Software",
-  "tags": ["pointer", "spiral", "zilles"]
+  "tags": [
+    "pointer",
+    "spiral",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,7 +1,11 @@
 {
-    "uuid": "23f63813-7c1d-4ca8-a208-14b60b110ac0",
-    "title": "Cache Size Relations",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["cache", "glherman"]
+  "uuid": "23f63813-7c1d-4ca8-a208-14b60b110ac0",
+  "title": "Cache Size Relations",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "cache",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

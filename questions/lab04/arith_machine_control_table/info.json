@@ -3,6 +3,9 @@
   "title": "Arithmetic Machine Control Signals (Use for Lab 4 Part 1!)",
   "type": "v3",
   "topic": "MIPS Datapath",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

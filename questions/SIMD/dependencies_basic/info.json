@@ -3,5 +3,8 @@
   "title": "Basic Dependencies",
   "type": "v3",
   "topic": "Vectorizability",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

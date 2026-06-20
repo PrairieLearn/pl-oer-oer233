@@ -4,7 +4,13 @@
   "type": "v3",
   "topic": "Coherence",
   "dependencies": {
-    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+    "clientFilesCourseScripts": [
+      "wavedrom/default.js",
+      "wavedrom/wavedrom.min.js"
+    ]
   },
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

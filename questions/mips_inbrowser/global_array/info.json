@@ -1,18 +1,22 @@
 {
-    "uuid": "7d79b99b-d335-4985-a560-f6e843de481c",
-    "title": "MIPS assembly: Modifying an Array in Data Memory",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "gradingMethod": "External",
-    "singleVariant": true,
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-python",
-        "serverFilesCourse": [
-            "mips_autograder3/"
-        ],
-        "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
-    },
-    "tags": ["glherman", "fcifuen1"]
+  "uuid": "7d79b99b-d335-4985-a560-f6e843de481c",
+  "title": "MIPS assembly: Modifying an Array in Data Memory",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "gradingMethod": "External",
+  "singleVariant": true,
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-python",
+    "serverFilesCourse": [
+      "mips_autograder3/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
+  },
+  "tags": [
+    "glherman",
+    "fcifuen1"
+  ],
+  "shareSourcePublicly": true
 }

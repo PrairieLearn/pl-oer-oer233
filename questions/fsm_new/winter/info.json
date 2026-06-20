@@ -6,5 +6,6 @@
   "singleVariant": true,
   "tags": [
     "zilles"
-  ]
+  ],
+  "shareSourcePublicly": true
 }

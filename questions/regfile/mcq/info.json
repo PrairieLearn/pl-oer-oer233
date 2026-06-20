@@ -3,6 +3,9 @@
   "title": "Decoder Conceptual Question",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["glherman"],
-  "singleVariant": true
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

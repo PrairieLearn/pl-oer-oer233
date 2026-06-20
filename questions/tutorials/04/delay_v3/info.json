@@ -1,7 +1,10 @@
 {
-    "uuid": "536f4fc1-aae5-4ff3-96ef-e1d2557b1dcc",
-    "title": "Computing Propagation Delay",
-    "type": "v3",
-    "topic": "Delay",
-    "tags": ["delay"]
+  "uuid": "536f4fc1-aae5-4ff3-96ef-e1d2557b1dcc",
+  "title": "Computing Propagation Delay",
+  "type": "v3",
+  "topic": "Delay",
+  "tags": [
+    "delay"
+  ],
+  "shareSourcePublicly": true
 }

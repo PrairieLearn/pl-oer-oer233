@@ -3,6 +3,11 @@
   "title": "Modify the Datapath: Add Jump-and-Link Step 3",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["datapath", "processor", "glherman"],
-  "singleVariant": true
+  "tags": [
+    "datapath",
+    "processor",
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

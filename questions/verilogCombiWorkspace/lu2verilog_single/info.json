@@ -1,29 +1,30 @@
 {
-    "uuid": "3771e36b-db24-4140-910c-ea2713669336",
-    "title": "Logic Unit Behavior Table to Verilog",
-    "topic": "Verilog",
-    "tags": [
-        "glherman"
+  "uuid": "3771e36b-db24-4140-910c-ea2713669336",
+  "title": "Logic Unit Behavior Table to Verilog",
+  "topic": "Verilog",
+  "tags": [
+    "glherman"
+  ],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": [
+      "verilog_autograder2_strict/",
+      "shared/"
     ],
-    "type": "v3",
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-verilog",
-        "serverFilesCourse": [
-            "verilog_autograder2_strict/",
-            "shared/"
-        ],
-        "entrypoint": "grade/serverFilesCourse/verilog_autograder2_strict/run.sh",
-        "timeout": 30
-    },
-    "workspaceOptions": {
-        "image": "cs233illinois/workspace-vscode-wave",
-        "port": 8080,
-        "home": "/home/coder/workspace",
-        "gradedFiles": [
-            "logicunit.v"
-        ]
-    }
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder2_strict/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "logicunit.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

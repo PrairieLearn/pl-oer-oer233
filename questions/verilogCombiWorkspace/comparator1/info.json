@@ -2,14 +2,19 @@
   "uuid": "ea94334e-a8b8-410f-a6f7-4a4993aaa8d1",
   "title": "Building a 1-bit comparator in Verilog",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-verilog",
-    "serverFilesCourse": ["verilog_autograder_strict/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_autograder_strict/",
+      "shared/"
+    ],
     "entrypoint": "grade/serverFilesCourse/verilog_autograder_strict/run.sh",
     "timeout": 30
   },
@@ -18,7 +23,9 @@
     "port": 8080,
     "home": "/home/coder/workspace",
     "gradedFiles": [
-      "comparator1.v", "comparator1_tb.v"
+      "comparator1.v",
+      "comparator1_tb.v"
     ]
-  }
+  },
+  "shareSourcePublicly": true
 }

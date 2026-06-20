@@ -1,7 +1,10 @@
 {
-    "uuid": "d154d623-2dcf-452d-966c-988680d29d99",
-    "title": "Binary multiplication",
-    "type": "v3",
-    "topic": "Binary Arithmetic",
-    "tags": ["glherman"]
+  "uuid": "d154d623-2dcf-452d-966c-988680d29d99",
+  "title": "Binary multiplication",
+  "type": "v3",
+  "topic": "Binary Arithmetic",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

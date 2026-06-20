@@ -1,23 +1,29 @@
 {
-    "uuid": "f362fef8-7f6a-4fea-9645-c6a997954981",
-    "title": "Verilog Datapath Modification (loop example)",
-    "topic": "Verilog",
-    "tags": ["zilles", "workspace"],
-    "type": "v3",
-    "singleVariant": true,
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "prairielearn/centos7-verilog",
-        "serverFilesCourse": ["datapath_autograder/"],
-        "entrypoint": "/grade/serverFilesCourse/datapath_autograder/run.sh"
-    },
-    "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-      "gradedFiles": [
-        "machine.v"
-      ]
-  }
+  "uuid": "f362fef8-7f6a-4fea-9645-c6a997954981",
+  "title": "Verilog Datapath Modification (loop example)",
+  "topic": "Verilog",
+  "tags": [
+    "zilles",
+    "workspace"
+  ],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": [
+      "datapath_autograder/"
+    ],
+    "entrypoint": "/grade/serverFilesCourse/datapath_autograder/run.sh"
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "machine.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

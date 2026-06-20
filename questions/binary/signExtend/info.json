@@ -3,5 +3,10 @@
   "title": "Sign Extension (Two's Complement)",
   "type": "v3",
   "topic": "Number Representations",
-  "tags": ["extension", "number", "two's complement"]
+  "tags": [
+    "extension",
+    "number",
+    "two's complement"
+  ],
+  "shareSourcePublicly": true
 }

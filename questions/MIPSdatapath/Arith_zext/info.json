@@ -3,5 +3,11 @@
   "title": "Arithmetic Machine Datapath control",
   "type": "v3",
   "topic": "Control/Datapath",
-  "tags": ["datapath", "processor", "glherman", "zilles"]
+  "tags": [
+    "datapath",
+    "processor",
+    "glherman",
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

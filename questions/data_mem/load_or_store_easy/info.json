@@ -3,5 +3,9 @@
   "title": "Load, Store, or Neither? (Globals, Locals, and Arrays)",
   "type": "v3",
   "topic": "MIPS Datapath",
-  "tags": ["mips", "glherman"]
+  "tags": [
+    "mips",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

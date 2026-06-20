@@ -1,8 +1,13 @@
 {
-    "uuid": "a7cfd709-5217-45b5-a15d-5fe7b35828e1",
-    "title": "Two's Complement Subtraction Problem",
-    "type": "v3",
-    "topic": "Binary Arithmetic",
-    "tags": ["arithmetic", "two's complement", "subtraction"],
-    "partialCredit": false
+  "uuid": "a7cfd709-5217-45b5-a15d-5fe7b35828e1",
+  "title": "Two's Complement Subtraction Problem",
+  "type": "v3",
+  "topic": "Binary Arithmetic",
+  "tags": [
+    "arithmetic",
+    "two's complement",
+    "subtraction"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

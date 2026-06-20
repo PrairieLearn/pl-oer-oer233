@@ -1,7 +1,10 @@
 {
-    "uuid": "6e2f7cec-e17c-43d6-b684-c46a40ee5dc0",
-    "title": "Page Table Size",
-    "type": "v3",
-    "topic": "virtual mem",
-    "tags": ["glherman"]
+  "uuid": "6e2f7cec-e17c-43d6-b684-c46a40ee5dc0",
+  "title": "Page Table Size",
+  "type": "v3",
+  "topic": "virtual mem",
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,9 @@
   "title": "Caller and Callee register conventions",
   "type": "v3",
   "topic": "MIPS Aassembly",
-  "tags": ["mips", "glherman"]
+  "tags": [
+    "mips",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

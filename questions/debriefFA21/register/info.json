@@ -1,17 +1,22 @@
 {
-    "uuid": "53c2bb6c-f015-455b-91c8-582a411bdad3",
-    "title": "Register Code Generator Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual",
-    "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-        "gradedFiles": [
-          "generator.cpp", "generator.py", "generator.txt"
-        ]
-    }
+  "uuid": "53c2bb6c-f015-455b-91c8-582a411bdad3",
+  "title": "Register Code Generator Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "generator.cpp",
+      "generator.py",
+      "generator.txt"
+    ]
+  },
+  "shareSourcePublicly": true
 }

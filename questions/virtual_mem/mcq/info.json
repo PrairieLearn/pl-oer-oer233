@@ -3,5 +3,8 @@
   "title": "Virtual Memory (MCQ)",
   "type": "v3",
   "topic": "Performance",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

@@ -1,10 +1,11 @@
 {
-    "uuid": "1aa35c52-b712-48c0-a40d-538956b599f4",
-    "title": "Store a Struct in Memory",
-    "type": "v3",
-    "topic": "MIPS Assembly",
-    "partialCredit": false,
-    "tags": [
-        "rs20"
-    ]
+  "uuid": "1aa35c52-b712-48c0-a40d-538956b599f4",
+  "title": "Store a Struct in Memory",
+  "type": "v3",
+  "topic": "MIPS Assembly",
+  "partialCredit": false,
+  "tags": [
+    "rs20"
+  ],
+  "shareSourcePublicly": true
 }

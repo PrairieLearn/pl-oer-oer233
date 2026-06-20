@@ -3,5 +3,8 @@
   "title": "Vectorizability",
   "type": "v3",
   "topic": "Vectorizability",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

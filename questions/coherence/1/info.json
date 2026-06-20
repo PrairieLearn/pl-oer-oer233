@@ -1,7 +1,10 @@
 {
-    "uuid": "4f1eb228-0cb4-425c-b7b7-5bc37c5bc5d6",
-    "title": "Coherence",
-    "type": "v3",
-    "topic": "Coherence",
-    "tags": ["zilles"]
+  "uuid": "4f1eb228-0cb4-425c-b7b7-5bc37c5bc5d6",
+  "title": "Coherence",
+  "type": "v3",
+  "topic": "Coherence",
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

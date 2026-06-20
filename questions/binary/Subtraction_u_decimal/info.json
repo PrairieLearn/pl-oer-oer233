@@ -3,6 +3,11 @@
   "title": "Unsigned Subtraction Problem",
   "type": "v3",
   "topic": "Binary Arithmetic",
-  "tags": ["arithmetic", "subtraction", "unsigned"],
-  "partialCredit": false
+  "tags": [
+    "arithmetic",
+    "subtraction",
+    "unsigned"
+  ],
+  "partialCredit": false,
+  "shareSourcePublicly": true
 }

@@ -1,8 +1,11 @@
 {
-    "uuid": "81dc8729-137f-4bea-a7e7-fa4442e5eb76",
-    "title": "Mapping an Array to Cache (Example)",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true
+  "uuid": "81dc8729-137f-4bea-a7e7-fa4442e5eb76",
+  "title": "Mapping an Array to Cache (Example)",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

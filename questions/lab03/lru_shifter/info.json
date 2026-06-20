@@ -1,25 +1,31 @@
-  {
+{
   "uuid": "1224e44e-5b8f-4123-ac5b-b1402a8aefba",
   "title": "Build a Least-Recently-Used Shifter Circuit",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,
     "image": "cs233illinois/ubuntu:verilog",
-    "serverFilesCourse": ["verilog_lab3_autograder/", "shared/"],
+    "serverFilesCourse": [
+      "verilog_lab3_autograder/",
+      "shared/"
+    ],
     "entrypoint": "grade/serverFilesCourse/verilog_lab3_autograder/run.sh",
     "timeout": 30
   },
   "workspaceOptions": {
-      "image": "cs233illinois/workspace-vscode-wave",
-      "port": 8080,
-      "home": "/home/coder/workspace",
-      "gradedFiles": [
-          "lru_shifter.v",
-          "lru_shifter_tb.v"
-      ]
-  }
+    "image": "cs233illinois/workspace-vscode-wave",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "lru_shifter.v",
+      "lru_shifter_tb.v"
+    ]
+  },
+  "shareSourcePublicly": true
 }

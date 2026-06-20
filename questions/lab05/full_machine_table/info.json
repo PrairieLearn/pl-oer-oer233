@@ -2,7 +2,10 @@
   "uuid": "866377d5-3177-445e-9b56-d10c33e4e1e7",
   "title": "Full Machine - control signal table",
   "topic": "Verilog",
-  "tags": ["glherman"],
+  "tags": [
+    "glherman"
+  ],
   "type": "v3",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

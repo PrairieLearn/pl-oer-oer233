@@ -1,9 +1,12 @@
 {
-    "uuid": "56b447fb-9af1-4cde-8ea2-0ecfd4cd66cd",
-    "title": "Teamwork Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "56b447fb-9af1-4cde-8ea2-0ecfd4cd66cd",
+  "title": "Teamwork Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

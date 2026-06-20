@@ -1,8 +1,11 @@
 {
-    "uuid": "b4f6cb8a-08bf-400e-9901-9b10d64becea",
-    "title": "Code to Address Sequence",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["zilles"],
-    "comment": "Check question.html and server.py for details on template usage"
+  "uuid": "b4f6cb8a-08bf-400e-9901-9b10d64becea",
+  "title": "Code to Address Sequence",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "zilles"
+  ],
+  "comment": "Check question.html and server.py for details on template usage",
+  "shareSourcePublicly": true
 }

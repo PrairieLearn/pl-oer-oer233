@@ -8,8 +8,13 @@
   "externalGradingOptions": {
     "enabled": true,
     "image": "prairielearn/centos7-python",
-    "serverFilesCourse": ["mips_autograder2/"],
+    "serverFilesCourse": [
+      "mips_autograder2/"
+    ],
     "entrypoint": "/grade/serverFilesCourse/mips_autograder2/run.sh"
   },
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

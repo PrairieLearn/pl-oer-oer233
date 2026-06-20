@@ -3,5 +3,6 @@
   "title": "Alternate Comparator",
   "topic": "Modular Design",
   "type": "v3",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

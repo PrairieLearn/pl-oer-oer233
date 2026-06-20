@@ -1,9 +1,12 @@
 {
-    "uuid": "68af353e-403a-407a-a2da-d96fd7263240",
-    "title": "Pointers Debrief",
-    "type": "v3",
-    "topic": "Documentation",
-    "tags": ["glherman"],
-    "singleVariant": true,
-    "gradingMethod": "Manual"
+  "uuid": "68af353e-403a-407a-a2da-d96fd7263240",
+  "title": "Pointers Debrief",
+  "type": "v3",
+  "topic": "Documentation",
+  "tags": [
+    "glherman"
+  ],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "shareSourcePublicly": true
 }

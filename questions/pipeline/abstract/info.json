@@ -3,5 +3,8 @@
   "title": "Abstract Pipelines",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["zilles"]
+  "tags": [
+    "zilles"
+  ],
+  "shareSourcePublicly": true
 }

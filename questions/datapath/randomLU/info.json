@@ -2,6 +2,9 @@
   "uuid": "9b316a9e-a05e-4fc2-b1fb-d08d14fb246d",
   "title": "Trace a Logic Unit",
   "topic": "Verilog",
-  "tags": ["glherman"],
-  "type": "v3"
+  "tags": [
+    "glherman"
+  ],
+  "type": "v3",
+  "shareSourcePublicly": true
 }

@@ -3,5 +3,8 @@
   "title": "Coding branches in MIPS",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "tags": ["mips"]
+  "tags": [
+    "mips"
+  ],
+  "shareSourcePublicly": true
 }

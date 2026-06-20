@@ -3,5 +3,8 @@
   "title": "2-way set associative cache (1 access)",
   "type": "v3",
   "topic": "Cache",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

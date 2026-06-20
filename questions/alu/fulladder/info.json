@@ -3,5 +3,9 @@
   "title": "Full Adder Specification",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["adder", "implementation"]
+  "tags": [
+    "adder",
+    "implementation"
+  ],
+  "shareSourcePublicly": true
 }

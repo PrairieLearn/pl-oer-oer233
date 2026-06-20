@@ -3,7 +3,13 @@
   "title": "Modular Design (Train)",
   "type": "v3",
   "topic": "Combinational Logic",
-  "tags": ["expression", "truth tables", "glherman", "mkhan259"],
+  "tags": [
+    "expression",
+    "truth tables",
+    "glherman",
+    "mkhan259"
+  ],
   "template": "digital_logic",
-  "singleVariant": true
+  "singleVariant": true,
+  "shareSourcePublicly": true
 }

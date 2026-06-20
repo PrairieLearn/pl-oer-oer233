@@ -1,13 +1,16 @@
 {
-    "uuid": "8e1ee46d-8910-8dab-b9be-402069105db1",
-    "title": "Flip-flop w/ synchronous reset timing diagram",
-    "type": "v3",
-    "topic": "Finite State Machine",
-    "dependencies": {
-        "clientFilesCourseScripts": [
-            "wavedrom/default.js",
-            "wavedrom/wavedrom.min.js"
-        ]
-    },
-    "tags": ["glherman"]
+  "uuid": "8e1ee46d-8910-8dab-b9be-402069105db1",
+  "title": "Flip-flop w/ synchronous reset timing diagram",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": [
+      "wavedrom/default.js",
+      "wavedrom/wavedrom.min.js"
+    ]
+  },
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

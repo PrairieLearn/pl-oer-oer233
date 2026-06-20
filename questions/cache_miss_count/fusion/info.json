@@ -1,15 +1,20 @@
 {
-    "uuid": "4433fa26-6a42-4c0a-999c-9d549e6becc2",
-    "title": "Loop Fusion",
-    "type": "v3",
-    "topic": "Cache",
-    "tags": ["glherman"],
-    "gradingMethod": "External",
-    "externalGradingOptions": {
-        "enabled": true,
-        "image": "suleman23/cachesim:pytcc",
-        "serverFilesCourse": ["cachesim/"],
-        "timeout": 30,
-        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
-    }
+  "uuid": "4433fa26-6a42-4c0a-999c-9d549e6becc2",
+  "title": "Loop Fusion",
+  "type": "v3",
+  "topic": "Cache",
+  "tags": [
+    "glherman"
+  ],
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/cachesim:pytcc",
+    "serverFilesCourse": [
+      "cachesim/"
+    ],
+    "timeout": 30,
+    "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+  },
+  "shareSourcePublicly": true
 }

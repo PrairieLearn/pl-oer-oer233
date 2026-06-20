@@ -3,5 +3,8 @@
   "title": "Pipeline Optimization Split General",
   "type": "v3",
   "topic": "Pipeline",
-  "tags": ["glherman"]
+  "tags": [
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

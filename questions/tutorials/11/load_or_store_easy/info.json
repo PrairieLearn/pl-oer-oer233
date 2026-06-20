@@ -1,7 +1,11 @@
 {
-  "uuid":"52644c64-3146-45c5-ba5e-29d4962ff8b1",
-  "title":"Load, Store, or Neither? (Globals, Locals, and Arrays)",
-  "type":"v3",
-  "topic":"MIPS Datapath",
-  "tags": ["mips", "glherman"]
+  "uuid": "52644c64-3146-45c5-ba5e-29d4962ff8b1",
+  "title": "Load, Store, or Neither? (Globals, Locals, and Arrays)",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": [
+    "mips",
+    "glherman"
+  ],
+  "shareSourcePublicly": true
 }

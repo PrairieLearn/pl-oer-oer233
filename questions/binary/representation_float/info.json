@@ -2,6 +2,11 @@
   "uuid": "0d1b32cd-f613-408b-b920-b56a479292b2",
   "title": "Floating Point Format: IEEE-754",
   "topic": "Number Representations",
-  "tags": ["glherman", "msm6", "binary"],
-  "type": "v3"
+  "tags": [
+    "glherman",
+    "msm6",
+    "binary"
+  ],
+  "type": "v3",
+  "shareSourcePublicly": true
 }

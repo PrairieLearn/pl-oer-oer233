@@ -1,7 +1,11 @@
 {
-    "uuid": "5a984138-a9f9-479c-884e-daaa339c3353",
-    "title": "Half Adder Specification",
-    "type": "v3",
-    "topic": "Combinational Logic",
-    "tags": ["adder", "implementation"]
+  "uuid": "5a984138-a9f9-479c-884e-daaa339c3353",
+  "title": "Half Adder Specification",
+  "type": "v3",
+  "topic": "Combinational Logic",
+  "tags": [
+    "adder",
+    "implementation"
+  ],
+  "shareSourcePublicly": true
 }
