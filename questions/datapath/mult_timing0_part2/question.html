@@ -1,0 +1,56 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    There is no guarantee that the following FSM correctly implements the desired behavior. The point of this question is for you to analyze what does the FSM actually cause the circuit to do and then reason about why or why not.
+  </div>
+
+<p>The following datapath and FSM are designed with the goal of implementing the following C code in a specialized hardware circuit</p>
+<pl-code language="c++">
+int shift_add_multiply(unsigned short X, unsigned short Y) {
+   unsigned int A = (unsigned int) X;
+   unsigned short B = Y;
+   unsigned int P = 0;
+
+   while (B != 0) {
+      if ((B & 1) == 1) {
+         P = P + A;
+      }
+      B = B >> 1;
+      A = A << 1;
+   }
+   return P;
+}
+</pl-code>
+
+<p>The datapath of the multiplier datapath introduced during the prelecture is shown below. Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide. Register <span style="color:#ff0000;">B</span> is 4-bits wide. The contents of registers <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> should be interpreted as 4-bit and 8-bit unsigned binary numbers, respectively. <span style="color:#ff0000;">X</span> is zero-extended to 8-bits (the 4'b0) before going into the multiplexer (zero-extended because <span style="color:#ff0000;">A</span> is an unsigned binary number).</p>
+<ul>
+  <li><span style="color:#0000ff;">LAB</span> controls the enable signal of registers <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span> (Note: this has been simplified from the pre-lecture since <span style="color:#0000ff;">LA</span> and <span style="color:#0000ff;">LB</span> will always be the same)</li>
+  <li><span style="color:#0000ff;">LP</span> controls the enable signal of register <span style="color:#ff0000;">P</span></li>
+  <li><span style="color:#0000ff;">SAB</span> controls the multiplexers before the <span style="color:#ff0000;">data</span> inputs of registers <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span>  (Note: this has been simplified from the pre-lecture since <span style="color:#0000ff;">SA</span> and <span style="color:#0000ff;">SB</span> will always be the same)</li>
+  <li><span style="color:#0000ff;">OP</span> controls the ALU. The ALU outputs 0 when <span style="color:#0000ff;">OP</span> is 0 and <span style="color:#ff0000;">A</span> + <span style="color:#ff0000;">P</span> when <span style="color:#0000ff;">OP</span> is 1 (Note: this is a different ALU than the one you built earlier in lab)</li>
+  <li><span style="color:#0000ff;">Done (D)</span> sends information back to the calling hardware. <span style="color:#0000ff;">D</span> is 1 when the multiplication operation is completed and 0 otherwise.</li>
+</ul>
+
+<h2>FSM Candidate Implementation 0</h2>
+<p>From the pre-lecture, you should have learned that we want our multiplication datapath to have the following behaviors.</p>
+<ul>
+  <li>The multiplication datapath should wait when the <span style="color:#0000ff;">Start</span> signal is 0 (i.e., <span style="color:#0000ff;">S</span> = 0) and then load <span style="color:#ff0000;">X</span> and <span style="color:#ff0000;">Y</span> into registers <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span> and start multiplying once <span style="color:#0000ff;">S</span> = 1</li>
+  <li>If <span style="color:#ff0000;">B</span> is not yet 0 (i.e., <span style="color:#0000ff;">Z</span> = 0) and the least significant bit of <span style="color:#ff0000;">B</span>, <span style="color:#ff0000;">B[0]</span> is 1 (i.e., <span style="color:#0000ff;">B</span> = 1), the multiplication datapath should shift <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span> in the same clock cycle AND add <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">P</span> in that same clock cycle.</li>
+  <li>If <span style="color:#ff0000;">B</span> is not yet 0 (i.e., <span style="color:#0000ff;">Z</span> = 0) and the least significant bit of <span style="color:#ff0000;">B</span>, <span style="color:#ff0000;">B[0]</span> is 0 (i.e., <span style="color:#0000ff;">B</span> = 0), the multiplication datapath should shift <span style="color:#ff0000;">A</span> and <span style="color:#ff0000;">B</span> in the same clock cycle and should NOT change <span style="color:#ff0000;">P</span>.</li>
+  <li>If <span style="color:#ff0000;">B</span> is 0 (i.e., <span style="color:#0000ff;">Z</span> = 1), the multiplication is done.</li>
+</ul>
+
+<p>The figure below provides a state diagram of the <span style="color:#0000ff;">control FSM</span> that is a candidate implementation of this specification. Use the <span style="color:#0000ff;">FSM</span> and the <span style="color:#ff0000;">datapath</span> to complete the timing diagrams. The timing diagram is intended to trace the multiplication of 9*5. Enter numeric values for A, B, and P as hex strings with the appropriate number of bits (i.e., make sure to include the 0x prefix and make sure that A and P have 8 bits). Enter states as the single letters shown in the state diagram (e.g., 'W', 'A', 'S', 'D'). Enter 1-bit values for the control signals as '1' or '0'. If the value of a control signal does not matter (can be 0 or 1 without adversely affecting the behavior of the datapath), enter 'X'.</p>
+<pl-figure file-name="datapath_fsm_incorrect.png" directory="clientFilesQuestion" alt="On the left side of the diagram is the datapath from the previous image. On the right side is the diagram of the control FSM. It has four states: Wait (W), Shift-Add (A), Shift (S), and Done (D). W outputs LAB=1, LP=1, SAB=0, OP=0, and D=0. A outputs LAB=1, LP=1, SAB=1, OP=1, and D=0. S outputs LAB=1, LP=0, SAB=1, OP=X, and D=0. D outputs LAB=0, LP=0, SAB=X, OP=X, D=1. From W, the transitions are: S' is a self loop, SZ goes to D, SBZ' goes to A, and SB'Z' goes to S. From A, the transitions are: BZ' is a self loop, B'Z' goes to S, and Z goes to D. From S, the transitions are: B'Z' is a self loop, Z goes to D, and BZ' goes to A. From D, the only transition (1) goes to W."></pl-figure>
+</pl-question-panel>
+
+<div class="alert alert-warning" role="alert">
+  You may leave entries blank before pressing Save & Grade if you want to check your answers as you go. We STRONGLY recommend that you fully solve one clock period at a time before progressing.
+</div>
+
+<pl-waveform
+    answers-name="waveform"
+    hscale="2"
+    feedback="cell"
+    input-mode="text"
+    signals-param="waveform">
+</pl-waveform>

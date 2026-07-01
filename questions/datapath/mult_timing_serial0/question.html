@@ -1,4 +1,3 @@
-<script>$(() => WaveDrom.ProcessAll());</script>
 <pl-question-panel>
 <p>The following datapath and FSM are designed with the goal of implementing a multiplication algorithm using specialized hardware circuit</p>
 <p>The datapath of the multiplier datapath introduced during the prelecture is shown below. Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide. Register <span style="color:#ff0000;">B</span> is 4-bits wide. The contents of registers <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> should be interpreted as 4-bit and 8-bit unsigned binary numbers, respectively. <span style="color:#ff0000;">X</span> is zero-extended to 8-bits (the 4'b0) before going into the multiplexer (zero-extended because <span style="color:#ff0000;">A</span> is an unsigned binary number).</p>
@@ -55,34 +54,10 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
   You may leave entries blank before pressing Save & Grade if you want to check your answers as you go. We STRONGLY recommend that you fully solve one clock period at a time before progressing.
 </div>
 
-<pl-overlay width="800" height="600" clip="false">
-  <pl-background>
-    <script type="WaveDrom">
-    {{{params.waveform}}}
-    </script>
-  </pl-background>
-  <pl-location left="137" top="185" halign="left">
-      <pl-string-embed answers-name="A1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="215" halign="left">
-      <pl-string-embed answers-name="B1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="245" halign="left">
-      <pl-string-embed answers-name="P1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="305" halign="left">
-      <pl-string-embed answers-name="State1" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="185" halign="left">
-      <pl-string-embed answers-name="A2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="215" halign="left">
-      <pl-string-embed answers-name="B2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="245" halign="left">
-      <pl-string-embed answers-name="P2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="305" halign="left">
-      <pl-string-embed answers-name="State2" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-</pl-overlay>
+<pl-waveform
+    answers-name="waveform"
+    hscale="2"
+    feedback="cell"
+    input-mode="text"
+    signals-param="waveform">
+</pl-waveform>

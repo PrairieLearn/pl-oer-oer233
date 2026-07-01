@@ -73,29 +73,29 @@ def generate(data):
       Qs = Qsplus
 
   data["params"]["async_signals"] = [
-    {"name": "clk", "wave": "lP..", "editable": False},
-    {"name": "reset", "wave": _encode_binary(reset_vals), "period": 0.5, "editable": False},
-    {"name": "en", "wave": _encode_binary(en_vals), "period": 0.5, "editable": False},
-    {"name": "D", "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "P...", "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "reset"], "wave": _encode_binary(reset_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "en"], "wave": _encode_binary(en_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "error h4"}, "D"], "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
     {
-      "name": "Q",
-      "initial": "0",
+      "name": ["tspan", {"class": "error h4"}, "Q"],
+      "start_values": ["0"],
       "editable": True,
-      "correct_answers": Qa_vals,
+      "values": Qa_vals,
       "period": 0.5,
     },
     ]
 
   data["params"]["sync_signals"] = [
-    {"name": "clk", "wave": "lP..", "editable": False},
-    {"name": "reset", "wave": _encode_binary(reset_vals), "period": 0.5, "editable": False},
-    {"name": "en", "wave": _encode_binary(en_vals), "period": 0.5, "editable": False},
-    {"name": "D", "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "P...", "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "reset"], "wave": _encode_binary(reset_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "en"], "wave": _encode_binary(en_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "error h4"}, "D"], "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
     {
-      "name": "Q",
-      "initial": "0",
+      "name": ["tspan", {"class": "error h4"}, "Q"],
+      "start_values": ["0"],
       "editable": True,
-      "correct_answers": Qs_vals,
+      "values": Qs_vals,
       "period": 0.5,
     },
     ]

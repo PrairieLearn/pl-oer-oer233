@@ -2,7 +2,6 @@ import random
 
 HEX_VALUES = list("0123456789ABCDEF")
 
-
 def _encode_binary(values):
     wave = [values[0]]
     for idx in range(1, len(values)):
@@ -49,27 +48,23 @@ def generate(data):
     raddr_b_wave, raddr_b_data = _encode_bus(raddr_b_vals)
 
     data["params"]["signals"] = [
-        {"name": "clk", "wave": "lP..", "editable": False},
-        {"name": "w_en", "wave": _encode_binary(w_en_vals), "period": 0.5, "editable": False},
-        {"name": "waddr", "wave": waddr_wave, "data": waddr_data, "period": 0.5, "editable": False},
-        {"name": "wdata", "wave": wdata_wave, "data": wdata_data, "period": 0.5, "editable": False},
-        {"name": "raddrA", "wave": raddr_a_wave, "data": raddr_a_data, "period": 0.5, "editable": False},
-        {"name": "raddrB", "wave": raddr_b_wave, "data": raddr_b_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "P...", "editable": False},
+        {"name": ["tspan", {"class": "h4"}, "w_en"], "wave": _encode_binary(w_en_vals), "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "success h4"}, "waddr"], "wave": waddr_wave, "data": waddr_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "error h4"}, "wdata"], "wave": wdata_wave, "data": wdata_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "success h4"}, "raddrA"], "wave": raddr_a_wave, "data": raddr_a_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "success h4"}, "raddrB"], "wave": raddr_b_wave, "data": raddr_b_data, "period": 0.5, "editable": False},
         {
-            "name": "rdataA",
-            "wave": "x" * iters,
-            "correct_wave": "=" * iters,
-            "correct_answers": rdata_a,
-            "allowed_values": HEX_VALUES,
+            "name": ["tspan", {"class": "error h4"}, "rdataA"],
+            "values": rdata_a,
+            "allowed_values": "hex",
             "period": 0.5,
             "editable": True,
         },
         {
-            "name": "rdataB",
-            "wave": "x" * iters,
-            "correct_wave": "=" * iters,
-            "correct_answers": rdata_b,
-            "allowed_values": HEX_VALUES,
+            "name": ["tspan", {"class": "error h4"}, "rdataB"],
+            "values": rdata_b,
+            "allowed_values": "hex",
             "period": 0.5,
             "editable": True,
         },

@@ -44,19 +44,17 @@ def generate(data):
     answer_len = len(reg_history[0])
 
     data["params"]["signals"] = [
-        {"name": "clk", "wave": "lP....", "editable": False},
-        {"name": "reset", "values": reset_vals, "period": 0.5, "editable": False},
-        {"name": "w_en", "wave": _encode_binary(w_en_vals), "period": 0.5, "editable": False},
-        {"name": "waddr", "wave": waddr_wave, "data": waddr_data, "period": 0.5, "editable": False},
-        {"name": "wdata", "wave": wdata_wave, "data": wdata_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "h4"}, " clk"], "wave": "P.....", "editable": False},
+        {"name": ["tspan", {"class": "h4"}, " reset"], "values": reset_vals, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "h4"}, " w_en"], "wave": _encode_binary(w_en_vals), "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "success h4"}, " waddr"], "wave": waddr_wave, "data": waddr_data, "period": 0.5, "editable": False},
+        {"name": ["tspan", {"class": "error h4"}, " wdata"], "wave": wdata_wave, "data": wdata_data, "period": 0.5, "editable": False},
     ]
 
     for reg_idx, answers in enumerate(reg_history):
         data["params"]["signals"].append({
-            "name": f"reg{reg_idx}",
-            "wave": "x" * answer_len,
-            "correct_wave": "=" * answer_len,
-            "correct_answers": answers,
+            "name": ["tspan", {"class": "error h4"}, f"reg{reg_idx}"],
+            "values": answers,
             "allowed_values": HEX_VALUES,
             "editable": True,
         })

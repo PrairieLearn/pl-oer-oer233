@@ -1,4 +1,3 @@
-<script>$(() => WaveDrom.ProcessAll());</script>
 <pl-question-panel>
 <p>The following datapath and FSM are designed to implement a multiplication algorithm.</p>
 <p>The datapath of the multiplier datapath introduced during the prelecture is shown below. Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide. Register <span style="color:#ff0000;">B</span> is 4-bits wide. The contents of registers <span style="color:#ff0000;">A</span>, <span style="color:#ff0000;">B</span>, and <span style="color:#ff0000;">P</span> should be interpreted as 4-bit and 8-bit unsigned binary numbers, respectively. <span style="color:#ff0000;">X</span> is zero-extended to 8-bits (the 4'b0) before going into the multiplexer (zero-extended because <span style="color:#ff0000;">A</span> is an unsigned binary number).</p>
@@ -54,176 +53,20 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
   You may leave entries blank before pressing Save & Grade if you want to check your answers as you go. We STRONGLY recommend that you fully solve one clock period at a time before progressing.
 </div>
 
-<pl-overlay width="800" height="600" clip="false">
-  <pl-background>
-    <script type="WaveDrom">
-    {{{params.waveform}}}
-    </script>
-  </pl-background>
-  <pl-location left="297" top="185" halign="left">
-      <pl-string-embed answers-name="A3" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="215" halign="left">
-      <pl-string-embed answers-name="B3" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="245" halign="left">
-      <pl-string-embed answers-name="P3" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="305" halign="left">
-      <pl-string-embed answers-name="State3" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="185" halign="left">
-      <pl-string-embed answers-name="A4" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="215" halign="left">
-      <pl-string-embed answers-name="B4" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="245" halign="left">
-      <pl-string-embed answers-name="P4" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="305" halign="left">
-      <pl-string-embed answers-name="State4" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="185" halign="left">
-      <pl-string-embed answers-name="A5" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="215" halign="left">
-      <pl-string-embed answers-name="B5" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="245" halign="left">
-      <pl-string-embed answers-name="P5" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="305" halign="left">
-      <pl-string-embed answers-name="State5" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="185" halign="left">
-      <pl-string-embed answers-name="A6" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="215" halign="left">
-      <pl-string-embed answers-name="B6" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="245" halign="left">
-      <pl-string-embed answers-name="P6" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="305" halign="left">
-      <pl-string-embed answers-name="State6" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="185" halign="left">
-      <pl-string-embed answers-name="A7" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="215" halign="left">
-      <pl-string-embed answers-name="B7" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="245" halign="left">
-      <pl-string-embed answers-name="P7" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="305" halign="left">
-      <pl-string-embed answers-name="State7" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-</pl-overlay>
+<pl-waveform
+    answers-name="waveform0"
+    hscale="2"
+    feedback="cell"
+    input-mode="text"
+    signals-param="waveform1">
+</pl-waveform>
 
 <pl-figure file-name="serial-multiplier.png" directory="clientFilesQuestion" alt="FSM of serial multiplier"></pl-figure>
 <p>This timing diagram continues the previous one. Cycle 7 should match Cycle 7 above.</p>
-<pl-overlay width="800" height="600" clip="false">
-  <pl-background>
-    <script type="WaveDrom">
-    {{{params.waveform1}}}
-    </script>
-  </pl-background>
-  <pl-location left="137" top="185" halign="left">
-      <pl-string-embed answers-name="A8" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="215" halign="left">
-      <pl-string-embed answers-name="B8" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="245" halign="left">
-      <pl-string-embed answers-name="P8" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="137" top="305" halign="left">
-      <pl-string-embed answers-name="State8" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="185" halign="left">
-      <pl-string-embed answers-name="A9" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="215" halign="left">
-      <pl-string-embed answers-name="B9" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="245" halign="left">
-      <pl-string-embed answers-name="P9" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="217" top="305" halign="left">
-      <pl-string-embed answers-name="State9" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="185" halign="left">
-      <pl-string-embed answers-name="A10" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="215" halign="left">
-      <pl-string-embed answers-name="B10" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="245" halign="left">
-      <pl-string-embed answers-name="P10" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="297" top="305" halign="left">
-      <pl-string-embed answers-name="State10" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="185" halign="left">
-      <pl-string-embed answers-name="A11" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="215" halign="left">
-      <pl-string-embed answers-name="B11" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="245" halign="left">
-      <pl-string-embed answers-name="P11" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="377" top="305" halign="left">
-      <pl-string-embed answers-name="State11" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="185" halign="left">
-      <pl-string-embed answers-name="A12" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="215" halign="left">
-      <pl-string-embed answers-name="B12" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="245" halign="left">
-      <pl-string-embed answers-name="P12" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="457" top="305" halign="left">
-      <pl-string-embed answers-name="State12" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="185" halign="left">
-      <pl-string-embed answers-name="A13" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="215" halign="left">
-      <pl-string-embed answers-name="B13" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="245" halign="left">
-      <pl-string-embed answers-name="P13" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="537" top="305" halign="left">
-      <pl-string-embed answers-name="State13" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="185" halign="left">
-      <pl-string-embed answers-name="A14" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="215" halign="left">
-      <pl-string-embed answers-name="B14" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="245" halign="left">
-      <pl-string-embed answers-name="P14" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="617" top="305" halign="left">
-      <pl-string-embed answers-name="State14" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="697" top="185" halign="left">
-      <pl-string-embed answers-name="A15" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="697" top="215" halign="left">
-      <pl-string-embed answers-name="B15" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="697" top="245" halign="left">
-      <pl-string-embed answers-name="P15" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-  <pl-location left="697" top="305" halign="left">
-      <pl-string-embed answers-name="State15" display="inline" remove-spaces="true" ignore-case="true" size="70" allow-blank="true" show-help-text="false"></pl-string-embed>
-  </pl-location>
-</pl-overlay>
+<pl-waveform
+    answers-name="waveform1"
+    hscale="2"
+    feedback="cell"
+    input-mode="text"
+    signals-param="waveform1">
+</pl-waveform>

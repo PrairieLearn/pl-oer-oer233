@@ -1,15 +1,29 @@
 <pl-question-panel>
-<p>A 2x4 register file (as seen in the previous question) has two 4-bit registers (<code>reg 0</code> (register address 0) and <code>reg1</code> (register address 1)).</p>
+<p>A 2x4 register file (as seen in the previous question) has two 4-bit registers (<code style="color:red">reg 0</code> (register address 0) and <code style="color:red">reg1</code> (register address 1)). Color coding indicates the role the signal plays in the circuit: <span style="color:blue">Blue</span> means control, <span style="color:green">Green</span> means an address, and <span style="color:red">Red</span> means data.</p>
+<pl-hidden-hints>
+  <pl-hint hint-name="Register File Circuit">
+    <pl-figure file-name="2x4regfile.png" directory="clientFilesQuestion" width="750" alt="The full alt text is linked below."></pl-figure>
+    <p>
+    <a href="{{ options.client_files_course_url }}/alt_text/regfile_trace.html" target="_blank">Image description</a>
+    </p>
+</pl-hint>
+</pl-hidden-hints>
 
-<p>The timing diagram below first displays the values of the inputs to the register file and the current state of the registers. The value of all inputs  to the register file are defined. <b>The reset is asynchronous</b>, meaning that it drives the value of all registers to 0 immediately, ignoring the clock. The current state of the registers can change only on the positive clock edge because the D flip-flops that comprise the register can change only on the positive clock edge. In contrast, <code>rdataA</code> and <code>rdataB</code> can change either in response to changes in the current state of the registers <code>reg0</code> and <code>reg1</code> or in response to change in the addresses <code>raddrA</code> and <code>raddrB</code> respectively. See the circuit from the previous question to better understand if you need to.</p>
-<p>Determine how the state of the registers change and how the data sent from the read ports change as the inputs change.</p>
+<ul>
+    <li>The reset is <b>asynchronous</b></li>
+    <li>The current state of the registers <code style="color:red">reg0</code> and <code style="color:red">reg1</code> can change only on the positive clock edge</li>
+    <li><code style="color:red">rdataA</code> and <code style="color:red">rdataB</code> can change either in response to <ul>
+    <li>changes in the current state of the registers <code style="color:red">reg0</code> and <code style="color:red">reg1</code></li>
+    <li>or in response to change in the addresses <code style="color:green">raddrA</code> and <code style="color:green">raddrB</code> (i.e., where data is being read from).</li>
+    </ul>
+    </li>
+</ul>
 
-<p>Enter all answers as a single hex digit.</p>
+<p>Complete the timing diagram below</p>
 </pl-question-panel>
 
 <pl-waveform
     answers-name="regwrite"
-    label="Register file reads and writes"
     hscale="2.5"
     feedback="cell"
     input-mode="text"

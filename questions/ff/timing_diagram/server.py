@@ -43,13 +43,13 @@ def generate(data):
       Q_vals.append(Q)
 
   data["params"]["dff_signals"] = [
-    {"name": "clk", "wave": "lP......", "editable": False},
-    {"name": "D", "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
+    {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "P.......", "editable": False},
+    {"name": ["tspan", {"class": "error h4"}, "D"], "wave": _encode_binary(D_vals), "period": 0.5, "editable": False},
     {
-      "name": "Q",
-      "initial": "0",
+      "name": ["tspan", {"class": "error h4"}, "Q"],
+      "start_values": ["0"],
       "editable": True,
-      "correct_answers": Q_vals,
+      "values": Q_vals,
       "period": 1,
     },
     ]

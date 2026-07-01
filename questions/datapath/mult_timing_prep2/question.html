@@ -1,4 +1,3 @@
-<script>$(() => WaveDrom.ProcessAll());</script>
 <pl-question-panel>
 <p>Imagine the following C code is running on an unknown architecture that is able to execute many instructions in parallel (this may or may not be realistic).</p>
 <pl-code language="c++">
@@ -27,49 +26,13 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
 
 </pl-question-panel>
 
-<pl-overlay width="800" height="225" clip="false">
-  <pl-background>
-    <script type="WaveDrom">
-    {{{params.waveform}}}
-    </script>
-  </pl-background>
-  <pl-location left="210" top="125" halign="left">
-      <pl-string-embed answers-name="A1" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="210" top="155" halign="left">
-      <pl-string-embed answers-name="B1" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x?"></pl-string-embed>
-  </pl-location>
-  <pl-location left="210" top="185" halign="left">
-      <pl-string-embed answers-name="P1" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="290" top="125" halign="left">
-      <pl-string-embed answers-name="A2" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="290" top="155" halign="left">
-      <pl-string-embed answers-name="B2" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x?"></pl-string-embed>
-  </pl-location>
-  <pl-location left="290" top="185" halign="left">
-      <pl-string-embed answers-name="P2" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="370" top="125" halign="left">
-      <pl-string-embed answers-name="A3" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="370" top="155" halign="left">
-      <pl-string-embed answers-name="B3" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x?"></pl-string-embed>
-  </pl-location>
-  <pl-location left="370" top="185" halign="left">
-      <pl-string-embed answers-name="P3" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="450" top="125" halign="left">
-      <pl-string-embed answers-name="A4" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-  <pl-location left="450" top="155" halign="left">
-      <pl-string-embed answers-name="B4" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x?"></pl-string-embed>
-  </pl-location>
-  <pl-location left="450" top="185" halign="left">
-      <pl-string-embed answers-name="P4" display="inline" remove-spaces="true" ignore-case="true" size="50" allow-blank="true" show-help-text="false" placeholder="0x??"></pl-string-embed>
-  </pl-location>
-</pl-overlay>
+<pl-waveform
+    answers-name="waveform"
+    hscale="2"
+    feedback="cell"
+    input-mode="text"
+    signals-param="waveform">
+</pl-waveform>
 
 <p>Convert the hexadecimal values of <code>X</code> and <code>Y</code> to decimal.</p>
 

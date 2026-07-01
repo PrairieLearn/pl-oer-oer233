@@ -8,7 +8,7 @@ $(document).ready(function () {
     bindTextInputHints();
     bindTextInputValidation();
 
-    WaveDrom.ProcessAll();
+    renderWaveDromScripts();
 
     $('.pl-waveform').each(function () {
         initContainer(this);
@@ -19,16 +19,13 @@ $(document).ready(function () {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(function () {
             $('.pl-waveform').each(function () {
-                removeOverlays(this, '.pl-waveform-feedback-overlay');
-                removeOverlays(this, '.pl-waveform-diff-marker');
-                removeOverlays(this, '.pl-waveform-row-score-badge');
-                removeOverlays(this, '.pl-waveform-table-score-badge');
-                removeOverlays(this, '.pl-waveform-parse-error');
-                removeOverlays(this, '.pl-waveform-cell-score-badge');
-                removeOverlays(this, '.pl-waveform-input-hint');
-                initContainer(this);
+                reinitContainer(this);
             });
         }, 150);
+    });
+
+    $(document).on('shown.bs.collapse shown.bs.tab shown.bs.modal', function (event) {
+        initVisibleWaveforms(event.target);
     });
 });
 
@@ -38,6 +35,10 @@ $(document).ready(function () {
 // ═══════════════════════════════════════════════════════════════════════════
 
 var DEFAULT_ALLOWED_VALUES = ['0', '1', 'x'];
+var DEFAULT_SIGNAL_LABEL_HEIGHT = 22;
+var SIGNAL_ROW_VERTICAL_PADDING = 16;
+var FEEDBACK_STATE_CLASSES = 'pl-waveform-correct pl-waveform-incorrect pl-waveform-unanswered pl-waveform-control-error pl-waveform-invalid'.split(' ');
+var GENERATED_OVERLAY_SELECTOR = '.pl-waveform-feedback-overlay, .pl-waveform-diff-marker, .pl-waveform-row-score-badge, .pl-waveform-element-score-badge, .pl-waveform-parse-error, .pl-waveform-parse-error-summary, .pl-waveform-cell-score-badge, .pl-waveform-input-hint, .pl-waveform-bus-label-slot';
 
 /** Normalize a raw value for comparison. */
 function normalizeRawValue(value) {
@@ -46,10 +47,21 @@ function normalizeRawValue(value) {
 }
 
 /** Normalize a value against a set of allowed values. */
-function normalizeEditableValue(value, allowedValues) {
+function normalizeEditableValue(value, allowedValues, busWidth) {
     var normalized = normalizeRawValue(value);
     if (normalized === '') return '';
     var allowed = allowedValues || DEFAULT_ALLOWED_VALUES;
+    if (busWidth) {
+        var displayed = String(value).trim();
+        if (displayed.length !== busWidth) return '';
+        var chars = [];
+        for (var charIdx = 0; charIdx < displayed.length; charIdx += 1) {
+            var canonical = normalizeEditableValue(displayed.charAt(charIdx), allowed, null);
+            if (canonical === '') return '';
+            chars.push(canonical);
+        }
+        return chars.join('');
+    }
     for (var idx = 0; idx < allowed.length; idx += 1) {
         if (normalizeRawValue(allowed[idx]) === normalized) {
             return String(allowed[idx]);
@@ -62,8 +74,10 @@ function normalizeEditableValue(value, allowedValues) {
 function getAllowedValues(controlOrRow) {
     if (!controlOrRow) return DEFAULT_ALLOWED_VALUES.slice();
     try {
-        var raw = controlOrRow.getAttribute('data-allowed-values');
-        var parsed = JSON.parse(raw || JSON.stringify(DEFAULT_ALLOWED_VALUES));
+        var parsed = controlOrRow.allowed_values;
+        if (!Array.isArray(parsed) && typeof controlOrRow.getAttribute === 'function') {
+            parsed = JSON.parse(controlOrRow.getAttribute('data-allowed-values') || JSON.stringify(DEFAULT_ALLOWED_VALUES));
+        }
         if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_ALLOWED_VALUES.slice();
         var seen = {};
         return parsed.map(function (value) {
@@ -79,7 +93,18 @@ function getAllowedValues(controlOrRow) {
     }
 }
 
-/** Convert SVG-local coordinates into page coordinates. */
+/** Read a positive fixed bus width from a control or row model when present. */
+function getBusWidth(controlOrRow) {
+    if (!controlOrRow) return null;
+    var raw = controlOrRow.bus_width;
+    if (raw === undefined && typeof controlOrRow.getAttribute === 'function') {
+        raw = controlOrRow.getAttribute('data-bus-width');
+    }
+    var width = parseInt(raw, 10);
+    return Number.isFinite(width) && width > 0 ? width : null;
+}
+
+/** Convert SVG node-local coordinates into SVG viewport coordinates. */
 function toSVGPixels(svg, el, localX, localY) {
     try {
         var pt = svg.createSVGPoint();
@@ -94,23 +119,39 @@ function toSVGPixels(svg, el, localX, localY) {
     }
 }
 
+/** Convert SVG-local coordinates into container-local coordinates. */
+function toContainerPixels(svg, container, el, localX, localY) {
+    var pt = toSVGPixels(svg, el, localX, localY);
+    if (!pt) return null;
+
+    var svgRect = svg.getBoundingClientRect();
+    var containerRect = container.getBoundingClientRect();
+    return {
+        x: pt.x + svgRect.left - containerRect.left,
+        y: pt.y + svgRect.top - containerRect.top
+    };
+}
+
 /** Measure tick and signal positions from the rendered WaveDrom SVG. */
 function measureSVGPositions(container, signalNames) {
     var svg = container.querySelector('svg');
     if (!svg) return null;
 
-    var signalSet = new Set(signalNames);
     var tickXMap = {};
     var tickYMap = {};
-    var signalYMap = {};
+    var rows = measureWaveLaneRows(svg, container);
+    var rowMeasurements = mapSignalsToWaveLaneRows(container, signalNames, rows);
+    var signalYMap = rowMeasurements.signalYMap;
+    var signalBoundsMap = rowMeasurements.signalBoundsMap;
 
     Array.from(svg.querySelectorAll('text')).forEach(function (t) {
         var txt = t.textContent.trim();
+        var insideLane = !!(t.closest && t.closest('[id^="wavelane_"]'));
 
-        if (/^\d+$/.test(txt)) {
+        if (/^\d+$/.test(txt) && !insideLane) {
             try {
                 var bbox = t.getBBox();
-                var pt = toSVGPixels(svg, t, bbox.x + bbox.width / 2, bbox.y);
+                var pt = toContainerPixels(svg, container, t, bbox.x + bbox.width / 2, bbox.y);
                 var tickNum = parseInt(txt, 10);
                 if (pt && (tickYMap[tickNum] === undefined || pt.y < tickYMap[tickNum])) {
                     tickXMap[tickNum] = pt.x;
@@ -118,14 +159,6 @@ function measureSVGPositions(container, signalNames) {
                 }
             } catch (e) { /* skip */ }
             return;
-        }
-
-        if (signalSet.has(txt)) {
-            try {
-                var bbox2 = t.getBBox();
-                var pt2 = toSVGPixels(svg, t, bbox2.x, bbox2.y + bbox2.height / 2);
-                if (pt2) signalYMap[txt] = pt2.y;
-            } catch (e) { /* skip */ }
         }
     });
 
@@ -138,7 +171,119 @@ function measureSVGPositions(container, signalNames) {
     container.style.position = 'relative';
     container.style.display = 'inline-block';
 
-    return { tickXMap: tickXMap, signalYMap: signalYMap, sortedTicks: sortedTicks, unitWidth: unitWidth };
+    return {
+        tickXMap: tickXMap,
+        signalYMap: signalYMap,
+        signalBoundsMap: signalBoundsMap,
+        waveLaneRows: rows,
+        sortedTicks: sortedTicks,
+        unitWidth: unitWidth
+    };
+}
+
+/** Return whether an SVG node is one full WaveDrom row group. */
+function isWaveLaneRow(node) {
+    return !!(node && node.id && /^wavelane_\d+_\d+$/.test(node.id));
+}
+
+/** Measure full WaveDrom row groups, excluding nested draw groups and data labels. */
+function measureWaveLaneRows(svg, container) {
+    return Array.from(svg.querySelectorAll('[id^="wavelane_"]'))
+        .filter(isWaveLaneRow)
+        .map(function (lane) {
+            try {
+                var match = lane.id.match(/^wavelane_(\d+)_(\d+)$/);
+                var laneBox = lane.getBBox();
+                var top = toContainerPixels(svg, container, lane, laneBox.x, laneBox.y);
+                var bottom = toContainerPixels(svg, container, lane, laneBox.x, laneBox.y + laneBox.height);
+                if (!match || !top || !bottom || laneBox.height <= 0) return null;
+                return {
+                    node: lane,
+                    rowIndex: parseInt(match[1], 10),
+                    diagramIndex: parseInt(match[2], 10),
+                    top: Math.min(top.y, bottom.y),
+                    bottom: Math.max(top.y, bottom.y)
+                };
+            } catch (e) {
+                return null;
+            }
+        })
+        .filter(function (row) { return row !== null; })
+        .sort(function (a, b) {
+            return a.diagramIndex - b.diagramIndex || a.rowIndex - b.rowIndex;
+        });
+}
+
+/** Map editable signal names to measured rows using the WaveDrom model order. */
+function mapSignalsToWaveLaneRows(container, signalNames, rows) {
+    var signalSet = new Set(signalNames);
+    var signalYMap = {};
+    var signalBoundsMap = {};
+    var model = getBaseWaveDromModel(container);
+
+    if (model && Array.isArray(model.signal)) {
+        model.signal.forEach(function (signal, idx) {
+            var row = rows[idx];
+            var label = signal ? nameText(signal.name) : '';
+            if (!row || !signalSet.has(label) || signalBoundsMap[label]) return;
+            setSignalRowMeasurement(signalYMap, signalBoundsMap, label, row);
+        });
+    }
+
+    rows.forEach(function (row) {
+        var label = directWaveLaneLabel(row.node);
+        if (!signalSet.has(label) || signalBoundsMap[label]) return;
+        setSignalRowMeasurement(signalYMap, signalBoundsMap, label, row);
+    });
+
+    return { signalYMap: signalYMap, signalBoundsMap: signalBoundsMap };
+}
+
+/** Return the direct signal-label text for a WaveDrom row, preserving spaces. */
+function directWaveLaneLabel(lane) {
+    if (!lane) return '';
+    for (var idx = 0; idx < lane.children.length; idx += 1) {
+        var child = lane.children[idx];
+        if (child && child.tagName && child.tagName.toLowerCase() === 'text') {
+            return child.textContent;
+        }
+    }
+    return '';
+}
+
+/** Store a measured row under one signal label. */
+function setSignalRowMeasurement(signalYMap, signalBoundsMap, label, row) {
+    var top = row.top;
+    var bottom = row.bottom;
+    signalYMap[label] = (top + bottom) / 2;
+    signalBoundsMap[label] = {
+        top: top,
+        bottom: bottom,
+        height: bottom - top
+    };
+}
+
+/** Draw bus labels that PL owns instead of WaveDrom.
+ *
+ * WaveDrom centers labels over bus transitions. Editable bus rows sometimes
+ * need labels centered on individual cells while the bus itself stays held.
+ * Python omits those labels from WaveDrom data and sends explicit slots here.
+ */
+function renderBusLabelSlots(container, measurements, slots) {
+    if (!measurements || !Array.isArray(slots)) return;
+
+    slots.forEach(function (slot) {
+        var sigY = measurements.signalYMap[slot.signal_name];
+        var centerX = getSlotCenterX(measurements, slot.abs_index, slot.period, slot.cycle_num);
+        if (sigY === undefined || centerX === null || slot.value === undefined || slot.value === null) return;
+
+        var label = document.createElement('div');
+        label.className = 'pl-waveform-bus-label-slot';
+        label.textContent = String(slot.value);
+        label.style.left = Math.round(centerX) + 'px';
+        label.style.top = Math.round(sigY) + 'px';
+        container.appendChild(label);
+    });
 }
 
 /** Remove all overlay elements matching a selector from a container. */
@@ -146,6 +291,69 @@ function removeOverlays(container, selector) {
     Array.from(container.querySelectorAll(selector)).forEach(function (el) {
         el.remove();
     });
+}
+
+/** Remove all generated overlays from a waveform container. */
+function clearGeneratedOverlays(container) {
+    removeOverlays(container, GENERATED_OVERLAY_SELECTOR);
+}
+
+/** Clear feedback state classes from a question control. */
+function clearFeedbackClasses(control) {
+    control.classList.remove.apply(control.classList, FEEDBACK_STATE_CLASSES);
+}
+
+/** Return whether a waveform can currently be measured. */
+function isMeasurableWaveform(container) {
+    if (!container || !container.isConnected) return false;
+
+    var rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+
+    var svg = container.querySelector('svg');
+    if (!svg) return true;
+
+    var svgRect = svg.getBoundingClientRect();
+    return svgRect.width > 0 && svgRect.height > 0;
+}
+
+/** Mark a hidden waveform for initialization once it becomes visible. */
+function deferUntilVisible(container) {
+    container.setAttribute('data-pl-waveform-pending-init', 'true');
+
+    if (typeof ResizeObserver !== 'undefined' && !container._plWaveformResizeObserver) {
+        container._plWaveformResizeObserver = new ResizeObserver(function () {
+            // Avoid re-rendering on overlay size changes after the hidden panel has initialized.
+            if (container.getAttribute('data-pl-waveform-pending-init') === 'true' &&
+                isMeasurableWaveform(container)) {
+                reinitContainer(container);
+            }
+        });
+        container._plWaveformResizeObserver.observe(container);
+    }
+}
+
+/** Initialize all measurable waveforms inside a root node. */
+function initVisibleWaveforms(root) {
+    var scope = root || document;
+    var containers = [];
+
+    if (scope.classList && scope.classList.contains('pl-waveform')) {
+        containers.push(scope);
+    }
+    containers = containers.concat(Array.from(scope.querySelectorAll ? scope.querySelectorAll('.pl-waveform') : []));
+
+    containers.forEach(function (container) {
+        if (container.getAttribute('data-pl-waveform-pending-init') === 'true' || isMeasurableWaveform(container)) {
+            reinitContainer(container);
+        }
+    });
+}
+
+/** Clear generated UI and initialize a waveform from current geometry. */
+function reinitContainer(container) {
+    clearGeneratedOverlays(container);
+    initContainer(container);
 }
 
 /** Parse a slot period, falling back to a default when needed. */
@@ -190,6 +398,29 @@ function getTickSpanBounds(measurements) {
     };
 }
 
+/** Return the measured vertical bounds for a signal row. */
+function getSignalRowBounds(measurements, signalName, fallbackY, fallbackHeight) {
+    var minHeight = fallbackHeight || 34;
+    var bounds = measurements && measurements.signalBoundsMap && measurements.signalBoundsMap[signalName];
+    if (bounds && Number.isFinite(bounds.top) && Number.isFinite(bounds.bottom) && bounds.bottom > bounds.top) {
+        var paddedHeight = bounds.height > DEFAULT_SIGNAL_LABEL_HEIGHT
+            ? Math.max(minHeight, bounds.height + SIGNAL_ROW_VERTICAL_PADDING)
+            : minHeight;
+        var center = (bounds.top + bounds.bottom) / 2;
+        return {
+            top: center - paddedHeight / 2,
+            bottom: center + paddedHeight / 2,
+            height: paddedHeight
+        };
+    }
+
+    return {
+        top: fallbackY - minHeight / 2,
+        bottom: fallbackY + minHeight / 2,
+        height: minHeight
+    };
+}
+
 /** Compute the left and right bounds covered by a row's editable cells. */
 function computeRowBoundsFromCells(cells, firstTickX, unitWidth, fallbackPeriod) {
     if (!Array.isArray(cells) || cells.length === 0 || !Number.isFinite(firstTickX) || !Number.isFinite(unitWidth)) {
@@ -219,12 +450,12 @@ function computeRowBoundsFromCells(cells, firstTickX, unitWidth, fallbackPeriod)
     return { left: minLeft, right: maxRight };
 }
 
-/** Clear transient feedback styling from a question container. */
-function clearQuestionFeedbackState(container) {
+/** Clear transient feedback styling from a waveform container. */
+function clearScoreFeedbackState(container) {
     removeOverlays(container, '.pl-waveform-cell-score-badge');
 
     getQuestionControls(container).forEach(function (control) {
-        control.classList.remove('pl-waveform-correct', 'pl-waveform-incorrect', 'pl-waveform-unanswered', 'pl-waveform-control-error', 'pl-waveform-invalid');
+        clearFeedbackClasses(control);
     });
 
     Array.from(container.querySelectorAll('.pl-waveform-editor-row')).forEach(function (row) {
@@ -235,6 +466,72 @@ function clearQuestionFeedbackState(container) {
 /** Return the interactive controls currently rendered in a question. */
 function getQuestionControls(container) {
     return Array.from(container.querySelectorAll('.pl-waveform-question-control'));
+}
+
+/** Return the visible text represented by a WaveDrom name value. */
+function nameText(value) {
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+        return String(value);
+    }
+    if (!Array.isArray(value)) return '';
+
+    var children = value;
+    if (value.length > 0 && typeof value[0] === 'string') {
+        children = value.slice(1);
+    }
+    if (children.length > 0 && Object.prototype.toString.call(children[0]) === '[object Object]') {
+        children = children.slice(1);
+    }
+    return children.map(nameText).join('');
+}
+
+/** Add WaveDrom label-width metadata for formatted array names. */
+function prepareWaveDromName(name) {
+    if (!Array.isArray(name)) return;
+
+    var text = nameText(name);
+    Object.defineProperty(name, 'textWidth', {
+        value: Math.max(1, text.length * 8),
+        configurable: true
+    });
+}
+
+/** Add WaveDrom-compatible width metadata to all signal names in a model. */
+function prepareWaveDromModel(model) {
+    if (!model || !Array.isArray(model.signal)) return model;
+    model.signal.forEach(function (signal) {
+        if (signal && typeof signal === 'object' && !Array.isArray(signal)) {
+            prepareWaveDromName(signal.name);
+        }
+    });
+    return model;
+}
+
+/** Render the WaveDrom scripts owned by this waveform. */
+function renderWaveDromScripts() {
+    $('.pl-waveform script[type="WaveDrom"]').each(function (idx) {
+        var script = this;
+        var displayId = 'WaveDrom_Display_' + idx;
+        script.id = 'InputJSON_' + idx;
+
+        if (!document.getElementById(displayId)) {
+            var display = document.createElement('div');
+            display.id = displayId;
+            script.parentNode.insertBefore(display, script);
+        }
+
+        try {
+            var model = prepareWaveDromModel(JSON.parse(script.textContent || '{}'));
+            var container = script.closest('.pl-waveform');
+            if (container && !container._plWaveformBaseModel) {
+                container._plWaveformBaseModel = cloneJSON(model);
+            }
+            WaveDrom.RenderWaveForm(idx, model, 'WaveDrom_Display_');
+        } catch (e) {
+            console.error('pl-waveform: could not render WaveDrom model', e);
+        }
+    });
 }
 
 /** Return the stable key used to identify a rendered control. */
@@ -256,30 +553,10 @@ function getEditableSignals(container) {
     }
 }
 
-/** Return the per-container map of cells touched by the student. */
-function getTouchedCellMap(container) {
-    if (!container._plWaveformTouchedCells) {
-        container._plWaveformTouchedCells = {};
-    }
-    return container._plWaveformTouchedCells;
-}
-
-/** Mark an editable cell as touched. */
-function markCellTouched(container, key) {
-    if (!container || !key) return;
-    getTouchedCellMap(container)[key] = true;
-}
-
-/** Check whether an editable cell has been touched. */
-function isCellTouched(container, key) {
-    if (!container || !key) return false;
-    return !!getTouchedCellMap(container)[key];
-}
-
 /** Sync a rendered hit target's metadata and CSS state. */
 function updateHitTargetMetadata(target, value) {
     var allowedValues = getAllowedValues(target);
-    var normalized = normalizeEditableValue(value, allowedValues);
+    var normalized = normalizeEditableValue(value, allowedValues, getBusWidth(target));
     var humanValue = normalized || 'unanswered';
     var baseLabel = target.dataset.baseAriaLabel || target.getAttribute('aria-label') || 'Waveform answer';
     target.dataset.baseAriaLabel = baseLabel;
@@ -306,15 +583,56 @@ function parseJsonScript(container, selector, fallback) {
     }
 }
 
+/** Parse JSON from a data attribute, falling back on invalid input. */
+function parseJsonAttribute(node, attributeName, fallback) {
+    try {
+        var raw = node.getAttribute(attributeName);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
 /** Deep-clone a JSON-compatible value. */
 function cloneJSON(value) {
     return JSON.parse(JSON.stringify(value));
 }
 
+/** Build a lookup table for row cells by absolute waveform index. */
+function cellsByAbsIndex(rowModel) {
+    var cells = {};
+    (rowModel.cells || []).forEach(function (cell) {
+        cells[cell.abs_index] = cell;
+    });
+    return cells;
+}
+
+/** Apply absolute box geometry to a positioned node. */
+function setBoxGeometry(node, left, top, width, height) {
+    node.style.left = Math.round(left) + 'px';
+    node.style.top = Math.round(top) + 'px';
+    node.style.width = Math.round(width) + 'px';
+    node.style.height = Math.round(height) + 'px';
+}
+
+/** Stable map key for signal/cycle metadata. */
+function signalCycleKey(signalName, cycleNum) {
+    return signalName + '|' + cycleNum;
+}
+
+/** Build a lookup for cell metadata keyed by signal and cycle. */
+function cellsBySignalCycle(cells) {
+    var byKey = {};
+    (cells || []).forEach(function (cell) {
+        byKey[signalCycleKey(cell.signal_name, cell.cycle_num)] = cell;
+    });
+    return byKey;
+}
+
 /** Return the cached base WaveDrom model for a container. */
 function getBaseWaveDromModel(container) {
     if (!container._plWaveformBaseModel) {
-        container._plWaveformBaseModel = parseJsonScript(container, '.pl-waveform-base-model', null);
+        container._plWaveformBaseModel = parseJsonScript(container, 'script[type="WaveDrom"]', null);
     }
     return container._plWaveformBaseModel ? cloneJSON(container._plWaveformBaseModel) : null;
 }
@@ -327,117 +645,101 @@ function getEditableRowModels(container) {
     return container._plWaveformEditableRows;
 }
 
-/** Return the embedded WaveDrom script for a container. */
-function getWaveDromScript(container) {
-    return container.querySelector('script[type="WaveDrom"]');
-}
-
-/** Extract the WaveDrom render index from the embedded script id. */
-function getWaveDromIndex(container) {
-    var script = getWaveDromScript(container);
-    if (!script || !script.id) return null;
-    var match = script.id.match(/^InputJSON_(\d+)$/);
-    return match ? Number(match[1]) : null;
-}
-
 /** Re-render a WaveDrom model into the existing output slot. */
 function rerenderWaveDrom(container, model) {
-    var script = getWaveDromScript(container);
-    var index = getWaveDromIndex(container);
-    if (!script || index === null || !model) return;
+    var script = container.querySelector('script[type="WaveDrom"]');
+    var match = script && script.id && script.id.match(/^InputJSON_(\d+)$/);
+    if (!script || !match || !model) return;
 
     script.textContent = JSON.stringify(model);
-    WaveDrom.RenderWaveForm(index, model, 'WaveDrom_Display_');
+    WaveDrom.RenderWaveForm(Number(match[1]), prepareWaveDromModel(model), 'WaveDrom_Display_');
 }
 
-/** Find a signal entry by name within a WaveDrom model. */
+/** Find a signal entry by display name within a WaveDrom model. */
 function findWaveDromSignal(model, signalName) {
-    if (!model || !Array.isArray(model.signal)) return null;
+    var signalIndex = findWaveDromSignalIndex(model, signalName);
+    return signalIndex >= 0 ? model.signal[signalIndex] : null;
+}
+
+/** Find the index of a signal entry by display name within a WaveDrom model. */
+function findWaveDromSignalIndex(model, signalName) {
+    if (!model || !Array.isArray(model.signal)) return -1;
     for (var idx = 0; idx < model.signal.length; idx += 1) {
-        if (model.signal[idx] && model.signal[idx].name === signalName) {
-            return model.signal[idx];
+        if (model.signal[idx] && JSON.stringify(model.signal[idx].name) === JSON.stringify(signalName)) {
+            return idx;
         }
     }
-    return null;
+    return -1;
 }
 
 /** Resolve the current value for a rendered cell or hidden input. */
-function getControlValue(container, cell, allowedValues) {
+function getControlValue(container, cell, allowedValues, busWidth) {
     var hiddenInput = document.getElementById('pl-wf-hidden-' + cell.key);
     var control = hiddenInput || getQuestionControls(container).find(function (candidate) {
         return getControlKey(candidate) === cell.key;
     });
     if (!control) return '';
-    return normalizeEditableValue(control.value || control.getAttribute('data-value'), allowedValues);
+    return normalizeEditableValue(control.value || control.getAttribute('data-value'), allowedValues, busWidth);
 }
 
-/** Apply editable row values back onto the underlying WaveDrom signal. */
-function applyEditableRowToSignal(container, signalModel, rowModel) {
-    if (!signalModel || !rowModel) return;
+/** Apply editable bus cell values to a WaveDrom wave/data pair. */
+function buildEditableBusWave(container, rowModel, waveChars, cellMap, allowedValues, busWidth) {
+    var dataValues = [];
+    var prevBusValue = null;
+    var fixedData = Array.isArray(rowModel.data) ? rowModel.data.slice() : [];
+    var fixedDataIdx = 0;
+    var showEditableBusLabels = getInputMode(container) !== 'text';
 
-    var waveChars = String(rowModel.wave || '').split('');
-    var cellsByAbsIndex = {};
-    var allowedValues = rowModel.allowed_values || DEFAULT_ALLOWED_VALUES;
-    rowModel.cells.forEach(function (cell) {
-        cellsByAbsIndex[cell.abs_index] = cell;
-    });
+    var renderedWave = waveChars.map(function (ch, absIndex) {
+        var cell = cellMap[absIndex];
+        if (cell) {
+            var busValue = getControlValue(container, cell, allowedValues, busWidth);
+            if (busValue === '') {
+                prevBusValue = null;
+                return 'x';
+            }
+            if (!showEditableBusLabels) {
+                var hiddenChar = prevBusValue !== null && busValue === prevBusValue ? '.' : '=';
+                prevBusValue = busValue;
+                return hiddenChar;
+            }
+            if (prevBusValue !== null && busValue === prevBusValue) return '.';
+            dataValues.push(busValue);
+            prevBusValue = busValue;
+            return '=';
+        }
 
-    if (rowModel.is_bus) {
-        var dataValues = [];
-        var prevBusValue = null;
-        var fixedData = Array.isArray(signalModel.data) ? signalModel.data.slice() : [];
-        var fixedDataIdx = 0;
-
-        waveChars = waveChars.map(function (ch, absIndex) {
-            var cell = cellsByAbsIndex[absIndex];
-            if (cell) {
-                var busValue = getControlValue(container, cell, allowedValues);
-                if (busValue === '') {
-                    prevBusValue = null;
-                    return 'x';
-                }
-                if (prevBusValue !== null && busValue === prevBusValue) {
+        if (ch === '=') {
+            var fixedVal = fixedData[fixedDataIdx++];
+            if (fixedVal !== undefined) {
+                if (prevBusValue !== null && fixedVal === prevBusValue) {
+                    prevBusValue = fixedVal;
                     return '.';
                 }
-                dataValues.push(busValue);
-                prevBusValue = busValue;
-                return '=';
-            }
-
-            if (ch === '=') {
-                // Fixed (non-editable) bus slot: carry original data value through.
-                var fixedVal = fixedData[fixedDataIdx++];
-                if (fixedVal !== undefined) {
-                    if (prevBusValue !== null && fixedVal === prevBusValue) {
-                        prevBusValue = fixedVal;
-                        return '.';
-                    }
-                    dataValues.push(fixedVal);
-                    prevBusValue = fixedVal;
-                } else {
-                    prevBusValue = null;
-                }
-            } else if (ch === 'x') {
+                if (showEditableBusLabels) dataValues.push(fixedVal);
+                prevBusValue = fixedVal;
+            } else {
                 prevBusValue = null;
             }
-            return ch;
-        });
+        } else if (ch === 'x') {
+            prevBusValue = null;
+        }
+        return ch;
+    });
 
-        signalModel.wave = waveChars.join('');
-        if (getInputMode(container) === 'text') delete signalModel.data;
-        else if (dataValues.length > 0) signalModel.data = dataValues;
-        else delete signalModel.data;
-        return;
-    }
+    return { wave: renderedWave.join(''), data: dataValues };
+}
 
+/** Apply editable digital cell values to a WaveDrom wave string. */
+function buildEditableDigitalWave(container, rowModel, waveChars, cellMap, allowedValues, busWidth) {
     var prevValue = null;
-    waveChars = waveChars.map(function (ch, absIndex) {
-        var cell = cellsByAbsIndex[absIndex];
+    return waveChars.map(function (ch, absIndex) {
+        var cell = cellMap[absIndex];
         if (cell) {
-            var value = getControlValue(container, cell, allowedValues) || 'x';
+            var value = getControlValue(container, cell, allowedValues, busWidth) || 'x';
             if (value !== 'x' && value === prevValue) return '.';
             // Reset prevValue on 'x' so the next cell always emits a full
-            // character rather than '.'. Without this, a sequence like 0→x→0
+            // character rather than '.'. Without this, a sequence like 0->x->0
             // would produce '0x.' (extending the x) instead of '0x0'.
             prevValue = (value !== 'x') ? value : null;
             return value;
@@ -445,8 +747,34 @@ function applyEditableRowToSignal(container, signalModel, rowModel) {
 
         if (ch !== '.') prevValue = ch;
         return ch;
-    });
-    signalModel.wave = waveChars.join('');
+    }).join('');
+}
+
+/** Apply editable row values back onto the underlying WaveDrom signal. */
+function applyEditableRowToSignal(container, signalModel, rowModel) {
+    if (!signalModel || !rowModel) return;
+
+    signalModel.wave = rowModel.wave;
+    if (Array.isArray(rowModel.data) && rowModel.data.length > 0) {
+        signalModel.data = rowModel.data.slice();
+    } else {
+        delete signalModel.data;
+    }
+
+    var waveChars = String(rowModel.wave || '').split('');
+    var cellMap = cellsByAbsIndex(rowModel);
+    var allowedValues = getAllowedValues(rowModel);
+    var busWidth = getBusWidth(rowModel);
+
+    if (rowModel.is_bus) {
+        var bus = buildEditableBusWave(container, rowModel, waveChars, cellMap, allowedValues, busWidth);
+        signalModel.wave = bus.wave;
+        if (bus.data.length > 0) signalModel.data = bus.data;
+        else delete signalModel.data;
+        return;
+    }
+
+    signalModel.wave = buildEditableDigitalWave(container, rowModel, waveChars, cellMap, allowedValues, busWidth);
 }
 
 /** Recompute the question WaveDrom model after an edit. */
@@ -456,7 +784,7 @@ function updateQuestionWaveDrom(container) {
     if (!model) return;
 
     getEditableRowModels(container).forEach(function (rowModel) {
-        applyEditableRowToSignal(container, findWaveDromSignal(model, rowModel.signal_name), rowModel);
+        applyEditableRowToSignal(container, findWaveDromSignal(model, rowModel.display_name || rowModel.signal_name), rowModel);
     });
 
     rerenderWaveDrom(container, model);
@@ -536,16 +864,13 @@ function bindTextInputValidation() {
         if (isTextInputControlKey(evt.key)) return;
         if (!evt.key || evt.key.length !== 1) return;
 
-        var normalized = normalizeTextInputValue(this, evt.key);
-        if (normalized === null) {
+        var start = this.selectionStart === null ? this.value.length : this.selectionStart;
+        var end = this.selectionEnd === null ? this.value.length : this.selectionEnd;
+        var candidate = this.value.slice(0, start) + evt.key + this.value.slice(end);
+        if (!isAllowedTextInputPrefix(this, candidate)) {
             evt.preventDefault();
             rejectTextInputValue(this);
-            return;
         }
-
-        evt.preventDefault();
-        this.value = normalized;
-        this.dispatchEvent(new Event('input', { bubbles: true }));
     });
 
     $(document).on('paste', '.pl-waveform-proxy[data-allowed-values]', function (evt) {
@@ -553,30 +878,27 @@ function bindTextInputValidation() {
 
         var clipboard = evt.originalEvent && evt.originalEvent.clipboardData;
         var pastedText = clipboard ? clipboard.getData('text') : '';
-        var normalized = normalizeTextInputValue(this, pastedText);
+        var start = this.selectionStart === null ? this.value.length : this.selectionStart;
+        var end = this.selectionEnd === null ? this.value.length : this.selectionEnd;
+        var candidate = this.value.slice(0, start) + pastedText + this.value.slice(end);
 
-        evt.preventDefault();
-        if (normalized === null) {
+        if (!isAllowedTextInputPrefix(this, candidate)) {
+            evt.preventDefault();
             rejectTextInputValue(this);
-            return;
         }
-
-        this.value = normalized;
-        this.dispatchEvent(new Event('input', { bubbles: true }));
     });
 
     $(document).on('input', '.pl-waveform-proxy[data-allowed-values]', function () {
-        var normalized = normalizeTextInputValue(this, this.value);
-        if (normalized === null) {
-            this.value = '';
+        if (!isAllowedTextInputPrefix(this, this.value)) {
             rejectTextInputValue(this);
-            updateQuestionWaveDrom(this.closest('.pl-waveform'));
-            return;
-        }
-        if (this.value !== normalized) {
-            this.value = normalized;
+        } else if (hasValidControlValue(this)) {
+            clearTextInputParseError(this, true);
         }
         updateQuestionWaveDrom(this.closest('.pl-waveform'));
+    });
+
+    $(document).on('blur', '.pl-waveform-proxy[data-allowed-values]', function () {
+        normalizeTextInputOnFocusChange(this);
     });
 }
 
@@ -597,11 +919,51 @@ function isTextInputControlKey(key) {
     ].indexOf(key) !== -1;
 }
 
-/** Normalize a text input value or reject it if it is not allowed. */
-function normalizeTextInputValue(input, value) {
-    if (normalizeRawValue(value) === '') return '';
-    var normalized = normalizeEditableValue(value, getAllowedValues(input));
-    return normalized === '' ? null : normalized;
+/** Return whether a text input value is blank, complete, or an allowed prefix. */
+function isAllowedTextInputPrefix(input, value) {
+    var normalizedRaw = normalizeRawValue(value);
+    if (normalizedRaw === '') return true;
+    var allowedValues = getAllowedValues(input);
+    var busWidth = getBusWidth(input);
+    if (busWidth) {
+        var displayed = String(value).trim();
+        if (displayed.length > busWidth) return false;
+        for (var charIdx = 0; charIdx < displayed.length; charIdx += 1) {
+            if (normalizeEditableValue(displayed.charAt(charIdx), allowedValues, null) === '') return false;
+        }
+        return true;
+    }
+    for (var idx = 0; idx < allowedValues.length; idx += 1) {
+        if (normalizeRawValue(allowedValues[idx]).indexOf(normalizedRaw) === 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Canonicalize a text input value after the student leaves the field. */
+function normalizeTextInputOnFocusChange(input) {
+    if (!input || input.disabled) return;
+
+    var normalizedRaw = normalizeRawValue(input.value);
+    if (normalizedRaw === '') {
+        input.value = '';
+        updateQuestionWaveDrom(input.closest('.pl-waveform'));
+        return;
+    }
+
+    var normalized = normalizeEditableValue(input.value, getAllowedValues(input), getBusWidth(input));
+    if (normalized === '') {
+        showTextInputParseError(input, invalidTextInputMessage(input));
+        updateQuestionWaveDrom(input.closest('.pl-waveform'));
+        return;
+    }
+
+    clearTextInputParseError(input, true);
+    if (input.value !== normalized) {
+        input.value = normalized;
+        updateQuestionWaveDrom(input.closest('.pl-waveform'));
+    }
 }
 
 /** Briefly flag a rejected text input value. */
@@ -612,6 +974,61 @@ function rejectTextInputValue(input) {
     input._plWaveformRejectTimer = setTimeout(function () {
         input.classList.remove('pl-waveform-input-rejected');
     }, 700);
+}
+
+/** Return the invalid-value message for a text input. */
+function invalidTextInputMessage(input) {
+    var busWidth = getBusWidth(input);
+    var label = input.getAttribute('data-allowed-values-label') || getAllowedValues(input).join(', ');
+    if (label === 'hexadecimal' || label === 'binary') {
+        var expected = busWidth ? (busWidth + ' ' + label + ' characters') : label;
+        return 'Invalid value. Expected ' + expected + '.';
+    }
+    if (busWidth) return 'Invalid value. Expected ' + busWidth + ' characters using ' + label + '.';
+    return 'Invalid value. Expected one of: ' + label + '.';
+}
+
+/** Return whether a control currently contains a complete valid value. */
+function hasValidControlValue(control) {
+    return normalizeEditableValue(
+        control.value || control.getAttribute('data-value'),
+        getAllowedValues(control),
+        getBusWidth(control)
+    ) !== '';
+}
+
+/** Return an existing parse-error badge for a text input. */
+function getTextInputParseErrorBadge(input) {
+    var container = input && input.closest('.pl-waveform');
+    var key = input && getControlKey(input);
+    if (!container || !key) return null;
+    return Array.from(container.querySelectorAll('.pl-waveform-parse-error')).find(function (badge) {
+        return badge.getAttribute('data-key') === key;
+    }) || null;
+}
+
+/** Remove persistent parse-error styling from a text input. */
+function clearTextInputParseError(input, clearInvalid) {
+    if (!input) return;
+    input.classList.remove('pl-waveform-control-error');
+    if (clearInvalid) input.classList.remove('pl-waveform-invalid');
+    var badge = getTextInputParseErrorBadge(input);
+    if (badge) badge.remove();
+}
+
+/** Mark a text input with the same parse-error badge used after submission. */
+function showTextInputParseError(input, message) {
+    if (!input) return;
+    var container = input.closest('.pl-waveform');
+    if (!container) return;
+
+    clearTextInputParseError(input);
+    input.classList.add('pl-waveform-control-error');
+
+    var badge = createParseErrorBadge(getControlKey(input), message);
+    positionParseErrorBadge(container, input, badge);
+    container.appendChild(badge);
+    showTimedTextInputHint(input, 1000);
 }
 
 /** Show a hint for a limited amount of time. */
@@ -674,19 +1091,19 @@ function buildToggleEditor(container) {
 
     var baseRows = getEditableRowModels(container);
     var firstTickX = m.tickXMap[m.sortedTicks[0]];
-    var rowHeight = 34;
 
     baseRows.forEach(function (baseRow) {
         var sigY = m.signalYMap[baseRow.signal_name];
         if (sigY === undefined) return;
 
-        var rowElement = createToggleRowElement(container, baseRow, firstTickX, m.unitWidth, rowHeight, sigY);
+        var rowY = getSignalRowBounds(m, baseRow.signal_name, sigY, 34);
+        var rowElement = createToggleRowElement(container, baseRow, firstTickX, m.unitWidth, rowY);
         editorLayer.appendChild(rowElement);
     });
 }
 
 /** Create a toggle-mode row and its interactive cell buttons. */
-function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowHeight, sigY) {
+function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowY) {
     var cellPeriod = rowModel.period || 1;
     var rowBounds = computeRowBoundsFromCells(rowModel.cells, firstTickX, unitWidth, cellPeriod) || {
         left: firstTickX,
@@ -696,10 +1113,8 @@ function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowH
     rowElement.className = 'pl-waveform-editor-row';
     rowElement.setAttribute('data-signal', rowModel.signal_name);
     rowElement.setAttribute('data-allowed-values', JSON.stringify(rowModel.allowed_values || DEFAULT_ALLOWED_VALUES));
-    rowElement.style.left = Math.round(rowBounds.left) + 'px';
-    rowElement.style.top = Math.round(sigY - rowHeight / 2) + 'px';
-    rowElement.style.width = Math.round(rowBounds.right - rowBounds.left) + 'px';
-    rowElement.style.height = rowHeight + 'px';
+    if (rowModel.bus_width) rowElement.setAttribute('data-bus-width', rowModel.bus_width);
+    setBoxGeometry(rowElement, rowBounds.left, rowY.top, rowBounds.right - rowBounds.left, rowY.height);
 
     rowModel.cells.forEach(function (cell) {
         if (!cell.editable) return;
@@ -713,11 +1128,15 @@ function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowH
         hitTarget.setAttribute('data-abs-index', cell.abs_index);
         hitTarget.setAttribute('data-hidden-input-id', 'pl-wf-hidden-' + cell.key);
         hitTarget.setAttribute('data-allowed-values', JSON.stringify(rowModel.allowed_values || DEFAULT_ALLOWED_VALUES));
+        if (rowModel.bus_width) hitTarget.setAttribute('data-bus-width', rowModel.bus_width);
         hitTarget.setAttribute('aria-label', cell.aria_label);
-        hitTarget.style.left = Math.round(firstTickX + (cell.abs_index * unitWidth * cellPeriod) - rowBounds.left) + 'px';
-        hitTarget.style.top = '0';
-        hitTarget.style.width = Math.round(unitWidth * cellPeriod) + 'px';
-        hitTarget.style.height = rowHeight + 'px';
+        setBoxGeometry(
+            hitTarget,
+            firstTickX + (cell.abs_index * unitWidth * cellPeriod) - rowBounds.left,
+            0,
+            unitWidth * cellPeriod,
+            rowY.height
+        );
 
         var hiddenInput = document.getElementById('pl-wf-hidden-' + cell.key);
         if (hiddenInput && hiddenInput.disabled) {
@@ -725,10 +1144,7 @@ function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowH
         }
 
         var initialValue = hiddenInput ? hiddenInput.value : cell.value;
-        if (normalizeEditableValue(initialValue, rowModel.allowed_values || ['0', '1', 'x']) !== '') {
-            markCellTouched(container, cell.key);
-        }
-        if (isCellTouched(container, cell.key)) {
+        if (normalizeEditableValue(initialValue, rowModel.allowed_values || ['0', '1', 'x'], rowModel.bus_width) !== '') {
             hitTarget.setAttribute('data-touched', 'true');
         }
         updateHitTargetMetadata(hitTarget, initialValue);
@@ -743,33 +1159,29 @@ function createToggleRowElement(container, rowModel, firstTickX, unitWidth, rowH
 // .pl-waveform-editor-row div that spans its full editable width, giving the
 // same blue-tinted visual cue as toggle mode without any interactive elements.
 /** Build non-interactive background bands for text-mode editing. */
-function buildTextEditorRowBands(container) {
+function buildTextEditorRowBands(container, measurements) {
     var editorLayer = container.querySelector('.pl-waveform-editor-layer');
     if (!editorLayer) return;
 
     editorLayer.innerHTML = '';
 
-    var editableSignals = getEditableSignals(container);
-    var m = measureSVGPositions(container, editableSignals);
+    var m = measurements || measureSVGPositions(container, getEditableSignals(container));
     if (!m || m.sortedTicks.length === 0) return;
 
     var baseRows = getEditableRowModels(container);
     var tickSpan = getTickSpanBounds(m);
     if (!tickSpan) return;
-    var rowHeight = 34;
 
     baseRows.forEach(function (baseRow) {
         var sigY = m.signalYMap[baseRow.signal_name];
         if (sigY === undefined) return;
         var rowBounds = computeRowBoundsFromCells(baseRow.cells, tickSpan.left, m.unitWidth, baseRow.period) || tickSpan;
+        var rowY = getSignalRowBounds(m, baseRow.signal_name, sigY, 34);
 
         var band = document.createElement('div');
         band.className = 'pl-waveform-editor-row';
         band.setAttribute('data-signal', baseRow.signal_name);
-        band.style.left = Math.round(rowBounds.left) + 'px';
-        band.style.top = Math.round(sigY - rowHeight / 2) + 'px';
-        band.style.width = Math.round(rowBounds.right - rowBounds.left) + 'px';
-        band.style.height = rowHeight + 'px';
+        setBoxGeometry(band, rowBounds.left, rowY.top, rowBounds.right - rowBounds.left, rowY.height);
         editorLayer.appendChild(band);
     });
 }
@@ -778,12 +1190,10 @@ function buildTextEditorRowBands(container) {
 
 /** Advance a toggle cell to the next allowed state. */
 function advanceRenderedCell(control) {
-    var container = control.closest('.pl-waveform');
-    var key = getControlKey(control);
-    var touched = isCellTouched(container, key);
+    var touched = control.getAttribute('data-touched') === 'true';
     var allowedValues = getAllowedValues(control);
     var states = touched ? allowedValues.slice() : [''].concat(allowedValues);
-    var current = normalizeEditableValue(control.getAttribute('data-value'), allowedValues);
+    var current = normalizeEditableValue(control.getAttribute('data-value'), allowedValues, getBusWidth(control));
     var idx = states.indexOf(current);
     if (idx === -1) idx = touched ? -1 : 0;
     setRenderedCellValue(control, states[(idx + 1) % states.length], { markTouched: true });
@@ -794,16 +1204,16 @@ function advanceRenderedCell(control) {
 function setRenderedCellValue(control, value, options) {
     var opts = options || {};
     var allowedValues = getAllowedValues(control);
+    var busWidth = getBusWidth(control);
     var container = control.closest('.pl-waveform');
-    var key = getControlKey(control);
-    if (opts.markTouched && container && key) {
-        markCellTouched(container, key);
+    if (opts.markTouched) {
+        control.setAttribute('data-touched', 'true');
     }
 
-    var touched = isCellTouched(container, key);
-    var normalized = normalizeEditableValue(value, allowedValues);
+    var touched = control.getAttribute('data-touched') === 'true';
+    var normalized = normalizeEditableValue(value, allowedValues, busWidth);
     if (touched && normalized === '') {
-        var current = normalizeEditableValue(control.getAttribute('data-value'), allowedValues);
+        var current = normalizeEditableValue(control.getAttribute('data-value'), allowedValues, busWidth);
         normalized = current || String(allowedValues[0] || '');
     }
 
@@ -813,6 +1223,9 @@ function setRenderedCellValue(control, value, options) {
     }
     control.setAttribute('data-touched', touched ? 'true' : 'false');
     updateHitTargetMetadata(control, normalized);
+    if (hasValidControlValue(control)) {
+        clearTextInputParseError(control, true);
+    }
 
     if (container) {
         updateQuestionWaveDrom(container);
@@ -840,9 +1253,8 @@ function focusAdjacentRenderedCell(control, delta) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /** Position text-mode inputs over the matching waveform slots. */
-function positionTextInputs(container) {
-    var editableSignals = getEditableSignals(container);
-    var m = measureSVGPositions(container, editableSignals);
+function positionTextInputs(container, measurements) {
+    var m = measurements || measureSVGPositions(container, getEditableSignals(container));
     if (!m || m.sortedTicks.length === 0) return;
 
     var inputH = 22;
@@ -852,7 +1264,8 @@ function positionTextInputs(container) {
         var sigY = m.signalYMap[sigName];
         var slotPeriod = getSlotPeriod(inp.getAttribute('data-period'), 1);
         var slotWidth = m.unitWidth * slotPeriod;
-        var inputW = Math.max(24, Math.min(44, Math.round(slotWidth - 8)));
+        var contentW = getBusWidth(inp) ? (getBusWidth(inp) * 12 + 16) : 44;
+        var inputW = Math.max(24, Math.min(Math.max(44, contentW), Math.round(slotWidth - 8)));
         var centreX = getSlotCenterX(
             m,
             inp.getAttribute('data-abs-index'),
@@ -869,10 +1282,7 @@ function positionTextInputs(container) {
         }
 
         inp.style.position = 'absolute';
-        inp.style.left = Math.round(centreX - inputW / 2) + 'px';
-        inp.style.top = Math.round(sigY - inputH / 2) + 'px';
-        inp.style.width = inputW + 'px';
-        inp.style.height = inputH + 'px';
+        setBoxGeometry(inp, centreX - inputW / 2, sigY - inputH / 2, inputW, inputH);
         inp.style.margin = '0';
         inp.style.visibility = 'visible';
         inp.style.display = 'inline-block';
@@ -886,6 +1296,13 @@ function positionTextInputs(container) {
 
 /** Initialize a waveform container for its current panel state. */
 function initContainer(container) {
+    if (!isMeasurableWaveform(container)) {
+        deferUntilVisible(container);
+        return;
+    }
+
+    container.removeAttribute('data-pl-waveform-pending-init');
+
     var panel = container.getAttribute('data-panel') || '';
     var inputMode = getInputMode(container);
 
@@ -893,19 +1310,23 @@ function initContainer(container) {
         if (inputMode === 'toggle') {
             buildToggleEditor(container);
         } else {
-            positionTextInputs(container);
-            buildTextEditorRowBands(container);
+            var measurements = measureSVGPositions(container, getEditableSignals(container));
+            positionTextInputs(container, measurements);
+            buildTextEditorRowBands(container, measurements);
         }
+    }
 
-        if (container.hasAttribute('data-cell-scores')) {
-            renderQuestionScoreBadges(container);
-        }
-    } else {
-        if (container.hasAttribute('data-feedback-rows')) {
-            renderRowOverlays(container);
-        } else if (container.hasAttribute('data-feedback')) {
-            renderFeedbackOverlays(container);
-        }
+    if (container.hasAttribute('data-bus-label-slots')) {
+        var labelMeasurements = measureSVGPositions(container, getEditableSignals(container));
+        renderBusLabelSlots(
+            container,
+            labelMeasurements,
+            parseJsonAttribute(container, 'data-bus-label-slots', [])
+        );
+    }
+
+    if (container.hasAttribute('data-cell-scores')) {
+        renderScoreFeedback(container);
     }
 
     if (container.hasAttribute('data-diff')) {
@@ -922,114 +1343,61 @@ function initContainer(container) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /** Append a cell-level overlay marker at the computed waveform position. */
-function appendCellOverlay(container, m, signalName, cycleNum, className, absIndex, period) {
+function appendCellOverlay(container, m, signalName, cycleNum, className, absIndex, period, text, title) {
     var sigY = m.signalYMap[signalName];
     var centreX = getSlotCenterX(m, absIndex, period, cycleNum);
     if (sigY === undefined || centreX === null) return;
 
     var overlay = document.createElement('div');
-    overlay.className = 'pl-waveform-feedback-overlay ' + className;
+    overlay.className = 'pl-waveform-feedback-overlay pl-waveform-cell-feedback-overlay ' + className;
+    if (title) {
+        overlay.title = title;
+        overlay.setAttribute('aria-label', title);
+    }
 
     var overlayW = Math.max(18, m.unitWidth * getSlotPeriod(period, 1) * 0.85);
-    var overlayH = 28;
+    var rowY = getSignalRowBounds(m, signalName, sigY, 28);
 
-    overlay.style.left = Math.round(centreX - overlayW / 2) + 'px';
-    overlay.style.top = Math.round(sigY - overlayH / 2) + 'px';
-    overlay.style.width = Math.round(overlayW) + 'px';
-    overlay.style.height = overlayH + 'px';
+    setBoxGeometry(overlay, centreX - overlayW / 2, rowY.top, overlayW, rowY.height);
+
+    if (text) {
+        var badge = document.createElement('span');
+        badge.className = 'pl-waveform-cell-score-badge pl-waveform-cell-score-badge-corner ' +
+            (className.indexOf('pl-waveform-feedback-correct') !== -1
+                ? 'pl-waveform-cell-score-correct'
+                : 'pl-waveform-cell-score-incorrect');
+        badge.textContent = text;
+        badge.setAttribute('aria-hidden', 'true');
+        overlay.appendChild(badge);
+    }
 
     container.appendChild(overlay);
 }
 
-
-// ═══════════════════════════════════════════════════════════════════════════
-// Submission panel: feedback overlays
-// ═══════════════════════════════════════════════════════════════════════════
-
-/** Render cell-level feedback overlays for submission mode. */
-function renderFeedbackOverlays(container) {
-    var editableSignals = getEditableSignals(container);
-    var feedback = [];
-    try {
-        feedback = JSON.parse(container.getAttribute('data-feedback') || '[]');
-    } catch (e) { return; }
-
-    var m = measureSVGPositions(container, editableSignals);
-    if (!m) return;
-
-    feedback.forEach(function (cell) {
-        if (cell.correct) {
-            appendCellOverlay(
-                container,
-                m,
-                cell.signal_name,
-                cell.cycle_num,
-                'pl-waveform-feedback-correct',
-                cell.abs_index,
-                cell.period
-            );
-        } else if (cell.incorrect) {
-            appendCellOverlay(
-                container,
-                m,
-                cell.signal_name,
-                cell.cycle_num,
-                'pl-waveform-feedback-incorrect',
-                cell.abs_index,
-                cell.period
-            );
-        }
-    });
+/** Create the badge used for cell-level feedback. */
+function createCellScoreBadge(cell, corner) {
+    var badge = document.createElement(corner ? 'span' : 'div');
+    var title = cell.correct
+        ? 'correct'
+        : (cell.invalid ? cell.invalid_message || 'invalid' : (cell.unanswered ? 'unanswered' : 'incorrect'));
+    badge.className = 'pl-waveform-cell-score-badge ' +
+        (corner ? 'pl-waveform-cell-score-badge-corner ' : '') +
+        (cell.correct ? 'pl-waveform-cell-score-correct' : 'pl-waveform-cell-score-incorrect');
+    badge.textContent = cell.correct ? '\u2713' : '\u2717';
+    badge.title = title;
+    if (corner) {
+        badge.setAttribute('aria-hidden', 'true');
+    } else {
+        badge.setAttribute('aria-label', title);
+    }
+    return badge;
 }
 
-
-// ═══════════════════════════════════════════════════════════════════════════
-// Submission panel: row-level overlays (feedback="row")
-// ═══════════════════════════════════════════════════════════════════════════
-
-/** Render row-level feedback overlays for submission mode. */
-function renderRowOverlays(container) {
-    var editableSignals = getEditableSignals(container);
-    var feedback = [];
-    try {
-        feedback = JSON.parse(container.getAttribute('data-feedback-rows') || '[]');
-    } catch (e) { return; }
-
-    var m = measureSVGPositions(container, editableSignals);
-    if (!m || m.sortedTicks.length === 0) return;
-
-    var rowStatus = {};
-    feedback.forEach(function (cell) {
-        if (!rowStatus[cell.signal_name]) {
-            rowStatus[cell.signal_name] = { allCorrect: true };
-        }
-        if (cell.incorrect) {
-            rowStatus[cell.signal_name].allCorrect = false;
-        }
-    });
-
-    var tickSpan = getTickSpanBounds(m);
-    if (!tickSpan) return;
-
-    editableSignals.forEach(function (sigName) {
-        var sigY = m.signalYMap[sigName];
-        var status = rowStatus[sigName];
-        if (sigY === undefined || !status) return;
-        var rowCells = feedback.filter(function (cell) { return cell.signal_name === sigName; });
-        var rowBounds = computeRowBoundsFromCells(rowCells, tickSpan.left, m.unitWidth, 1) || tickSpan;
-
-        var overlay = document.createElement('div');
-        overlay.className = 'pl-waveform-feedback-overlay ' +
-            (status.allCorrect ? 'pl-waveform-feedback-correct' : 'pl-waveform-feedback-incorrect');
-
-        var overlayH = 28;
-        overlay.style.left = Math.round(rowBounds.left) + 'px';
-        overlay.style.top = Math.round(sigY - overlayH / 2) + 'px';
-        overlay.style.width = Math.round(rowBounds.right - rowBounds.left) + 'px';
-        overlay.style.height = overlayH + 'px';
-
-        container.appendChild(overlay);
-    });
+/** Return the CSS state class for one scored cell. */
+function cellFeedbackClass(cell) {
+    if (cell.correct) return 'pl-waveform-correct';
+    if (cell.invalid) return 'pl-waveform-invalid';
+    return cell.incorrect ? 'pl-waveform-incorrect' : 'pl-waveform-unanswered';
 }
 
 
@@ -1040,10 +1408,7 @@ function renderRowOverlays(container) {
 /** Render answer-vs-student diff markers. */
 function renderDiffMarkers(container) {
     var editableSignals = getEditableSignals(container);
-    var diffCells = [];
-    try {
-        diffCells = JSON.parse(container.getAttribute('data-diff') || '[]');
-    } catch (e) { return; }
+    var diffCells = parseJsonAttribute(container, 'data-diff', []);
 
     var m = measureSVGPositions(container, editableSignals);
     if (!m) return;
@@ -1072,129 +1437,238 @@ function renderDiffMarkers(container) {
 // Question panel: parse error overlays
 // ═══════════════════════════════════════════════════════════════════════════
 
-/** Render parse-error badges over invalid question controls. */
-function renderParseErrorOverlays(container) {
-    var parseErrors = {};
+/** Create the exclamation badge used for parse errors. */
+function createParseErrorBadge(key, message) {
+    var badge = document.createElement('div');
+    badge.className = 'pl-waveform-parse-error';
+    badge.setAttribute('data-key', key);
+    badge.textContent = '!';
+    badge.title = message;
+    badge.setAttribute('aria-label', message);
+    return badge;
+}
+
+/** Return a parse-error message for an answer key. */
+function parseErrorMessage(parseErrors, key) {
+    var error = parseErrors[key];
+    if (!error) return '';
+    if (typeof error === 'string') return error;
+    return error.message || '';
+}
+
+/** Position a parse-error badge over the top-right corner of a control. */
+function positionParseErrorBadge(container, control, badge) {
+    var badgeSize = 14;
+    var containerRect = container.getBoundingClientRect();
+    var controlRect = control.getBoundingClientRect();
+    var relL = controlRect.left - containerRect.left;
+    var relT = controlRect.top - containerRect.top;
+
+    setBoxGeometry(badge, relL + controlRect.width - badgeSize / 2, relT - badgeSize / 2, badgeSize, badgeSize);
+}
+
+/** Return the vertical midpoint of editable signal rows. */
+function editableSignalMidY(m, editableSignals, fallbackY) {
+    var yVals = m
+        ? editableSignals
+            .map(function (signalName) { return m.signalYMap[signalName]; })
+            .filter(function (y) { return y !== undefined; })
+        : [];
+    return yVals.length > 0
+        ? yVals.reduce(function (a, b) { return a + b; }, 0) / yVals.length
+        : fallbackY;
+}
+
+/** Return the right edge of the rendered waveform drawing. */
+function waveformRightEdge(container) {
+    var svg = container.querySelector('svg');
+    var containerRect = container.getBoundingClientRect();
+    if (!svg) return containerRect.width;
     try {
-        parseErrors = JSON.parse(container.getAttribute('data-parse-errors') || '{}');
-    } catch (e) { return; }
+        var bbox = svg.getBBox();
+        var right = toContainerPixels(svg, container, svg, bbox.x + bbox.width, bbox.y);
+        if (right && Number.isFinite(right.x)) return right.x;
+    } catch (e) { /* fall back to the SVG layout box */ }
+    return svg.getBoundingClientRect().right - containerRect.left;
+}
+
+/** Position a whole-waveform badge immediately to the right of the drawing. */
+function positionWaveformBadge(container, badge, m, editableSignals, fallbackY) {
+    var midY = editableSignalMidY(m, editableSignals, fallbackY);
+    badge.style.left = Math.round(waveformRightEdge(container) + 8) + 'px';
+    badge.style.top = Math.round(midY - 14) + 'px';
+}
+
+/** Add the waveform-level invalid-input warning beside a waveform. */
+function appendParseErrorSummary(container, count, m, editableSignals) {
+    var badge = document.createElement('div');
+    badge.className = 'pl-waveform-parse-error-summary';
+    badge.textContent = 'Input values were invalid';
+    badge.title = count + ' invalid input value' + (count === 1 ? '' : 's');
+
+    positionWaveformBadge(container, badge, m, editableSignals, 18);
+    container.appendChild(badge);
+}
+
+/** Add a read-only parse-error marker over a waveform cell. */
+function appendParseErrorCellOverlay(container, m, cell, message) {
+    var sigY = m.signalYMap[cell.signal_name];
+    var centreX = getSlotCenterX(m, cell.abs_index, cell.period, cell.cycle_num);
+    if (sigY === undefined || centreX === null) return;
+
+    var overlayW = Math.max(18, m.unitWidth * getSlotPeriod(cell.period, 1) * 0.85);
+    var rowY = getSignalRowBounds(m, cell.signal_name, sigY, 28);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'pl-waveform-feedback-overlay pl-waveform-parse-error-cell-overlay';
+    overlay.title = message;
+    overlay.setAttribute('aria-label', message);
+    setBoxGeometry(overlay, centreX - overlayW / 2, rowY.top, overlayW, rowY.height);
+
+    var badge = createParseErrorBadge(cell.key, message);
+    badge.classList.add('pl-waveform-parse-error-corner');
+    overlay.appendChild(badge);
+    container.appendChild(overlay);
+}
+
+/** Render parse-error badges over invalid controls or read-only cells. */
+function renderParseErrorOverlays(container) {
+    var parseErrors = parseJsonAttribute(container, 'data-parse-errors', {});
+    var parseErrorCells = parseJsonAttribute(container, 'data-parse-error-cells', []);
 
     getQuestionControls(container).forEach(function (control) {
         control.classList.remove('pl-waveform-control-error');
     });
 
-    if (Object.keys(parseErrors).length === 0) return;
+    var errorKeys = Object.keys(parseErrors);
+    if (errorKeys.length === 0) return;
 
-    var BADGE = 14;
-    var containerRect = container.getBoundingClientRect();
-
+    var displayedKeys = {};
     getQuestionControls(container).forEach(function (control) {
         var key = getControlKey(control);
-        if (!parseErrors[key]) return;
+        var message = parseErrorMessage(parseErrors, key);
+        if (!message) return;
 
         control.classList.add('pl-waveform-control-error');
-        var r = control.getBoundingClientRect();
-        var relL = r.left - containerRect.left;
-        var relT = r.top - containerRect.top;
-
-        var badge = document.createElement('div');
-        badge.className = 'pl-waveform-parse-error';
-        badge.textContent = '!';
-        badge.title = parseErrors[key];
-        // Position: half overlapping the top-right corner of the input
-        badge.style.left = Math.round(relL + r.width - BADGE / 2) + 'px';
-        badge.style.top = Math.round(relT - BADGE / 2) + 'px';
-        badge.style.width = BADGE + 'px';
-        badge.style.height = BADGE + 'px';
+        var badge = createParseErrorBadge(key, message);
+        positionParseErrorBadge(container, control, badge);
 
         container.appendChild(badge);
+        displayedKeys[key] = true;
     });
+
+    var editableSignals = getEditableSignals(container);
+    var m = measureSVGPositions(container, editableSignals);
+
+    parseErrorCells.forEach(function (cell) {
+        if (displayedKeys[cell.key] || !m) return;
+        var message = cell.message || parseErrorMessage(parseErrors, cell.key);
+        if (!message) return;
+        appendParseErrorCellOverlay(container, m, cell, message);
+        displayedKeys[cell.key] = true;
+    });
+
+    appendParseErrorSummary(container, errorKeys.length, m, editableSignals);
 }
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Question panel: score badges after submission (per feedback mode)
+// Score feedback after submission
 // ═══════════════════════════════════════════════════════════════════════════
 
-/** Render score badges for question or submission feedback. */
-function renderQuestionScoreBadges(container) {
+/** Append one whole-waveform score badge to a waveform container. */
+function appendWaveformScoreBadge(container, correct, total, pct, m, editableSignals) {
+    var badge = document.createElement('div');
+    badge.className = 'pl-waveform-element-score-badge';
+    if (pct === 100) badge.classList.add('pl-waveform-element-score-correct');
+    else badge.classList.add('pl-waveform-element-score-incorrect');
+
+    badge.textContent = correct + ' out of ' + total;
+    badge.title = pct + '% correct';
+
+    positionWaveformBadge(container, badge, m, editableSignals, 40);
+    container.appendChild(badge);
+}
+
+/** Render score overlays for the configured feedback mode. */
+function renderScoreFeedback(container) {
     var editableSignals = getEditableSignals(container);
     var feedback = container.getAttribute('data-feedback') || 'cell';
     var inputMode = getInputMode(container);
-    var cellScores = [];
-
-    try {
-        cellScores = JSON.parse(container.getAttribute('data-cell-scores') || '[]');
-    } catch (e) { return; }
+    var cellScores = parseJsonAttribute(container, 'data-cell-scores', []);
 
     if (cellScores.length === 0) return;
-    clearQuestionFeedbackState(container);
+    clearScoreFeedbackState(container);
 
     if (feedback === 'cell') {
-        if (inputMode === 'toggle') {
-            var toggleScoreMap = {};
-            cellScores.forEach(function (cell) {
-                toggleScoreMap[cell.signal_name + '|' + cell.cycle_num] = cell;
-            });
+        var toggleControls = Array.from(container.querySelectorAll('.pl-waveform-cell-hit'));
+        if (inputMode === 'toggle' && toggleControls.length > 0) {
+            var toggleScoreMap = cellsBySignalCycle(cellScores);
 
-            Array.from(container.querySelectorAll('.pl-waveform-cell-hit')).forEach(function (control) {
-                var mapKey = control.getAttribute('data-signal') + '|' + control.getAttribute('data-cycle');
-                var cell = toggleScoreMap[mapKey];
+            toggleControls.forEach(function (control) {
+                var cell = toggleScoreMap[signalCycleKey(control.getAttribute('data-signal'), control.getAttribute('data-cycle'))];
                 if (!cell) return;
 
-                control.classList.remove('pl-waveform-correct', 'pl-waveform-incorrect', 'pl-waveform-unanswered', 'pl-waveform-control-error', 'pl-waveform-invalid');
-                if (cell.correct) control.classList.add('pl-waveform-correct');
-                else if (cell.invalid) control.classList.add('pl-waveform-invalid');
-                else if (cell.incorrect) control.classList.add('pl-waveform-incorrect');
-                else if (cell.unanswered) control.classList.add('pl-waveform-unanswered');
+                clearFeedbackClasses(control);
+                control.classList.add(cellFeedbackClass(cell));
 
-                var badge = document.createElement('span');
-                var badgeStateClass = cell.correct
-                    ? 'pl-waveform-cell-score-correct'
-                    : 'pl-waveform-cell-score-incorrect';
-                badge.className = 'pl-waveform-cell-score-badge pl-waveform-cell-score-badge-corner ' + badgeStateClass;
-                badge.textContent = cell.correct ? '\u2713' : '\u2717';
-                badge.title = cell.correct ? 'correct' : (cell.invalid ? (cell.invalid_message || 'invalid') : (cell.unanswered ? 'unanswered' : 'incorrect'));
-                badge.setAttribute('aria-hidden', 'true');
-                control.appendChild(badge);
+                control.appendChild(createCellScoreBadge(cell, true));
             });
             return;
         }
-        // Text-mode keeps direct input tinting plus a small status badge.
-        var BADGE = 14;
-        var containerRect = container.getBoundingClientRect();
-        var scoreMap = {};
+
+        var textControls = Array.from(container.querySelectorAll('.pl-waveform-proxy'));
+        if (inputMode === 'text' && textControls.length > 0) {
+            // Text-mode keeps direct input tinting plus a small status badge.
+            var BADGE = 14;
+            var containerRect = container.getBoundingClientRect();
+            var scoreMap = cellsBySignalCycle(cellScores);
+
+            textControls.forEach(function (inp) {
+                var cell = scoreMap[signalCycleKey(inp.getAttribute('data-signal'), inp.getAttribute('data-cycle'))];
+                clearFeedbackClasses(inp);
+                if (!cell) return;
+                inp.classList.add(cellFeedbackClass(cell));
+
+                var r = inp.getBoundingClientRect();
+                var relL = r.left - containerRect.left;
+                var relT = r.top - containerRect.top;
+
+                var badge = createCellScoreBadge(cell, false);
+                setBoxGeometry(badge, relL + r.width - BADGE / 2, relT - BADGE / 2, BADGE, BADGE);
+                container.appendChild(badge);
+            });
+            return;
+        }
+
+        var mCell = measureSVGPositions(container, editableSignals);
+        if (!mCell) return;
         cellScores.forEach(function (cell) {
-            scoreMap[cell.signal_name + '|' + cell.cycle_num] = cell;
-        });
-
-        Array.from(container.querySelectorAll('.pl-waveform-proxy')).forEach(function (inp) {
-            var mapKey = inp.getAttribute('data-signal') + '|' + inp.getAttribute('data-cycle');
-            var cell = scoreMap[mapKey];
-            inp.classList.remove('pl-waveform-correct', 'pl-waveform-incorrect', 'pl-waveform-unanswered', 'pl-waveform-control-error', 'pl-waveform-invalid');
-            if (!cell) return;
-            if (cell.correct) inp.classList.add('pl-waveform-correct');
-            else if (cell.invalid) inp.classList.add('pl-waveform-invalid');
-            else if (cell.incorrect) inp.classList.add('pl-waveform-incorrect');
-            else if (cell.unanswered) inp.classList.add('pl-waveform-unanswered');
-
-            var r = inp.getBoundingClientRect();
-            var relL = r.left - containerRect.left;
-            var relT = r.top - containerRect.top;
-
-            var badge = document.createElement('div');
-            badge.className = 'pl-waveform-cell-score-badge ' +
-                (cell.correct
-                    ? 'pl-waveform-cell-score-correct'
-                    : 'pl-waveform-cell-score-incorrect');
-            badge.textContent = cell.correct ? '\u2713' : '\u2717';
-            badge.setAttribute('aria-label', cell.correct ? 'correct' : (cell.invalid ? (cell.invalid_message || 'invalid') : (cell.unanswered ? 'unanswered' : 'incorrect')));
-            badge.title = cell.correct ? 'correct' : (cell.invalid ? (cell.invalid_message || 'invalid') : (cell.unanswered ? 'unanswered' : 'incorrect'));
-            badge.style.left = Math.round(relL + r.width - BADGE / 2) + 'px';
-            badge.style.top = Math.round(relT - BADGE / 2) + 'px';
-            badge.style.width = BADGE + 'px';
-            badge.style.height = BADGE + 'px';
-            container.appendChild(badge);
+            if (cell.correct) {
+                appendCellOverlay(
+                    container,
+                    mCell,
+                    cell.signal_name,
+                    cell.cycle_num,
+                    'pl-waveform-feedback-correct',
+                    cell.abs_index,
+                    cell.period,
+                    '\u2713',
+                    'correct'
+                );
+            } else {
+                appendCellOverlay(
+                    container,
+                    mCell,
+                    cell.signal_name,
+                    cell.cycle_num,
+                    'pl-waveform-feedback-incorrect',
+                    cell.abs_index,
+                    cell.period,
+                    '\u2717',
+                    cell.invalid ? (cell.invalid_message || 'invalid') : (cell.unanswered ? 'unanswered' : 'incorrect')
+                );
+            }
         });
         return;
     }
@@ -1225,10 +1699,7 @@ function renderQuestionScoreBadges(container) {
             var strip = document.createElement('div');
             strip.className = 'pl-waveform-feedback-overlay ' +
                 (allCorrect ? 'pl-waveform-feedback-correct' : 'pl-waveform-feedback-incorrect');
-            strip.style.left = Math.round(rowBounds.left) + 'px';
-            strip.style.top = Math.round(sigY - rowH / 2) + 'px';
-            strip.style.width = Math.round(rowBounds.right - rowBounds.left) + 'px';
-            strip.style.height = rowH + 'px';
+            setBoxGeometry(strip, rowBounds.left, sigY - rowH / 2, rowBounds.right - rowBounds.left, rowH);
             container.appendChild(strip);
 
             var pill = document.createElement('div');
@@ -1243,29 +1714,13 @@ function renderQuestionScoreBadges(container) {
         return;
     }
 
-    if (feedback === 'table') {
-        var mTable = measureSVGPositions(container, editableSignals);
-        if (!mTable || mTable.sortedTicks.length === 0) return;
+    if (feedback === 'element') {
+        var mElement = measureSVGPositions(container, editableSignals);
+        if (!mElement || mElement.sortedTicks.length === 0) return;
 
         var total = cellScores.length;
         var correct = cellScores.filter(function (cell) { return cell.correct; }).length;
         var pct = total > 0 ? Math.round(100 * correct / total) : 0;
-        var yVals = editableSignals
-            .map(function (signalName) { return mTable.signalYMap[signalName]; })
-            .filter(function (y) { return y !== undefined; });
-        var midY = yVals.length > 0 ? yVals.reduce(function (a, b) { return a + b; }, 0) / yVals.length : 40;
-        var lastTick = mTable.tickXMap[mTable.sortedTicks[mTable.sortedTicks.length - 1]];
-        var rightEdgeTable = lastTick + mTable.unitWidth;
-
-        var badge = document.createElement('div');
-        badge.className = 'pl-waveform-table-score-badge';
-        if (pct === 100) badge.classList.add('pl-waveform-table-score-correct');
-        else badge.classList.add('pl-waveform-table-score-incorrect');
-
-        badge.textContent = correct + '/' + total + ' correct';
-        badge.title = pct + '% correct';
-        badge.style.left = Math.round(rightEdgeTable + 10) + 'px';
-        badge.style.top = Math.round(midY - 14) + 'px';
-        container.appendChild(badge);
+        appendWaveformScoreBadge(container, correct, total, pct, mElement, editableSignals);
     }
 }

@@ -33,7 +33,7 @@ def generate(data):
   i_vals = random.choices(wire_val, weights = [1,2], k = ITERS) # choose 12 random values for i, weight toward 1
 
   # Store output values for correct answers
-  curr_states = ['A']
+  curr_states = []
   output_vals = []
   curr_state_idx = 0
 
@@ -44,24 +44,21 @@ def generate(data):
       curr_states.append(states[curr_state_idx])
       output_vals.append(outputs[curr_state_idx])
 
-  state_wave, state_vals = _encode_bus(curr_states)
-
   data["params"]["signals"] = [
-      {"name": "clk", "wave": "lP......", "editable": False},
+      {"name": "clk", "wave": "P.......", "editable": False},
       {"name": "reset", "wave": "10..............", "period": 0.5, "editable": False},
       {"name": "i", "wave": _encode_binary(i_vals), "period": 0.5, "editable": False},
       {
           "name": "state",
-          "wave": "x" * CYCLES,
-          "correct_wave": "=" * CYCLES,
-          "correct_answers": curr_states,
+          "values": curr_states,
           "allowed_values": states,
+          "start_values": ['A'],
           "editable": True,
       },
       {
           "name": "output",
-          "initial": "0",
-          "correct_answers": output_vals,
+          "start_values": ["0"],
+          "values": output_vals,
           "editable": True,
       },
     ]
