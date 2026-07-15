@@ -7,5 +7,7 @@
     "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
   },
   "tags": ["glherman"],
-  "singleVariant": true
+  "singleVariant": true,
+  "sharePublicly": true,
+  "shareSourcePublicly": true
 }
