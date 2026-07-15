@@ -1,0 +1,11 @@
+{
+  "uuid": "0f984785-b92d-4768-8e7e-0941f39902a5",
+  "title": "Multiplier timing diagram (Implementation 0, Part 2)",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "dependencies": {
+    "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
+  },
+  "tags": ["glherman"],
+  "singleVariant": true
+}
