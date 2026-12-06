@@ -3,7 +3,7 @@
   "course_instances": ["Fa26"],
   "shared_sets": ["PRE", "GA", "HW", "Practice Quiz", "Lab", "Reading"],
   "secure_sets": ["Quiz"],
-  "both_shared_and_secure": "skip",
+  "both_shared_and_secure": "include",
   "include_questions": [],
   "exclude_questions": [],
   "shared_dirs": ["clientFilesCourse", "serverFilesCourse", "elements", "workspaces"],
