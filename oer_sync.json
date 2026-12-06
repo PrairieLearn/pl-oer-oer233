@@ -1,0 +1,34 @@
+{
+  "_help": "Settings for pl-cs233/utils/sync_to_oer.py; the script's docstring explains each one. Update course_instances each semester.",
+  "course_instances": ["Fa26"],
+  "shared_sets": ["PRE", "GA", "HW", "Practice Quiz", "Lab", "Reading"],
+  "secure_sets": ["Quiz"],
+  "both_shared_and_secure": "skip",
+  "include_questions": [],
+  "exclude_questions": [],
+  "shared_dirs": ["clientFilesCourse", "serverFilesCourse", "elements", "workspaces"],
+  "element_dir": "elements",
+  "approved_new_files": ["clientFilesCourse/tutorials/**"],
+  "blocked": [
+    "clientFilesCourse/slides/**",
+    "clientFilesCourse/honors_slides/**",
+    "clientFilesCourse/honors_labs/**",
+    "serverFilesCourse/digital_logic/lib/**/tests/**",
+    "**/*fa26*",
+    "**/*fa26*/**",
+    "questions/syllabus/**",
+    "questions/Resources/syllabus*/**",
+    "questions/Resources/slides/**",
+    "questions/Resources/recordings/**",
+    "questions/General-questions/ief/**",
+    "questions/General-questions/FLEX-*/**"
+  ],
+  "keep_oer_version": ["serverFilesCourse/info.json"],
+  "info_json": {
+    "keep_oer_fields": ["sharePublicly", "shareSourcePublicly", "sharingSets"],
+    "keep_oer_tag_prefixes": ["license:"],
+    "new_question_fields": { "sharePublicly": true, "shareSourcePublicly": true },
+    "new_question_tags": ["license:CC-BY-NC-4.0"]
+  },
+  "ignore": ["**/__pycache__/", "**/.ipynb_checkpoints/", "**/*.pyc", "**/.DS_Store", "**/Thumbs.db"]
+}
