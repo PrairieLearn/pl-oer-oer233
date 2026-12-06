@@ -4,7 +4,8 @@
   "topic": "Combinational Logic",
   "tags": [
     "truth tables",
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "shareSourcePublicly": true,

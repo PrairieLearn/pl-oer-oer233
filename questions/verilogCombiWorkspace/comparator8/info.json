@@ -3,7 +3,8 @@
   "title": "Building an 8-bit comparator in Verilog",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

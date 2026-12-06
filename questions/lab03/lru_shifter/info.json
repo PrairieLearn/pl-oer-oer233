@@ -3,7 +3,8 @@
   "title": "Build a Least-Recently-Used Shifter Circuit",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

@@ -4,7 +4,8 @@
   "type": "v3",
   "topic": "MIPS assembly",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,

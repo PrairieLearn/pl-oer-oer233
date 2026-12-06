@@ -3,7 +3,8 @@
   "title": "Debug Sum-of-Products circuit (waveform only)",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "workspaceOptions": {

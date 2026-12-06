@@ -14,7 +14,8 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
   },
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

@@ -3,7 +3,8 @@
   "title": "Debugging an arithmetic machine with a waveform",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "workspaceOptions": {

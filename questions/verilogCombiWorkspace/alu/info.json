@@ -3,7 +3,8 @@
   "title": "Building the 32-bit ALU in Verilog",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

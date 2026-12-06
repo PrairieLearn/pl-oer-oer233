@@ -4,7 +4,8 @@
   "topic": "Verilog",
   "tags": [
     "glherman",
-    "truth tables"
+    "truth tables",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "gradingMethod": "External",

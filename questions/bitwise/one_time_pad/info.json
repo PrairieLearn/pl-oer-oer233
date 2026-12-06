@@ -5,7 +5,8 @@
   "singleVariant": true,
   "topic": "Bit-wise Logical and Shifting",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "shareSourcePublicly": true,
   "sharePublicly": true

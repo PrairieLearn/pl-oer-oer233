@@ -5,7 +5,8 @@
   "type": "v3",
   "tags": [
     "glherman",
-    "msm6"
+    "msm6",
+    "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "gradingMethod": "External",

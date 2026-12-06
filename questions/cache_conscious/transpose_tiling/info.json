@@ -5,7 +5,8 @@
   "type": "v3",
   "tags": [
     "workspace",
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "workspaceOptions": {
     "image": "prairielearn/workspace-cs233-vscode-spim",

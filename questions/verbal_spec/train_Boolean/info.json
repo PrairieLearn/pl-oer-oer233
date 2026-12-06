@@ -7,7 +7,8 @@
     "expression",
     "truth tables",
     "glherman",
-    "mkhan259"
+    "mkhan259",
+    "license:CC-BY-NC-4.0"
   ],
   "template": "digital_logic",
   "singleVariant": true,

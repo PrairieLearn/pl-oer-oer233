@@ -4,7 +4,8 @@
   "topic": "MIPS Datapath",
   "type": "v3",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,

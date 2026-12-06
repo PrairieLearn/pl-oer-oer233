@@ -8,7 +8,8 @@
     "datapath",
     "pipeline",
     "glherman",
-    "zilles"
+    "zilles",
+    "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,

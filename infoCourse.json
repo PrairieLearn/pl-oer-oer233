@@ -160,7 +160,8 @@
     { "name": "zilles", "color": "gray1" },
     { "name": "msm6", "color": "gray1" },
     { "name": "generated", "color": "blue1" },
-    { "name": "hazlett3", "color": "red1" }
+    { "name": "hazlett3", "color": "red1" },
+    { "name": "license:CC-BY-NC-4.0", "color": "yellow3", "description": "license for prairielearn.com OER questions" }
   ],
   "timezone": "America/Chicago"
 }

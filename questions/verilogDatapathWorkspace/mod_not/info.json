@@ -3,7 +3,8 @@
   "title": "Modify the MIPS datapath - Add not instruction",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

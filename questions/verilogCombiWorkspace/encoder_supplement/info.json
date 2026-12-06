@@ -3,7 +3,8 @@
   "title": "Building a 4-to-2 encoder in Verilog (truth table)",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

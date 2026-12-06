@@ -7,7 +7,8 @@
     "datapath",
     "processor",
     "glherman",
-    "bjtu2"
+    "bjtu2",
+    "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,

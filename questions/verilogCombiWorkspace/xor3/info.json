@@ -3,7 +3,8 @@
   "title": "Verilog Modules (Odd/Even Detector)",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

@@ -4,7 +4,8 @@
   "topic": "Verilog",
   "tags": [
     "glherman",
-    "workspace"
+    "workspace",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

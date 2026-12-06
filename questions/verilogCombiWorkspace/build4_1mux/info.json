@@ -3,7 +3,8 @@
   "title": "Build 4:1 MUX from 2:1 MUXes",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,

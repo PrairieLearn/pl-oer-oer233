@@ -3,7 +3,8 @@
   "title": "Boolean Expression to Verilog (3 variables)",
   "topic": "Verilog",
   "tags": [
-    "glherman"
+    "glherman",
+    "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": false,
