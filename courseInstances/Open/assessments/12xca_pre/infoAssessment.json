@@ -1,0 +1,55 @@
+{
+  "uuid": "fc0c39a4-f21e-40b8-9e97-f425f41d0195",
+  "type": "Homework",
+  "title": "Sundry (Extra Credit)",
+  "module": "Week7",
+  "set": "PRE",
+  "number": "12a",
+  "multipleInstance": false,
+  "maxPoints": 25,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p>Text to read: <a href=\"http://courses.engr.illinois.edu/cs232/fa2011/lectures/lecture6/lecture6.html\">Compilers, assemblers, and linkers</a>, <br> Videos to watch: <a href=\"https://youtu.be/RaiWMKHRTpo\">History of ISAs</a>, <a href=\"https://youtu.be/gUKt3rT7ZQ8\">x86 vs. MIPS</a>, <a href=\"https://youtu.be/N2y6csonII4\">Compiling, Assembling, Linking</a>, and <a href=\"https://youtu.be/8pTc3LFWZF0\">MIPS memory image</a></p><p><b>This is an extra credit activity but is highly recommended. The 50 points will contribute to your preflight points. Yes, this means that your preflight percentage can exceed 5%. There is no corresponding GA.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "questions": [
+        {
+          "id": "software/mc0",
+          "points": 3,
+          "maxPoints": 6
+        },
+        {
+          "id": "software/mc3",
+          "points": 3,
+          "maxPoints": 6
+        },
+        {
+          "id": "tf/software",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tf/software2",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tf/software3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tf/software5",
+          "points": 2,
+          "maxPoints": 5
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

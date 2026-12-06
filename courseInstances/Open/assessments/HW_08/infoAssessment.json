@@ -1,0 +1,124 @@
+{
+  "uuid": "b7fdd683-5fed-4d37-b8f5-3086a7d63d40",
+  "type": "Homework",
+  "title": "Performance",
+  "module": "Week8",
+  "set": "HW",
+  "number": "8",
+  "multipleInstance": false,
+  "maxPoints": 100,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Performance",
+      "questions": [
+        {
+          "id": "performance/speedup",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "performance/ironlaw",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "performance/single_cycle_latency",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Basic Pipeline (no forwarding or dependencies)",
+      "questions": [
+        {
+          "id": "pipeline/latency_general",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Optimizing Pipelines",
+      "questions": [
+        {
+          "id": "pipeline/optimization_split_general",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "pipeline/optimization_merge_general",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    },
+    {
+      "title": "Review Questions",
+      "questions": [
+        {
+          "id": "verilogCombi/bool2verilog_3var",
+          "points": 5,
+          "triesPerVariant": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "bitwise/OPS_binary",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Arithmetic_modulus",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Addition_decimal",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Addition_t_decimal",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "regfile/timing3",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 2
+        },
+        {
+          "id": "mips_inbrowser/double_pointer",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "data_mem/load_or_store",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "data_mem/load_store_registers",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "MIPSdatapath/data",
+          "points": 5,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

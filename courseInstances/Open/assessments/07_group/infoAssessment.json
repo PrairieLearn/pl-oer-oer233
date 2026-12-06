@@ -1,0 +1,173 @@
+{
+  "uuid": "bad28869-da8b-4449-8fde-81f0a437083d",
+  "type": "Homework",
+  "title": "MIPS datapath and instructions",
+  "module": "Week4",
+  "set": "GA",
+  "number": "07",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<h2>Topic Summary</h2><p>By using a register file as our state storage device and an arithmetic logic unit as our state manipulation device, we can create an arithmetic unit, which can perform all of the calculations we need for a basic computer architecture. To control the arithmetic machine, we use instructions stored in an instruction memory. These instructions are converted into control signals by the MIPS instruction decoder. To step through the addresses in the instruction memory, we use a simple counter FSM to count through the addresses in the array that is the instruction memory.</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Arithmetic Machine Control Signals",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "lab04/arith_machine_control_table",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogDatapathWorkspace/arith_waveform",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogDatapathWorkspace/arith_debug",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Addressing the MIPS instruction memory",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "regfile/counter_timing",
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "id": "debriefFA21/counters",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "inst_mem/asm",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "MIPS programming",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/assignment_lvl2_GA",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Add the negate instruction to the MIPS datapath",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/neg",
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "MIPSdatapath/modify_neg",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogDatapathWorkspace/mod_neg",
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "id": "debriefFA21/neg",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief07",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "debriefFA21/debrief07b",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

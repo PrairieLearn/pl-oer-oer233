@@ -1,0 +1,7 @@
+{
+  "uuid": "c16f68c3-51e8-45e2-b3ad-9542eb9e2987",
+  "longName": "Open Access",
+  "groupAssessmentsBy": "Module",
+  "publishing": { "startDate": "2026-08-15T12:00:01", "endDate": "2099-12-31T23:59:59" },
+  "shareSourcePublicly": true
+}

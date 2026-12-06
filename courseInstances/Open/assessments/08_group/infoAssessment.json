@@ -1,0 +1,169 @@
+{
+  "uuid": "b0a37536-322b-4cde-8774-9831d737b63a",
+  "type": "Homework",
+  "title": "MIPS control instructions",
+  "module": "Week4",
+  "set": "GA",
+  "number": "08",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<h2>Learning Objectives</h2><p>By the end of this assessment, you will be able to</p> <ul><li>translate C control statements (e.g., <code>if</code> or <code>while</code>) into MIPS assembly code use branch instructions: both unconditional branches (<code>j</code> and <code>jr</code>) and conditional branches (<code>beq</code> and <code>bne</code>)</li><li>add a new control instruction to the datapath</li></ul><h2>Topic Summary</h2><p>We use control instructions like unconditional branches and conditional branches to affect the control flow of programs. Control instructions create the possibility of executing an instruction that is not <code>PC+4</code>. In other words, you can tell that an instruction is a control instruction if it can assign a value other than <code>PC=PC+4</code>. Control instructions give us the possibility of re-using or repeatedly executing instructions (e.g., loops, iterations, and function calls) or skip the execution of some instructions (e.g., conditionals and <code>break</code>). Generally, these instructions do not modify the data stored in the register file, unless they need some temporary storage to remember the location of some previous instructions (analogous to the back button in your browser).</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "MIPS programming with branches warm-up",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/if_shift",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "MIPS programming with branches and jumps (variants of these problems will be in Quiz 4)",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/if_else",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/do_while",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/simple_for",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/bicondition_basic",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/beq_or_bne",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Add the jump and link instruction to the MIPS datapath: Step 1",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "MIPSdatapath/modify_jal1",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Add the jump and link instruction to the MIPS datapath: Step 2",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "MIPSdatapath/modify_jal2",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Add the jump and link instruction to the MIPS datapath: Step 3",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "MIPSdatapath/modify_jal3",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "Implement the jump and link instruction in Verilog",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogDatapathWorkspace/mod_jal",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief08",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

@@ -1,0 +1,306 @@
+{
+  "uuid": "b3b6a0d8-65b6-4548-afbd-fa361b2236cc",
+  "type": "Exam",
+  "title": "Practice Quiz 1 (Boolean Functions and Number Representations) - Extra Credit",
+  "module": "Quiz1",
+  "set": "Practice Quiz",
+  "number": "1",
+  "multipleInstance": true,
+  "autoClose": false,
+  "allowIssueReporting": false,
+  "requireHonorCode": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<h2>Quiz Content/Format Information</h2><p>Practice Quiz 1 exactly mirrors the structure and format of the actual quiz. It includes short-answer questions about circuits and datapaths. All questions have appeared in previous PRE/GA/XC assignments, so you should be able to familiarize yourself with all questions and their expectations before the actual quiz by reviewing old assignments. </p><p>You should expect</p><ul><li>4 questions that ask you to translate from one representation of a Boolean function to another Boolean function.</li><li>8 questions about miscellaneous binary representation stuff (N-bit unsigned and N-bit two's complement representations), such as the number of bits needed to represent a decimal number, sign/zero extension, how to convert between different bases, and binary arithmetic.</li><li>1 question about translating a random verbal specification into a truth table. You will receive a novel specification.</li><li>1 question about identifying a bug using a Verilog waveform.</li><li>1 question about translating a random truth table into Verilog.</li></ul><h2>Accommodations</h2><p>If you have accommodations identified by the Division of Rehabilitation-Education Services (DRES) for quizzes/exams, please notify us before the first quiz so that we can provide your accomodation. Please send Prof. Herman your Letter of Accomodation (LOA) and fill out our DRES accommodation form. If you have already contacted Prof. Herman, your accomodations have been accounted for.</p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Boolean Functions",
+      "questions": [
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "digital_logic/c2e_0"
+            },
+            {
+              "id": "digital_logic/e2t_0"
+            },
+            {
+              "id": "digital_logic/v2e_0"
+            },
+            {
+              "id": "digital_logic/c2t_0"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "digital_logic/c2e_1"
+            },
+            {
+              "id": "digital_logic/e2t_1"
+            },
+            {
+              "id": "digital_logic/t2e_1"
+            },
+            {
+              "id": "digital_logic/v2e_1"
+            },
+            {
+              "id": "digital_logic/c2t_1"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "digital_logic/c3e_0"
+            },
+            {
+              "id": "digital_logic/t3e_0"
+            },
+            {
+              "id": "digital_logic/e3t_0"
+            },
+            {
+              "id": "digital_logic/v3e_0"
+            },
+            {
+              "id": "digital_logic/c3t_0"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "digital_logic/e3t_1"
+            },
+            {
+              "id": "digital_logic/t3e_1"
+            },
+            {
+              "id": "digital_logic/v3e_1"
+            },
+            {
+              "id": "digital_logic/c3e_1"
+            },
+            {
+              "id": "digital_logic/c3t_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Number Representation and Arithmetic",
+      "questions": [
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "binary/numberOfBits"
+            },
+            {
+              "id": "binary/maxOfBits"
+            },
+            {
+              "id": "binary/zeroExtend"
+            },
+            {
+              "id": "binary/signExtend"
+            },
+            {
+              "id": "conversion/u2h_v3"
+            }
+          ]
+        },
+        {
+          "points": [
+            5,
+            2
+          ],
+          "id": "bitwise/OPS"
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "binary/maxOfBits_tscp"
+            },
+            {
+              "id": "binary/maxOfBits_tscn"
+            },
+            {
+              "id": "binary/numberOfBits_tsc"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "conversion/u2d_v3"
+            },
+            {
+              "id": "conversion/h2u_v3"
+            },
+            {
+              "id": "conversion/d2u_v3"
+            },
+            {
+              "id": "conversion/h2d_v3"
+            },
+            {
+              "id": "conversion/t2d_v3"
+            },
+            {
+              "id": "conversion/d2t_v3"
+            },
+            {
+              "id": "conversion/d2h_v3"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "overflow_quiz_questions/binarySubtraction_u_v3"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "overflow_quiz_questions/binaryAddition_decimal"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "overflow_quiz_questions/binarySubtraction_t_decimal"
+            }
+          ]
+        },
+        {
+          "numberChoose": 1,
+          "points": [
+            5,
+            2
+          ],
+          "alternatives": [
+            {
+              "id": "bitshifts/shifting2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verbal Specifications",
+      "questions": [
+        {
+          "numberChoose": 1,
+          "points": [
+            20,
+            12
+          ],
+          "alternatives": [
+            {
+              "id": "verbal_spec/exam1"
+            },
+            {
+              "id": "verbal_spec/exam2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verilog Debugging",
+      "questions": [
+        {
+          "numberChoose": 1,
+          "points": [
+            10,
+            4
+          ],
+          "alternatives": [
+            {
+              "id": "verilogCombiWorkspace/sop_waveform_quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verilog Coding",
+      "questions": [
+        {
+          "numberChoose": 1,
+          "points": [
+            10,
+            6
+          ],
+          "alternatives": [
+            {
+              "id": "verilogCombiWorkspace/tt2verilog2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

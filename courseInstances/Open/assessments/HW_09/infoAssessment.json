@@ -1,0 +1,64 @@
+{
+  "uuid": "c79609ed-4301-4ca3-a1f6-09211049c688",
+  "type": "Homework",
+  "title": "Pipelining, Forwarding, Stalls, and Flushes",
+  "module": "Week9",
+  "set": "HW",
+  "number": "9",
+  "multipleInstance": false,
+  "maxPoints": 100,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Dependencies and Forwarding",
+      "questions": [
+        {
+          "id": "pipeline/dependencies_random",
+          "triesPerVariant": 2,
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "pipeline/forwarding_random",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Pipeline datapath",
+      "questions": [
+        {
+          "id": "pipeline/datapath",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Execution time and pipeline performance",
+      "questions": [
+        {
+          "id": "pipeline/perf_py",
+          "triesPerVariant": 10,
+          "points": 5,
+          "maxPoints": 40
+        },
+        {
+          "id": "pipeline/execution_time",
+          "triesPerVariant": 10,
+          "points": 10,
+          "maxPoints": 40
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

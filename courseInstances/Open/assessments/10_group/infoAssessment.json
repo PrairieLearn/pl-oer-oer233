@@ -1,0 +1,185 @@
+{
+  "uuid": "20db5c8e-515d-4da7-a244-388401662478",
+  "type": "Homework",
+  "title": "Assembly Language and Functions",
+  "module": "Week6",
+  "set": "GA",
+  "number": "10",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<h2>Learning Objectives</h2><p>In this assessment, you will be translating a series a functions from C to MIPS. You will need to follow coding conventions to 1) determine which registers each variable are allocated to and 2) use caller/callee save conventions to write your function and call other functions. Some reminders.</p><ul><li>Use <code>jal</code> to call functions. <code>jal</code> will squash <code>$ra</code>, using it to remember where the calling function left off</li><li>Use <code>jr $ra</code> to return from a function</li><li>By convention, arguments should be kept in the <code>a</code> registers</li><li>By convention, return values should be kept in the <code>v</code> registers.</li><li>You can use <code>t</code> and <code>s</code> registers as temporary values as long as you following register saving conventions</li><ul><li>If your function calls another function or uses the <code>$s</code> registers, then you must allocate some stack. If your function does not call any other functions and you do not use the <code>$s</code> registers, then you do not need to allocate stack</li><li>Allocate your stack once at the start of the function</li><li>Save <code>$ra</code> and <code>$s</code> registers before you modify them and restore them after you are done modifying them</li><li>Save any <code>$t</code> registers whose value you want to remember after a function call. Restore those <code>$t</code> registers after the function call and before you want to use their value from before the function value</li></ul></ul><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Load Address Pseudoinstruction",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "data_mem/load_address0",
+          "points": 5,
+          "maxPoints": 5
+        }
+      ]
+    },
+    {
+      "title": "More practice with load and store instructions",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "data_mem/load_address",
+          "points": 7.5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "data_mem/load_address2",
+          "points": 7.5
+        }
+      ]
+    },
+    {
+      "title": "Assembly programming with the data memory",
+      "questions": [
+        {
+          "id": "mips_inbrowser/sum_array_callee",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/rgb_parse",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Testing and Debugging MIPS",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_debug/if_else_io_table",
+          "points": 5
+        },
+        {
+          "canSubmit": [
+            "Reflector"
+          ],
+          "id": "mips_debug/func_2arg_predict_return",
+          "points": 3
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_debug/func_2arg_return",
+          "points": 5
+        },
+        {
+          "canSubmit": [
+            "Reflector"
+          ],
+          "id": "mips_debug/func_2arg_debrief_return",
+          "points": 2
+        },
+        {
+          "canSubmit": [
+            "Reflector"
+          ],
+          "id": "mips_debug/func_2arg_predict_jump",
+          "points": 3
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_debug/func_2arg_jump",
+          "points": 5
+        },
+        {
+          "canSubmit": [
+            "Reflector"
+          ],
+          "id": "mips_debug/func_2arg_debrief_jump",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "title": "Calling a function within a function",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "mips_inbrowser/foobar_tutorial",
+          "points": 15,
+          "triesPerVariant": 20
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/calling_conventions",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "debriefFA21/debrief10",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

@@ -1,0 +1,130 @@
+{
+  "uuid": "bb7011e4-350e-4779-a3b1-1de209248d5e",
+  "type": "Homework",
+  "title": "Vectorization/SIMD",
+  "module": "Week13",
+  "set": "GA",
+  "number": "23",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<h2>Learning Objective</h2><p>A statement T is said to be data dependent on statement S if</p><ul><li>S executes before T in the original sequential/scalar program</li><li>S and T access the same data item</li><li>At least one of the accesses is a write.</li></ul><p>By this definition, we have three types of data dependencies</p><ul><li>True Dependence: A Read After Write (RAW) dependency</li><li>Anti Dependence: A Write After Read (WAR) dependency</li><li>Output Dependence: A Write After Write (WAW) dependency</li></ul><p>In this exercise, you will explore how these different types of dependencies affect whether code can be vectorized.</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "SIMD/Vectorization",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify1",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify2",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify3",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA21/vectorization",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify4",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify5",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "vectorization/identify6",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "id": "vectorization/dependencies_cyclical",
+          "points": 10,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        {
+          "id": "debriefFA21/debrief27",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "canView": [
+            "Reflector"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

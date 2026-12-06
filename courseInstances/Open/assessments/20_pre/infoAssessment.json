@@ -1,0 +1,59 @@
+{
+  "uuid": "98a2bd38-d114-4970-a081-75f4fdd27dee",
+  "type": "Homework",
+  "title": "Cache Writing/Pre-fetching",
+  "module": "Week11",
+  "set": "PRE",
+  "number": "20",
+  "multipleInstance": false,
+  "maxPoints": 50,
+  "maxBonusPoints": 10,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/20readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "id": "cache_miss_count/1_solution",
+          "points": 10,
+          "maxPoints": 20
+        },
+        {
+          "id": "prefetch/cycles",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "cache/writeback",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "cachesim/hw_2var_associativity_solution",
+          "points": 5,
+          "maxPoints": 15
+        },
+        {
+          "id": "cachesim/hw_1var_inversion_solution",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

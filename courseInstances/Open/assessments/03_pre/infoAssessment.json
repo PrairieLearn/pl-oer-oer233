@@ -1,0 +1,91 @@
+{
+  "uuid": "92c7bee1-8329-47a1-8562-e2f845b1031b",
+  "type": "Homework",
+  "title": "Building an Arithmetic Logic Unit",
+  "module": "Week2",
+  "set": "PRE",
+  "number": "03",
+  "multipleInstance": false,
+  "maxPoints": 75,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Resources",
+      "questions": [
+        {
+          "id": "Resources/03readings",
+          "points": 1
+        },
+        {
+          "id": "tutorials/03/halfadder_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tutorials/03/mux_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tutorials/03/datapathALU1_v3",
+          "points": 3,
+          "maxPoints": 15
+        }
+      ]
+    },
+    {
+      "title": "Truth Table to Verilog (New syntax practice)",
+      "questions": [
+        {
+          "id": "verilogCombiWorkspace/tt2verilog_1product",
+          "points": 4,
+          "triesPerVariant": 3,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Addition Circuits",
+      "questions": [
+        {
+          "id": "alu/fulladder",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "alu/datapathAdder4_basic",
+          "points": 3,
+          "maxPoints": 15
+        }
+      ]
+    },
+    {
+      "title": "Multiplexers and Logic Units",
+      "questions": [
+        {
+          "id": "mux/4",
+          "points": 3,
+          "maxPoints": 10
+        },
+        {
+          "id": "datapath/logicunit",
+          "points": 3,
+          "maxPoints": 15
+        },
+        {
+          "id": "datapath/logic_unit_2to1",
+          "points": 3,
+          "maxPoints": 15
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

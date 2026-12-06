@@ -1,0 +1,74 @@
+{
+  "uuid": "817c76d8-75a5-421e-aa72-612fafb39981",
+  "type": "Homework",
+  "title": "Direct-mapped and Set-associative Caches",
+  "module": "Week10",
+  "set": "HW",
+  "number": "10",
+  "multipleInstance": false,
+  "maxPoints": 125,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Direct-mapped cache",
+      "questions": [
+        {
+          "id": "cache/get_data",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/get_data_valid",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/direct_4_mod",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/load_blocks",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Associative caches",
+      "questions": [
+        {
+          "id": "cache/address_seq_to_hit_miss8",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/lru_data_1_mod",
+          "points": 5,
+          "triesPerVariant": 2,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/lru3_data_1_mod",
+          "points": 5,
+          "triesPerVariant": 2,
+          "maxPoints": 20
+        },
+        {
+          "id": "cache/assoc_data_1",
+          "points": 5,
+          "triesPerVariant": 2,
+          "maxPoints": 20
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

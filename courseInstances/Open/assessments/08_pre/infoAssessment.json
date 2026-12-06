@@ -1,0 +1,77 @@
+{
+  "uuid": "e6be33a2-17b3-41d4-9334-f115600ed2d7",
+  "type": "Homework",
+  "title": "MIPS control instructions",
+  "module": "Week4",
+  "set": "PRE",
+  "number": "08",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/08readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Control Instruction Datapaths",
+      "questions": [
+        {
+          "id": "MIPSdatapath/find_component_control",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/08/datapath_MIPS_control",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/08/mipsBits_Branches",
+          "points": 4,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Branches",
+      "questions": [
+        {
+          "id": "mips_short/bne_or_beq",
+          "points": 5,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Branches",
+      "questions": [
+        {
+          "id": "mips_inbrowser/conditional",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "mips_inbrowser/conditional2",
+          "points": 5,
+          "maxPoints": 10,
+          "triesPerVariant": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

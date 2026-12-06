@@ -1,0 +1,156 @@
+{
+  "uuid": "2fde25d2-c5f0-4bed-aa36-c290cfed5469",
+  "type": "Homework",
+  "title": "Modular Design and Binary Addition",
+  "module": "Week1",
+  "set": "GA",
+  "number": "02",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    {
+      "name": "Manager",
+      "minimum": 1,
+      "maximum": 1,
+      "canAssignRoles": true
+    },
+    {
+      "name": "Recorder",
+      "minimum": 1,
+      "maximum": 1
+    },
+    {
+      "name": "Reflector",
+      "minimum": 1,
+      "maximum": 1
+    }
+  ],
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p>To help teams work together better, we recommend assigning team roles for all members. There are three team roles: manager, recorder, and reflector. You are expected to participate in each of these roles at least once this semester after we've assigned more permanent teams, and teams are encouraged to rotate these roles each week.</p><ul><li>Manager: Responsible for coordinating efforts of the team and making sure that all team members are contributing. For example, if a team member is silent for a while, it is the manager's role to check in on the team member. The manager is responsible for indicating who took on each role at the end of a GROUP exercise.</li><li>Recorder: The recorder is responsible for being the main \"driver,\" entering answers into PrairieLearn. For example, we would encourage the recorder to have PrairieLearn open and sharing their screen with other team members.</li><li>Reflector: The reflector is responsible for making sure that all team members understand what's going on. For example, the reflector might ask whether each team member understands the problem before moving on to the next problem. The recorder is responsible for makin sure debrief problems are answered thoughtfully. The reflector is responsible for completing a short survey at the end of each GROUP assessment, which includes some questions that tell us about how the team performed as a group and how we might try to improve each GROUP assessment.</li></ul></p><h2>Learning Objectives</h2><p>Through this exercise, we hope that you will develop a better understanding of 1) how to translate verbal specifications into truth tables, 2) how to build large circuits from smaller circuits using modular design, and 3) how to perform binary arithmetic on unsigned and two's complement represented binary numbers. Next time, we will combine the ideas of modular design and binary arithmetic to build large circuits that can perform mathematical and bitwise logical operations</p><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": [
+    "Reflector",
+    "Recorder",
+    "Manager"
+  ],
+  "canSubmit": [
+    "Recorder"
+  ],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "advanceScorePerc": 50,
+      "title": "Verbal Specifications to Circuits",
+      "questions": [
+        {
+          "id": "verbal_spec/kopemon",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Modular Design",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "alu/comparator",
+          "points": 10,
+          "maxPoints": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "verbal_spec/train_Boolean",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Number Representations and Two's Complement Representations",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "binary/dec2twosc_tricky",
+          "points": 10
+        },
+        {
+          "id": "debriefFA21/dec2twosDebrief",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5,
+          "maxPoints": 5
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "binary/ipaddresses",
+          "points": 10
+        },
+        {
+          "advanceScorePerc": 50,
+          "id": "lab01/countOnesConceptual",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "title": "Binary Arithmetic",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "binary/over_overflows",
+          "points": 10
+        },
+        {
+          "id": "debriefFA21/overflowDebrief",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    },
+    {
+      "title": "Debugging Practice and Debrief",
+      "questions": [
+        {
+          "advanceScorePerc": 50,
+          "id": "verilogCombiWorkspace/sop_debug",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "debriefFA23/debrief02",
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "canView": [
+            "Reflector"
+          ],
+          "canSubmit": [
+            "Reflector"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

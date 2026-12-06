@@ -1,0 +1,70 @@
+{
+  "uuid": "5118fb93-c515-46c1-9ffc-c2147acf2c74",
+  "type": "Homework",
+  "title": "Virtual Memory, Disks, and Cache Coherence",
+  "module": "Week14",
+  "set": "PRE",
+  "number": "24",
+  "multipleInstance": false,
+  "maxPoints": 40,
+  "maxBonusPoints": 10,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [
+        {
+          "id": "Resources/24readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Disk MCQ (only questions you will ever have on this topic)",
+      "questions": [
+        {
+          "id": "performance_mc",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "performance/tf2",
+          "points": 5,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Virtual Memory MCQ",
+      "questions": [
+        {
+          "id": "virtual_mem/mcq",
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "Misc. Cache Stuff MCQ",
+      "questions": [
+        {
+          "id": "performance/mc7",
+          "points": 5,
+          "maxPoints": 10
+        },
+        {
+          "id": "performance/tf4",
+          "points": 5,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

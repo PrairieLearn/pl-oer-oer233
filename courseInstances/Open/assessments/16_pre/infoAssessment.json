@@ -1,0 +1,45 @@
+{
+  "uuid": "be6b5111-f2e6-442b-b931-5fdeb06af2ca",
+  "type": "Homework",
+  "title": "Pipelines (How to write better code)",
+  "module": "Week9",
+  "set": "PRE",
+  "number": "16",
+  "multipleInstance": false,
+  "maxPoints": 40,
+  "maxBonusPoints": 10,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p>No new content for this preflight. In class, we will discuss two programming techniques - loop unrolling and branchless programmig to improve the performance of your code given that pipelines exist.</p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Pipeline performance",
+      "questions": [
+        {
+          "id": "pipeline/perf_py",
+          "triesPerVariant": 10,
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "pipeline/execution_time_noLoops",
+          "triesPerVariant": 10,
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "pipeline/execution_time_instructions",
+          "triesPerVariant": 10,
+          "points": 5,
+          "maxPoints": 20
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

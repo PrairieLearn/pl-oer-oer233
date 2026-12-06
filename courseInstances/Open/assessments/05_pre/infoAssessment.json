@@ -1,0 +1,80 @@
+{
+  "uuid": "933ea768-8729-484c-98e4-4f55af7c17fd",
+  "type": "Homework",
+  "title": "Decoders, Registers, and Register Files",
+  "module": "Week3",
+  "set": "PRE",
+  "number": "05",
+  "multipleInstance": false,
+  "maxPoints": 60,
+  "maxBonusPoints": 15,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Resources",
+      "questions": [
+        {
+          "id": "Resources/05readings",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "Binary Decoder",
+      "questions": [
+        {
+          "id": "tutorials/05/datapathDecoderBinary",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Flip-flops and Timing Diagrams",
+      "questions": [
+        {
+          "id": "tutorials/05/ff_reset_timing_diagram",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/05/ff_async_reset_timing_diagram",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/05/ff_en_timing_diagram",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Register File Datapath",
+      "questions": [
+        {
+          "id": "tutorials/05/regfile_dimensions",
+          "points": 4,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/05/regfile_trace_read",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/05/regfile_trace_write",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

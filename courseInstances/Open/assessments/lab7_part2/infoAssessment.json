@@ -1,0 +1,77 @@
+{
+  "uuid": "14f12e81-5899-4377-bf3f-59d855bbaafc",
+  "type": "Exam",
+  "title": "Lab 7 Part 2 (Teams allowed)",
+  "module": "Week7",
+  "set": "Lab",
+  "number": "07.2",
+  "maxPoints": 80,
+  "multipleInstance": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": false,
+  "requireHonorCode": false,
+  "autoClose": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "7.2.1 C code to translate to MIPS assembly",
+      "questions": [
+        {
+          "id": "lab07/sp26_part2_solve",
+          "points": [
+            80,
+            80,
+            64,
+            48,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

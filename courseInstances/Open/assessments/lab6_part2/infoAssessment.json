@@ -1,0 +1,124 @@
+{
+  "uuid": "17b43b1c-2844-482e-a0e5-ca46084bb1fa",
+  "type": "Exam",
+  "title": "Lab 6 Part 2 (Done Individually, No Teams!)",
+  "module": "Week6",
+  "set": "Lab",
+  "number": "06.2",
+  "multipleInstance": false,
+  "autoClose": false,
+  "maxPoints": 80,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "6.2.1 Board Done",
+      "questions": [
+        {
+          "id": "lab06/sp26_part2_board_done",
+          "points": [
+            40,
+            40,
+            32,
+            24,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6.2.2 Toggle Light",
+      "questions": [
+        {
+          "id": "lab06/sp26_part2_toggle_light",
+          "points": [
+            40,
+            40,
+            32,
+            24,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

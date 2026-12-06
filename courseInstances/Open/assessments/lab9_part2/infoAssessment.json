@@ -1,0 +1,77 @@
+{
+  "uuid": "eea17b29-2179-4cd5-9ccc-fa3d4e174dee",
+  "type": "Exam",
+  "title": "Lab 9 Part 2 (Done Individually, No Teams!)",
+  "module": "Week9",
+  "set": "Lab",
+  "number": "09.2",
+  "multipleInstance": false,
+  "autoClose": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "text": "<p><b>You are strongly encouraged to develop and test your code in the VM before submitting your code for grading.</b></p>",
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "9.2.1 Spimbot IO and interrupt handling",
+      "questions": [
+        {
+          "id": "lab09/sp26_part2",
+          "points": [
+            80,
+            80,
+            65,
+            50,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-Questions-Asked Extension Request Form",
+      "questions": [
+        {
+          "id": "General-questions/lab_extension/00",
+          "points": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

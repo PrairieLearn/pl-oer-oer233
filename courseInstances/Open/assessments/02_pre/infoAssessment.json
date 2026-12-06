@@ -1,0 +1,140 @@
+{
+  "uuid": "fe32003b-129c-406d-910e-4327e030dbe8",
+  "type": "Homework",
+  "title": "Modular Design and Binary Addition (Due Before 2nd Class, click '?' to see deadlines)",
+  "module": "Week1",
+  "set": "PRE",
+  "number": "02",
+  "multipleInstance": false,
+  "maxPoints": 100,
+  "maxBonusPoints": 25,
+  "allowIssueReporting": false,
+  "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
+  "tools": {
+    "calculator": {
+      "enabled": true
+    }
+  },
+  "zones": [
+    {
+      "title": "Start Here: Videos, Readings, and Tutorials",
+      "questions": [
+        {
+          "id": "Resources/02readings",
+          "points": 1
+        },
+        {
+          "id": "tutorials/02/digital_logic_t2e_1_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tutorials/02/conversion_d2u_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tutorials/02/conversion_u2h_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "tutorials/02/conversion_t2d_v3",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/02/binaryAddition_decimal",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/02/binarySubtraction_u_decimal",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "tutorials/02/shifting",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "verbal_spec/seven_segment",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Truth Table to Boolean Expression",
+      "questions": [
+        {
+          "id": "digital_logic/t3e_0",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "digital_logic/t3e_1",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Number Representations and Binary Addition",
+      "questions": [
+        {
+          "id": "conversion/u2d_v3",
+          "points": 2,
+          "maxPoints": 5
+        },
+        {
+          "id": "conversion/d2t_v3",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Arithmetic_u_modulus",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Addition",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "binary/Subtraction_u_decimal",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Combinational Design",
+      "questions": [
+        {
+          "id": "verbal_spec/rand_propositions",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ]
+    },
+    {
+      "title": "Bit Shifting",
+      "questions": [
+        {
+          "id": "bitshifts/shifting2",
+          "points": 4,
+          "maxPoints": 10
+        },
+        {
+          "id": "bitshifts/shiftWriting_c",
+          "points": 5,
+          "maxPoints": 15
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}
