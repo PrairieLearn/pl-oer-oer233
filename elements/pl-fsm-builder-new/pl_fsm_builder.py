@@ -1,6 +1,9 @@
+import copy
+import html
 import json
+import re
 from collections import Counter
-from typing import Literal
+from typing import Any, Literal, TypedDict, cast
 
 import chevron
 import lxml.html
@@ -11,7 +14,6 @@ from io import StringIO
 import random
 from boolean_parser import eval_ast
 from boolean_parser import create_ast
-from typing import cast
 
 from fsm_types import Fsm, FsmNode, FsmTransition, InputEnv, NodeId, ValidatedFsm
 
@@ -23,6 +25,7 @@ START_DEFAULT = "0"
 SIM_LENGTH_DEFAULT = 10
 NUM_SIMULATIONS_DEFAULT = 10
 HEIGHT_DEFAULT = 400
+DEFAULT_RADIUS = 30
 
 FSM_BUILDER_MUSTACHE_TEMPLATE_NAME = "pl-fsm-builder.mustache"
 
@@ -38,6 +41,7 @@ def prepare(element_html: str, data: pl.QuestionData) -> None:
         "auto-validate",
         "sidebar",
         "scale",
+        "default-radius",
         "edge-font-size",
         "inner-node-font-size",
         "outer-node-font-size",
@@ -55,7 +59,9 @@ def prepare(element_html: str, data: pl.QuestionData) -> None:
         "simulation",
         "semantic-validation",
         "verify-equivalence",
-        "highlight-on-hover"
+        "highlight-on-hover",
+        "make-lower",
+        "exclude-transition-label",
     ]
     pl.check_attribs(element, required_attribs, optional_attribs)
 
@@ -95,6 +101,11 @@ def prepare(element_html: str, data: pl.QuestionData) -> None:
     if any(outputs_element.isspace() for outputs_element in outputs_list):
         raise ValueError("Outputs string should not contain whitespace.")
 
+    make_lower = get_boolean_attrib(element, "make-lower", False)
+    exclude_transition_label = parse_transition_label_exclusion(
+        pl.get_string_attrib(element, "exclude-transition-label", None)
+    )
+
     # Initialize dictionary
     data["params"][name] = {}
 
@@ -131,6 +142,8 @@ def prepare(element_html: str, data: pl.QuestionData) -> None:
     data["params"][name]["allowed_input_comb"] = allowed_input_comb
     data["params"][name]["outputs_list"] = outputs_list
     data['params'][name]['font_size_breakpoints'] = font_size_breakpoints
+    data["params"][name]["make_lower"] = make_lower
+    data["params"][name]["exclude_transition_label"] = exclude_transition_label
 
 
 def render(element_html: str, data: pl.QuestionData) -> str:
@@ -146,24 +159,35 @@ def render(element_html: str, data: pl.QuestionData) -> str:
     verify_equivalence = get_boolean_attrib(element, "verify-equivalence", False)
     highlight_on_hover = get_boolean_attrib(element, "highlight-on-hover", False)
     scale = pl.get_float_attrib(element, "scale", 1)
+    default_radius = pl.get_float_attrib(element, "default-radius", DEFAULT_RADIUS)
     height = pl.get_integer_attrib(element, "height", HEIGHT_DEFAULT)
     inputs_list = data["params"][name]["inputs_list"]
     allowed_input_comb = data["params"][name]["allowed_input_comb"]
     display_input_comb = decimal_to_boolean_functions(allowed_input_comb, inputs_list)
     outputs_list = data["params"][name]["outputs_list"]
     font_size_breakpoints = data["params"][name]["font_size_breakpoints"]
+    make_lower = data["params"][name].get("make_lower", False)
+    exclude_transition_label = data["params"][name].get(
+        "exclude_transition_label"
+    )
 
     display_dict_name = f"{name}-raw"
-    display_json = data["raw_submitted_answers"].get(display_dict_name, {"nodes": {}})
+    display_json = copy.deepcopy(
+        data["raw_submitted_answers"].get(display_dict_name, {"nodes": {}})
+    )
     if isinstance(display_json, str):
         try:
             display_json = json.loads(display_json)
         except json.JSONDecodeError:
             display_json = {"nodes": {}}
     if data["raw_submitted_answers"].get(display_dict_name) is not None:
-        initial_fsm = display_json
+        initial_fsm = copy.deepcopy(display_json)
     else:
-        initial_fsm = data["params"][name].get("initial-fsm", display_json)
+        initial_fsm = copy.deepcopy(
+            data["params"][name].get("initial-fsm", display_json)
+        )
+    normalize_transition_labels(display_json, make_lower)
+    normalize_transition_labels(initial_fsm, make_lower)
     feedback = None
     if name in data['partial_scores']:
         feedback = data['partial_scores'][name].get('feedback', None)
@@ -193,7 +217,10 @@ def render(element_html: str, data: pl.QuestionData) -> str:
             "allowed_input_comb": json.dumps(allowed_input_comb),
             "simulation": simulation,
             "scale": scale,
+            "default_radius": default_radius,
             "height": height,
+            "make_lower": make_lower,
+            "exclude_transition_label": json.dumps(exclude_transition_label),
         }
 
         with open(FSM_BUILDER_MUSTACHE_TEMPLATE_NAME) as f:
@@ -201,6 +228,7 @@ def render(element_html: str, data: pl.QuestionData) -> str:
     elif data["panel"] == "submission":
         html_params = {
             "submission": True,
+            "uuid": pl.get_uuid(),
             "answers_name": name,
             "initial_fsm": json.dumps(initial_fsm),
             "display_json": json.dumps(display_json),
@@ -305,6 +333,12 @@ def parse(element_html: str, data: pl.QuestionData) -> None:
     inputs_list = data["params"][name]["inputs_list"]
     allowed_input_comb = data["params"][name]["allowed_input_comb"]
     outputs_list = data["params"][name]["outputs_list"]
+    make_lower = data["params"][name].get("make_lower", False)
+    exclude_transition_label = data["params"][name].get(
+        "exclude_transition_label"
+    )
+
+    normalize_transition_labels(fsm_json, make_lower)
 
     nodes: dict[NodeId, FsmNode] = fsm_json.get('nodes', {})
 
@@ -338,6 +372,14 @@ def parse(element_html: str, data: pl.QuestionData) -> None:
             expression = transition.get('label', '')
             if expression == '':
                 data['format_errors'][name] = {"message": f'Boolean expression for state transition leaving <code>{node_label}</code> state was left blank'}
+                return
+            if isinstance(expression, str) and transition_label_is_excluded(
+                expression, exclude_transition_label
+            ):
+                safe_expression = html.escape(expression)
+                data['format_errors'][name] = {
+                    "message": f"Transition label <code>{safe_expression}</code> is not allowed"
+                }
                 return
             if to_id not in node_id_set:
                 data['format_errors'][name] = {"message": 'Transition references unknown state'}
@@ -411,17 +453,22 @@ def grade(element_html: str, data: pl.QuestionData) -> None:
         data['partial_scores'][name] = {"score": 0, "weight": weight, "feedback": "<p>No correct answer defined for this question.</p>"}
         return
     ans_fsm = normalize_fsm(data["correct_answers"][name], outputs_list)
+    ans_start = ans_fsm.get(
+        "start",
+        pl.get_string_attrib(element, "start", START_DEFAULT),
+    )
+    if ans_start not in ans_fsm["nodes"]:
+        raise ValueError(f"Reference FSM start state {ans_start!r} does not exist")
+    ans_fsm = cast(ValidatedFsm, {**ans_fsm, "start": ans_start})
 
     verify = get_boolean_attrib(element, "verify-equivalence", False)
 
     if verify:
-        # parse() guarantees sub_fsm has a start; the reference must also
-        # have one for equivalence checking.
+        # parse() guarantees sub_fsm has a start.
         assert "start" in sub_fsm, "submitted FSM missing start state (parse should have caught)"
-        assert "start" in ans_fsm, "reference FSM must have a start state for verify-equivalence"
         _grade_verify_equivalence(
             name, weight,
-            cast(ValidatedFsm, sub_fsm), cast(ValidatedFsm, ans_fsm),
+            cast(ValidatedFsm, sub_fsm), ans_fsm,
             inputs_list, outputs_list, allowed_input_comb, data,
         )
     else:
@@ -654,3 +701,114 @@ def get_boolean_attrib(element, attrib: str, default: bool) -> bool:
     if b == '':
         return True
     return pl.get_boolean_attrib(element, attrib, default)
+
+
+class ExactTransitionLabelExclusion(TypedDict):
+    kind: Literal["exact"]
+    value: str
+
+
+class RegexTransitionLabelExclusion(TypedDict):
+    kind: Literal["regex"]
+    pattern: str
+    flags: str
+
+
+TransitionLabelExclusion = ExactTransitionLabelExclusion | RegexTransitionLabelExclusion
+
+_REGEX_FLAGS = {
+    "i": re.IGNORECASE,
+    "m": re.MULTILINE,
+    "s": re.DOTALL,
+}
+
+
+def _python_regex_flags(flags: str) -> int:
+    result = 0
+    seen: set[str] = set()
+    for flag in flags:
+        if flag not in _REGEX_FLAGS:
+            raise ValueError(
+                f"Unsupported exclude-transition-label regex flag '{flag}'; "
+                "only i, m, and s are supported."
+            )
+        if flag in seen:
+            raise ValueError(
+                f"Duplicate exclude-transition-label regex flag '{flag}'."
+            )
+        seen.add(flag)
+        result |= _REGEX_FLAGS[flag]
+    return result
+
+
+def parse_transition_label_exclusion(
+    raw: str | None,
+) -> TransitionLabelExclusion | None:
+    """Parse a plain exact value or a slash-delimited regular expression."""
+    if raw is None:
+        return None
+
+    if not raw.startswith("/"):
+        return {"kind": "exact", "value": raw}
+
+    closing_slash = raw.rfind("/")
+    if closing_slash == 0:
+        raise ValueError(
+            "Regex exclude-transition-label values must end with a closing slash."
+        )
+
+    pattern = raw[1:closing_slash]
+    flags = raw[closing_slash + 1 :]
+    python_flags = _python_regex_flags(flags)
+    try:
+        re.compile(pattern, python_flags)
+    except re.error as exc:
+        raise ValueError(
+            f"Invalid exclude-transition-label regex: {exc}"
+        ) from exc
+
+    return {"kind": "regex", "pattern": pattern, "flags": flags}
+
+
+def transition_label_is_excluded(
+    label: str,
+    exclusion: TransitionLabelExclusion | None,
+) -> bool:
+    """Return whether ``label`` is rejected by ``exclusion``."""
+    if exclusion is None:
+        return False
+    if exclusion["kind"] == "exact":
+        return label == exclusion["value"]
+    return re.search(
+        exclusion["pattern"],
+        label,
+        _python_regex_flags(exclusion["flags"]),
+    ) is not None
+
+
+def normalize_transition_labels(
+    fsm: dict[str, Any],
+    make_lower: bool,
+) -> dict[str, Any]:
+    """Lowercase transition labels in ``fsm`` in place when requested."""
+    if not make_lower:
+        return fsm
+
+    nodes = fsm.get("nodes", {})
+    if not isinstance(nodes, dict):
+        return fsm
+
+    for node in nodes.values():
+        if not isinstance(node, dict):
+            continue
+        transitions = node.get("transitions", [])
+        if not isinstance(transitions, list):
+            continue
+        for transition in transitions:
+            if not isinstance(transition, dict):
+                continue
+            label = transition.get("label")
+            if isinstance(label, str):
+                transition["label"] = label.lower()
+
+    return fsm

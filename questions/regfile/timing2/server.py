@@ -55,7 +55,7 @@ def generate(data):
         data["params"]["signals"].append({
             "name": ["tspan", {"class": "error h4"}, f"reg{reg_idx}"],
             "values": answers,
-            "allowed_values": HEX_VALUES,
+            "allowed_values": "hex",
             "editable": True,
         })
 

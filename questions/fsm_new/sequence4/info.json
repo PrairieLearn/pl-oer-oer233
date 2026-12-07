@@ -1,6 +1,6 @@
 {
   "uuid": "cfbe0291-6737-4d26-aa3b-d2477b14ae2a",
-  "title": "Finite State Machine (Sequence Detector) - New",
+  "title": "Finite State Machine (Sequence Detector)",
   "type": "v3",
   "topic": "Finite State Machine",
   "tags": [
@@ -10,7 +10,6 @@
   "sharePublicly": true,
   "authors": [
     "https://orcid.org/0000-0002-9501-2295",
-    "zilles@illinois.edu",
-    "glherman@illinois.edu"
+    "zilles@illinois.edu"
   ]
 }

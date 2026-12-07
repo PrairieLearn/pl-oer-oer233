@@ -1,0 +1,67 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Data Dependencies">
+<iframe id="kmsembed-1_z4fofk41" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_z4fofk41/uiConfId/26883701" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<pl-template directory="clientFilesCourse" file-name="tutorials/14_pipelines/data_hazards.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>Identify all of the data dependencies by drawing a line from each producer to any consumer.</p>
+
+<ul>
+<li>A producer writes to a register. A consumer reads from the register the producer wrote to.</li>
+<li>If a producer has no consumer or a producer's value is overwritten before the value is consumed, do not include a dependency line.</li>
+<li>For a true data dependency, the write must happen before the read.</li>
+<li>Be sure to read the Data Dependencies reference above!!</li>
+<li>Click on the line icon to create a line and then drag the ends of the lines to the producers and consumers. Try to make the endpoints of your lines be in the center of the target register (i.e., over the <code>t</code> between the <code>$</code> and the number).</li>
+<li>When a line is highlighted, you can click the 'x' to delete it</li>
+</ul>
+
+    
+    </pl-question-panel>
+    
+    <p>
+    <pl-drawing answers-name="graph" gradable="true" grid-size="0" hide-answer-panel="false" width="300" height="300">
+    
+        <pl-drawing-answer draw-error-box="true">
+            {{{params.dependency_lines_html}}}
+    
+
+    
+        </pl-drawing-answer>
+    
+        <pl-drawing-initial>
+                <pl-text x1="40" y1="40" label="{{params.inst0}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="40" label="{{params.reg0}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="100" label="{{params.inst1}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="100" label="{{params.reg1}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="160" label="{{params.inst2}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="160" label="{{params.reg2}}" latex="false" font-size="30"></pl-text>
+                
+                <pl-text x1="40" y1="220" label="{{params.inst3}}" latex="false" font-size="30"></pl-text>
+                <pl-text x1="100" y1="220" label="{{params.reg3}}" latex="false" font-size="30"></pl-text>
+    
+    
+        </pl-drawing-initial>
+    
+    
+    
+        <pl-controls>
+          <pl-controls-group>
+              <pl-drawing-button type="pl-controlled-line"></pl-drawing-button>
+          </pl-controls-group>
+          <pl-controls-group>
+              <pl-drawing-button type="delete"></pl-drawing-button>
+          </pl-controls-group>
+      </pl-controls>
+    
+    </pl-drawing>
+    </p>

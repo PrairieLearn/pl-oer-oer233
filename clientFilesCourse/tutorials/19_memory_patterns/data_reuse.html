@@ -1,0 +1,424 @@
+<h2>Data Reuse</h2>
+<p>There are many situations where elements of an array are re-used several times (i.e., the code has temporal locality). We will consider code that has the following structure.</p>
+
+<pl-code language="c++">
+for (int n = 0; n < times; n++)
+  for (int i = 0; i < len; i++){
+    ... array[i] ... // loop traverses array n times
+  }
+}</pl-code>
+
+<h3><code>len</code> is small =&gt; 0 miss rate</h3>
+<p>Suppose we have a 16B cache with 4B blocks and <code>len=6</code> with a <code>char</code> array. We would get 2 (or 3) misses the first traversal through the cache (depending on which offset <code>A[0]</code> maps to). In the example below, we get 2 misses (<code>A[0]</code> and <code>A[4]</code>).</p>
+
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[0]</td>
+                <td>A[1]</td>
+                <td>A[2]</td>
+                <td>A[3]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[4]</td>
+                <td>A[5]</td>
+                <td>???</td>
+                <td>???</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x?????</td>
+                <td>???</td>
+                <td>???</td>
+                <td>???</td>
+                <td>???</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x?????</td>
+                <td>???</td>
+                <td>???</td>
+                <td>???</td>
+                <td>???</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>For each successive iteration on <code>n</code>, <code>A[0]</code>-<code>A[5]</code> are already in the cache. Consequently, we get all hits on every access. If <code>times</code> is LARGE (e.g., &gt;1000) and <code>len * SIZEOF_DATA < SIZEOF_CACHE</code>, the miss rate will approach 0 (e.g., 2 misses / 6*1000 accesses &approx; 0).</p>
+
+<h3><code>len</code> is large =&gt; Stride length determines miss rate</h3>
+<p>Let's repeat this analysis but <code>len = 44</code>. <code>len*SIZEOF_DATA > 2*SIZEOF_CACHE</code> (<code>44*1 > 2*16</code>).</p>
+
+<h5><code>n=0</code></h5>
+<p>For <code>n=0</code> assuming <code>A[0]</code> maps to offset 0, we would have misses on <code>A[0]</code>, <code>A[4]</code>, <code>A[8]</code>, ... After the first 16 accesses, the cache would look like</p>
+
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[0]</td>
+                <td>A[1]</td>
+                <td>A[2]</td>
+                <td>A[3]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[4]</td>
+                <td>A[5]</td>
+                <td>A[6]</td>
+                <td>A[7]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[8]</td>
+                <td>A[9]</td>
+                <td>A[10]</td>
+                <td>A[11]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[12]</td>
+                <td>A[13]</td>
+                <td>A[14]</td>
+                <td>A[15]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>After the next 16 accesses, the cache would look like the left, getting a miss on every 4th access. Notice that all of the first 16 pieces of data have been overwritten and the tag has incremented. After the next 16 accesses, the cache would look like the right, getting a miss on every 4th access. Notice that most of the second 16 pieces of data have been overwritten and the tag has incremented for the overwritten blocks again.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[16]</td>
+                <td>A[17]</td>
+                <td>A[18]</td>
+                <td>A[19]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[20]</td>
+                <td>A[21]</td>
+                <td>A[22]</td>
+                <td>A[23]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[24]</td>
+                <td>A[25]</td>
+                <td>A[26]</td>
+                <td>A[27]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[28]</td>
+                <td>A[29]</td>
+                <td>A[30]</td>
+                <td>A[31]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+    <div class="col-sm-6">
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[32]</td>
+                <td>A[33]</td>
+                <td>A[34]</td>
+                <td>A[35]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[36]</td>
+                <td>A[37]</td>
+                <td>A[38]</td>
+                <td>A[39]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[40]</td>
+                <td>A[41]</td>
+                <td>A[42]</td>
+                <td>A[43]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[28]</td>
+                <td>A[29]</td>
+                <td>A[30]</td>
+                <td>A[31]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+  </div>
+</div>
+<p>For <code>n=0</code> we have a miss rate of <code>min(1, STRIDE*SIZEOF_DATA/BLOCK_SIZE)</code> or 1/4.</p>
+
+<h5><code>n>0</code></h5>
+<p>For <code>n=1</code>, <code>A[0]</code> would still map to index 0 and offset 0 with tag 0x10010. Since that tag is not in the cache anymore, we would get a miss and rewrite <code>A[0]</code> and its block into the cache. We would again have misses on <code>A[0]</code>, <code>A[4]</code>, <code>A[8]</code>, ... After the first 16 accesses, the cache would look like</p>
+
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[0]</td>
+                <td>A[1]</td>
+                <td>A[2]</td>
+                <td>A[3]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[4]</td>
+                <td>A[5]</td>
+                <td>A[6]</td>
+                <td>A[7]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[8]</td>
+                <td>A[9]</td>
+                <td>A[10]</td>
+                <td>A[11]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10010</td>
+                <td>A[12]</td>
+                <td>A[13]</td>
+                <td>A[14]</td>
+                <td>A[15]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>After the next 16 accesses, the cache would look like the left, getting a miss on every 4th access. Notice that all of the first 16 pieces of data have been overwritten and the tag has incremented. After the next 16 accesses, the cache would look like the right, getting a miss on every 4th access. Notice that most of the second 16 pieces of data have been overwritten and the tag has incremented for the overwritten blocks again.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[16]</td>
+                <td>A[17]</td>
+                <td>A[18]</td>
+                <td>A[19]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[20]</td>
+                <td>A[21]</td>
+                <td>A[22]</td>
+                <td>A[23]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[24]</td>
+                <td>A[25]</td>
+                <td>A[26]</td>
+                <td>A[27]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[28]</td>
+                <td>A[29]</td>
+                <td>A[30]</td>
+                <td>A[31]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+    <div class="col-sm-6">
+<div class="c-tbl-block-rsc">
+  <table class="cache-table-rsc table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+            <th class="block_edge-rsc">Tag</th>
+                <th>Off 0</th>
+                <th>Off 1</th>
+                <th>Off 2</th>
+                <th>Off 3</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[32]</td>
+                <td>A[33]</td>
+                <td>A[34]</td>
+                <td>A[35]</td>
+      </tr>
+      <tr>
+        <td>1</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[36]</td>
+                <td>A[37]</td>
+                <td>A[38]</td>
+                <td>A[39]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+            <td class="block_edge-rsc">0x10012</td>
+                <td>A[40]</td>
+                <td>A[41]</td>
+                <td>A[42]</td>
+                <td>A[43]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+            <td class="block_edge-rsc">0x10011</td>
+                <td>A[28]</td>
+                <td>A[29]</td>
+                <td>A[30]</td>
+                <td>A[31]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+  </div>
+</div>
+<p>For <code>n=1</code> we have a miss rate of <code>min(1, STRIDE*SIZEOF_DATA/BLOCK_SIZE)</code> or 1/4.</p>
+
+<p>You may have noticed that <code>n=1</code> repeated <code>n=0</code> exactly. In fact, every future iteration of <code>n</code> would be the same, so the miss rate for this code is determined by the stride length and cache block size: 1/4.</p>
+
+<h3>Data Reuse Summary</h3>
+<p>Increasing the size of the array (<code>len</code>), decreases the temporal locality of the code (it take longer before we access an element of the array again). This decreased temporal locality and increased amount of data means that we might not be able to  store all of the data we need in the cache before reuse, potentially increasing the miss rate. For code that traverses an array many times, we explored two conditions.</p>
+<ol>
+  <li><code>len * SIZEOF_DATA < SIZEOF_CACHE</code>, miss rate approaches 0.</li>
+  <li><code>len * SIZEOF_DATA > 2*SIZEOF_CACHE</code>, miss rate is determined by stride length and block size.</li>
+</ol>
+<p>You will explore the case <code>SIZEOF_CACHE < len * SIZEOF_DATA > 2*SIZEOF_CACHE</code> in class.</p>
+
+
+<style>
+.c-tbl-block-rsc {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cache-table-rsc {
+  width: auto;
+}
+
+.block-edge-rsc {
+  border-left: 1px solid
+}
+
+.cache-table-rsc th, .cache-table-rsc td {
+  text-align: center;
+  vertical-align:middle;
+  padding: 5px 5px 5px 5px;
+  margin: 0px;
+}
+
+.cache-table-rsc th, td {
+  vertical-align: middle;
+}
+
+</style>

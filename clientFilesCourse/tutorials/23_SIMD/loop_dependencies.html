@@ -1,0 +1,240 @@
+<h2>Dependencies in Loops</h2>
+
+<p>To determine if vectorization can be used, we must first understand the dependencies in the loop. In a loop, dependencies are between <b>specific elements</b> of an array (e.g., <code>a[2]</code>), not the array as a whole. The easiest way to see which elements each statement accesses is to <b>unroll</b> a few iterations of the loop: write out the statements for i = 0, i = 1, i = 2, and so on, with the actual index values filled in.</p>
+
+<h3>Dependencies within an iteration</h3>
+
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+   a[i] = b[i] + 1;   // S
+   c[i] = a[i] + 2;   // T
+}
+</pl-code>
+
+<p>Unrolling the first three iterations shows that S writes <code>a[0]</code> and T reads <code>a[0]</code> in iteration 0, S writes <code>a[1]</code> and T reads <code>a[1]</code> in iteration 1, and so on:</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["ld1-0-0-a0-1", "ld1-0-1-a0-1", "RAW"], ["ld1-1-0-a1-1", "ld1-1-1-a1-1", "RAW"], ["ld1-2-0-a2-1", "ld1-2-1-a2-1", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">i = 0</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld1-0-0-a0-1">a[0]</span> = b[0] + 1;</div><div class="ln"><span class="lbl">T:</span> c[0] = <span id="ld1-0-1-a0-1">a[0]</span> + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 1</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld1-1-0-a1-1">a[1]</span> = b[1] + 1;</div><div class="ln"><span class="lbl">T:</span> c[1] = <span id="ld1-1-1-a1-1">a[1]</span> + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 2</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld1-2-0-a2-1">a[2]</span> = b[2] + 1;</div><div class="ln"><span class="lbl">T:</span> c[2] = <span id="ld1-2-1-a2-1">a[2]</span> + 2;</div></div></div></div>
+</div></div>
+
+<p>Every iteration has a RAW dependency from S to T, and each dependency starts and ends in the <b>same iteration</b>. We summarize this as a <b>RAW dependency from S to T with a distance of 0</b>. The <b>distance</b> is the number of iterations between the two accesses.</p>
+
+<h3>Dependencies across iterations</h3>
+
+<p>Changing a single index changes the dependency structure:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   a[i+1] = b[i] + 1;   // S
+   c[i] = a[i] + 2;     // T
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["ld2-0-0-a1-1", "ld2-1-1-a1-1", "RAW"], ["ld2-1-0-a2-1", "ld2-2-1-a2-1", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">i = 0</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld2-0-0-a1-1">a[1]</span> = b[0] + 1;</div><div class="ln"><span class="lbl">T:</span> c[0] = a[0] + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 1</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld2-1-0-a2-1">a[2]</span> = b[1] + 1;</div><div class="ln"><span class="lbl">T:</span> c[1] = <span id="ld2-1-1-a1-1">a[1]</span> + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 2</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> a[3] = b[2] + 1;</div><div class="ln"><span class="lbl">T:</span> c[2] = <span id="ld2-2-1-a2-1">a[2]</span> + 2;</div></div></div></div>
+</div></div>
+
+<p>Now S writes <code>a[1]</code> in iteration 0, but T does not read <code>a[1]</code> until iteration 1. This is a <b>RAW dependency from S to T with a distance of 1</b>: the dependency crosses from one iteration to the next.</p>
+
+<p>A loop with a single statement can also have dependencies across iterations. In the loop below, each iteration reads the element that the previous iteration wrote, a <b>RAW dependency from S to S with a distance of 1</b>:</p>
+
+<pl-code language="c++">
+for (i = 1; i < n; i++) {
+   a[i] = a[i-1] + b[i];   // S
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["ld3-1-a1", "ld3-2-a1", "RAW"], ["ld3-2-a2", "ld3-3-a2", "RAW"], ["ld3-3-a3", "ld3-4-a3", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span class="lbl">i = 1:</span>  <span id="ld3-1-a1">a[1]</span> = a[0] + b[1];</div><div class="ln"><span class="lbl">i = 2:</span>  <span id="ld3-2-a2">a[2]</span> = <span id="ld3-2-a1">a[1]</span> + b[2];</div><div class="ln"><span class="lbl">i = 3:</span>  <span id="ld3-3-a3">a[3]</span> = <span id="ld3-3-a2">a[2]</span> + b[3];</div><div class="ln"><span class="lbl">i = 4:</span>  a[4] = <span id="ld3-4-a3">a[3]</span> + b[4];</div></div></div>
+</div></div>
+
+<p>If we flip the index, the dependency type flips too. In the loop below, iteration 0 reads <code>a[1]</code> <i>before</i> iteration 1 writes it, so this is a <b>WAR dependency from S to S with a distance of 1</b>:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   a[i] = a[i+1] + b[i];   // S
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["ld4-0-a1", "ld4-1-a1", "WAR"], ["ld4-1-a2", "ld4-2-a2", "WAR"], ["ld4-2-a3", "ld4-3-a3", "WAR"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span class="lbl">i = 0:</span>  a[0] = <span id="ld4-0-a1">a[1]</span> + b[0];</div><div class="ln"><span class="lbl">i = 1:</span>  <span id="ld4-1-a1">a[1]</span> = <span id="ld4-1-a2">a[2]</span> + b[1];</div><div class="ln"><span class="lbl">i = 2:</span>  <span id="ld4-2-a2">a[2]</span> = <span id="ld4-2-a3">a[3]</span> + b[2];</div><div class="ln"><span class="lbl">i = 3:</span>  <span id="ld4-3-a3">a[3]</span> = a[4] + b[3];</div></div></div>
+</div></div>
+
+<h4>Alternate strategy using the indices</h4>
+
+<p>You can often find a dependency without unrolling by comparing the indices of a write and another access to the same array:</p>
+<ol>
+	<li>Pick an element, say <code>a[k]</code>, and find the iteration in which each access touches it. If the write is <code>a[i+1]</code>, it writes <code>a[k]</code> in iteration k&minus;1. If the read is <code>a[i]</code>, it reads <code>a[k]</code> in iteration k.</li>
+	<li>The <b>distance</b> is the difference between those iterations (here, 1).</li>
+	<li>The access in the earlier iteration happens first. Here, the write happens first, so this is a RAW dependency. If both accesses are in the same iteration (distance 0), the statement that comes first in the loop body happens first. Within a single statement, the reads on the right-hand side happen before the write on the left-hand side.</li>
+</ol>
+
+<p>For example, in <code>a[i+2] = a[i] + b[i];</code>, the write touches <code>a[k]</code> in iteration k&minus;2 and the read touches it in iteration k. The write happens first, so this is a RAW dependency with a distance of 2.</p>
+
+<h3>Scalar variables in loops</h3>
+
+<p>A scalar variable is a single memory location (here memory refers to either data memory or the register file), so every iteration of the loop uses the same data item. This creates dependencies across every pair of iterations:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+   a = b[i] + 1;    // S
+   c[i] = a + 2;    // T
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["ld5-0-0-a-1", "ld5-0-1-a-1", "RAW"], ["ld5-1-0-a-1", "ld5-1-1-a-1", "RAW"], ["ld5-2-0-a-1", "ld5-2-1-a-1", "RAW"], ["ld5-0-1-a-1", "ld5-1-0-a-1", "WAR"], ["ld5-1-1-a-1", "ld5-2-0-a-1", "WAR"], ["ld5-0-0-a-1", "ld5-1-0-a-1", "WAW", {"over": true}], ["ld5-1-0-a-1", "ld5-2-0-a-1", "WAW", {"over": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title" style="margin-bottom: 1.6rem;">i = 0</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld5-0-0-a-1">a</span> = b[0] + 1;</div><div class="ln"><span class="lbl">T:</span> c[0] = <span id="ld5-0-1-a-1">a</span> + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title" style="margin-bottom: 1.6rem;">i = 1</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld5-1-0-a-1">a</span> = b[1] + 1;</div><div class="ln"><span class="lbl">T:</span> c[1] = <span id="ld5-1-1-a-1">a</span> + 2;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title" style="margin-bottom: 1.6rem;">i = 2</div><div class="simd-code"><div class="ln"><span class="lbl">S:</span> <span id="ld5-2-0-a-1">a</span> = b[2] + 1;</div><div class="ln"><span class="lbl">T:</span> c[2] = <span id="ld5-2-1-a-1">a</span> + 2;</div></div></div></div>
+</div></div>
+
+<ul>
+	<li><b>RAW from S to T, distance 0:</b> S writes <code>a</code> and T reads it in the same iteration.</li>
+	<li><b>WAR from T to S, distance 1:</b> T reads <code>a</code>, then S overwrites it in the next iteration.</li>
+	<li><b>WAW from S to S, distance 1:</b> S writes <code>a</code> in every iteration.</li>
+</ul>
+
+<p>The WAR and WAW dependencies are name dependencies: they only exist because every iteration reuses the same name, <code>a</code>. Some creative renaming could remove the WAR and WAW dependencies. You will explore this more in class.</p>
+
+<!--
+<h3>Worked examples</h3>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<thead>
+		<tr><th scope="col">Loop body</th><th scope="col">Dependencies</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>Z[i] = Z[i] * Y[i];</code></td><td>WAR from S to S, distance 0 (each iteration reads <code>Z[i]</code>, then writes it)</td></tr>
+		<tr><td><code>X[i] = X[i-1] + Y[i];</code></td><td>RAW from S to S, distance 1</td></tr>
+		<tr><td><code>X[i] = A * X[i+1];</code></td><td>WAR from S to S, distance 1</td></tr>
+		<tr><td><code>Z[i+4] = Z[i] + X[i];</code></td><td>RAW from S to S, distance 4</td></tr>
+		<tr><td><code>a[i] = b[i] + c[i];</code> (S)<br><code>d[i] = a[i+1] + 1;</code> (T)</td><td>WAR from T to S, distance 1 (T reads <code>a[i+1]</code> one iteration before S writes it)</td></tr>
+		<tr><td><code>Z[i] = X[i] + Y[i];</code> (S)<br><code>W[i] = Z[i-1] + k;</code> (T)</td><td>RAW from S to T, distance 1</td></tr>
+	</tbody>
+</table>
+-->
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

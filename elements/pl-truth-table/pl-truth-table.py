@@ -267,12 +267,12 @@ def render(element_html: str, data: pl.QuestionData) -> str:
                 
     try: 
         for i in range(len(raw_column_scores)):
-            score = int((raw_column_scores[i] / num_rows) * 100)
+            column_score = int((raw_column_scores[i] / num_rows) * 100)
             col = {
                 "name" : output_name[i],
-                "percentage" : score,
-                "col_correct" : score == 100,
-                "col_incorrect" : score == 0
+                "percentage" : column_score,
+                "col_correct" : column_score == 100,
+                "col_incorrect" : column_score == 0
             }
             column_data.append(col)
     except Exception as e:

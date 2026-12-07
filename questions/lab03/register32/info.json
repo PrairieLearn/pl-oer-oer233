@@ -1,0 +1,33 @@
+{
+  "uuid": "d081f77c-d7eb-4680-9d31-e0a7f5b72ec1",
+  "title": "Create a 32-bit Register",
+  "topic": "Verilog",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "suleman23/ubuntu:verilog",
+    "serverFilesCourse": ["verilog_lab3_autograder/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_lab3_autograder/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-cpp-spim",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "syncIgnore": [
+          ".local/share/code-server"
+      ],
+      "gradedFiles": [
+          "register.v"
+      ]
+  },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

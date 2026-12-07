@@ -14,7 +14,7 @@
 </pl-hidden-hints>
 
 <p>Below is a datapath for the arithmetic machine without the control FSM (i.e., no <code>PC</code> register, instruction memory, and MIPS instruction decoder).</p>
-<pl-figure file-name="arith_machine_zext.png"></pl-figure>
+<pl-figure file-name="arith_machine_zext.png" alt="Arithmetic machine datapath with support for arithmetic and logical R-type and I-type instructions"></pl-figure>
 
 <p>In the workspace below, we provide an attempted implementation of the arithmetic machine (<code>arith_machine.v</code>). Notice that the Verilog is pretty much implementing the datapath as drawn exactly, down to the wire names. Sign extension and zero extension are implemented in the same way that they are shown in the MIPS reference guide above (except we swapped <code>inst[15:0]</code> with <code>imm16</code>). When implementing a large datapath in Verilog, you don't need to be creative, just careful.</p>
 
@@ -67,13 +67,9 @@
 <ul>
     <li>The <code>{}</code> notation in Verilog indicates wire concatenation into buses. For example, <code>SignExtImm = { {16{inst[15]}}, inst[15:0] }</code> means join <code>{16{inst[15]}}</code> and <code>inst[15:0]</code> into a single 32-bit bus. <code>{16{inst[15]}}</code> means make 16 copies of <code>inst[15]</code> and make a 16-bit bus with them (this is the sign extension part of the expression).</li>
     <li>The multiplexers take a parameter that lets us adjust their bit width. By default, the multiplexers expect 32-bit data. To make the multiplexers smaller, you need to add a parameter using the following syntax: <code>mux2v #(width)</code> where you replace <code>width</code> with a number like <code>5</code> or <code>16</code> that reflects the width of the actual signals going into your multiplexer. Since different signals have different bit widths in the datapath, your multiplexers should specify a bit width when they are not the default 32 (<strong>hint, hint</strong>).</li>
-    <li>By default, Verilog won't let you view the contents of each individual register in the register file in the waveform viewer. We need to manually add each register using the for loop. Unfortunately, this has the unwanted side effect of adding 32 copies of the register file to your list of signals. You can safely ignore them.</li>
-    <pl-code language="Verilog">
-        for (i = 0 ; i < 32 ; i = i + 1)
-            $dumpvars(1, am.rf.r[i]); // dump all register values
-    </pl-code>
-    <pl-figure file-name="vcd_signals_annotated.png"></pl-figure>
-    <li>The other <code>for</code> loop iniatilizes the value of all registers to 100 + the address of the register.</li>
+    <li>Viewing the contents of registers can be particularly helpful during debugging. You can navigate to see them under <code>arith_machine_test/am/alu/alu_src2_mux/rf/\r</code></li>
+    <pl-figure file-name="vcd_signals_annotated.png" alt="Signals for the rigester file"></pl-figure>
+    <li>The <code>for</code> loop iniatilizes the value of all registers to 100 + the address of the register.</li>
 </ul>
 
 <h1> Workspace </h1>

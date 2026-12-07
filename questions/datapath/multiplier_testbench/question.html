@@ -1,0 +1,219 @@
+<pl-question-panel>
+
+<h2>Learning Objective</h2>
+
+<ul>
+    <li>Learn how to create and modify a Verilog test bench.</li>
+</ul>
+
+<h2>Testing a Shift-Add Multiplier</h2>
+
+<p>
+In this question, you will write a Verilog test bench for the shift-add
+multiplier shown below.
+</p>
+
+<pl-figure
+    file-name="datapath_fsm_correct.png"
+    width="900"
+    directory="clientFilesQuestion"
+    alt="Shift-add multiplier datapath and control FSM.">
+</pl-figure>
+
+<div class="alert alert-info" role="alert">
+    <strong>Important:</strong>
+    You are only writing the test bench. The multiplier implementation is
+    hidden and will be provided automatically when your submission is graded.
+    You may submit this question multiple times while developing your test bench.
+</div>
+<div id="instructions">
+<h2>Multiplier Interface</h2>
+
+<p>
+Your test bench should instantiate a multiplier with the following interface:
+</p>
+
+<pl-code language="verilog">
+multiplier circuit(product, done, X, Y, start, clk, reset);
+</pl-code>
+
+<p>The signals are:</p>
+
+<ul>
+    <li><code>X</code> — 4-bit multiplicand</li>
+    <li><code>Y</code> — 4-bit multiplier</li>
+    <li><code>start</code> — begins a multiplication</li>
+    <li><code>clk</code> — clock</li>
+    <li><code>reset</code> — reset signal</li>
+    <li><code>product</code> — 8-bit multiplication result</li>
+    <li><code>done</code> — indicates that the multiplication has completed</li>
+</ul>
+
+<h2>Clock and Delays</h2>
+
+<p>
+The clock changes value every 2 simulation time units:
+</p>
+
+<pl-code language="verilog">
+reg clk = 0;
+always #2 clk = !clk;
+</pl-code>
+
+<p>
+Therefore, one complete clock cycle takes <strong>4 simulation time units</strong>.
+</p>
+
+<pl-code>
+#2   = half a clock cycle
+#4   = 1 clock cycle
+#8   = 2 clock cycles
+#12  = 3 clock cycles
+#32  = 8 clock cycles
+</pl-code>
+
+<p>
+For example:
+</p>
+
+<pl-code language="verilog">
+// Wait 3 clock cycles
+#12;
+
+// Assert start
+start = 1;
+
+// After 1 clock cycle, reset start to 0
+#4 start = 0;
+</pl-code>
+
+<div class="alert alert-warning" role="alert">
+    <strong>Warning:</strong>
+    Make sure each input configuration remains active long enough for the
+    multiplier to observe it on a clock edge. You can determine how long to let 
+    a test case run by using the finite state machine above (Update one state 
+    change for each clock cycle). Changing a signal signal multiple times with no 
+    delay between changes causes the first values to be overwritten at the 
+    same simulation time.
+</div>
+
+<h2>Required Test Cases</h2>
+
+<p>
+Your test bench must include tests for all of the following behaviors.
+</p>
+
+<h3>1. Test Different Products — 20 points</h3>
+
+<p>
+Test different values of <code>X</code> and <code>Y</code>. There are four
+categories worth <strong>5 points each</strong>:
+</p>
+
+<ul>
+    <li>
+        <strong>Normal multiplication:</strong>
+        both <code>X &gt; 1</code> and <code>Y &gt; 1</code>.
+    </li>
+    <li>
+        <strong>Multiplication by zero:</strong>
+        <code>X = 0</code> or <code>Y = 0</code>.
+    </li>
+    <li>
+        <strong>Multiplication by one:</strong>
+        <code>X = 1</code> or <code>Y = 1</code>.
+    </li>
+    <li>
+        <strong>Upper product bits:</strong>
+        choose operands whose product is greater than 15.
+    </li>
+</ul>
+
+<p>
+<b>A single multiplication may satisfy more than one category.</b> For example,
+<code>9 × 5 = 45</code> is both a normal multiplication and uses the upper
+bits of the product.
+</p>
+
+<h3>2. Delay <code>start</code> — 10 points</h3>
+
+<p>
+Leave <code>start = 0</code> for at least
+<strong>3 complete clock cycles</strong> before asserting it.
+</p>
+
+<h3>3. Run Multiple Multiplications — 10 points</h3>
+
+<p>
+Perform one multiplication, allow it to complete, then change
+<code>X</code> and <code>Y</code> and begin a second multiplication without
+resetting or restarting the simulation.
+</p>
+
+<h3>4. Assert <code>start</code> During a Multiplication — 10 points</h3>
+
+<p>
+Begin a multiplication by asserting <code>start</code> and then returning it
+to 0. While the multiplication is still running, assert <code>start</code>
+again.
+</p>
+
+<h3>5. Hold <code>start</code> High — 10 points</h3>
+
+<p>
+Create a test where <code>start</code> remains high for at least
+<strong>2 complete clock cycles</strong>.
+</p>
+
+<h3>6. Never Assert <code>start</code> — 15 points</h3>
+
+<p>
+Create a test where the <code>X</code> and <code>Y</code> inputs are changed
+but the multiplier reamins idle (<code>start</code> remains 0 for at least)
+ <strong>8 complete clock cycles</strong>.
+</p>
+
+<h2>Organizing Your Tests</h2>
+
+<p>
+Place all tests inside the same <code>initial</code> block in the <code>multiplier_test</code> module.
+Do not create a separate module or <code>initial</code> for each test.
+</p>
+
+<p>
+Place <code>$finish</code> only after all of your test cases have run.
+</p>
+
+<h2>What We Grade</h2>
+
+<p>
+We run your <code>multiplier_test</code> module against our hidden multiplier
+implementation and check whether your test bench generates the required
+<code>X</code>, <code>Y</code>, and <code>start</code> sequences.
+</p>
+
+<p>
+You are graded on the quality and coverage of your test bench, not on an
+implementation of the multiplier.
+</p>
+</div>
+<h2>Your Test Bench</h2>
+<div class="alert alert-info" role="alert">
+    <strong>Info:</strong>
+    Click the "Open split view" button below the editor to see the code editor
+    side-by-side with the instructions!
+</div>
+</pl-question-panel>
+<div id="testbench">
+<pl-file-editor
+    file-name="multiplier_testbench.v"
+    ace-mode="ace/mode/verilog"
+    source-file-name="clientFilesQuestion/multiplier_tb.v">
+</pl-file-editor>
+</div>
+
+
+<pl-split-view left-ids="instructions" right-ids="testbench"></pl-split-view>
+<pl-submission-panel>
+    <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

@@ -3,7 +3,7 @@
   "title": "If-else",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {

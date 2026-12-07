@@ -92,5 +92,127 @@ sw   $t0, 0($a0)    # a[i] = a[i+1] + b[i]
 </pl-code>
     <p>Consequently, our dependency graph actually looks like the following. As you can see, vectorizing our code (performing multiple loads, adds, and stores at a time) maintains the downward direction of our WAR dependencies, so our code can be vectorized.
 
-    <pl-figure file-name="dependency_graphs.png" directory="clientFilesQuestion"></pl-figure>
+    <div class="simd-figure mathjax_ignore tex2jax_ignore"><div class="simd-deps" data-deps='[["qi5-l-0-4a0", "qi5-l-7-4a0", "WAR", {"right": true, "bend": 70}], ["qi5-l-4-8a0", "qi5-l-11-8a0", "WAR", {"right": true, "bend": 105}], ["qi5-l-8-12a0", "qi5-l-15-12a0", "WAR", {"right": true, "bend": 140}], ["qi5-r-0-4a0", "qi5-r-13-4a0", "WAR", {"right": true, "bend": 70}], ["qi5-r-1-8a0", "qi5-r-14-8a0", "WAR", {"right": true, "bend": 105}], ["qi5-r-2-12a0", "qi5-r-15-12a0", "WAR", {"right": true, "bend": 140}]]'>
+<div class="simd-deps-row simd-tight" style="column-gap: 7rem;"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code" style="line-height: 1.9;"><div class="ln">lw   $t0, <span id="qi5-l-0-4a0">4($a0)</span></div><div class="ln">lw   $t1, 0($a1)</div><div class="ln">add  $t0, $t0, $t1</div><div class="ln">sw   $t0, 0($a0)</div><div class="ln">lw   $t0, <span id="qi5-l-4-8a0">8($a0)</span></div><div class="ln">lw   $t1, 4($a1)</div><div class="ln">add  $t0, $t0, $t1</div><div class="ln">sw   $t0, <span id="qi5-l-7-4a0">4($a0)</span></div><div class="ln">lw   $t0, <span id="qi5-l-8-12a0">12($a0)</span></div><div class="ln">lw   $t1, 8($a1)</div><div class="ln">add  $t0, $t0, $t1</div><div class="ln">sw   $t0, <span id="qi5-l-11-8a0">8($a0)</span></div><div class="ln">lw   $t0, 16($a0)</div><div class="ln">lw   $t1, 12($a1)</div><div class="ln">add  $t0, $t0, $t1</div><div class="ln">sw   $t0, <span id="qi5-l-15-12a0">12($a0)</span></div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code" style="line-height: 1.9;"><div class="ln bg-s">lw   $t0, <span id="qi5-r-0-4a0">4($a0)</span></div><div class="ln bg-s">lw   $t0, <span id="qi5-r-1-8a0">8($a0)</span></div><div class="ln bg-s">lw   $t0, <span id="qi5-r-2-12a0">12($a0)</span></div><div class="ln bg-s">lw   $t0, 16($a0)</div><div class="ln bg-t">lw   $t1, 0($a1)</div><div class="ln bg-t">lw   $t1, 4($a1)</div><div class="ln bg-t">lw   $t1, 8($a1)</div><div class="ln bg-t">lw   $t1, 12($a1)</div><div class="ln bg-u">add  $t0, $t0, $t1</div><div class="ln bg-u">add  $t0, $t0, $t1</div><div class="ln bg-u">add  $t0, $t0, $t1</div><div class="ln bg-u">add  $t0, $t0, $t1</div><div class="ln bg-v">sw   $t0, 0($a0)</div><div class="ln bg-v">sw   $t0, <span id="qi5-r-13-4a0">4($a0)</span></div><div class="ln bg-v">sw   $t0, <span id="qi5-r-14-8a0">8($a0)</span></div><div class="ln bg-v">sw   $t0, <span id="qi5-r-15-12a0">12($a0)</span></div></div></div></div>
+</div></div>
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>
 </pl-submission-panel>

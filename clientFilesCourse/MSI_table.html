@@ -1,0 +1,22 @@
+<!-- Copy of the MSI FSM table in tutorials/24_coherence/msi.html; used in the hints of questions/coherence/* -->
+<p>The MSI state machine as a table:</p>
+
+<table class="table table-bordered table-sm" style="width:auto;">
+	<tr><th>State</th><th>Processor event input (this cache)</th><th>Snooped bus request (another cache)</th></tr>
+	<tr><td><b>Invalid (I)</b></td>
+		<td><code>load</code>: miss, go to <b>S</b>hared, send <code>GETS</code><br>
+			<code>store</code>: miss, go to <b>M</b>odified, send <code>GETX</code><br>
+			<code>evict</code>: stay <b>I</b>nvalid, no request</td>
+		<td><code>GETS</code>, <code>GETX</code>, <code>UPGRADE</code>: stay <b>I</b>nvalid (we have no copy, no action)</td></tr>
+	<tr><td><b>Shared (S)</b></td>
+		<td><code>load</code>: hit, stay <b>S</b>hared, no request<br>
+			<code>store</code>: hit, go to <b>M</b>odified, send <code>UPGRADE</code> <br>
+			<code>evict</code>: go to <b>I</b>nvalid (memory is up to date, no action)</td>
+		<td><code>GETS</code>: stay <b>S</b>hared (more readers are fine, no action)<br><code>GETX</code>, <code>UPGRADE</code>: go to <b>I</b>nvalid (someone else will write, no action)</td></tr>
+	<tr><td><b>Modified (M)</b></td>
+		<td><code>load</code>, <code>store</code>: hit, stay <b>M</b>odified, no action<br>
+			<code>evict</code>: go to <b>I</b>nvalid, <code>Writeback</code> to main memory</td>
+		<td><code>GETS</code>: go to <b>S</b>hared, <code>Writeback</code> block to main memory and <code>Source</code> block to the requesting cache<br>
+			<code>GETX</code>: go to <b>I</b>nvalid, <code>Source</code> block to the requesting cache<br>
+			<code>UPGRADE</code>: error (no other cache can have a <b>S</b>hared copy)</td></tr>
+</table>

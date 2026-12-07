@@ -10,16 +10,16 @@
 <h4>Background Information</h4>
 <p>Because we are pipelining multiple instructions through our datapath at a time, we will have multiple copies of control signals for each component in our datapath that we will need to keep track of (i.e., multiple <code>rs</code>, <code>rt</code>, and <code>regWrite</code>). We need a more sophisticated naming scheme for our control signals. If we treat our pipeline registers as objects, named them according to the pipeline stages they lie between, and treat the control signals stored in the pipeline registers as variables in those objects, we could create a list of variable names for the control signals in our pipeline like below.</p>
 
-<pl-figure file-name="pipeline_registers.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="pipeline_registers.png" directory="clientFilesQuestion" alt="Part of a pipelined MIPS datapath with forwarding muxes ForwardA and ForwardB in front of the ALU. Three instructions are in flight: add $2, $10, $1 in the ID/EX register, or $10, $3, $6 in the EX/MEM register, and sub $1, $2, $3 in the MEM/WB register. Labels point out ID/EX.RegisterRs ($10), ID/EX.RegisterRt ($1), EX/MEM.RegisterRd ($10) and EX/MEM.RegWrite, and MEM/WB.RegisterRd ($1)."></pl-figure>
 
 <p>To make our forwarding muxes work appropriately, we will need to create a combinational logic circuit that combines information from the pipeline registers to create the control signals for the forwarding mux. This circuit (shown below) is called the forwarding unit.</p>
 
-<pl-figure file-name="forwarding_unit.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="forwarding_unit.png" directory="clientFilesQuestion" alt="Pipelined MIPS datapath with a forwarding unit. The forwarding unit takes ID/EX.RegisterRs, ID/EX.RegisterRt, EX/MEM.RegisterRd, EX/MEM.RegWrite, MEM/WB.RegisterRd, and MEM/WB.RegWrite, and drives the ForwardA and ForwardB select lines of the two 3-input muxes in front of the ALU. Each mux chooses between the value read from the register file, the ALU result in the EX/MEM register, and the write-back value from the MEM/WB register."></pl-figure>
 
 <p>To help you understand how we might derive Boolean logic expressions to build the forwarding unit, we provide two pseudocode examples that describe when we would want to set the ForwardA and ForwardB MUXes to take their data from MEM stage. The <code>EX/MEM.RegWrite == 1</code> tells us that the instruction in the MEM stage will eventually write to the register file, meaning that there might eventually be a data dependence. In the first expression, the code <code>EX/MEM.RegisterRd == ID/EX.RegisterRs</code> is saying that the destination register (<code>rd</code>) of the MEM stage instruction is the same as the source register (<code>rs</code>) of the EXE  stage instruction, meaning that there might be a dependence if the MEM instruction actually writes to the register file. If both conditions are true, then there is a data dependence that can be resolved using forwarding.</p> 
 
 <p><b>EXAMPLE 1</b></p>
-<pl-figure file-name="forwarding_mux.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="forwarding_mux.png" directory="clientFilesQuestion" alt="Pipeline diagram of sub $2, $1, $3 followed by and $12, $2, $5. An arrow forwards the result of sub from the EX/MEM pipeline register to the top ALU input of the and instruction."></pl-figure>
 
 <pl-code language="c++">
 if (EX/MEM.RegWrite == 1 and EX/MEM.RegisterRd == ID/EX.RegisterRs)
@@ -27,7 +27,7 @@ if (EX/MEM.RegWrite == 1 and EX/MEM.RegisterRd == ID/EX.RegisterRs)
 </pl-code>
 
 <p><b>EXAMPLE 2</b></p>
-<pl-figure file-name="forwarding_muxB.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="forwarding_muxB.png" directory="clientFilesQuestion" alt="Pipeline diagram of sub $2, $1, $3 followed by and $12, $5, $2. An arrow forwards the result of sub from the EX/MEM pipeline register to the bottom ALU input of the and instruction."></pl-figure>
 
 <pl-code language="c++">
 if (EX/MEM.RegWrite == 1 and EX/MEM.RegisterRd == ID/EX.RegisterRt)

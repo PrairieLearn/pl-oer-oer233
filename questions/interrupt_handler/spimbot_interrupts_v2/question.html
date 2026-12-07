@@ -1,4 +1,15 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
 <pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Spimbot intro">
+<pl-template directory="clientFilesCourse" file-name="tutorials/13_interrupts/spimbot_tutorial.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
 
 <p>Consider the following C pseudo-code for the interrupt handler:</p>
 
@@ -43,7 +54,7 @@ special instructions.</p>
 
 <p>The following table lists the relevant co-processor 0 numbered registers. Note, these numbered registers are NOT the same as the registers in the register file (sorry it's confusing, we didn't name them).</p>
 
-  <table class="register-table" border = "1">
+  <table class="table table-striped table-bordered table-condensed w-auto">
     <tr>
       <th style="width: 175px">Register Number</th>
       <th>What it does</th>
@@ -66,10 +77,10 @@ special instructions.</p>
 <div id="question-prompt">
 <h2>Questions</h2>
 
-<p>Following are a series of questions about how the MIPS code below handles interrupts that come from a hypothetical SPIMbot. The MIPS code is an implementation of the C pseudocode above for the MIPS interrupt handler. A few things to note about the MIPS code. First, there is both a user program that begins with <code>.text</code> and a kernal (or Operating System) program that begins with <code>.ktext</code>. The user program is an example of a program that you might write. The kernel program is an example of an interrupt handler that you might use for SPIMbot labs. Figuring out how the interrupt handler works now will save you a lot of time later when you need to program the SPIMbot.</p>
+<p>Following are a series of questions about how the MIPS code below handles interrupts that come from a hypothetical Spimbot. The MIPS code is an implementation of the C pseudocode above for the MIPS interrupt handler. A few things to note about the MIPS code. First, there is both a user program that begins with <code>.text</code> and a kernal (or Operating System) program that begins with <code>.ktext</code>. The user program is an example of a program that you might write. The kernel program is an example of an interrupt handler that you might use for Spimbot labs. Figuring out how the interrupt handler works now will save you a lot of time later when you need to program the Spimbot.</p>
 
 <div class="alert alert-danger" role="alert">
-Beneath the MIPS code is a table of SPIMbot operations that can be accessed by memory-mapped IO. Use the table to determine the behavior of the SPIMbot in the code below.
+Beneath the MIPS code is a table of Spimbot operations that can be accessed by memory-mapped IO. Use the table to determine the behavior of the Spimbot in the code below.
 </div>
 </div><!-- end question-prompt -->
 
@@ -82,14 +93,14 @@ Beneath the MIPS code is a table of SPIMbot operations that can be accessed by m
 <div id="question-list">
 <h4>Q1: Bonk Interrupt</h4>
 <pl-question-panel>
-<p>What happens if SPIMbot hits a wall (i.e., a bonk interrupt is triggered)?</p>
+<p>What happens if Spimbot hits a wall (i.e., a bonk interrupt is triggered)?</p>
 </pl-question-panel>
 <pl-multiple-choice answers-name="q1" weight="1">
-  <pl-answer correct="false">Requests the current x/y-coordinates of the SPIMbot</pl-answer>
+  <pl-answer correct="false">Requests the current x/y-coordinates of the Spimbot</pl-answer>
   <pl-answer correct="false">Sets the velocity to 0</pl-answer>
   <pl-answer correct="false">Sets a timer</pl-answer>
-  <pl-answer correct="false">Makes the SPIMbot go west</pl-answer>
-  <pl-answer correct="true">Turns the SPIMbot around (i.e., 180 degree turn)</pl-answer>
+  <pl-answer correct="false">Makes the Spimbot go west</pl-answer>
+  <pl-answer correct="true">Turns the Spimbot around (i.e., 180 degree turn)</pl-answer>
 </pl-multiple-choice>
 
 <h4>Q2: Timer interrupt</h4>
@@ -99,14 +110,14 @@ Beneath the MIPS code is a table of SPIMbot operations that can be accessed by m
 <pl-checkbox answers-name="q2" weight="1">
   <pl-answer>Triggers a bonk interrupt</pl-answer>
   <pl-answer correct="true">Requests another timer interrupt</pl-answer>
-  <pl-answer>Turns the SPIMbot around (i.e., 180 degree turn)</pl-answer>
+  <pl-answer>Turns the Spimbot around (i.e., 180 degree turn)</pl-answer>
   <pl-answer>Performs a relative turn of 90 degrees to the left</pl-answer>
   <pl-answer correct="true">Performs a relative turn of 90 degrees to the right</pl-answer>
 </pl-checkbox>
 
 <h4>Q3: More Timer Interrupt</h4>
 <pl-question-panel>
-<p>What path should SPIMbot take if it doesn't hit a wall?</p>
+<p>What path should Spimbot take if it doesn't hit a wall?</p>
 </pl-question-panel>
 <pl-multiple-choice answers-name="q3" weight="1">
   <pl-answer correct="false">Move for 50,000 cycles and stop</pl-answer>
@@ -118,7 +129,7 @@ Beneath the MIPS code is a table of SPIMbot operations that can be accessed by m
 
 <h4>Q4: Exception</h4>
 <pl-question-panel>
-<pl-figure file-name="interrupt_pc.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="interrupt_pc.png" directory="clientFilesQuestion" alt="PC logic with interrupt support. An ALU adds 4 to the PC register's output. A 4-input mux selected by control_type chooses nextPC from PC+4 (input 0), branch (1), jump (2), or jump register (3). A mux selected by eret chooses nextPC (input 0) or the EPC register's output (input 1), and a second mux selected by int or exc chooses that value (input 0) or the constant 0x80000180 (input 1) as the PC register's D input. In Co-Processor 0, the EPC ($14) register, enabled by int or exc, loads from a mux selected by exc that chooses nextPC (input 0) or the current PC (input 1)."></pl-figure>
 <p>
 An exception occurs when a running program tries to do something illegal (e.g., read from an unaligned address or uses an unrecognized instruction). The Program Counter of the problematic instruction is stored in the Exception PC (<code>$14</code> in co-processor 0) so that feedback about the error can be sent to the programmer/user if desired (this is how the console in the MIPS debugger knows which instructions have errors). On the datapath, <code>exc==1</code> on an exception, so <code>EPC=PC</code>. At the same time, the <code>PC</code> is assigned the address of the interrupt handler function in the OS (i.e., <code>PC=0x80000180</code>). On the datapath, this is done by the MUX just to the left of the PC Register.</p>
 
@@ -141,27 +152,27 @@ We keep repeating the same error over-and-over again because nothing is done to 
 
 <pl-question-panel>
 <div id="interrupt-code-table">
-<h2>SPIMbot Memory-mapped I/O and Interrupts</h2>
+<h2>Spimbot Memory-mapped I/O and Interrupts</h2>
 
-  <table class="register-table" border = "1">
+  <table class="table table-striped table-bordered table-condensed w-auto mx-auto">
     <tr>
       <th>What</th>
       <th>How</th>
     </tr>
     <tr>
-      <td>get SPIMbot's current x/y-coordinate</td>
+      <td>get Spimbot's current x/y-coordinate</td>
       <td><code>lw</code> from <code>0xffff0020</code> (x)<br> <code>lw</code> from <code>0xffff0024</code> (y)</td>
     </tr>
     <tr>
-      <td>set SPIMbot's angle (absolute)</td>
+      <td>set Spimbot's angle (absolute)</td>
       <td><code>sw</code> the angle to <code>0xffff0014</code><br><code>sw</code> 1 to <code>0xffff0018</code></td>
     </tr>
     <tr>
-      <td>set SPIMbot's angle (relative)</td>
+      <td>set Spimbot's angle (relative)</td>
       <td><code>sw</code> the angle to <code>0xffff0014</code> <br> <code>sw</code> 0 to <code>0xffff0018</code></td>
     </tr>
     <tr>
-      <td>set SPIMbot's velocity</td>
+      <td>set Spimbot's velocity</td>
       <td><code>sw</code> a number between -10 and 10 to <code>0xffff0010</code></td>
     </tr>
     <tr>
@@ -185,12 +196,3 @@ We keep repeating the same error over-and-over again because nothing is done to 
 <pl-code language="bash" directory="clientFilesCourse" source-file-name="interrupt_handler.s" show-line-numbers="true"></pl-code>
 </div><!-- end interrupt-code-table -->
 </pl-question-panel>
-
-<style>
-  .register-table {
-    width: 100%;
-  }
-  .register-table th, .register-table td {
-    text-align: center;
-  }
-</style>

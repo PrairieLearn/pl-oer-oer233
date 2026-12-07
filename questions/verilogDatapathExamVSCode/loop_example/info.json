@@ -18,7 +18,7 @@
     "entrypoint": "/grade/serverFilesCourse/datapath_autograder/run.sh"
   },
   "workspaceOptions": {
-    "image": "cs233illinois/workspace-vscode-wave",
+    "image": "cs233illinois/workspace-cpp-spim",
     "port": 8080,
     "home": "/home/coder/workspace",
     "gradedFiles": [
@@ -29,7 +29,6 @@
   "sharePublicly": true,
   "authors": [
     "https://orcid.org/0000-0002-9501-2295",
-    "zilles@illinois.edu",
-    "glherman@illinois.edu"
+    "zilles@illinois.edu"
   ]
 }

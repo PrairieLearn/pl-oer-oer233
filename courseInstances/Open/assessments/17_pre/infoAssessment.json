@@ -6,13 +6,14 @@
   "set": "PRE",
   "number": "17",
   "multipleInstance": false,
-  "maxPoints": 60,
-  "maxBonusPoints": 15,
+  "maxPoints": 70,
+  "maxBonusPoints": 20,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,36 +22,45 @@
       "questions": [
         {
           "id": "Resources/17readings",
-          "points": 1
+          "autoPoints": 1
+        },
+        {
+          "id": "Resources/array_to_cache",
+          "autoPoints": 1
         }
       ]
     },
     {
       "questions": [
         {
-          "id": "cache/address_components_direct",
-          "points": 5,
-          "maxPoints": 20
-        },
-        {
           "id": "cache/locality_types_MCQ",
-          "points": 3,
-          "maxPoints": 10
+          "autoPoints": 3,
+          "maxAutoPoints": 10
         },
         {
-          "id": "cache/get_blocks",
-          "points": 3,
-          "maxPoints": 10
+          "id": "cache/address_components_direct",
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         },
         {
           "id": "cache/direct_read",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         },
         {
           "id": "cache/direct_1_mod",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
+        },
+        {
+          "id": "tutorials/17/get_data_valid",
+          "autoPoints": 5,
+          "maxAutoPoints": 20
+        },
+        {
+          "id": "cache/get_blocks",
+          "autoPoints": 3,
+          "maxAutoPoints": 10
         }
       ]
     }

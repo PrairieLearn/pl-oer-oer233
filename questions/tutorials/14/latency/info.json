@@ -1,0 +1,10 @@
+{
+  "uuid": "c3c2fb41-b1c0-4652-92c5-90f042191477",
+  "title": "Pipeline Latency and Throughput",
+  "type": "v3",
+  "topic": "Pipeline",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

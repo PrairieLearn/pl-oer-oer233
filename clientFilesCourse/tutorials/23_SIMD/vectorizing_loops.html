@@ -1,0 +1,343 @@
+<h2>Vectorizing Loops</h2>
+
+<p>Vectorization executes several iterations of a loop at the same time. With 128-bit vector registers and <code>int</code> or <code>float</code> arrays, each vector instruction handles <b>4 iterations</b> (The number of iterations will be different for different data types). Doing so <b>changes the execution order</b> of the loop in two ways:</p>
+<ol>
+	<li>Instead of executing statement S then statement T for one iteration at a time, the vectorized loop executes S for 4 iterations, then T for the same 4 iterations, then S for the next 4 iterations, and so on.</li>
+	<li>Within a single statement, a vector load reads the values for all 4 iterations before a vector store writes the results for all 4 iterations.</li>
+</ol>
+
+<h3>How vectorization reorders a loop</h3>
+
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+   a[i] = b[i] + 1;   // S
+   c[i] = a[i] + 2;   // T
+}
+</pl-code>
+
+<p>The figure below shows the first 4 iterations of this loop in their original order and in their vectorized order. The vectorized loop executes S for iterations 0&ndash;3 (blue) before executing T for iterations 0&ndash;3 (red).</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl1-l-0-a0", "vl1-l-1-a0", "RAW"], ["vl1-l-2-a1", "vl1-l-3-a1", "RAW"], ["vl1-l-4-a2", "vl1-l-5-a2", "RAW"], ["vl1-l-6-a3", "vl1-l-7-a3", "RAW"], ["vl1-r-0-a0", "vl1-r-4-a0", "RAW"], ["vl1-r-1-a1", "vl1-r-5-a1", "RAW"], ["vl1-r-2-a2", "vl1-r-6-a2", "RAW"], ["vl1-r-3-a3", "vl1-r-7-a3", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln"><span id="vl1-l-0-a0">a[0]</span> = b[0] + 1;</div><div class="ln">c[0] = <span id="vl1-l-1-a0">a[0]</span> + 2;</div><div class="ln"><span id="vl1-l-2-a1">a[1]</span> = b[1] + 1;</div><div class="ln">c[1] = <span id="vl1-l-3-a1">a[1]</span> + 2;</div><div class="ln"><span id="vl1-l-4-a2">a[2]</span> = b[2] + 1;</div><div class="ln">c[2] = <span id="vl1-l-5-a2">a[2]</span> + 2;</div><div class="ln"><span id="vl1-l-6-a3">a[3]</span> = b[3] + 1;</div><div class="ln">c[3] = <span id="vl1-l-7-a3">a[3]</span> + 2;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-s"><span id="vl1-r-0-a0">a[0]</span> = b[0] + 1;</div><div class="ln bg-s"><span id="vl1-r-1-a1">a[1]</span> = b[1] + 1;</div><div class="ln bg-s"><span id="vl1-r-2-a2">a[2]</span> = b[2] + 1;</div><div class="ln bg-s"><span id="vl1-r-3-a3">a[3]</span> = b[3] + 1;</div><div class="ln bg-t">c[0] = <span id="vl1-r-4-a0">a[0]</span> + 2;</div><div class="ln bg-t">c[1] = <span id="vl1-r-5-a1">a[1]</span> + 2;</div><div class="ln bg-t">c[2] = <span id="vl1-r-6-a2">a[2]</span> + 2;</div><div class="ln bg-t">c[3] = <span id="vl1-r-7-a3">a[3]</span> + 2;</div></div></div></div>
+</div></div>
+
+<p>This loop has a RAW dependency from S to T with a distance of 0. After reordering, every S still executes before the T that reads its result: there are just more statements in between. Every dependency arrow still points down, so this loop <b>can be vectorized</b>.</p>
+
+<h3>How to determine if a loop can be vectorized</h3>
+
+<p>Vectorization is only allowed if it does not break any dependencies. To decide whether a loop can be vectorized:</p>
+<ol>
+	<li><b>Find the dependencies</b> in the loop, unrolling a few iterations if needed.</li>
+	<li><b>Write out the vectorized order</b> for one group of iterations (e.g., 4 iterations for <code>int</code>s and <code>float</code>s): each statement for all of the iterations in the group, in the order the statements appear in the loop body. Within a statement, all reads happen before all writes.</li>
+	<li><b>Check the arrows.</b> If every dependency arrow still points down (from the earlier access to the later access), the loop can be vectorized. If any arrow now points up, vectorizing this loop as written would change its results.</li>
+</ol>
+
+<!-- Commented out: these worked examples closely match the in-class activity
+     (vectorization/identify2-6 and vectorization/dependencies_cyclical).
+
+<h4>Dependency from an earlier statement to a later statement</h4>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   a[i+1] = b[i] + 1;   // S
+   c[i] = a[i] + 2;     // T
+}
+</pl-code>
+
+<p>This loop has a RAW dependency from S to T with a distance of 1. The vectorized loop executes all of the S statements before any of the T statements, so each element of <code>a</code> is still written before it is read. The loop <b>can be vectorized</b>.</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl2-l-0-a1", "vl2-l-3-a1", "RAW"], ["vl2-l-2-a2", "vl2-l-5-a2", "RAW"], ["vl2-l-4-a3", "vl2-l-7-a3", "RAW"], ["vl2-r-0-a1", "vl2-r-5-a1", "RAW"], ["vl2-r-1-a2", "vl2-r-6-a2", "RAW"], ["vl2-r-2-a3", "vl2-r-7-a3", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln"><span id="vl2-l-0-a1">a[1]</span> = b[0] + 1;</div><div class="ln">c[0] = a[0] + 2;</div><div class="ln"><span id="vl2-l-2-a2">a[2]</span> = b[1] + 1;</div><div class="ln">c[1] = <span id="vl2-l-3-a1">a[1]</span> + 2;</div><div class="ln"><span id="vl2-l-4-a3">a[3]</span> = b[2] + 1;</div><div class="ln">c[2] = <span id="vl2-l-5-a2">a[2]</span> + 2;</div><div class="ln">a[4] = b[3] + 1;</div><div class="ln">c[3] = <span id="vl2-l-7-a3">a[3]</span> + 2;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-s"><span id="vl2-r-0-a1">a[1]</span> = b[0] + 1;</div><div class="ln bg-s"><span id="vl2-r-1-a2">a[2]</span> = b[1] + 1;</div><div class="ln bg-s"><span id="vl2-r-2-a3">a[3]</span> = b[2] + 1;</div><div class="ln bg-s">a[4] = b[3] + 1;</div><div class="ln bg-t">c[0] = a[0] + 2;</div><div class="ln bg-t">c[1] = <span id="vl2-r-5-a1">a[1]</span> + 2;</div><div class="ln bg-t">c[2] = <span id="vl2-r-6-a2">a[2]</span> + 2;</div><div class="ln bg-t">c[3] = <span id="vl2-r-7-a3">a[3]</span> + 2;</div></div></div></div>
+</div></div>
+
+<h4>Dependency from a later statement to an earlier statement</h4>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   a[i] = b[i] + c[i];   // S
+   d[i] = a[i+1] + 1;    // T
+}
+</pl-code>
+
+<p>This loop has a WAR dependency from T to S with a distance of 1: T reads <code>a[i+1]</code>, and then S overwrites it in the next iteration. When we vectorize, all 4 S statements execute first, so S writes <code>a[1]</code>, <code>a[2]</code>, and <code>a[3]</code> before T reads them. The WAR arrows point up, so this loop <b>cannot be vectorized as written</b>.</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl3-l-1-a1", "vl3-l-2-a1", "WAR"], ["vl3-l-3-a2", "vl3-l-4-a2", "WAR"], ["vl3-l-5-a3", "vl3-l-6-a3", "WAR"], ["vl3-r-4-a1", "vl3-r-1-a1", "WAR", {"bad": true}], ["vl3-r-5-a2", "vl3-r-2-a2", "WAR", {"bad": true}], ["vl3-r-6-a3", "vl3-r-3-a3", "WAR", {"bad": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln">a[0] = b[0] + c[0];</div><div class="ln">d[0] = <span id="vl3-l-1-a1">a[1]</span> + 1;</div><div class="ln"><span id="vl3-l-2-a1">a[1]</span> = b[1] + c[1];</div><div class="ln">d[1] = <span id="vl3-l-3-a2">a[2]</span> + 1;</div><div class="ln"><span id="vl3-l-4-a2">a[2]</span> = b[2] + c[2];</div><div class="ln">d[2] = <span id="vl3-l-5-a3">a[3]</span> + 1;</div><div class="ln"><span id="vl3-l-6-a3">a[3]</span> = b[3] + c[3];</div><div class="ln">d[3] = a[4] + 1;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-s">a[0] = b[0] + c[0];</div><div class="ln bg-s"><span id="vl3-r-1-a1">a[1]</span> = b[1] + c[1];</div><div class="ln bg-s"><span id="vl3-r-2-a2">a[2]</span> = b[2] + c[2];</div><div class="ln bg-s"><span id="vl3-r-3-a3">a[3]</span> = b[3] + c[3];</div><div class="ln bg-t">d[0] = <span id="vl3-r-4-a1">a[1]</span> + 1;</div><div class="ln bg-t">d[1] = <span id="vl3-r-5-a2">a[2]</span> + 1;</div><div class="ln bg-t">d[2] = <span id="vl3-r-6-a3">a[3]</span> + 1;</div><div class="ln bg-t">d[3] = a[4] + 1;</div></div></div></div>
+</div>
+<div class="simd-deps-note" style="color: #c0392b;">NOT safe: the WAR arrows now point up. T reads the new values of a[1], a[2], and a[3].</div></div>
+
+<p><b>Fix: reorder the statements.</b> Within a single iteration, S and T access different elements (<code>a[i]</code> and <code>a[i+1]</code>), so there is no dependency between S and T in the same iteration, and we can safely swap them in the loop body:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   d[i] = a[i+1] + 1;    // T
+   a[i] = b[i] + c[i];   // S
+}
+</pl-code>
+
+<p>Now the vectorized loop performs all of the reads of <code>a</code> before any of the writes, and every arrow points down. This version <b>can be vectorized</b>. Vectorizing compilers try this kind of statement reordering automatically.</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl4-l-0-a1", "vl4-l-3-a1", "WAR"], ["vl4-l-2-a2", "vl4-l-5-a2", "WAR"], ["vl4-l-4-a3", "vl4-l-7-a3", "WAR"], ["vl4-r-0-a1", "vl4-r-5-a1", "WAR"], ["vl4-r-1-a2", "vl4-r-6-a2", "WAR"], ["vl4-r-2-a3", "vl4-r-7-a3", "WAR"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln">d[0] = <span id="vl4-l-0-a1">a[1]</span> + 1;</div><div class="ln">a[0] = b[0] + c[0];</div><div class="ln">d[1] = <span id="vl4-l-2-a2">a[2]</span> + 1;</div><div class="ln"><span id="vl4-l-3-a1">a[1]</span> = b[1] + c[1];</div><div class="ln">d[2] = <span id="vl4-l-4-a3">a[3]</span> + 1;</div><div class="ln"><span id="vl4-l-5-a2">a[2]</span> = b[2] + c[2];</div><div class="ln">d[3] = a[4] + 1;</div><div class="ln"><span id="vl4-l-7-a3">a[3]</span> = b[3] + c[3];</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-t">d[0] = <span id="vl4-r-0-a1">a[1]</span> + 1;</div><div class="ln bg-t">d[1] = <span id="vl4-r-1-a2">a[2]</span> + 1;</div><div class="ln bg-t">d[2] = <span id="vl4-r-2-a3">a[3]</span> + 1;</div><div class="ln bg-t">d[3] = a[4] + 1;</div><div class="ln bg-s">a[0] = b[0] + c[0];</div><div class="ln bg-s"><span id="vl4-r-5-a1">a[1]</span> = b[1] + c[1];</div><div class="ln bg-s"><span id="vl4-r-6-a2">a[2]</span> = b[2] + c[2];</div><div class="ln bg-s"><span id="vl4-r-7-a3">a[3]</span> = b[3] + c[3];</div></div></div></div>
+</div></div>
+
+<h4>Dependencies within a single statement</h4>
+
+<p>For a loop with one statement, the reordering happens inside the statement: the vector load reads all 4 elements, the vector ALU computes all 4 results, and then the vector store writes all 4 results. The figures below split each statement into its read (<code>r = ...</code>) and its write (<code>a[i] = r</code>) to show this.</p>
+
+<pl-code language="c++">
+for (i = 1; i < n; i++) {
+   a[i] = a[i-1] + b[i];   // RAW from S to S, distance 1
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl6-l-1-a1", "vl6-l-2-a1", "RAW"], ["vl6-l-3-a2", "vl6-l-4-a2", "RAW"], ["vl6-l-5-a3", "vl6-l-6-a3", "RAW"], ["vl6-r-4-a1", "vl6-r-1-a1", "RAW", {"bad": true}], ["vl6-r-5-a2", "vl6-r-2-a2", "RAW", {"bad": true}], ["vl6-r-6-a3", "vl6-r-3-a3", "RAW", {"bad": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln">r1 = a[0] + b[1];</div><div class="ln"><span id="vl6-l-1-a1">a[1]</span> = r1;</div><div class="ln">r2 = <span id="vl6-l-2-a1">a[1]</span> + b[2];</div><div class="ln"><span id="vl6-l-3-a2">a[2]</span> = r2;</div><div class="ln">r3 = <span id="vl6-l-4-a2">a[2]</span> + b[3];</div><div class="ln"><span id="vl6-l-5-a3">a[3]</span> = r3;</div><div class="ln">r4 = <span id="vl6-l-6-a3">a[3]</span> + b[4];</div><div class="ln">a[4] = r4;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization: loads and adds, then stores</div><div class="simd-code"><div class="ln bg-s">r1 = a[0] + b[1];</div><div class="ln bg-s">r2 = <span id="vl6-r-1-a1">a[1]</span> + b[2];</div><div class="ln bg-s">r3 = <span id="vl6-r-2-a2">a[2]</span> + b[3];</div><div class="ln bg-s">r4 = <span id="vl6-r-3-a3">a[3]</span> + b[4];</div><div class="ln bg-t"><span id="vl6-r-4-a1">a[1]</span> = r1;</div><div class="ln bg-t"><span id="vl6-r-5-a2">a[2]</span> = r2;</div><div class="ln bg-t"><span id="vl6-r-6-a3">a[3]</span> = r3;</div><div class="ln bg-t">a[4] = r4;</div></div></div></div>
+</div>
+<div class="simd-deps-note" style="color: #c0392b;">NOT safe: the vector load reads a[1], a[2], and a[3] before the vector store writes them.</div></div>
+
+<p>Each iteration needs the value that the previous iteration just wrote, but the vector load reads <code>a[1]</code>, <code>a[2]</code>, and <code>a[3]</code> before the vector store writes them. This loop <b>cannot be vectorized</b>. (This kind of loop, where each result depends on the previous result, is inherently sequential.)</p>
+
+<pl-code language="c++">
+for (i = 0; i < n - 1; i++) {
+   a[i] = a[i+1] + b[i];   // WAR from S to S, distance 1
+}
+</pl-code>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl7-l-0-a1", "vl7-l-3-a1", "WAR"], ["vl7-l-2-a2", "vl7-l-5-a2", "WAR"], ["vl7-l-4-a3", "vl7-l-7-a3", "WAR"], ["vl7-r-0-a1", "vl7-r-5-a1", "WAR"], ["vl7-r-1-a2", "vl7-r-6-a2", "WAR"], ["vl7-r-2-a3", "vl7-r-7-a3", "WAR"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln">r0 = <span id="vl7-l-0-a1">a[1]</span> + b[0];</div><div class="ln">a[0] = r0;</div><div class="ln">r1 = <span id="vl7-l-2-a2">a[2]</span> + b[1];</div><div class="ln"><span id="vl7-l-3-a1">a[1]</span> = r1;</div><div class="ln">r2 = <span id="vl7-l-4-a3">a[3]</span> + b[2];</div><div class="ln"><span id="vl7-l-5-a2">a[2]</span> = r2;</div><div class="ln">r3 = a[4] + b[3];</div><div class="ln"><span id="vl7-l-7-a3">a[3]</span> = r3;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization: loads and adds, then stores</div><div class="simd-code"><div class="ln bg-s">r0 = <span id="vl7-r-0-a1">a[1]</span> + b[0];</div><div class="ln bg-s">r1 = <span id="vl7-r-1-a2">a[2]</span> + b[1];</div><div class="ln bg-s">r2 = <span id="vl7-r-2-a3">a[3]</span> + b[2];</div><div class="ln bg-s">r3 = a[4] + b[3];</div><div class="ln bg-t">a[0] = r0;</div><div class="ln bg-t"><span id="vl7-r-5-a1">a[1]</span> = r1;</div><div class="ln bg-t"><span id="vl7-r-6-a2">a[2]</span> = r2;</div><div class="ln bg-t"><span id="vl7-r-7-a3">a[3]</span> = r3;</div></div></div></div>
+</div></div>
+
+<p>Here each iteration needs the <i>old</i> value of <code>a[i+1]</code>, before the next iteration overwrites it. The vector load reads all of the old values before the vector store writes any new ones, so every arrow still points down. This loop <b>can be vectorized</b>. A vectorizing compiler might produce the following SSE assembly for this loop with <code>int</code> arrays:</p>
+
+<pl-code language="bash">
+movdqu 4(%eax,%edx,4), %xmm0   # vector load:  xmm0 = a[i+1], a[i+2], a[i+3], a[i+4]
+movdqa (%ebx,%edx,4), %xmm1    # vector load:  xmm1 = b[i], b[i+1], b[i+2], b[i+3]
+paddd  %xmm1, %xmm0            # vector add:   four additions
+movdqa %xmm0, (%eax,%edx,4)    # vector store: a[i], a[i+1], a[i+2], a[i+3] = xmm0
+addl   $4, %edx                # i += 4
+</pl-code>
+
+<p>Notice that the load of <code>a</code> comes before the store to <code>a</code>, exactly like the vectorized order in the figure. (<code>movdqu</code> is an unaligned vector load. It is needed because <code>a[i+1]</code> does not start on a 16-Byte boundary.)</p>
+
+<h4>Scalar variables</h4>
+
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+   a = b[i] + 1;    // S
+   c[i] = a + 2;    // T
+}
+</pl-code>
+
+<p>Because every iteration uses the same scalar <code>a</code>, there is a WAR dependency from T to S with a distance of 1 (and a WAW dependency from S to S). When we vectorize, all 4 writes to <code>a</code> happen before any of the reads, so every T reads the last value written, <code>b[3] + 1</code>. This loop <b>cannot be vectorized as written</b>.</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vl5-l-1-a", "vl5-l-2-a", "WAR"], ["vl5-l-3-a", "vl5-l-4-a", "WAR"], ["vl5-l-5-a", "vl5-l-6-a", "WAR"], ["vl5-r-4-a", "vl5-r-1-a", "WAR", {"bad": true}], ["vl5-r-5-a", "vl5-r-2-a", "WAR", {"bad": true}], ["vl5-r-6-a", "vl5-r-3-a", "WAR", {"bad": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln">a = b[0] + 1;</div><div class="ln">c[0] = <span id="vl5-l-1-a">a</span> + 2;</div><div class="ln"><span id="vl5-l-2-a">a</span> = b[1] + 1;</div><div class="ln">c[1] = <span id="vl5-l-3-a">a</span> + 2;</div><div class="ln"><span id="vl5-l-4-a">a</span> = b[2] + 1;</div><div class="ln">c[2] = <span id="vl5-l-5-a">a</span> + 2;</div><div class="ln"><span id="vl5-l-6-a">a</span> = b[3] + 1;</div><div class="ln">c[3] = a + 2;</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-s">a = b[0] + 1;</div><div class="ln bg-s"><span id="vl5-r-1-a">a</span> = b[1] + 1;</div><div class="ln bg-s"><span id="vl5-r-2-a">a</span> = b[2] + 1;</div><div class="ln bg-s"><span id="vl5-r-3-a">a</span> = b[3] + 1;</div><div class="ln bg-t">c[0] = <span id="vl5-r-4-a">a</span> + 2;</div><div class="ln bg-t">c[1] = <span id="vl5-r-5-a">a</span> + 2;</div><div class="ln bg-t">c[2] = <span id="vl5-r-6-a">a</span> + 2;</div><div class="ln bg-t">c[3] = a + 2;</div></div></div></div>
+</div>
+<div class="simd-deps-note" style="color: #c0392b;">NOT safe: the WAR arrows (T reads a, then the next S overwrites it) now point up.</div>
+<div class="simd-deps-note">Every c[i] would get b[3] + 1 + 2.</div></div>
+
+<p><b>Fix: scalar expansion.</b> The WAR and WAW dependencies here are name dependencies, so we can remove them by giving each iteration its own copy of <code>a</code>. Replacing the scalar with an array turns this loop into the first example in this tutorial, which can be vectorized:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n; i++) {
+   a_tmp[i] = b[i] + 1;    // S
+   c[i] = a_tmp[i] + 2;    // T
+}
+</pl-code>
+
+<p>Some vectorizing compilers perform scalar expansion automatically, because each element of an XMM register can act as a separate copy of the temporary.</p>
+
+<h4>Dependency distance vs. vector length</h4>
+
+<p>A RAW dependency within a single statement does not always prevent vectorization. Consider this loop with <code>int</code> arrays:</p>
+
+<pl-code language="c++">
+for (i = 0; i < n - k; i++) {
+   a[i+k] = a[i] + b[i];   // RAW from S to S, distance k
+}
+</pl-code>
+
+<p>Each vector instruction handles 4 iterations. The question is whether any vector load reads an element that the <i>same</i> group of iterations is supposed to write first:</p>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<thead>
+		<tr><th scope="col">Distance</th><th scope="col">Iterations 0&ndash;3 read</th><th scope="col">Iterations 0&ndash;3 write</th><th scope="col">Result</th></tr>
+	</thead>
+	<tbody>
+		<tr><th scope="row">k = 2</th><td><code>a[0]</code> to <code>a[3]</code></td><td><code>a[2]</code> to <code>a[5]</code></td><td><code>a[2]</code> and <code>a[3]</code> are read before they are written: <b>cannot be vectorized</b></td></tr>
+		<tr><th scope="row">k = 4</th><td><code>a[0]</code> to <code>a[3]</code></td><td><code>a[4]</code> to <code>a[7]</code></td><td>No overlap. Iterations 4&ndash;7 read <code>a[4]</code> to <code>a[7]</code> after iterations 0&ndash;3 have written them: <b>can be vectorized</b></td></tr>
+	</tbody>
+</table>
+
+<p>In general, a RAW dependency that goes back to the same statement (or to an earlier statement) does not prevent vectorization if its <b>distance is at least the number of elements per vector register</b>, because the value being read was produced by an earlier group of iterations. This means the answer depends on the data type: with <code>char</code> arrays, 16 elements fit in a register, so a distance of 4 is not enough.</p>
+-->
+
+<h4>Dependency cycles</h4>
+
+<pl-code language="c++">
+for (i = 1; i < n; i++) {
+   Z[i] = X[i-1] + Z[i];         // S
+   X[i] = Z[i] + Y[i] * W[i];    // T
+}
+</pl-code>
+
+<p>Unrolling the first three iterations shows the chain of dependencies: each S feeds the T in the same iteration (through <code>Z[i]</code>), and each T feeds the S in the next iteration (through <code>X[i]</code>).</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vlc-0-Z", "vlc-1-Z", "RAW"], ["vlc-1-X", "vlc-2-X", "RAW"], ["vlc-2-Z", "vlc-3-Z", "RAW"], ["vlc-3-X", "vlc-4-X", "RAW"], ["vlc-4-Z", "vlc-5-Z", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span class="lbl">i = 1, S:</span>  <span id="vlc-0-Z">Z[1]</span> = X[0] + Z[1];</div><div class="ln"><span class="lbl">i = 1, T:</span>  <span id="vlc-1-X">X[1]</span> = <span id="vlc-1-Z">Z[1]</span> + Y[1] * W[1];</div><div class="ln"><span class="lbl">i = 2, S:</span>  <span id="vlc-2-Z">Z[2]</span> = <span id="vlc-2-X">X[1]</span> + Z[2];</div><div class="ln"><span class="lbl">i = 2, T:</span>  <span id="vlc-3-X">X[2]</span> = <span id="vlc-3-Z">Z[2]</span> + Y[2] * W[2];</div><div class="ln"><span class="lbl">i = 3, S:</span>  <span id="vlc-4-Z">Z[3]</span> = <span id="vlc-4-X">X[2]</span> + Z[3];</div><div class="ln"><span class="lbl">i = 3, T:</span>  X[3] = <span id="vlc-5-Z">Z[3]</span> + Y[3] * W[3];</div></div></div>
+</div></div>
+
+<p>The figure below shows the vectorized order with all of the S statements first. The RAW arrows from each T to the next S now point up:</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["vlc2-l-0-Z1", "vlc2-l-1-Z1", "RAW"], ["vlc2-l-2-Z2", "vlc2-l-3-Z2", "RAW"], ["vlc2-l-4-Z3", "vlc2-l-5-Z3", "RAW"], ["vlc2-l-6-Z4", "vlc2-l-7-Z4", "RAW"], ["vlc2-l-1-X1", "vlc2-l-2-X1", "RAW"], ["vlc2-l-3-X2", "vlc2-l-4-X2", "RAW"], ["vlc2-l-5-X3", "vlc2-l-6-X3", "RAW"], ["vlc2-r-0-Z1", "vlc2-r-4-Z1", "RAW"], ["vlc2-r-1-Z2", "vlc2-r-5-Z2", "RAW"], ["vlc2-r-2-Z3", "vlc2-r-6-Z3", "RAW"], ["vlc2-r-3-Z4", "vlc2-r-7-Z4", "RAW"], ["vlc2-r-4-X1", "vlc2-r-1-X1", "RAW", {"bad": true}], ["vlc2-r-5-X2", "vlc2-r-2-X2", "RAW", {"bad": true}], ["vlc2-r-6-X3", "vlc2-r-3-X3", "RAW", {"bad": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">No vectorization</div><div class="simd-code"><div class="ln"><span id="vlc2-l-0-Z1">Z[1]</span> = X[0] + Z[1];</div><div class="ln"><span id="vlc2-l-1-X1">X[1]</span> = <span id="vlc2-l-1-Z1">Z[1]</span> + Y[1] * W[1];</div><div class="ln"><span id="vlc2-l-2-Z2">Z[2]</span> = <span id="vlc2-l-2-X1">X[1]</span> + Z[2];</div><div class="ln"><span id="vlc2-l-3-X2">X[2]</span> = <span id="vlc2-l-3-Z2">Z[2]</span> + Y[2] * W[2];</div><div class="ln"><span id="vlc2-l-4-Z3">Z[3]</span> = <span id="vlc2-l-4-X2">X[2]</span> + Z[3];</div><div class="ln"><span id="vlc2-l-5-X3">X[3]</span> = <span id="vlc2-l-5-Z3">Z[3]</span> + Y[3] * W[3];</div><div class="ln"><span id="vlc2-l-6-Z4">Z[4]</span> = <span id="vlc2-l-6-X3">X[3]</span> + Z[4];</div><div class="ln">X[4] = <span id="vlc2-l-7-Z4">Z[4]</span> + Y[4] * W[4];</div></div></div><div class="simd-col"><div class="simd-deps-title">Vectorization</div><div class="simd-code"><div class="ln bg-s"><span id="vlc2-r-0-Z1">Z[1]</span> = X[0] + Z[1];</div><div class="ln bg-s"><span id="vlc2-r-1-Z2">Z[2]</span> = <span id="vlc2-r-1-X1">X[1]</span> + Z[2];</div><div class="ln bg-s"><span id="vlc2-r-2-Z3">Z[3]</span> = <span id="vlc2-r-2-X2">X[2]</span> + Z[3];</div><div class="ln bg-s"><span id="vlc2-r-3-Z4">Z[4]</span> = <span id="vlc2-r-3-X3">X[3]</span> + Z[4];</div><div class="ln bg-t"><span id="vlc2-r-4-X1">X[1]</span> = <span id="vlc2-r-4-Z1">Z[1]</span> + Y[1] * W[1];</div><div class="ln bg-t"><span id="vlc2-r-5-X2">X[2]</span> = <span id="vlc2-r-5-Z2">Z[2]</span> + Y[2] * W[2];</div><div class="ln bg-t"><span id="vlc2-r-6-X3">X[3]</span> = <span id="vlc2-r-6-Z3">Z[3]</span> + Y[3] * W[3];</div><div class="ln bg-t">X[4] = <span id="vlc2-r-7-Z4">Z[4]</span> + Y[4] * W[4];</div></div></div></div>
+</div></div>
+<p>This reordering is NOT safe: the RAW arrows from T back to S (through X) now point up. Each S would read X before T writes it.</div>
+
+<p>This loop has a RAW dependency from S to T (on <code>Z[i]</code>, distance 0) and a RAW dependency from T back to S (on <code>X</code>, distance 1). The dependencies form a <b>cycle</b>: S must come before T, and T must come before the next S. In the vectorized order, either all of the S statements run first, which breaks the RAW from T to S, or all of the T statements run first, which breaks the RAW from S to T. This loop <b>cannot be vectorized</b>. The loop transformations you have seen before (fission, fusion, and interchange) can sometimes rearrange a loop so that it passes the test, but they must not reverse any dependencies either.</p>
+
+
+<!-- Commented out: the summary table gives away the answers to the in-class activity.
+
+<h3>Summary</h3>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<thead>
+		<tr><th scope="col">Dependencies in the loop</th><th scope="col">Can it be vectorized?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>No dependencies, or only dependencies within an iteration (distance 0)</td><td>Yes</td></tr>
+		<tr><td>Dependency across iterations from an earlier statement to a later statement</td><td>Yes</td></tr>
+		<tr><td>WAR dependency within a single statement (e.g., <code>a[i] = a[i+1] + b[i]</code>)</td><td>Yes</td></tr>
+		<tr><td>Dependency across iterations from a later statement to an earlier statement, with no dependency between them in the same iteration</td><td>Not as written, but yes after reordering the statements</td></tr>
+		<tr><td>Scalar written and read in every iteration</td><td>Not as written, but yes after scalar expansion</td></tr>
+		<tr><td>RAW dependency back to the same or an earlier statement, distance &ge; elements per register</td><td>Yes</td></tr>
+		<tr><td>RAW dependency back to the same or an earlier statement, distance &lt; elements per register (e.g., <code>a[i] = a[i-1] + b[i]</code>)</td><td>No</td></tr>
+		<tr><td>A cycle of dependencies between statements</td><td>No</td></tr>
+	</tbody>
+</table>
+
+<p>When in doubt, write out the vectorized order and check the arrows.</p>
+-->
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

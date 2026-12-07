@@ -64,127 +64,127 @@ avg = avg / N;
             <td style="text-align: center;" colspan="2">Step 5: Use the information above to visualize the cache. It often convenient to think of a direct-mapped cache as a matrix whose number of rows are determined by the number of blocks and whose number of columns is determined by the number of bytes per block (i.e., the number of offsets). The tag stored in each index is written on the right.</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;"><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="cell">01</div>
-        <div class="cell">10</div>
-        <div class="cell">11</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="ccell">01</div>
+        <div class="ccell">10</div>
+        <div class="ccell">11</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">01</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">10</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">11</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div>
 </td>
-            <td style="text-align: center;"><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;"><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">000</div>
-        <div class="cell">001</div>
-        <div class="cell">010</div>
-        <div class="cell">011</div>
-        <div class="cell">100</div>
-        <div class="cell">101</div>
-        <div class="cell">110</div>
-        <div class="cell">111</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">000</div>
+        <div class="ccell">001</div>
+        <div class="ccell">010</div>
+        <div class="ccell">011</div>
+        <div class="ccell">100</div>
+        <div class="ccell">101</div>
+        <div class="ccell">110</div>
+        <div class="ccell">111</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">0</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">1</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div>
 </td>
@@ -207,133 +207,133 @@ avg = avg / N;
             <td style="text-align: center;" colspan="2">Step 8: Determine whether first memory access is a hit or miss</td>
         </tr>
         <tr>
-            <td style="text-align: center;">A[0]'s tag is not in index 10, so the access is a cache miss.</td>
-            <td style="text-align: center;">A[0]'s tag is not in index 0, so the access is a cache miss</td>
+            <td style="text-align: center;">A[0]'s tag is not in index 10, so the access is a <b>cache miss</b>.</td>
+            <td style="text-align: center;">A[0]'s tag is not in index 0, so the access is a <b>cache miss</b>.</td>
         </tr>
         <tr>
-            <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
+            <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Copy the data to the register file and determine the next memory access. If the previous access was a miss, copy an entire cache block of data into the cache from the main memory, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached. Then copy the data  to the register file.</td>
         </tr>
         <tr>
-            <td style="text-align: center;">A is composed of 1B chars, so each element will occupy one block offset. A[0] starts in set index 10, block offset 00 (see step 7) <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">A is composed of 1B chars, so each element will occupy one block offset. A[0] starts in set index 10, block offset 00 (see step 7) <br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="cell">01</div>
-        <div class="cell">10</div>
-        <div class="cell">11</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="ccell">01</div>
+        <div class="ccell">10</div>
+        <div class="ccell">11</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">01</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x1..7</code></div>
+        <div class="ccell">10</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="ccell"><code>0x1..7</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">11</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[0] starts in set index 0, block offset 100 (see step 7). <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[0] starts in set index 0, block offset 100 (see step 7). <br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">000</div>
-        <div class="cell">001</div>
-        <div class="cell">010</div>
-        <div class="cell">011</div>
-        <div class="cell">100</div>
-        <div class="cell">101</div>
-        <div class="cell">110</div>
-        <div class="cell">111</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">000</div>
+        <div class="ccell">001</div>
+        <div class="ccell">010</div>
+        <div class="ccell">011</div>
+        <div class="ccell">100</div>
+        <div class="ccell">101</div>
+        <div class="ccell">110</div>
+        <div class="ccell">111</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x1..4</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">0</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[1]</div>
+        <div class="ccell"><code>0x1..4</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">1</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
         </tr>
@@ -369,126 +369,126 @@ avg = avg / N;
             <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
         </tr>            
         <tr>
-            <td style="text-align: center;">Hurray! <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">Hurray! <br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="cell">01</div>
-        <div class="cell">10</div>
-        <div class="cell">11</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="ccell">01</div>
+        <div class="ccell">10</div>
+        <div class="ccell">11</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">01</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x1..7</code></div>
+        <div class="ccell">10</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="ccell"><code>0x1..7</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">11</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="text-align: center;">Hurray! <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">Hurray! <br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">000</div>
-        <div class="cell">001</div>
-        <div class="cell">010</div>
-        <div class="cell">011</div>
-        <div class="cell">100</div>
-        <div class="cell">101</div>
-        <div class="cell">110</div>
-        <div class="cell">111</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">000</div>
+        <div class="ccell">001</div>
+        <div class="ccell">010</div>
+        <div class="ccell">011</div>
+        <div class="ccell">100</div>
+        <div class="ccell">101</div>
+        <div class="ccell">110</div>
+        <div class="ccell">111</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x1..4</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">0</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[1]</div>
+        <div class="ccell"><code>0x1..4</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">1</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
         </tr>
@@ -517,126 +517,126 @@ avg = avg / N;
             <td style="text-align: center;" colspan="2">Step 9: If the previous access was a hit, hurray! Record the hit and determine the next memory access. If the previous access was a miss, bring in an entire cache block of data into the cache, using the memory accesses index and offset mapping. Be sure to consider the size of the data elements. Consecutive elements of an array will lie in adjacent block offsets until the end of the cache block is reached.</td>
         </tr>
         <tr>
-            <td style="text-align: center;">Hurray!<br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">Hurray!<br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="cell">01</div>
-        <div class="cell">10</div>
-        <div class="cell">11</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="ccell">01</div>
+        <div class="ccell">10</div>
+        <div class="ccell">11</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">01</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x1..7</code></div>
+        <div class="ccell">10</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="ccell"><code>0x1..7</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">11</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[2] starts in set index 1, block offset 000 (see step 7). <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">A is composed of 2B shorts, so each element will occupy two block offsets. A[2] starts in set index 1, block offset 000 (see step 7). <br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">000</div>
-        <div class="cell">001</div>
-        <div class="cell">010</div>
-        <div class="cell">011</div>
-        <div class="cell">100</div>
-        <div class="cell">101</div>
-        <div class="cell">110</div>
-        <div class="cell">111</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">000</div>
+        <div class="ccell">001</div>
+        <div class="ccell">010</div>
+        <div class="ccell">011</div>
+        <div class="ccell">100</div>
+        <div class="ccell">101</div>
+        <div class="ccell">110</div>
+        <div class="ccell">111</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x1..4</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">0</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[1]</div>
+        <div class="ccell"><code>0x1..4</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="blck">A[3]</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x1..4</code></div>
+        <div class="ccell">1</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="cblck">A[3]</div>
+        <div class="cblck">A[4]</div>
+        <div class="cblck">A[4]</div>
+        <div class="cblck">A[5]</div>
+        <div class="cblck">A[5]</div>
+        <div class="ccell"><code>0x1..4</code></div>
     </div>
 </div></td>
         </tr>
@@ -644,155 +644,165 @@ avg = avg / N;
             <td style="text-align: center;" colspan="2">Skipping to the end, when the program is done running, the cache for each program will look like the following. We provide totals for the hits and misses for each program. See if you can finish the example on your own.</td>
         </tr>
         <tr>
-            <td style="text-align: center;">Accesses: 8 <br>Hits: 6 <br>Misses: 2 (<code>A[0]</code> and <code>A[4]</code> were misses)<br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">Accesses: 8 <br>Hits: 6 <br>Misses: 2 (<code>A[0]</code> and <code>A[4]</code> were misses)<br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="cell">01</div>
-        <div class="cell">10</div>
-        <div class="cell">11</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="ccell">01</div>
+        <div class="ccell">10</div>
+        <div class="ccell">11</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">00</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">01</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x1..7</code></div>
+        <div class="ccell">10</div>
+        <div class="cblck">A[0]</div>
+        <div class="cblck">A[1]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="ccell"><code>0x1..7</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;"></div>
-        <div class="cell">11</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="ccell">11</div>
+        <div class="cblck">A[4]</div>
+        <div class="cblck">A[5]</div>
+        <div class="cblck">A[6]</div>
+        <div class="cblck">A[7]</div>
+        <div class="ccell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="text-align: center;">Accesses: 8 <br>Hit: 5 <br>Misses: 3 (<code>A[0]</code>, <code>A[2]</code>, and <code>A[6]</code> were misses)</code><br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"></div>
+            <td style="text-align: center;">Accesses: 8 <br>Hit: 5 <br>Misses: 3 (<code>A[0]</code>, <code>A[2]</code>, and <code>A[6]</code> were misses)</code><br><div class="ctabl">
+    <div class="cheaderrow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"><strong>block</strong></div>
+        <div class="ccell"><strong>offset</strong></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">000</div>
-        <div class="cell">001</div>
-        <div class="cell">010</div>
-        <div class="cell">011</div>
-        <div class="cell">100</div>
-        <div class="cell">101</div>
-        <div class="cell">110</div>
-        <div class="cell">111</div>
-        <div class="cell">tag</div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell"></div>
+        <div class="ccell">000</div>
+        <div class="ccell">001</div>
+        <div class="ccell">010</div>
+        <div class="ccell">011</div>
+        <div class="ccell">100</div>
+        <div class="ccell">101</div>
+        <div class="ccell">110</div>
+        <div class="ccell">111</div>
+        <div class="ccell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="blck">A[7]</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x1..5</code></div>
+    <div class="crow">
+        <div class="ccell"></div>
+        <div class="ccell">0</div>
+        <div class="cblck">A[6]</div>
+        <div class="cblck">A[6]</div>
+        <div class="cblck">A[7]</div>
+        <div class="cblck">A[7]</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="cblck">?</div>
+        <div class="ccell"><code>0x1..5</code></div>
     </div>
-    <div class="row">
+    <div class="crow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="blck">A[3]</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x1..4</code></div>
+        <div class="ccell">1</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[2]</div>
+        <div class="cblck">A[3]</div>
+        <div class="cblck">A[3]</div>
+        <div class="cblck">A[4]</div>
+        <div class="cblck">A[4]</div>
+        <div class="cblck">A[5]</div>
+        <div class="cblck">A[5]</div>
+        <div class="ccell"><code>0x1..4</code></div>
     </div>
 </div></td>
         </tr>
     </tbody>
 </table>
+
+<p>Some takeaways from the example above</p>
+<ul>
+    <li>Every memory access (i.e., load instruction) caused data to be transferred from the cache to the register file.</li>
+    <li>Every cache hit meant that we did not need to transfer a block of data from the main memory.</li>
+    <li>We had some cache hits because of the spatial locality of the arrays.</li>
+    <li>Every cache miss meant that we needed to transfer a block of data from the main memory.</li>
+    <li>The number of cache misses is related to the size of the cache block size and the size of the data elements in the array: Roughly 1 miss for every cache block that the cache fills (i.e., Size of array element in Bytes / Cache block size).</li>
+</ul>
+
 <style>
   #rotate-text {
      transform: rotate(270deg);
   }
 
-  .tabl {
+  .ctabl {
     display:table;text-align:center; 
     margin: 0 auto;
   }
-  .headerrow {
+  .cheaderrow {
     height:15;
     display:table-row
   }
-  .row {
+  .crow {
     height:30px;
     display:table-row
   }
-  .cell {
+  .ccell {
     width:33px;
     border:None;
     display:table-cell;
     vertical-align:middle;
   }
-  .blck {
+  .cblck {
     width:33px;
     border:1px solid black;
     display:table-cell;

@@ -1,5 +1,7 @@
-<h1>Cause and Status Registers</h1>
-<p>The MIPS ISA provides two special 32-bit registers for identifying when interrupts will happen and when exceptions occur. <strong>These registers are not part of the register file</strong> and are part of what is called co-processor 0 (CP0). CP0 registers are given addresses to identify them.</p>
+<h1>Cause, Status, and EPC Registers</h1>
+<p>The MIPS ISA uses Co-Processor 0 (CP0) to process interrupts and exceptions in a parallel with the main datapath (see top-right corner in figure below). CP0 provides three special 32-bit registers that are relevant far identifying and handling when interrupts will happen and when exceptions occur. <strong>These registers are not part of the main MIPS register file</strong> but are part of CP0. CP0 registers are given addresses and are treated like they are part of a register file.</p>
+
+<pl-figure file-name="tutorials/13_interrupts/CP0_registers.png" directory="clientFilesCourse" alt="Co-Processor 0 is separate from the main MIPS datapath and contains registers 12 (Status), 13 (Cause), and 14 (EPC)"></pl-figure>
 
 <h3>The Status Register (<code>$12</code>)</h3>
 <p>The status register keeps track of the <b>permissions status</b> for whether an interrupt is allowed to interrupt the program. There are two types of permissions: global permissions (Interrupt Enable) and device permissions (Interrupt Mask). If Interrupt Enable is 0, no interrupts are allowed no matter what. If Interrupt Enable is 1, the interrupt mask indicates which devices may interrupt. The interrupt mask consists of 8 bits, corresponding to 8 different sources of interrupts. A bit of 0 means that a corresponding source may not interrupt. A bit of 1 means that a corresponding source my interrupt.</p>
@@ -86,7 +88,7 @@
 </table>
 </div>
 
-<p>For example, the status register above would indicate that interrupts are enabled globally and the only three sources are allowed to interrupt.</p>
+<p>For example, the status register above would indicate that interrupts are enabled globally and the only three devices are allowed to interrupt.</p>
 
 <h3>The Cause Register (<code>$13</code>)</h3>
 <p>The cause register indicates the source of an interrupt or an exception (error).</p>
@@ -186,6 +188,32 @@
 
 <p>The example cause register above indicates that an exception has not occured (Exception Code == 0) and that two sources are trying to interrupt the program.</p>
 
+<h3>The Exception Program Counter (EPC, <code>$14</code>)</h3>
+<p>The Expection Program Counter (EPC) is used to keep track of the state of the PC when an interrupt or an exception occurs.</p>
+
+<p>If an interrupt occurs, EPC stores the address of the instruction that should execute next when the program resumes (i.e., <code>PC+4</code> or the target of a branch).</p>
+
+<p>If an exception occurs, EPC stores the address of the instruction that triggered the exception (i.e., <code>PC</code>). For example, if an error happens, you might see the following error in a terminal</p>
+
+<pl-code language="bash">
+Exception occurred at PC=0x00400024
+  Arithmetic overflow
+</pl-code>
+
+<p>The address <code>0x00400024</code> is the value that was stored in EPC. This lets us know which line of assembly code caused the arithmetic overflow, making it easier for us to debug the error.</p>
+
+<h1>Reading From and Writing to the CP0 registers</h1>
+<p>Since the CP0 registers are not in the main MIPS register file, we need special instructions to read or write from them.</p>
+
+<p><code>mfc0</code> (<b>M</b>ove <b>F</b>rom <b>C</b>o-processor <b>0</b>) copies a value from a CP0 register to the MIPS register file. It uses the format <code>mfc0 &lt;reg_file_register&gt;, &lt;cp0_register&gt;</code> (e.g., <code>mfc0 $t0, $13</code> would copy the Cause register to $t0 in the register file).</p>
+
+<p><code>mtc0</code> (<b>M</b>ove <b>T</b>o <b>C</b>o-processor <b>0</b>) copies a value from a MIPS register file register to a CP0 register. It uses the format <code>mfc0 &lt;reg_file_register&gt;, &lt;cp0_register&gt;</code> (e.g., <code>mtc0 $t1, $12</code> would copy $t1 in the register file to the Status register). Notice that <code>mtc0</code> breaks the convention of assigning to the left, but is like the <code>sw</code> copying data from left to right.</p>
+
+<div class="alert alert-warning">
+The Cause register is not actually a register (more on this in lab), you cannot actually write to this register. Do not use <code>mtc0</code> with the Cause register.
+</div>
+
+
 <h1>Determining whether an interrupt or an exception will happen next</h1>
 <pl-code>
 if (exception code != 0)
@@ -195,7 +223,52 @@ else if (interrupt enable == 1)
       handle an interrupt
 </pl-code>
 
-<p>Using the two examples above, we can see that Exception Code == 0, so an exception did not occur. The Interrupt Enable == 1, so an interrupt was possible. The Interrupt Mask and Pending Interrupts are aligned in bits 15:8 to facilitate bitwise ANDing them. Bitwise ANDing the Interrupt Mask with the Pending Interrupts yields: 00101100 &amp; 01001000 = 00001000. 00001000 != 00000000, so an interrupt occurs next.</p>
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" style="text-align: center">&nbsp&nbsp&nbspInterrupt Mask&nbsp&nbsp&nbsp</th>
+    <th style="text-align: center; border-left: 2px solid">Interrupt Enable</th>
+  </tr>
+  <tr>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-edge">1</td>
+  </tr>
+</table>
+</div>
+
+<div class="d-flex justify-content-center">
+<table class="table table-condensed table-striped table-condensed" style="width: auto;">
+  <tr>
+    <th colspan="8" style="text-align: center">Pending Interrupts</th>
+    <th colspan="5" style="text-align: center; border-left: 2px solid">Exception Code</th>
+  </tr>
+  <tr>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">1</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-edge">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+    <td class="int-exc-reg-basic">0</td>
+  </tr>
+</table>
+</div>
+
+
+<p>Using the Status and Cause register values above, we can see that Exception Code == 0, so an exception did not occur. The Interrupt Enable == 1, so an interrupt was possible. The Interrupt Mask and Pending Interrupts are aligned in bits 15:8 to facilitate bitwise ANDing them. Bitwise ANDing the Interrupt Mask with the Pending Interrupts yields: 00101100 &amp; 01001000 = 00001000. 00001000 != 00000000, so an interrupt occurs next.</p>
 
 <p>An interrupt and an exception cannot occur at the same time. Because an exception is an error, it must be handled first.</p>
 

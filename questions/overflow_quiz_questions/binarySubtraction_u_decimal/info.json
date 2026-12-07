@@ -1,0 +1,11 @@
+{
+    "uuid": "1d1ce700-3dbf-4a96-ab54-e7fb281a6943",
+    "title": "Unsigned Subtraction Problem",
+    "type": "v3",
+    "topic": "Binary Arithmetic",
+    "tags": ["arithmetic", "unsigned", "subtraction", "license:CC-BY-NC-4.0"],
+    "partialCredit": false,
+  "authors": ["https://orcid.org/0000-0002-9501-2295"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

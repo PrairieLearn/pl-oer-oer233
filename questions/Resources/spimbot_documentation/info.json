@@ -1,16 +1,18 @@
 {
   "uuid": "8c8a257b-5df2-4c9b-b879-c38d3d56a5a6",
-  "title": "Spimbot Documentation",
+  "title": "SPIMbot documentation (Fall 2026)",
   "type": "v3",
   "topic": "Documentation",
   "tags": [
+    "spimbot",
+    "docs",
+    "generated",
     "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,
   "sharePublicly": true,
   "authors": [
-    "https://orcid.org/0000-0002-9501-2295",
-    "glherman@illinois.edu"
+    "https://orcid.org/0000-0002-9501-2295"
   ]
 }

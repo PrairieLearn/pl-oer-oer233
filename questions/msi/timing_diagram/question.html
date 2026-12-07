@@ -1,9 +1,22 @@
 <pl-question-panel>
-
+<pl-hidden-hints>
+<pl-hint hint-name="Why Do We Need Multi-Core Processors?">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/multicore_motivation.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Threads and Shared Memory">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/shared_memory.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Cache Coherence and the MSI Protocol">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/msi.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Cache Coherence Isn't Enough to Solve Data Dependency Problems!!">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/coherence_limits.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
 <p>
   The picture below is a finite state diagram for the MSI protocol of cache coherence.
 </p>
-<pl-figure file-name="msi.png" width=600 alt="State diagram of the MSI protocol"></pl-figure>
+<pl-figure file-name="MSI_FSM.png" directory="clientFilesCourse" width=600 alt="State diagram of the MSI protocol"></pl-figure>
 
 <p>
   Complete the timing diagram below. The timing diagram below shows the commands that are sent to the cache. Inputs can come from the processor or the bus. An input of Z means that no input is currently being sent from that device.

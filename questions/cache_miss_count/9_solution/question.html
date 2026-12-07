@@ -1,0 +1,53 @@
+<pl-question-panel>
+<p>
+  For a <strong>{{params.size}}</strong>, {{params.cachetype}} cache with <strong>{{params.bsize}}</strong>-byte blocks, consider the
+  following code snippet. K = 2<sup>10</sup>
+</p>
+
+<pl-code language="cpp">
+  {{params.code}}
+</pl-code>
+<!-- modify variable names after changing C code -->
+<p>
+  Only array <code>A</code> is stored in memory, and all other variables are register allocated. <code>A</code> is stored
+  starting at address <code>{{params.addrA}}</code>. The cache uses a Least
+  Recently Used replacement policy. <i>Note: The memory is byte addressable as always and data is
+  stored in row-major order. Assume that the cache is initially empty.</i>
+</p>
+  <p><code>double</code> and <code>long long</code> are 8B; <code>float</code> and <code>int</code> are 4B; <code>short</code> are 2B, and <code>char</code> are 1B.</p>
+<pl-hidden-hints>
+	<pl-hint hint-name="Recommended Steps for Solving this Problem">
+		<pl-template file-name="cache_miss_tips.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+<pl-hidden-hints>
+	<pl-hint hint-name="Cache Formulas">
+		<pl-template file-name="set_associative_formulas.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+
+</pl-question-panel>
+
+<pl-hide-in-panel answer="true">
+<!-- ─── PART A ───────────────────────────────────────────────────────────────────── -->
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+<p>
+  <b>Part(a) </b>Calculate the number of misses for array <code>A</code>.
+  <pl-number-input label="Number of Misses:" rtol=0.05 answers-name="num_missesA"></pl-number-input>
+</p>
+</div>
+  <div class="col-sm-3">
+    <pl-question-panel>
+      <pl-hex-calculator></pl-hex-calculator>
+    </pl-question-panel>
+  </div>
+</div>
+</div>
+</pl-hide-in-panel>
+<!-- ──────────────────────────────────────────────────────────────────────────────── -->
+
+<pl-submission-panel>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

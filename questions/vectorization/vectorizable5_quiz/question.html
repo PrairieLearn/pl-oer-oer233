@@ -1,0 +1,15 @@
+<pl-question-panel>
+<p>
+Determine if the following loop is <B>vectorizable</B> (potentially using techniques like loop fusion/fission, loop interchange, statement re-ordering, or use of temporary arrays) or <B>not vectorizable</B> due to a fundamental dependence.  <B>Assume arrays do not alias</B>.  Assume that the type of the elements in the arrays are floats and that the vector registers can hold 128 bits. 
+
+<pl-code language="c++">
+{{{params.code}}}
+</pl-code>
+</p>
+</pl-question-panel>
+
+{{{params.element}}}
+
+<pl-answer-panel>
+{{params.explanation}}
+</pl-answer-panel>

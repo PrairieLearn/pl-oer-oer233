@@ -1,0 +1,46 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Implementation of Virtual Memory">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_vm/address_translation.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>Suppose that our processor has two processes running. The OS has assigned process 1 the <strong>PTBR {{params.ptbr1}}</strong> and process 2 the <strong>PTBR {{params.ptbr2}}</strong>. Page tables for these processes are partially illustrated below. The virtual memory system uses <strong>{{params.page_size}}KB</strong> pages. If process {{params.processnum}} is active on the processor, what will the be the physical address for <strong>process {{params.processnum}}</strong> when it accesses virtual address <strong>{{params.virtualaddress}}</strong>?
+</p>
+<p>If the page table entry is invalid, type "page fault" without quotation marks.</p> 
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+        <table class="table table-striped table-bordered table-condensed cache-entry" style="width: 80%; margin: 0 auto" id="cache_table">
+        {{{params.tabledata}}}
+        </table>
+    </div>
+    <div class="col-sm-3">
+        <pl-hex-calculator></pl-hex-calculator>
+    </div>
+  </div>
+</div>
+
+<p>Enter all hex digits in your answer. Enter 0x before the number, except for page faults (type "page fault").</p>
+</pl-question-panel>
+<p></p>
+<pl-string-input answers_name="p_addr" label="Answer = " placeholder="0x" remove-leading-trailing="true" ignore-case="true"></pl-string-input>
+
+<style>
+  .cache-table tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .cache-entry tr {
+    height: 35px;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+  .cache-entry th, .cache-entry td {
+    text-align: center;
+    vertical-align:middle;
+    padding: 0px 0px 0px 0px;
+    margin: 0px;
+  }
+</style>

@@ -1,0 +1,43 @@
+<h2>Virtual Memory</h2>
+
+<h3>Motivation</h3>
+<p>Up until now, we have made two simplifying assumptions about how processors work: 1) each process will be the only process running on a processor and 2) the code and the data for each process magically appears and is small enough to fit in main memory.</p>
+
+<p><b>Problem 1:</b> We want multiple processes running at the same time! These different processes will access memory addresses without knowing what addresses the other processes are accessing. These different processes could overwrite each other's data in main memory.</p>
+
+<p><b>Problem 2:</b> Main memory is often not large enough to contain all data/instructions we could possibly want to use <b>AND</b> main memory is volatile: all data is lost when the memory loses power. We need larger, non-volatile memory sources to store our data/instructions.</p>
+
+<h3>Big picture</h3>
+<p>Virtual memory solves both problems.</p>
+
+<p>Virtual memory solves the first problem by using <a href="https://en.wikipedia.org/wiki/Indirection" target="_blank">indirection</a>: the addresses in load and store instructions are actually references (i.e., <b>virtual addresses</b>) to the real addresses (i.e., <b>physical addresses</b>) where data are stored. Virtual addresses are converted to physical addresses using a special lookup table called the <b>page table</b>. This lets every process pretend like they are accessing the same memory address, but are actually accessing different addresses.</p>
+
+<p>For example, if process 1 has the instruction <code>lw $t0, 0x10010008</code>, 0x10010008 is the virtual address. The virtual memory system would look up 0x10010008 in the page table and might find that the physical address for process 1's load is 0xcafe0008. Likewise, process 2 might also have the instruction <code>lw $t0, 0x10010008</code>, but the page table lookup would find the physical address for process 2's load is 0x02330008. Although both processes think they are reading from the same address, virtual memory lets both processes read their own data. This provides security!</p>
+
+<pl-figure alt="Diagram of two programs&#x27; virtual addresses mapped to physical memory" file-name="tutorials/24_vm/vm_two_programs.png" directory="clientFilesCourse" width="600"></pl-figure>
+
+<p>Virtual memory solves the second problem by treating memory as a cache for disks. Data is copied from disk to main memory only after needed data is not found in the memory (i.e., a special cache miss called a <b>page fault</b>). On a page fault, data is copied into main memory, and a mapping between that data's virtual address and its physical address is copied into the page table.</p>
+
+<pl-figure alt="Diagram of virtual pages mapped to physical memory and disk" file-name="tutorials/24_vm/vm_translation.png" directory="clientFilesCourse" width="550"></pl-figure>
+
+<p>If process 1 ran the instruction <code>lw $t0, 0x10010008</code> as its first memory access, the page table would not be able to find virtual address 0x10010008 in the page table for that process. This page fault would trigger a VERY SLOW process of copying a <b>page</b> of data from disk to memory. A page of data is like a very large cache block (e.g., a page might be 4KB of contiguous addresses of data). Once the data is copied, a new entry is added to the page table.</p>
+
+<h3>Memory is a cache for disk</h3>
+<p>We can apply concepts from caches to virtual memory, just one level down the memory hierarchy. A cache keeps recently used data from main memory close to the processor. Virtual memory keeps recently used data from disk in main memory (See Table).</p>
+
+<table class="table table-striped table-bordered table-condensed">
+  <thead>
+    <tr><th></th><th>Cache</th><th>Virtual memory</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Memory devices</td><td>Cache stores recently used data from main memory</td><td>Main memory stores recently used data from disk</td></tr>
+    <tr><td>Unit of data copied</td><td>Cache block (~32B&ndash;64B)</td><td>Page (<b>~4KB&ndash;16KB</b>)</td></tr>
+    <tr><td>Associativity</td><td>Direct-mapped or set associative (e.g., 2- to 4-way)</td><td><b>Fully associative</b></td></tr>
+    <tr><td>How we find data</td><td>Compare tags in the set chosen by the index</td><td>Use the virtual page number as the index of a page table array</td></tr>
+    <tr><td>Time for a hit</td><td>~1 cycle</td><td>~100 cycles (a main memory access)</td></tr>
+    <tr><td>Name for a miss</td><td>Cache miss</td><td>Page fault</td></tr>
+    <tr><td><b>Time for a miss</b></td><td>~100 cycles</td><td><b>~10,000,000 cycles</b></td></tr>
+  </tbody>
+</table>
+
+<p>A page fault is 100,000x worse than a cache miss! Because disk accesses are so slow, virtual memory is designed to avoid page faults as much as possible: 1) pages are very large to take advantage of spatial locality and 2) main memory is fully associative to keep the most recently used pages in memory to take advantage of temporal locality.</p>

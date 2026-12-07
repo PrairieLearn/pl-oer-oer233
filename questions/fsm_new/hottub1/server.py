@@ -6,5 +6,6 @@ def generate(data):
         "2": {"label": "2", "innerLabel": "01", "transitions": [{"to": "0", "label": "et"}, {"to": "3", "label": "e't"}, {"to": "2", "label": "et'+e't'"}]},
         "3": {"label": "3", "innerLabel": "01", "transitions": [{"to": "0", "label": "et"}, {"to": "4", "label": "e't"}, {"to": "3", "label": "e't'"}, {"to": "2", "label": "et'"}]},
         "4": {"label": "4", "innerLabel": "10", "transitions": [{"to": "0", "label": "et"}, {"to": "4", "label": "et'+e't+e't'"}]}
-    }
+    },
+    "start": "0"
 }

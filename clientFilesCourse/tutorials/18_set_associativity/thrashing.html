@@ -1,0 +1,168 @@
+<h1>Cache Thrashing</h1>
+<p>With any many-to-one hashing function, collisions in mappings are inevitable. With the div-mod hash function for our caches, these collisions often happen when working with large data structures or multiple different data structures. If accesses to these different data structures collide and alternate, our caches can get <b>thrashed</b>, leading to lots of misses despite high temporal locality.</p>
+
+<p>To illustrate thrashing, let's use a 8B direct-mapped cache with 2B cache blocks (illustrated in the cache diagrams on the right and below). The program has the following sequence of memory accesses.</p>
+<pl-code language="bash">
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+</pl-code>
+<p>This program has high temporal locality: we access the same addresses multiple times with few instructions in between.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+		<table class="table table-condensed table-small mx-auto w-auto">
+		    <thead>
+		    	<tr><td><b>Address</b></td><td><b>Data</b></td><td><b>Maps to Index</b></tr>
+		    </thead>
+		    <tbody>
+				<tr><td class="left-col">0x51200010</td><td class="right-col bg-danger-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x51200011</td><td class="right-col-bound bg-danger-subtle"></td></tr>
+				<tr><td class="left-col">0x51200012</td><td class="right-col bg-primary-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x51200013</td><td class="right-col-bound bg-primary-subtle"></td></tr>
+
+				<tr><td class="left-col">0x51200014</td><td class="right-col bg-success-subtle">'C'</td><td rowspan="2" style="border-bottom: 4px solid #000">10</td></tr>
+				<tr><td class="left-col">0x51200015</td><td class="right-col-bound bg-success-subtle">'S'</td></tr>
+				<tr><td class="left-col">0x51200016</td><td class="right-col bg-secondary-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">11</td></tr>
+				<tr><td class="left-col">0x51200017</td><td class="right-col-bound bg-secondary-subtle"></td></tr>
+
+				<tr><td class="left-col">0x51200018</td><td class="right-col bg-danger-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x51200019</td><td class="right-col-bound bg-danger-subtle"></td></tr>
+				<tr><td class="left-col">0x5120001A</td><td class="right-col bg-primary-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x5120001B</td><td class="right-col-bound bg-primary-subtle"></td></tr>
+
+				<tr><td class="left-col">0x5120001C</td><td class="right-col bg-success-subtle">0x06</td><td rowspan="2" style="border-bottom: 4px solid #000">10</td></tr>
+				<tr><td class="left-col">0x5120001D</td><td class="right-col-bound bg-success-subtle">0x00</td></tr>
+				<tr><td class="left-col">0x5120001E</td><td class="right-col bg-secondary-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">11</td></tr>
+				<tr><td class="left-col">0x5120001F</td><td class="right-col-bound bg-secondary-subtle"></td></tr>
+
+				<tr><td class="left-col">0x51200020</td><td class="right-col bg-danger-subtle"></td><td rowspan="2" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x51200021</td><td class="right-col-bound bg-danger-subtle"></td></tr>
+		    </tbody>
+		</table>
+    </div>
+    <div class="col-md-8">
+    	<p>Suppose the cache starts empty.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct0"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>The first memory access <code>lb $t0, 0x51200014</code> maps to</p>
+		<ul>
+			<li>Offset: 0x51200014 % 2 = 0</li>
+			<li>Index: 0x51200014 / 2 % 4 = 2</li>
+			<li>Tag: 0x51200014 / 2 / 4 = 0xA240002</li>
+		</ul>
+		<p>The invalid cache block results in a <b>miss</b> and index 2 gets overwritten.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct1"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>The second memory access <code>lb $t1, 0x5120001C</code> maps to</p>
+		<ul>
+			<li>Offset: 0x5120001C % 2 = 0</li>
+			<li>Index: 0x5120001C / 2 % 4 = 2</li>
+			<li>Tag: 0x5120001C / 2 / 4 = 0xA240003</li>
+		</ul>
+		<p>The tag mismatch with index 2 results in a <b>miss</b> and index 2 gets overwritten.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct2"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>The third memory access <code>lb $t0, 0x51200014</code> maps to</p>
+		<ul>
+			<li>Offset: 0x51200014 % 2 = 0</li>
+			<li>Index: 0x51200014 / 2 % 4 = 2</li>
+			<li>Tag: 0x51200014 / 2 / 4 = 0xA240002</li>
+		</ul>
+		<p>The tag mismatch with index 2 results in a <b>miss</b> and index 2 gets overwritten.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct3"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>The fourth memory access <code>lb $t1, 0x5120001C</code> maps to</p>
+		<ul>
+			<li>Offset: 0x5120001C % 2 = 0</li>
+			<li>Index: 0x5120001C / 2 % 4 = 2</li>
+			<li>Tag: 0x5120001C / 2 / 4 = 0xA240003</li>
+		</ul>
+		<p>The tag mismatch with index 2 results in a <b>miss</b> and index 2 gets overwritten.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct4"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>The third memory access <code>lb $t0, 0x51200014</code> maps to</p>
+		<ul>
+			<li>Offset: 0x51200014 % 2 = 0</li>
+			<li>Index: 0x51200014 / 2 % 4 = 2</li>
+			<li>Tag: 0x51200014 / 2 / 4 = 0xA240002</li>
+		</ul>
+		<p>The tag mismatch with index 2 results in a <b>miss</b> and index 2 gets overwritten.</p>
+		<pl-cache-table 
+			answers-name="thrashing_direct5"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    </div>
+  </div>
+</div>
+
+<style>
+    /* Left column: only right border */
+    .left-col {
+        border: none !important;
+    }
+
+    /* Right column: full borders */
+    .right-col {
+        border: 1px solid #000 !important;
+    }
+    /* Right column: full borders */
+    .right-col-bound {
+        border: 1px solid #000 !important;
+        border-bottom: 4px solid #000 !important;
+    }
+</style>

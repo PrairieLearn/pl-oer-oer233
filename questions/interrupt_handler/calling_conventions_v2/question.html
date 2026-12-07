@@ -1,4 +1,11 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
 <pl-question-panel>
+
 <p>Interrupts are events that demand the processor's attention and must be handled without affecting any active programs.  Since interrupts can happen at any time, there is no way for the active programs to prepare for the interrupt (e.g., by saving registers that the interrupt might overwrite).  Therefore, the interrupt handler must return all registers back to their original states (ignoring normal function calling conventions), except for the <code>$k</code> registers. The interrupt handler is not being "called" by the active program---it is interrupting the active program. To make this convention work, user programs should never use <code>$k0</code> and <code>$k1</code> since they should be used exclusively by the interrupt handler.</p>
 
 <p>Consider the following C pseudo-code for the interrupt handler:</p>
@@ -92,10 +99,10 @@ sw   $s0, 0($sp)
 <h4>Q2: Saving Register <code>$at</code></h4>
 <pl-question-panel>
 <pl-hidden-hints>
-  <pl-hint hint-name="Reminder about MMIO">
-<pl-template directory="clientFilesCourse" file-name="tutorials/13_interrupts/MMIO.html" log-tag-warnings="false"></pl-template>
+  <pl-hint hint-name="Reminder about MMIO (Read last section!)">
+<pl-template directory="clientFilesCourse" file-name="tutorials/13_interrupts/spimbot_tutorial.html" log-tag-warnings="false"></pl-template>
   </pl-hint>
-  <pl-hint hint-name="Reminder about load address">
+  <pl-hint hint-name="Reminder about load address (Read Labeling and Referencing Global Variables)">
 <pl-template directory="clientFilesCourse" file-name="tutorials/10_MIPS_functions/globals.html" log-tag-warnings="false"></pl-template>
   </pl-hint>
 </pl-hidden-hints>

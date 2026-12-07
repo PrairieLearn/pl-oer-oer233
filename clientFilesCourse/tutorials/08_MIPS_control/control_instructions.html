@@ -140,7 +140,7 @@ or   $4, $8, $9  # inst mem addr 0x04000010
 <h5>Jump (<code>j</code>)</h5>
 <p>The MIPS reference guide tells us that the <code>j</code> instruction is a J-type instruction. J-type instructions have only an opcode and an <span style="color:#00aa00">address</span> field.</p> 
 
-<p><pl-figure file_name="tutorials/08_MIPS_control/j-type.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/08_MIPS_control/j-type.png" directory="clientFilesCourse" alt="J-type instruction format"></pl-figure></p>
 
 <p>Where we jump is determined by <code>JumpAddr</code>, which is determined by the <span style="color:#00aa00">address</span> field (footnote 5). <code>JumpAddr</code> has 3 parts. <code>2'b0</code> shifts the <span style="color:#00aa00">address</span> field to the left by 2 so that whatever value is stored in address will always be a multiple of 4. <span style="color:#00aa00">address</span> primarily determines what address we go to next. <code>PC+4[31:28]</code> is a necessary evil given the limitations of our 32-bit machine encode width. All addresses are 32 bits, but a left-shifted <span style="color:#00aa00">address</span> field is only 28 bits. We need 4 more bits. Since most programs are small, it's likely that the 4 most-significant bits of <code>PC</code> will not change when we jump, so we constrain <code>j</code> instructions to keep the same 4 most-significant bits of <code>PC</code>.</p>
 

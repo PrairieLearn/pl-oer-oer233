@@ -2,40 +2,40 @@
 <p>By constraining the bit width of our binary representation to N bits, we are essentially performing $\mod{2^N}$ on our traditional binary number system. For example, both 11110010 and 10010 would both become 0010 if constrained to a 4-bit representation. The modulus operation strips out the N least significant bits.</p>
 <p>Binary addition is very similar to decimal addition. Let's use a running example (6+7) in 4-bit unsigned binary representation to explain. We will use an algorithmic approach, performing the same operation in each bit slice, to help you better understand how we implement this algorithm in hardware later.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_0.png" width="350"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_0.png" width="350" alt="Bitwise addition of 6+7"></pl-figure>
 
 <p>Start at the lowest bit position (the $2^0$ bit position) adding 0 + 1. Because 0+1 is 1 in the $2^0$ bit position, we can represent 1 as 01 or $0*2^1 + 1*2^0$. Write the 1 from the $2^0$ position in the sum and the 0 from the $2^1$ position bit as a carry in the next position to the left.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_1.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_1.png" width="500" alt="Bitwise addition of 6+7"></pl-figure>
 
 <p>Add the bits in the next bit position, adding 0 + 1 + 1 = 2 (actually, it's 0 + 2 + 2 = 4 because we are in the $2^1$ bit position). The sum is 2 (or 10), so we have a carry of 1 ($1*2^2$) and sum of 0 ($0*2^1$) (notice that $1*2^2 + 0*2^1 = 4$.</p>
 
 <p></p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_2.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_2.png" width="500" alt="Bitwise addition of 6+7"></pl-figure>
 
 <p>Add the bits in the next bit position, adding 1 + 1 + 1 = 3 (actually, it's 4 + 4 + 4 = 12 because we are in the $2^2$ bit position). The sum is 3 or (11), so we have a carry of 1 ($1*2^3$) and sum of 1 ($1*2^2$) (notice that $1*2^3 + 1*2^2 = 12$.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_3.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_3.png" width="500" alt="Bitwise addition of 6+7"></pl-figure>
 
 <p>Add the final bit position, adding 1 + 0 + 0 = 1 (actually, it's 8 + 0 + 0 = 8 because we are in the $2^3$ bit position). The sum is 1 (or 01), so we have a carry of 0 ($0*2^4$) and sum of 1 ($1*2^3$) (notice that $0*2^4 + 1*2^3 = 8$. Notice that the final carry is in the 5th bit position, but we have only 4 bit positions. Consequently, we cannot store the 5th bit. We do get the correct answer of 13 (8 + 4 + 0 + 1) though.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_4.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/6_7_4.png" width="500" alt="Bitwise addition of 6+7"></pl-figure>
 
 <p>Because we are constrained to N bits, we are actually performing $\mod{2^N}$ addition rather than traditional addition.</p>
 
 <p>In traditional arithmetic, we think of addition as moving to the right on an infinite number line and subtraction as moving to the left. If we keep adding 1, we eventually run out of digits and we can add more positions to represent ever increasingly large numbers.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/number line.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/number line.png" width="500" alt="Number line for standard addition/subtraction"></pl-figure>
 
 <p>With a fixed-width notation, we cannot add new bit positions, so our number line gets bent into a number wheel with modular addition moving us clockwise and modular subtraction moving us counter-clockwise. So, if we keep adding 1, we will start to repeat an infinite cycle through the same numbers. $\mod{2^N}$ addition and traditional addition are the same when the magnitude of our numbers are small, which is great, but we can run into some problems when the magnitudes of our numbers are large relative to $2^N$.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/modular arithmetic.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/modular arithmetic.png" width="500" alt="Modular arithmetic number wheel"></pl-figure>
 
 <p>For example, if we add two small numbers, say 3 + 4, in 4-bit unsigned binary representation, we get $3+4=7$ in traditional addition and $(3+4)\mod{2^4}=7\mod{16}=7$ in $\mod{16}$ addition. The results of the two different operations are the same, so everything is great!</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/3_4.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/3_4.png" width="500" alt="Modular arithmetic wheel with addition of 4"></pl-figure>
 
 <p>If we add two large numbers, say 14 and 7 in 4-bit unsigned binary representation, we get $14+7=21$ in traditional addition and $(14+7)\mod{2^4}=21\mod{16}=5$ in $\mod{16}$ addition. The results of the two different operations are NOT the same, so our physical circuits caused a mathematical error to occur called overflow.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/14_7.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/14_7.png" width="500" alt="Modular arithmetic wheel with addition of 7, illustrating overflow"></pl-figure>

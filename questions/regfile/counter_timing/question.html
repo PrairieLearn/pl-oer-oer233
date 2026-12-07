@@ -2,13 +2,17 @@
 <div class="alert alert-danger" role="alert">
 Remember, the ALU is asynchronous (can change it's value immediately) but the register is synchronous (can change it's value only on the positive clock edge).
 </div>    
-<p>For both timing diagrams below, interpret the signals as 4-bit unsigned binary numbers, where the signal subscripts indicate the relative positions of the binary bits (i.e., <code>D=D[3:0]</code>)</p>
+<p>The circuits below implement 4-bit unsigned binary counters. For both timing diagrams below, the signal subscripts indicate the relative positions of the binary bits (i.e., <code>D=D[3:0]</code>)</p>
     <div style="display: none;">
      <input type="text" id="PreventChromeAutocomplete"
       name="PreventChromeAutocomplete" autocomplete="address-level4" />
     </div>
 
 <pl-figure file-name="counter1.png" directory="clientFilesQuestion" width="350px" alt="The counter consists of a 4-bit adder and a 4-bit register. The input A to the adder is the output of the register. The input B to the adder is the number 4'b0001. The output of the adder is the input to the register. The enable flag is 1 and the reset flag is 0."></pl-figure>
+
+<div class="alert alert-info">
+You may leave entries blank before grading
+</div>
 
 <p>This figure shows a circuit that contains a 4-bit register and a 4-bit adder. The <code>reset</code> signal is asynchronous. Complete the timing diagram below for the circuit.</p>
 </pl-question-panel>
@@ -18,7 +22,8 @@ Remember, the ALU is asynchronous (can change it's value immediately) but the re
     hscale="1.5"
     feedback="cell"
     input-mode="text"
-    signals-param="count1">
+    signals-param="count1"
+    allow-blank="true">
 </pl-waveform>
 
 
@@ -33,5 +38,6 @@ Remember, the ALU is asynchronous (can change it's value immediately) but the re
     hscale="1.5"
     feedback="cell"
     input-mode="text"
-    signals-param="count4">
+    signals-param="count4"
+    allow-blank="true">
 </pl-waveform>

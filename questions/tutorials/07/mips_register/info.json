@@ -3,7 +3,6 @@
   "title": "Register changes in MIPS",
   "type": "v3",
   "topic": "MIPS Datapath",
-  "partialCredit": false,
   "tags": [
     "license:CC-BY-NC-4.0"
   ],

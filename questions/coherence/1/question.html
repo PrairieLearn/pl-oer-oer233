@@ -1,13 +1,38 @@
 <pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Why Do We Need Multi-Core Processors?">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/multicore_motivation.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Threads and Shared Memory">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/shared_memory.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Cache Coherence and the MSI Protocol">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/msi.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Cache Coherence Isn't Enough to Solve Data Dependency Problems!!">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/coherence_limits.html" log-tag-warnings="false"></pl-template>
+<pl-hint hint-name="MSI protocol">
+<p><a href="{{options.client_files_course_url}}/MSI_reference.html" target="_blank" rel="noopener">Open the MSI diagram and table in a new tab</a></p>
+<pl-figure file-name="MSI_FSM.png" directory="clientFilesCourse" width="600" alt="Diagram of the MSI protocol finite state machine"></pl-figure>
+<pl-template directory="clientFilesCourse" file-name="MSI_table.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hint>
+</pl-hidden-hints>
+
 <p>Assume a two processor system that uses an MSI cache coherence
-protocol (<pl-file-download file-name="MSI_FSM.pdf" force-download="false">MSI_FSM.pdf</pl-file-download>), where the processors have a
-single-level of cache with the initial state of the system shown below.
+protocol, where the processors have a
+single-level of cache with the initial state of the system shown below (P1 is Processor 1 and P2 is Processor 2). Variables <code>A</code>, <code>B</code>, and <code>C</code> map to different cache blocks.
 </p>
 <p>
 Determine what cache controller action is performed when <b>{{params.prompt}}</b>.
 </p>
 
-<pl-figure file-name="multiprocessor.png" width=500></pl-figure>
+<pl-overlay width="680" height="312">
+  <pl-background>
+    <img alt="Two parallel processors and caches that share a bus with main memory" src="{{options.client_files_question_url}}/multiprocessor_bg.png" width="680" height="312">
+  </pl-background>
+{{{params.figure}}}
+</pl-overlay>
 </pl-question-panel>
 
 {{{params.element}}}

@@ -24,11 +24,18 @@
       <ul>
         <li>If he was stressed more recently than he was in a hurry, he'll eat at Niro's Gyros.</li>
         <li>If he was in a hurry more recently than he was stressed, he'll eat at Burger Hut.</li>
-        <li>If the most recent time that he was stressed is the same day as the most recent time that he was in a hurry, he'll eat at Einstein Bros.</li>
+        <li>
+          If the most recent time he was stressed occurred on the same day as the most recent time he was in a hurry, he will eat at Einstein Bros. If he has never been stressed and has never been in a hurry, treat this as the same case.
+        </li>
       </ul>
     </li>
   </ul>
   <p>Initialize your FSM so the start state has him eating at Einstein Bros.</p>
+<pl-hidden-hints>
+    <pl-hint hint-name="Hint">
+      Keep track of the most recent stressed and hurried states across days. For example, if he was in a hurry two days ago and has not been stressed or in a hurry since then, being in a hurry is still the more recent of the two states. The same logic applies if stress occurred more recently.
+    </pl-hint>
+  </pl-hidden-hints>
 </pl-question-panel>
 
-<pl-fsm-builder-new height="600" answers-name="q" inputs="sh" outputs="xy"></pl-fsm-builder-new>
+<pl-fsm-builder-new height="600" answers-name="q" inputs="sh" outputs="xy" exclude-transition-label="/0/" make-lower="true"></pl-fsm-builder-new>

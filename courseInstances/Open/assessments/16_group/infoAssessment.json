@@ -42,11 +42,14 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -80,9 +83,6 @@
         },
         {
           "id": "debriefFA21/debrief18",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5,
           "maxPoints": 5
         }

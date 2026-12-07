@@ -12,7 +12,7 @@
   </p>
   <p>
     Note: The test case changes <code>.word</code> to <code>.byte</code> for <code>array</code> since it is now a <code>char</code> array. If you look at the <code>Data Segment</code> in the MIPS Debugger, you'll notice that the values of <code>array</code> appear in Little Endian ordering and that <code>len</code> take 4B and must start at an address that is divisible by 4.</p>
-    <pl-figure file-name="char_array_tests.png" directory="clientFilesQuestion"></pl-figure>
+    <pl-figure file-name="char_array_tests.png" directory="clientFilesQuestion" alt="Data segment of the MIPS simulator. At 0x10010000, the words 04030201 and 00000005 are labeled test0 array, and the next word, 00000005, is labeled test0 len. The word after that is 01020304."></pl-figure>
   <pl-code language="c++">
     char sum_array(char* array, int len) {
       char sum = 0;

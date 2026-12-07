@@ -1,0 +1,224 @@
+<h2>Pre-fetching</h2>
+
+<p>Caches are effective because we can reasonably predict that if an address in memory is accessed that it will either be 1) accessed again soon (i.e., temporal locality) or 2) nearby addresses will be accessed soon (i.e., spatial locality). Pre-fetching takes the second, spatial-locality-based, prediction a step further by predicting that cache blocks that are a bit further away will also likely be accessed soon. For example, if we are traversing a very long array, we will be able to detect that pattern in our code. We can use pre-fetching to indicate to our cache/main memory to start copying data to the cache we predict we will need based on the pattern.</p>
+
+<p>Let's assume again that we are traversing a large, where LARGE is big enough that 1/LARGE &approx; 0.</p> 
+
+<pl-code language="c++">
+for (int i = 0; i < LARGE; i++){
+  ... array[i] ...
+}</pl-code>
+
+<p>When we prefetch data, we are predicting data that we expect to access in 100-200 clock cycles (the time it takes to copy data from data memory to the cache). In the case of traversing an array, if we are accessing <code>array[i]</code> in one iteration, more often than not, we can expect to access <code>array[i+prefetch_amount]</code>, where <code>prefetch_amount</code> is a constant integer. To prefetch, we might write code that looks like the following: We pass the address of <code>array[i+prefetch_amount]</code> to a prefetch function. The prefetch function is something like <code>lw $0, PREFETCH_ADDRESS</code>, where we read from data memory but write the data to <code>$0</code> because that will not create a dependency that will stall the pipeline (<code>$0</code> is always 0, so writes to it are ignored for dependencies). If <code>prefetch_amount</code> is chosen well, the prefetch miss will resolve just before we actually need the data when we access <code>array[i]</code> in a future iteration. This pattern will get a cache hit when it matters, and we won't have to stall the pipeline.</p>
+
+<pl-code language="c++">
+for (int i = 0; i < LARGE; i++){
+  ... array[i] ...                     
+  prefetch(&array[i+prefetch_amount]); // Predict we will access this address prefetch_amount iterations in the future
+}</pl-code>
+
+<h3>Picking <code>prefetch_amount</code></h3>
+<p>Unfortunately, we are always missing a lot of information when picking <code>prefetch_amount</code>. It's a bit like trying to order pizza when you don't know how many people are coming to a party or how much pizza each person eats. For example, suppose you invited 20 people to a party, and they are all allowed to bring one additional person, but you forgot to ask for R.S.V.P.s. It would almost certainly be wrong to buy 1 pizza (and no other food) as that will be too little food. It would also almost certainly be wrong to buy 100 pizzas as that will be too much food (over 2 pizzas per person is wasting lots of money). Based on what you know about your friends, you might be able to estimate that only 10 friends will come and 5 of those friends might bring an additional person, for 15 total guests. You might also estimate that they will each eat 1/3 of a pizza, so 5 pizzas seems like a reasonable starting point. If you are very concerned about your budget, you might just get 5 pizzas, but if you have some extra cash (or don't mind having leftovers), it might not be unreasonable to get 8 or even 10 pizzas.</p>
+
+<p>Like the party situation, we don't know the exact specifications of our caches: we don't know its exact total size, we don't know its latency on hits/misses, we don't know the size of the cache blocks, we don't how the assembly code gets compiled or how many instructions the processor can execute at a time. We do have some reasonable estimates such as ~32KB is normal for a L1 cache, ~64B blocks is normal, and latencies for misses in the 100-200 cycles range.</p>
+
+<p>Consider the code</p>
+<pl-code language="c++">
+int total = 0;
+for (int i = 0; i < LARGE; i++){
+  total += array[i];
+}</pl-code>
+
+<ul>
+  <li>If we had a simple traversal like above, we might estimate that each iteration of our loop takes about 7 cycles (e.g., a multiply, an add, a load, an add, an increment, a jump, and a branch).</li>
+  <li>We can estimate that 32KB / 4B = 8192 <code>int</code> fit in the cache.</li>
+  <li>We can estimate that 64B / 4B = 16 <code>int</code> fit in a  cache block.</li>
+  <li>We can estimate that a cache miss would take 200 [cycles] / 7 [cycles/iteration] = 28 [iterations] to resolve (i.e., copy the data from data memory into the cache).</li>
+</ul>
+
+<p>Based on these estimates, we could determine that <code>prefetch_amount = 2</code> is almost certainly too small as it is much smaller than the time it takes to prefetch the data in a way that would take advantage of our prefetch.</p>
+
+<p>We could determine that <code>prefetch_amount > 512</code> and definitely <code>prefetch_amount > 8192</code> because we are either forcing ourselves to miss on many cache blocks (512 case) or we are prefetching so much data that we are overfilling our cache, possibly leading to extra misses (8192 case).</p>
+
+
+<p>We can reasonably estimate that <code>28 < prefetch_amount < 16 * 8</code>. Prefetching 28 elements ahead would be like ordering 5 pizzas, the bare minimum and hoping that its enough to avoid a cache miss. Prefetching 8*16 is an arbitrarily chosen number that is being conservative like getting 10 pizzas. We're prefetching a good deal ahead to make sure we have time to resolve the cache misses (or not run out of pizza) without overspending our budget for cache space (The cache has 32KB / 64B = 512 cache blocks, so allocating 8 cache blocks for prefetched data comfortably fits inside our cache).</p>
+
+<p>Suppose we chose <code>prefetch_amount=32</code>, we will jump into the middle of our code execution to illustrate how prefetching works. Because we previously prefetched, we would get a cache hit when accessing <code>A[512]</code> and bring that cache block into the cache. At the same time, we would start pre-fetching <code>A[512+32]</code> or <code>A[544]</code>.</p>
+
+<div class="c-tbl-block-prftch">
+  <table class="cache-table-prftch table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+          <th class="block_edge-prftch">Tag</th>
+            <th>Off 0-63</th>
+            <th></th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>...0</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[512]-A[527]</td>
+            <td>&lt;-When accessing A[512]</td>
+      </tr>
+      <tr>
+        <td>...1</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td>&lt;Prior prefetching of A[528] still happening</td>
+      </tr>
+      <tr>
+        <td>...2</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td>&lt;-Start prefetching A[544]</td>
+      </tr>
+      <tr>
+        <td>...3</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>As our code traverses the rest of the <code>A[0]</code> cache block, the process of prefetching <code>A[544]</code> keeps happening in the background. At some point, say when we access <code>A[524]</code>, the prior prefetching of <code>A[528]</code> finishes. Consequently, accessing <code>A[528]</code> will be a hit even though it is the first time we access an address with that index and tag!</p>
+<div class="c-tbl-block-prftch">
+  <table class="cache-table-prftch table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+          <th class="block_edge-prftch">Tag</th>
+            <th>Off 0-63</th>
+            <th></th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>...0</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[512]-A[527]</td>
+            <td>&lt;-When accessing A[524]</td>
+      </tr>
+      <tr>
+        <td>...1</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[528]-A[543]</td>
+            <td>&lt;Prefetching of A[528] finishes</td>
+      </tr>
+      <tr>
+        <td>...2</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td>&lt;-Keep prefetching A[544]</td>
+      </tr>
+      <tr>
+        <td>...3</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Eventually, around 28 iterations later, say when we are accessing A[540], the prefetch for A[544] will be done.</p>
+<div class="c-tbl-block-prftch">
+  <table class="cache-table-prftch table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set<br>Index</th>
+          <th class="block_edge-prftch">Tag</th>
+            <th>Off 0-63</th>
+            <th></th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>...0</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[512]-A[527]</td>
+            <td></td>
+      </tr>
+      <tr>
+        <td>...1</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[528]-A[543]</td>
+            <td>&lt;-When accessing A[540]</td>
+      </tr>
+      <tr>
+        <td>...2</td>
+          <td class="block_edge-prftch">0x10012</td>
+            <td>A[544]-A[559]</td>
+            <td>&lt;-Prefetching of A[544] finishes</td>
+      </tr>
+      <tr>
+        <td>...3</td>
+          <td class="block_edge-prftch">0x?????</td>
+            <td>???</td>
+            <td>&lt;-Prefetching of A[560] continues</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>A few iterations later, accessing <code>A[544]</code> will be a hit even though it is the first time we access an address with that index and tag!</p>
+
+<p>Unfortunately, all of this is just a best guess and not an exact science. For example, do you even know that you are running on a MIPS processor or an x64 processor? How many cycles are you going to lose to flushes?</p>
+
+<p>Here are some guardrails.</p>
+<ol>
+  <li>Your pre-fetch amount should be big enough to give sufficient time for a cache miss to resolve</li>
+  <li>Your pre-fetch amount should not cause your cache to get filled with pre-fetch data</li>
+</ol>
+
+<h2>Hardware pre-fetching</h2>
+<p>Because array traversals are very predictable (i.e., have a set stride length), hardware can detect array traversals (i.e., detect a consistent stride length in addresses) and begin prefetching data. For example, if hardware sees 0x10010000, 0x10010004, 0x10010008, it might guess that the code is traversing an <code>int</code> array. It might then predict that addresses 0x100100040, 0x100100044, ... will be accessed in the future and try to prefetch them without the software engineer needing to do anything.</p>
+
+<p>Unfortunately, hardware can pretty much only pre-fetch addresses that are part of an array traversal or some other very predictable data structure. For example, consider the code</p>
+
+<pl-code language="c++">
+for (int i = 0; i < len; i++){
+  ... *(array[i]) ...
+}</pl-code>
+
+<p>In this code, each element of the array is a pointer to a random location. Consequently, hardware will not be able to detect a pattern in the addresses of the dereferenced pointers. However, the code is still very predictable because we are still just traversing an array. We could add simple software prefetching to improve this code.</p>
+
+<pl-code language="c++">
+for (int i = 0; i < len; i++){
+  ... *(array[i]) ...
+  prefetch(array[i+prefetch_amount]); // array[i+prefetch_amount] is already an address!
+}</pl-code>
+
+
+
+<style>
+.c-tbl-block-prftch {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cache-table-prftch {
+  width: auto;
+}
+
+.block-edge-prftch {
+  border-left: 1px solid
+}
+
+.cache-table-prftch th, .cache-table-prftch td {
+  text-align: center;
+  vertical-align:middle;
+  padding: 5px 5px 5px 5px;
+  margin: 0px;
+}
+
+.cache-table-prftch th, td {
+  vertical-align: middle;
+}
+
+</style>

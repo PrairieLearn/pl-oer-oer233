@@ -26,7 +26,7 @@ This lab involves writing MIPS procedures. Specifically, the concepts involved a
 
 There are three nodes `test0_node`, `p0_2e90`, and `p0_2eb0`. `test0_node` is the head of a linked list, so the initial value of `node_t *next` is the address indicated by `test0_node`. Each node has five values. 
 
-<pl-figure file-name="list_diagram.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="list_diagram.png" directory="clientFilesQuestion" alt="Linked list in memory. node_t *node points to test0_node, which holds next = p0_2e90 followed by 18, 85, 8, and 86. Node p0_2e90 holds next = p0_2eb0 followed by 31, 7, 50, and 64. Node p0_2eb0 holds next = NULL followed by 16, 42, 47, and 88."></pl-figure>
 The first value represent the address that is stored in the pointer (e.g., `p0_2eb0` or 0 for `NULL`). These pointer names are generated to reflect randomly generated pointers (except `NULL`). There is a label that matches each pointer (except `NULL`). This label is the address each pointer is pointing to. 
 
 The remaining values are four integers that are part of `data`. You should expect to see these values in the final value of `array`.

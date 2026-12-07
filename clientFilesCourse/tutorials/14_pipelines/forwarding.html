@@ -1,13 +1,15 @@
 <h3>Forwarding</h3>
 
-<p>Sometimes if there is a data hazard in a pipeline, the correct value that we need to resolve the dependency has been calculated but just hasn't been stored back into the register file. For example, in the code below, we want to add the value 42 that will eventually be stored into <code>$t2</code>.</p>
+<p>Sometimes if there is a data hazard in a pipeline, the correct value that we need to resolve the dependency has been calculated but just hasn't been stored back into the register file. For example, in the code below, we want to add the value 42 that will eventually be stored into <code>$t2</code>. We represent this data hazard with the red dependency arrow.</p>
 
+<div id="forward-ex" style="position: relative; display: inline-block;">
 <pl-code language="bash" show-line-numbers="true">
 add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
 add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
 add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) but won't because of a data hazard
 add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
 </pl-code>
+</div>
 
 <p>Unfortunately, during cycle 5 of the program the third instruction has already read the incorrect value of 22 from the register file, giving the wrong data to the ALU for the calculation. Fortunately, the correct value of 42 from the second instruction's calculation is actually available from the EX/MEM pipeline register.</p>
 <pl-figure file-name="tutorials/14_pipelines/cycle5_noforwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 5"></pl-figure>
@@ -67,3 +69,293 @@ add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency reso
 </ul>
 
 <pl-figure file-name="tutorials/14_pipelines/cycle6_forwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 6"></pl-figure>
+
+<h3>Pipelining Table</h3>
+<p>We can summarize the operation of the pipeline with a table like the following. The data dependency between <code>add $t2, $t1, $t1</code> and <code>add $t3, $t2, $t1</code> needed to be resolved by the 4th cycle (the decode stage), since the calculation from <code>add $t2, $t1, $t1</code> is available in a pipeline register in the 4th cycle, we can resolve the dependency (the data can flow straight down or forward in time). Similarly, the data dependency between <code>add $t0, $t1, $t1</code> and <code>add $t0, $t0, $t0</code> needed to be resolved by the 5th cycle. Because the writeback for <code>add $t0, $t1, $t1</code> was happening during the 5th cycle, the dependency can resolve and no data hazard is created (the data can flow straight down or forward in time).</p>
+
+<div id="forward-table">
+<table class="table table-sm table-bordered table-condensed mx-auto w-auto"><tbody>
+  <tr>
+    <td>Cycle</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td><code>add $t0, $t1, $t1</code></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td id="f-dep-p">Writeback</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t2, $t1, $t1</code></td>
+    <td></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td id="f-haz-p">Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t3, $t2, $t1</code></td>
+    <td></td>
+    <td></td>
+    <td>Fetch</td>
+    <td id="f-haz-c">Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t0, $t0, $t0</code></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Fetch</td>
+    <td id="f-dep-c">Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+<h3>Forwarding Unit</h3>
+<p>We need to create a Forwarding Unit that can control the <code>ForwardA</code>, <code>ForwardB</code>, and <code>ForwardC</code> muxes. The Forwarding Unit will receive control signals and register addresses from the pipeline registers as its inputs. We will name these signals using object notation: <code>pipeline_register_name.signal</code>. The table and figure below illustrate a Forwarding Unit that controls just <code>ForwardA</code> and <code>ForwardB</code>. Similar ideas could be used to control <code>ForwardC</code>.</p>
+
+<p style="text-align: center;"><b>Forward Unit Inputs</b></p>
+<table class="table table-sm table-bordered table-condensed mx-auto w-auto"><tbody>
+<tr>
+	<td><code>ID/EX.RegisterRs</code></td>
+	<td>The <code>$rs</code> the ID/EX instruction might read from</td>
+</tr>
+<tr>
+	<td><code>ID/EX.RegisterRt</code></td>
+	<td>The <code>$rt</code> the ID/EX instruction might read from</td>
+</tr>
+<tr>
+	<td><code>EX/MEM.RegisterRd</code></td>
+	<td>The register the EX/MEM instruction might write to</td>
+</tr>
+<tr>
+	<td><code>EX/MEM.RegWrite</code></td>
+	<td>Control signal that indicates whether EX/MEM instruction will write</td>
+</tr>
+<tr>
+	<td><code>MEM/WB.RegisterRd</code></td>
+	<td>The register the MEM/WB instruction might write to</td>
+</tr>
+<tr>
+	<td><code>MEM/WB.RegWrite</code></td>
+	<td>Control signal that indicates whether MEM/WB instruction will write</td>
+</tr>
+</tbody>
+</table>
+
+<pl-figure file-name="tutorials/14_pipelines/forwarding_unit.png" directory="clientFilesCourse" alt="Pipelined datapath with a forwarding unit"></pl-figure>
+
+<p>The following pseudocode describes the combinational logic we would use for the <code>ForwardA</code> and <code>ForwardB</code> muxes.</p>
+<pl-code language="C++">
+if (EX/MEM.RegisterRd == ID/EX.RegisterRs and EX/MEM.RegWrite == 1) // MEM writes to reg that matches EX rs
+    ForwardA = 10 // (2 in binary)
+else if (MEM/WB.RegisterRd == ID/EX.RegisterRs and MEM/WB.RegWrite == 1) // WB writes to reg that matches EX rs
+    ForwardA = 01
+else
+    ForwardA = 00
+
+if (EX/MEM.RegisterRd == ID/EX.RegisterRt and EX/MEM.RegWrite == 1) // MEM writes to reg that matches EX rt
+    ForwardB = 10 // (2 in binary)
+else if (MEM/WB.RegisterRd == ID/EX.RegisterRt and MEM/WB.RegWrite == 1) // WB writes to reg that matches EX rs
+    ForwardB = 01
+else
+    ForwardB = 00
+</pl-code>
+
+<script>
+function addArrowOverlay(containerId, arrows) {
+    const container = document.getElementById(containerId);
+    const codeBlock = container.querySelector(".pl-code");
+
+    if (!codeBlock) return;
+
+    codeBlock.style.position = "relative";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.style.position = "absolute";
+    svg.style.top = "0";
+    svg.style.left = "0";
+    svg.style.width = "100%";
+    svg.style.height = "100%";
+    svg.style.pointerEvents = "none";
+
+    codeBlock.appendChild(svg);
+
+    arrows.forEach(([x1, y1, x2, y2, color = "red"], index) => {
+
+        const markerId = `${containerId}-arrowhead-${index}`;
+
+        const defs = document.createElementNS(svgNS, "defs");
+        defs.innerHTML = `
+            <marker
+                id="${markerId}"
+                markerWidth="3"
+                markerHeight="3"
+                refX="2.5"
+                refY="1.5"
+                orient="auto">
+                <path d="M0,0 L3,1.5 L0,3 Z" fill="${color}"/>
+            </marker>
+        `;
+        svg.appendChild(defs);
+
+        drawArrow(svg, markerId, x1, y1, x2, y2, color);
+    });
+}
+
+function drawArrow(svg, markerId, x1, y1, x2, y2, color = "red") {
+
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    const line = document.createElementNS(svgNS, "line");
+
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+
+    line.setAttribute("stroke", color);
+    line.setAttribute("stroke-width", "2");
+    line.setAttribute("marker-end", `url(#${markerId})`);
+
+    svg.appendChild(line);
+}
+
+window.addEventListener("load", () => {
+    addArrowOverlay("forward-ex", [
+        [115, 38, 135, 50],
+        [115, 20, 135, 65, "green"],
+        [115, 20, 170, 65, "green"]
+    ]);
+
+});
+</script>
+
+<script>
+function addTableArrows(containerId, arrows) {
+
+    const container = document.getElementById(containerId);
+
+    if (!container) return;
+
+    container.style.position = "relative";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.style.position = "absolute";
+    svg.style.left = "0";
+    svg.style.top = "0";
+    svg.style.width = "100%";
+    svg.style.height = "100%";
+    svg.style.pointerEvents = "none";
+    svg.style.overflow = "visible";
+
+    container.appendChild(svg);
+
+    const containerRect = container.getBoundingClientRect();
+
+    arrows.forEach(([startId, endId, color = "red"], index) => {
+
+        const markerId = `${containerId}-arrowhead-${index}`;
+
+        const defs = document.createElementNS(svgNS, "defs");
+
+        defs.innerHTML = `
+            <marker
+                id="${markerId}"
+                markerWidth="3"
+                markerHeight="3"
+                refX="2.5"
+                refY="1.5"
+                orient="auto">
+                <path
+                    d="M0,0 L3,1.5 L0,3 Z"
+                    fill="${color}" />
+            </marker>
+        `;
+
+        svg.appendChild(defs);
+
+        const start = document.getElementById(startId);
+        const end = document.getElementById(endId);
+
+        if (!start || !end) return;
+
+        const startRect = start.getBoundingClientRect();
+        const endRect = end.getBoundingClientRect();
+
+        const x1 =
+            startRect.left -
+            containerRect.left +
+            startRect.width / 2;
+
+        const y1 =
+            startRect.top -
+            containerRect.top +
+            startRect.height / 2;
+
+        const x2 =
+            endRect.left -
+            containerRect.left +
+            endRect.width / 2;
+
+        const y2 =
+            endRect.top -
+            containerRect.top +
+            endRect.height / 2;
+
+        const line = document.createElementNS(svgNS, "line");
+
+        line.setAttribute("x1", x1);
+        line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2);
+        line.setAttribute("y2", y2);
+
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", "2");
+
+        line.setAttribute(
+            "marker-end",
+            `url(#${markerId})`
+        );
+
+        svg.appendChild(line);
+    });
+}
+
+window.addEventListener("load", () => {
+
+    addTableArrows("forward-table", [
+        ["f-haz-p", "f-haz-c", "green"],
+        ["f-dep-p", "f-dep-c", "green"]
+    ]);
+
+});
+</script>

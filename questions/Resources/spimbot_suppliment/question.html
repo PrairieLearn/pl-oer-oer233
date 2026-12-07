@@ -1,0 +1,37 @@
+<pl-question-panel>
+  <p class="mathjax_ignore">
+    Your bot read the byte <code>{{params.tile_hex}}</code> for one tile out of the map written by <code>SEARCH_FIELD</code>.
+    (Look up the tile-byte encoding in the SPIMbot documentation if you need to.)
+  </p>
+</pl-question-panel>
+
+<p><strong>(a)</strong> Who owns this tile?</p>
+<pl-multiple-choice answers-name="owner" order="fixed" hide-letter-keys="true" display="inline">
+  <pl-answer correct="{{params.owner_nobody}}">nobody</pl-answer>
+  <pl-answer correct="{{params.owner_me}}">my bot</pl-answer>
+  <pl-answer correct="{{params.owner_them}}">the opponent</pl-answer>
+</pl-multiple-choice>
+
+<p><strong>(b)</strong> Whose wet paint (unfinished trail) is on it?</p>
+<pl-multiple-choice answers-name="trail" order="fixed" hide-letter-keys="true" display="inline">
+  <pl-answer correct="{{params.trail_none}}">none</pl-answer>
+  <pl-answer correct="{{params.trail_mine}}">mine</pl-answer>
+  <pl-answer correct="{{params.trail_theirs}}">the opponent's</pl-answer>
+</pl-multiple-choice>
+
+<pl-question-panel>
+  <p class="mathjax_ignore">
+    <strong>(c)</strong> You wrote a buffer address to <code>SEARCH_FIELD</code>; the buffer is at <code>{{params.base}}</code>. At what address is the
+    byte for tile <code>(x, y) = ({{params.x}}, {{params.y}})</code>? The map is {{params.n}} × {{params.n}}, row-major.
+    You may answer in hex, e.g. <code>0x1001002a</code>.
+  </p>
+</pl-question-panel>
+<pl-integer-input answers-name="addr" base="0" label="address =" size="20"></pl-integer-input>
+
+<pl-question-panel>
+  <p class="mathjax_ignore">
+    <strong>(d)</strong> What value should you <code>mtc0</code> into the Status register (<code>$12</code>) to enable
+    <em>only</em> the <code>{{params.int_a}}</code> and <code>{{params.int_b}}</code> interrupts, with interrupts globally enabled?
+  </p>
+</pl-question-panel>
+<pl-integer-input answers-name="status" base="0" label="Status =" size="20"></pl-integer-input>

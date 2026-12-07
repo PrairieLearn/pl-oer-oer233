@@ -13,7 +13,8 @@
   "text": "<p>You will have 2 hours to complete the final.</p>\n<p>You can expect roughly the following breakdown of points for topics</p>\n<ul>\n<li>55 pts Digital Logic and ALUs</li>\n<li>50 pts MIPS</li>\n<li>60 pts Performance, pipelines, and caches</li>\n<li>35 pts Virtual Memory and Parallelism (all questions appeared on GA24 or HW14)</li>\n</ul>\n<p>You can expect to see</p>\n<ul>\n<li>One 15pt Verilog coding question from a past quiz or HW with a workspace that you can use for debugging</li>\n<li>One 25pt MIPS coding question that will include topics like conditionals, loops, function calls, pointers, and structs, but no recursion. It will have difficulty somewhere between the Q7 MIPS coding quiz question and the hard Q5 MIPS coding quiz question</li>\n<li>One 15pt count the cache misses question that has appeared on past PRE or GAs. Will have simple code like 1D or 2D array traversals</li>\n</ul>\n<p>You can expect to NOT see</span></p>\n<ul>\n<li>Anything like the modify the MIPS datapath Verilog coding questions</li>\n<li>Pipeline performance analysis for looped code questions (i.e., complex execution time questions)</li>\n<li>Novel complex cache miss counting analysis questions</li>\n<li>Complex optimizing C code for cache performance</li>\n</ul>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,11 +22,6 @@
       "title": "Digital Logic and Simple Circuits",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "digital_logic/c3e_1"
@@ -39,89 +35,29 @@
             {
               "id": "digital_logic/v3e_1"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "binary/Subtraction_u_v3"
-            },
-            {
-              "id": "binary/numberOfBits"
-            },
-            {
-              "id": "binary/zeroExtend"
-            },
-            {
-              "id": "binary/signExtend"
-            },
-            {
-              "id": "binary/maxOfBits_tscp"
-            },
-            {
-              "id": "binary/maxOfBits_tscn"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "alu/adder_subtractor_overflow"
+            },
+            {
+              "id": "alu/flags_32bit"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "conversion/h2u_v3"
-            },
-            {
-              "id": "conversion/d2u_v3"
-            },
-            {
-              "id": "conversion/d2t_v3"
-            },
-            {
-              "id": "conversion/d2h_v3"
-            },
-            {
-              "id": "conversion/u2h_v3"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "bitwise/OPS"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "regfile/timing2"
@@ -129,36 +65,35 @@
             {
               "id": "regfile/timing3"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "binary/Addition_t"
             },
             {
               "id": "binary/Subtraction_t"
+            },
+            {
+              "id": "overflow_quiz_questions/binaryAddition_t_decimal"
+            },
+            {
+              "id": "overflow_quiz_questions/binaryAddition_decimal"
             }
-          ]
-        },
-        {
-          "id": "alu/flags_32bit",
-          "points": [
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
             5,
             2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            15,
-            8
-          ],
           "alternatives": [
             {
               "id": "verilogCombiWorkspace/lu2verilog"
@@ -166,6 +101,12 @@
             {
               "id": "verilogCombiWorkspace/tt2verilog2"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            20,
+            15,
+            10
           ]
         }
       ]
@@ -174,57 +115,47 @@
       "title": "MIPS",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            10,
-            5
-          ],
           "alternatives": [
             {
               "id": "MIPSdatapath/data"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "mips_short/Bits_All"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "data_mem/struct_size"
             },
             {
-              "id": "c_code/mc_spiral1"
+              "id": "MIPSdatapath/control"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            10,
+            5
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "id": "verilogDatapathWorkspace/mod_li"
+            },
+            {
+              "id": "verilogDatapathWorkspace/mod_mov"
+            },
+            {
+              "id": "verilogDatapathWorkspace/mod_not_pq"
+            }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            15,
+            10,
+            5
           ]
         },
         {
           "id": "MMIO/cause_status",
-          "points": [
+          "autoPoints": [
             5,
             2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            25,
-            10
-          ],
           "alternatives": [
             {
               "id": "mips_inbrowser/foobar"
@@ -235,6 +166,28 @@
             {
               "id": "mips_inbrowser/double_pointer"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            15,
+            10,
+            5
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "id": "mips_inbrowser/array_traversals"
+            },
+            {
+              "id": "mips_inbrowser/array_traversals2"
+            }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            15,
+            10,
+            5
           ]
         }
       ]
@@ -243,8 +196,6 @@
       "title": "Performance, pipelines, and caches",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": 5,
           "alternatives": [
             {
               "id": "pipeline/optimization_merge"
@@ -252,69 +203,45 @@
             {
               "id": "pipeline/optimization_split"
             }
-          ]
+          ],
+          "numberChoose": 1,
+          "autoPoints": 5
         },
         {
           "id": "pipeline/datapath",
-          "points": [
+          "autoPoints": [
             5,
             2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            10,
-            5
-          ],
           "alternatives": [
             {
               "id": "pipeline/perf_py"
             }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
           ],
-          "alternatives": [
-            {
-              "id": "cache/address_components"
-            },
-            {
-              "id": "cache/cache_size_v3"
-            }
-          ]
-        },
-        {
           "numberChoose": 1,
-          "points": [
-            10,
-            5
-          ],
-          "alternatives": [
-            {
-              "id": "cachesim/hw_1var_inversion_solution"
-            },
-            {
-              "id": "cachesim/hw_1var_size_solution"
-            },
-            {
-              "id": "cachesim/hw_2var_associativity_solution"
-            },
-            {
-              "id": "cachesim/hw_inversion_comp_solution"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
+          "autoPoints": [
             15,
             8
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "id": "cache/get_data"
+            },
+            {
+              "id": "cache/get_data_valid"
+            }
           ],
+          "numberChoose": 1,
+          "autoPoints": [
+            10,
+            5
+          ]
+        },
+        {
           "alternatives": [
             {
               "id": "cache_miss_count/1_solution"
@@ -327,18 +254,15 @@
             },
             {
               "id": "cache_miss_count/6_solution"
-            },
-            {
-              "id": "cache_miss_count/7_solution"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            15,
+            8
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            10,
-            5
-          ],
           "alternatives": [
             {
               "id": "cache/lru_data_4_mod"
@@ -349,6 +273,11 @@
             {
               "id": "cache/assoc_data_4"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            10,
+            5
           ]
         }
       ]
@@ -357,11 +286,6 @@
       "title": "Virtual Memory and Parallelism",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "virtual_mem/page_table"
@@ -369,14 +293,29 @@
             {
               "id": "virtual_mem/translation_lookaside_buffer"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
+          "alternatives": [
+            {
+              "id": "virtual_mem/blocks_in_page"
+            },
+            {
+              "id": "virtual_mem/page_table_size"
+            }
+          ],
           "numberChoose": 1,
-          "points": [
+          "autoPoints": [
             5,
             2
-          ],
+          ]
+        },
+        {
           "alternatives": [
             {
               "id": "loop_dep/2"
@@ -384,14 +323,14 @@
             {
               "id": "loop_dep/6"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "loop_dep/3"
@@ -402,11 +341,14 @@
             {
               "id": "loop_dep/5"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": 5,
           "alternatives": [
             {
               "id": "vectorization/vectorizable2"
@@ -417,14 +359,14 @@
             {
               "id": "vectorization/vectorizable4"
             }
-          ]
+          ],
+          "numberChoose": 1,
+          "autoPoints": 5
         },
         {
-          "numberChoose": 1,
-          "points": 5,
           "alternatives": [
             {
-              "id": "vectorization/vectorizable5"
+              "id": "vectorization/vectorizable5_quiz"
             },
             {
               "id": "vectorization/vectorizable6"
@@ -432,23 +374,25 @@
             {
               "id": "vectorization/vectorizable7"
             }
-          ]
+          ],
+          "numberChoose": 1,
+          "autoPoints": 5
         },
         {
-          "numberChoose": 1,
-          "points": 5,
           "alternatives": [
             {
-              "id": "coherence/1"
+              "id": "coherence/1_quiz"
             },
             {
-              "id": "coherence/2"
+              "id": "coherence/2_quiz"
             }
-          ]
+          ],
+          "numberChoose": 1,
+          "autoPoints": 5
         },
         {
-          "id": "coherence/resp",
-          "points": [
+          "id": "coherence/resp_quiz",
+          "autoPoints": [
             5,
             2
           ]

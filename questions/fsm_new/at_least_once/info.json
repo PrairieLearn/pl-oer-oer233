@@ -1,0 +1,15 @@
+{
+  "uuid": "1207ad10-3250-476d-8be5-f8d7798a3fe8",
+  "title": "Finite State Machine (At Least Once)",
+  "type": "v3",
+  "topic": "Finite State Machine",
+  "singleVariant": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true,
+  "tags": [
+    "license:CC-BY-NC-4.0"
+  ]
+}

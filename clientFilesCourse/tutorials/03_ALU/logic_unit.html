@@ -3,7 +3,7 @@
 
 <p>We implement a 1-bit logic unit by performing each of the bitwise logical operations we wish to perform on 1 bit from each of the two input variables (e.g., <code>a[0]</code> and <code>b[0]</code> from <code>A</code> and <code>B</code> respectively) and selecting the one we actually want to use with a multiplexer (see figure below). This design may be a little counterintuitive (isn't it wasteful to compute all of the bitwise logical operations just to throw most of them away?), but this design pattern of performing many calculations in parallel to ignore most of them is the fastest way to perform computations in hardware.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/lu_examples.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/lu_examples.png" width="500" alt="1-bit logic units composed of logic gates and multiplexers"></pl-figure>
 
 <p>A logic unit can have an arbitrary size or ordering of Boolean operations. As we build towards implementing a MIPS datapath, we will implement a logic unit with the following implementation.</p>
 <table class="table-striped table-bordered truth-table">

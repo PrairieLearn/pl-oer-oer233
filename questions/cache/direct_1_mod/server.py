@@ -1,3 +1,4 @@
+from tutorial_caches import generate_caches 
 from cache_tables import generate_cache
 import random
 
@@ -15,3 +16,4 @@ def generate(data):
                         addr_bits = addr_bits,
                         block_bits = block_bits,
                   )
+    generate_caches(data)

@@ -21,7 +21,7 @@ def generate(data):
   {"name": "LA",  "wave": "1.0...", "period": 0.5, "editable": False},
   {"name": "LB",  "wave": "0.1.0.", "period": 0.5, "editable": False},
   {"name": "LP",  "wave": "0...1.", "period": 0.5, "editable": False},
-  {"name": "SA",  "wave": "x.....", "period": 0.5, "editable": False},
+  {"name": "SA",  "wave": "0.x...", "period": 0.5, "editable": False},
   {"name": "SB",  "wave": "x.0.x.", "period": 0.5, "editable": False},
   {"name": "OP",  "wave": "x...0.", "period": 0.5, "editable": False},
   {"name": "D",  "wave": "0.....", "period": 0.5, "editable": False}

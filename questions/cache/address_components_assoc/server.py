@@ -2,8 +2,11 @@ import random
 import string
 import math
 from random import choice
+from tutorial_caches import generate_caches
 
-def generate(data): 
+def generate(data):
+  generate_caches(data)
+
   associativity = 2**random.randint(0,3)
 
   # set to 4 or 8 sets 

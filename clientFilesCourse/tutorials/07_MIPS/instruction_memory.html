@@ -194,7 +194,7 @@
 
 <p>To run a simple program like above, we simply need a variable that counts by 4 every clock cycle so that it points to a new instruction every clock cycle. We call this counter our Program Counter or <code>PC</code>. If you look at the MIPS reference under the "Operation (In Verilog)" column, you will see that every arithmetic and logic instruction also has <code>PC=PC+4</code>, indicating that the program counter must increment to the next instruction after the instruction.</p>
 
-<pl-figure file-name="tutorials/07_MIPS/full_arith_machine.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/07_MIPS/full_arith_machine.png" directory="clientFilesCourse" alt="Full arithmetic machine datapath with instruction memory and program control"></pl-figure>
 
 <p><code>PC</code> is a stand-alone register (see the top-left of the figure). It is not part of a register file. The state of <code>PC</code> is sent through a special ALU hardwired to always add 4 so that <code>PC</code> can increment by 4 after each instruction and point to the next instruction in memory.</p>
 

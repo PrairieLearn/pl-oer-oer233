@@ -1,0 +1,103 @@
+<pl-question-panel>
+<pl-hidden-hints>
+   <pl-hint hint-name="Cache Formulas">
+   <pl-template directory="clientFilesCourse" file-name="direct_mapped_formulas.html" log-tag-warnings="false"></pl-template>
+   </pl-hint>
+ </pl-hidden-hints>
+
+ <p>Determine the final state of the cache and the sequence of hits and misses after the function runs with <code>len=8</code>, <b>but now <code>array</code> is composed of <code>short</code></b>. <code>array</code> starts at address <code>{{params.array_pointer}}</code>. We have calculated the sequence of addresses that are accessed for you (<code>short</code> are 2B each).</p>
+
+<pl-code language="c++">
+short sum_array(short* array, int len) {
+  short sum = 0;
+  for (int i = 0; i < len; i++){
+    sum += array[i];
+  }
+  return sum;
+}</pl-code>
+
+ <p>
+    On the left is a portion of a {{params.memory_size}}B data memory. On the right is a {{params.cache_size}}B cache with {{params.cache_sets}} sets of blocks and {{params.block_size}}B per block.
+  </p>
+
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-3">
+    <pl-question-panel>
+      <p style="text-align: center;"><b>Data Memory</b></p>
+        <pl-array-input
+            answers-name="mem-table"
+            correct-answer={{params.mem_table}}
+            column-names="[Addr,Data]"
+            index-base="hex"
+            index={{params.start_address}}
+            index-fixed-width=2
+            is-material="true"
+        ></pl-array-input>
+    </pl-question-panel>
+      <pl-answer-panel>
+        <div class="d-flex justify-content-center">
+        <table class="cache-table table table-hover table-striped table-condensed overflow-hidden" border="1">
+          <caption style="caption-side: top">Tag/Index for each access</caption>
+          <thead>
+            <tr><th>Access</th><th>Tag</th><th>Index</th></tr>
+          </thead>
+          <tbody>
+            {{#params.tio_sequence}}
+            <tr>
+              <td>{{access}}</td><td>{{{tag}}}</td><td>{{{index}}}</td>
+            </tr>
+            {{/params.tio_sequence}}
+          </tbody>
+        </table>
+        </div>
+      </pl-answer-panel>
+    </div>
+    <div class="col-sm-9">
+      <p style="text-align: center;"><b>Direct-mapped {{params.cache_size}}B cache, with {{params.block_size}}B blocks</b></p>
+      <pl-cache-table 
+            answers-name="{{params.answers_name}}"
+            set-bits = "{{params.set_bits}}"
+            num-ways = "{{params.num_ways}}"
+            block-bits = "{{params.block_bits}}"
+            weight = "3"
+            show-percentage-score="true"
+            grade-mode="cells"
+            show-valid="{{params.show_valid}}"
+            display-base = "{{params.display_base}}"
+      ></pl-cache-table>
+      <p></p>
+
+      <pl-cache-access-table answers-name="{{params.answers_name}}_access" show-percentage-score="false"></pl-cache-access-table>
+      <pl-question-panel>
+        <div class="d-flex justify-content-center"><pl-hex-calculator></pl-hex-calculator></div>
+      </pl-question-panel>
+    </div>
+  </div>
+</div>
+
+<h3>The following questions may be left blank if you want to check your work first</h3>
+<pl-question-panel>
+<p>The miss rate for a piece of code is the number of cache misses divided by the number of memory access. What is the miss rate for this code with <code>len=8</code>?</p>
+</pl-question-panel>
+<p><pl-number-input answers-name="miss_rate8" correct-answer="0.375" allow-blank="true"></pl-number-input></p>
+
+<pl-question-panel>
+<p>Imagine that <code>len=32</code> with the same initial cache state. How many misses would the code have?</p>
+</pl-question-panel>
+<p><pl-integer-input answers-name="miss32" correct-answer="9" allow-blank="true"></pl-integer-input></p>
+
+<p>What is the miss rate with <code>len=32</code>?</p>
+</pl-question-panel>
+<p><pl-number-input answers-name="miss_rate32" correct-answer="0.28125" allow-blank="true"></pl-number-input></p>
+
+<p>Imagine now that <code>len=10000</code> and the data memory was 32GB. What would be the approximate miss rate?</p>
+</pl-question-panel>
+<p><pl-number-input answers-name="miss_rate" correct-answer="0.25" allow-blank="true"></pl-number-input></p>
+<style>
+  .array-input td, th {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+  }
+</style>

@@ -46,7 +46,8 @@
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -54,11 +55,11 @@
       "title": "Warm-up: Multiplication algorithm timing diagram",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "datapath/mult_timing_prep2",
-          "points": 5,
-          "maxPoints": 10,
-          "triesPerVariant": 5
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -67,10 +68,10 @@
       "questions": [
         {
           "id": "debriefFA23/debrief06",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         }
       ]
     },
@@ -78,14 +79,14 @@
       "title": "Multiplier control FSM serial implementation",
       "questions": [
         {
-          "advanceScorePerc": 80,
           "id": "datapath/mult_timing_serial0",
-          "points": 5
+          "autoPoints": 5,
+          "advanceScorePerc": 80
         },
         {
-          "advanceScorePerc": 80,
-          "id": "datapath/mult_timing_serial",
-          "points": 20
+          "id": "datapath/mult_timing_serial_simplified",
+          "autoPoints": 10,
+          "advanceScorePerc": 80
         }
       ]
     },
@@ -94,10 +95,10 @@
       "questions": [
         {
           "id": "debriefSP26/debrief06a",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         }
       ]
     },
@@ -105,9 +106,9 @@
       "title": "Multiplier control FSM parallel implementation",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "datapath/mult_timing1",
-          "points": 20
+          "autoPoints": 20,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -116,10 +117,14 @@
       "questions": [
         {
           "id": "debriefSP26/debrief06b",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
+        },
+        {
+          "id": "datapath/multiplier_testbench",
+          "autoPoints": 10
         }
       ]
     },
@@ -128,7 +133,7 @@
       "questions": [
         {
           "id": "fsm_new/twice_in_a_row",
-          "points": 20
+          "autoPoints": 20
         }
       ]
     },
@@ -137,13 +142,13 @@
       "questions": [
         {
           "id": "General-questions/reflector-survey/00",
-          "canView": [
-            "Reflector"
-          ],
+          "autoPoints": 10,
           "canSubmit": [
             "Reflector"
           ],
-          "points": 10
+          "canView": [
+            "Reflector"
+          ]
         }
       ]
     }

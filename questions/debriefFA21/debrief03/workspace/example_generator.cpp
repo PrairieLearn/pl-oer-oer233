@@ -21,5 +21,9 @@ main() {
     int width = 32;
     for (int i = 2 ; i < width ; i ++) {
         printf("    or o%d(chain[%d], in[%d], chain[%d]);\n", i, i, i, i-1);
+        // Reminder %d means render a variable as a decimal value.
+        // The order of %d matches the order of variables in the later arguments
+        // The first %d gets replaced by the value of the first i
+        // The last %d gets replaced by the value of i-1
     }
 }

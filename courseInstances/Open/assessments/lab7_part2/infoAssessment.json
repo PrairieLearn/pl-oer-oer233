@@ -19,7 +19,8 @@
   "text": "<p><b>You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</b></p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

@@ -18,11 +18,12 @@ module arith_machine_test;
         $dumpfile("arith_machine.vcd");
         $dumpvars(0, arith_machine_test);
         for (i = 0 ; i < 32 ; i = i + 1)
-            $dumpvars(1, am.rf.r[i]); // dump all register values
+            $dumpvars(1, am.rf.r[i]); // dump all register values int vcd file
 
+        // Begin simulation
         # 3 reset = 0;
         for (i = 1 ; i < 32 ; i = i + 1)
-            am.rf.r[i] = 100 + i; // Initialize all registers to  arbitrary values
+            am.rf.r[i] = 100 + i; // Initialize all registers to 100 + register address
 
         //////////////////////////////////////////////
         // Use the control table from the first GA  //
@@ -50,7 +51,7 @@ module arith_machine_test;
             $display ( "Dumping register state: " );
             $display ( "  Register :  hex-value (  dec-value )" );
             for (i = 0 ; i < 32 ; i = i + 1)
-                $display ( "%d: 0x%x ( %d )", i, am.rf.r[i], am.rf.r[i]);
+                $display ( "%d: 0x%x ( %d )", i, am.rf.r[i], am.rf.r[i]); // print all register addresses and their values
             $display ( "Done.  Simulation ending." );
             $finish;
         end

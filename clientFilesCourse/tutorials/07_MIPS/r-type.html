@@ -1,7 +1,7 @@
 <h2>R-type Arithmetic/Logic Instruction Format</h2>
 <p>All R-type instructions have the following 32-bit machine code format.</p>
 
-<pl-figure file-name="tutorials/07_MIPS/R-type.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/07_MIPS/R-type.png" directory="clientFilesCourse" alt="R-type instruction format with fields labeled"></pl-figure>
 
 <p>R-type MIPS instructions that perform arithmetic or logical operations read from two registers (sources: <code style="color:#00aa00;">rs</code> and <code style="color:#00aa00;">rt</code>), perform an arithmetic or logical operation on the content of those two registers, and then write to one register (destination <code style="color:#00aa00;">rd</code>). Register numbers are read as 5-bit unsigned binary values.</p>
 
@@ -107,7 +107,7 @@ Careful! The ordering of registers in the machine code and the assembly code are
     <li>The output of the ALU is sent to the write <span style="color:#ff0000;">data</span> part of the register file, which is why the same value is seen coming out of the ALU and going into the write port. This becomes the new <span style="color:#ff0000;">data</span> value of the destination register after the positive clock edge.</li>
     <li>The register does not actually cross out values during the clock cycle, we did that just to help you see what is happening</li>
 
-<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated1.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated1.png" directory="clientFilesCourse" alt="Example of arithmetic machine executing adding register 1 and 6 and storing the result in register 3"></pl-figure></p>
 
-<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated2.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/07_MIPS/datapath_annotated2.png" directory="clientFilesCourse"alt="Example of arithmetic machine executing ORing register 2 and 7 and storing the result in register 4"></pl-figure></p>
 

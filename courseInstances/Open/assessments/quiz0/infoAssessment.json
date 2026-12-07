@@ -12,7 +12,7 @@
     }
   ],
   "text": "<p>This pre-test is here to help us gauge how much students know about C code before taking CS 233. This will help us determine if we need to provide more exercises on how C code works to help you.",
-  "tools": { "calculator": { "enabled": true } },
+  "tools": { "calculator": { "enabled": true, "type": "scientific" } },
   "zones": [
     {
       "title": "C code comprehension 1",

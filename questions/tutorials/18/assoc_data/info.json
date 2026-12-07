@@ -1,0 +1,10 @@
+{
+    "uuid": "0ce35506-123c-4990-aeca-b4ef3cb857bb",
+    "title": "Fully associative cache (1 access)",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["license:CC-BY-NC-4.0"],
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

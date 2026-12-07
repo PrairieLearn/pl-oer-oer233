@@ -16,17 +16,16 @@ WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
 
 <h4>Specification</h4>
 <p>
-  This question is a template/example question to help you learn the basic structure for Verilog code that we recommend for building your finite state machine circuits. We have provided most of the code for you in the workspace. Read the comments to understand why we wrote the code the way we did. There are two mistakes in the code (on lines 22 and 23) that you will need to fix. To fix them, you will need to remember that the next state Boolean expression should represent ALL arrows entering a state. For example, the next state expression for Even should be $\textrm{Even}_{\textrm{next}} = \textrm{Even}*i' + \textrm{Odd}*i$.
+  This question is a template/example question to help you implement FSM circuits using Verilog code. We have provided most of the code for you in the workspace. There are two mistakes in the code (on lines 22 and 23) that you need to fix. Use the circuit diagram to guide your revisions of the provided code.
 </p>
 
   <pl-figure file-name="odd_counter_fsm.png" alt="The FSM has two states, Even and Odd. Even outputs 0 and Odd outputs 1. For each state, an input i transitions to the other state and the input NOT i is a self-loop."></pl-figure>
 
-  <p> 
-    Above is a state diagram for an "Odd Counter" FSM. The finite state machine keeps track of whether the number of 1's that have been received on its input 'i' is an odd number. The FSM is initialized to the Even state (because 0 is even), so output 'o' is initialized as 0. The output 'o' should be 1 after receiving an odd number of 1's from the input. Resets <b>synchronously</b> (i.e., on a positive clock edge) re-initialize the FSM to go back to state Even. We will discuss resets more next class.
-  </p>
+<p>A circuit diagram that implements the Odd Counter is shown below. The input <code>i</code> and output <code>o</code> are colored red and written in a larger font.</p>
+<pl-figure file-name="odd_counter_circuit.png" alt="Circuit diagram that implements the odd_counter FSM"></pl-figure>
 
 <div class="alert alert-danger" role="alert">
-Read the comments in the workspace for information on how to implement the FSM in Verilog. You will need to edit two lines (22 and 23) to correct the implementation of the FSM. See resource linked above for examples if you are uncertain of what to do.
+You will need to edit two lines (22 and 23) to correct the implementation of the FSM
 </div>
 
 <h4> Workspace </h4>

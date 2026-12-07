@@ -3,7 +3,7 @@
   "title": "Load word vs. Load byte",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "tags": [
     "license:CC-BY-NC-4.0"
   ],

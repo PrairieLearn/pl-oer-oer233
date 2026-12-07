@@ -1,7 +1,7 @@
 <h2>Instruction Decoding</h4>
 <p>The arithmetic machine datapath has four <span style="color:#0000ff;">control</span> signals <code style="color:#0000ff;">alu_op[2:0]</code>, <code style="color:#0000ff;">wr_enable</code>, <code style="color:#0000ff;">rd_src</code>, and <code style="color:#0000ff;">alu_src2[1:0]</code>. These four control signals are not defined by the ISA but rather exist because of how we chose to implement the arithmetic machine.</p>
 
-<p><pl-figure file-name="tutorials/07_MIPS/instruction_decoder.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/07_MIPS/instruction_decoder.png" directory="clientFilesCourse" alt="MIPS instruction decoder"></pl-figure></p>
 
 <p>The MIPS instruction decoder is a circuit that receives the <code style="color:#0000ff;">opcode</code> and <code style="color:#0000ff;">funct</code> code from the 32-bit machine code instruction defined by the ISA and converts it to the <span style="color:#0000ff;">control</span> signals of our specific implementation of MIPS. We decide the value of these control signals by reasoning about what behavior the MIPS ISA requires for each instruction we implement. The MIPS reference guide can help (a portion of it is shown below again).</p>
 
@@ -59,4 +59,4 @@
 
 <p>Correctly implementing the MIPS instruction decoder requires coordinating your understanding of what the MIPS ISA specifies, the particular implementation of the MIPS datapath, and how the circuit components behave.</p>
 
-<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse" alt="Arithmetic machine with support for I-type instructions"></pl-figure></p>

@@ -1,0 +1,35 @@
+<h2>Monolithic (single array) page tables are too big</h2>
+
+<p>So far, each process's page table has been a <b>monolithic page table</b>: a single array with one entry for every possible virtual page. The page table must have an entry for every VPN, whether or not the process ever uses that page. This means...</p>
+<ul>
+	<li>number of page table entries = 2<sup>VPN bits</sup></li>
+	<li>page table size = number of entries &times; size of each entry</li>
+</ul>
+
+<p><b>Example:</b> With 32-bit virtual addresses and 4KB pages, the VPN is 32 &minus; 12 = 20 bits, so the page table has 2<sup>20</sup> entries. Each entry holds a 16-bit PPN plus a valid bit and other metadata, which is rounded up to 32 bits (4 Bytes). The page table is 2<sup>20</sup> &times; 2<sup>2</sup> B = 2<sup>22</sup> B = <b>4MB</b>.</p>
+
+<p>For every process we run, we must store 4MB in main memory. With the 48-bit virtual addresses used by modern 64-bit processors, a single process's monolithic page table would be 2<sup>36</sup> &times; 4B = 256GB! Most of this space is wasted, because most processes only use a few small regions of their address space (e.g., code near 0x00400000, data near 0x10010000, and the stack near 0x7FFFFFFF). Almost all of the entries in between are invalid.</p>
+
+<h3>Multi-level page tables</h3>
+
+<p>Every problem in computer science can be solved by adding a layer of indirection. A <b>multi-level page table</b> breaks the VPN into pieces, and each piece indexes a smaller array. For our 32-bit example, we can split the 20-bit VPN into a 4-bit VPN1, an 8-bit VPN2, and an 8-bit VPN3 (conveniently, 1, 2, and 2 hex digits):</p>
+
+<pl-figure alt="Diagram of a three-level page table" file-name="tutorials/24_vm/vm_multilevel_page_table.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<ul>
+	<li>The PTBR points to the process's single <b>1st-level table</b> (16 entries) in main memory. VPN1 indexes the array, which holds a pointer to a 2nd-level table.</li>
+	<li>VPN2 indexes that <b>2nd-level table</b> (256 entries) in main memory, which holds a pointer to a 3rd-level table.</li>
+	<li>VPN3 indexes that <b>3rd-level table</b> (256 entries) in main memory, which finally holds the PPN.</li>
+</ul>
+
+<p>Finding the PPN in main memory on a TLB miss actually takes several memory accesses, increasing the penalty for TLB misses!</p>
+
+<p>This trade-off is worth it because a multi-level page table saves space: The operating system allocates the 2nd- and 3rd-level tables only when they are needed. If a region of the address space is unused, its entry in the level above is marked invalid, and no table is allocated for it.</p>
+
+<p><b>Example:</b> A small program uses one page of code at 0x00400000, one page of data at 0x10010000, and one page of stack at 0x7FFFF000. Their VPNs (0x00400, 0x10010, and 0x7FFFF) have three different values of VPN1 (0x0, 0x1, and 0x7), so the program needs one 1st-level table, three 2nd-level tables, and three 3rd-level tables. With 4-Byte entries, that is 64B + 3 &times; 1KB + 3 &times; 1KB &asymp; <b>6KB</b> of page tables instead of 4MB.</p>
+
+<h3>The cost: TLB misses and page faults get slower</h3>
+
+<p>Multi-level page tables save a huge amount of space, but they make translation slower. On a TLB miss, the processor must now <b>walk</b> the page table: read the 1st-level entry, then the 2nd-level entry, then the 3rd-level entry. That is <b>three dependent main memory accesses</b> (~300 cycles) just to find the PPN, instead of one. A page fault can be worse still: the operating system may need to allocate new 2nd- and 3rd-level tables, and because the lower-level tables are themselves stored in pages, they may have been moved out to disk and must be brought back first, requiring multiple disk transfers.</p>
+
+<p>This makes the TLB even more important. On a TLB hit, none of these tables are touched, so the extra levels only cost us time on the (rare) TLB misses.</p>

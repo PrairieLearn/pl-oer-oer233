@@ -1,0 +1,11 @@
+{
+    "uuid": "7504a38d-0500-492f-b085-b62395e91440",
+    "title": "Two's Complement Addition Problem",
+    "type": "v3",
+    "topic": "Binary Arithmetic",
+    "tags": ["arithmetic", "two's complement", "addition", "license:CC-BY-NC-4.0"],
+    "partialCredit": false,
+  "authors": ["https://orcid.org/0000-0002-9501-2295"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

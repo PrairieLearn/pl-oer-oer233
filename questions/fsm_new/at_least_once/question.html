@@ -1,0 +1,69 @@
+<pl-question-panel>
+  <p>
+    Design a finite state machine (FSM) that outputs <code>1</code>
+    <b
+      >if and only if every number in a 3-number set {0, 1, 2} has appeared
+      <u>at least once</u> in the input sequence</b
+    >. Otherwise, it should output <code>0</code>.
+  </p>
+
+  <p>
+    Your FSM receives a 2-bit unsigned binary input (<code>ab</code>) that
+    encodes the values 0, 1, or 2. On each cycle, your FSM must produce a 1-bit
+    output (<code>o</code>) indicating whether every number in {0, 1, 2} has
+    appeared at least once up to that point in the sequence. Assume that at the
+    start state, none of the numbers 0, 1, or 2 have been seen.
+  </p>
+
+  <p>
+    <b>Example 1</b>: The FSM begins outputting 1 starting from the fourth
+    output, since by then all numbers <code>0</code>, <code>1</code>, and
+    <code>2</code> have appeared.
+  </p>
+
+Inputs:
+<pl-code>
+a: 0 0 1 0 0 0 0 1
+b: 0 1 0 1 1 0 0 0
+</pl-code>
+
+  Desired output:
+  <pl-code>o: 0 0 0 1 1 1 1 1</pl-code>
+
+  <p>
+    <b>Example 2</b>: The FSM begins outputting 1 starting from the eighth
+    output, since the <code>2</code> does not appear until then.
+  </p>
+
+  Inputs:
+<pl-code>
+a: 0 0 0 0 0 0 1 0
+b: 0 1 1 1 0 0 0 1
+</pl-code>
+
+  Desired output:
+  <pl-code>o: 0 0 0 0 0 0 0 1</pl-code>
+  <hr />
+  <h4>Inputs and Outputs</h4>
+
+  <ul>
+    <li>The 2-bit input <code>ab</code> encodes values 0, 1, or 2.</li>
+    <li>The 1-bit output is named <code>o</code>.</li>
+  </ul>
+
+  <p>
+    NOTE: The input combination <code>ab = 11</code> (i.e., 3) is invalid. If
+    these input combinations are included, in your FSM, they will be ignored.
+  </p>
+</pl-question-panel>
+
+<pl-fsm-builder-new
+  height="900"
+  sim-length="25"
+  answers-name="q"
+  inputs="ab"
+  outputs="o"
+  allowed-input-comb="[0,1,2]"
+  verify-equivalence 
+  simulation
+ exclude-transition-label="/0/" make-lower="true"></pl-fsm-builder-new>

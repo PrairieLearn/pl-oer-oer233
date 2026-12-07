@@ -50,7 +50,7 @@ loop_done:
 <p>Example of first 2 iterations</p>
 <pl-overlay width="700" height="350" clip="false">
     <pl-background>
-      <pl-figure file-name="loop_unroll_naive.png" directory="clientFilesCourse"></pl-figure>
+      <pl-figure file-name="loop_unroll_naive.png" directory="clientFilesCourse" alt="Table 2, Naive unrolling: pipeline timing of 13 instructions over 17 cycles with stages F, D, E, M, W. li, li, bge, mul, mul, add, and blt are fetched in cycles 1 to 7, each going through F, D, E, M, W one cycle after the previous. The instruction at PC+4 is fetched in cycle 8 and decoded in cycle 9, and the instruction at PC+8 is fetched in cycle 9; both are then flushed (dashes). The next mul, mul, add, and blt are fetched in cycles 10 to 13, and the last blt finishes W in cycle 17."></pl-figure>
     </pl-background>
 </pl-overlay>
 
@@ -61,7 +61,7 @@ loop_done:
 <p>Example of first 2 iterations</p>
 <pl-overlay width="700" height="350" clip="false">
     <pl-background>
-      <pl-figure file-name="loop_unroll_smart.png" directory="clientFilesCourse"></pl-figure>
+      <pl-figure file-name="loop_unroll_smart.png" directory="clientFilesCourse" alt="Table 3, Smart unrolling: pipeline timing of 12 instructions over 16 cycles with stages F, D, E, M, W. li, li, mul, bge, mul, and add are fetched in cycles 1 to 6 and each go through F, D, E, M, W. blt is fetched in cycle 7 and decoded in cycle 8, followed by dashes in cycles 9 to 11. The instruction at PC+4 is fetched in cycle 8 and then flushed (dashes in cycles 9 to 12). The instruction at PC+8 goes through F, D, E, M, W in cycles 9 to 13, followed by mul, add, and blt, with the last blt finishing W in cycle 16."></pl-figure>
     </pl-background>
 </pl-overlay>
 

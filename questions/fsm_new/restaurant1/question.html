@@ -27,8 +27,8 @@
   <p>Initialize your FSM so the start state has him eating at Einstein's and he hasn't eaten at Cravings for more than a week.</p>
 </pl-question-panel>
 
-<pl-fsm-builder-new height="600" answers-name="q" inputs="sh" outputs="xy"></pl-fsm-builder-new>
+<pl-fsm-builder-new height="600" answers-name="q" inputs="sh" outputs="xy" exclude-transition-label="/0/" make-lower="true"></pl-fsm-builder-new>
 
 <pl-answer-panel>
-<pl-figure file-name="sol.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="sol.png" directory="clientFilesQuestion" alt="State diagram with inputs s and h and six states. E (output 11) is the start state. From E: sh goes to BH, sh' goes to NG, and s' goes to CRAVINGS. From BH (output 10): sh goes to E, sh' goes to NG, and s' goes to CRAVINGS. From NG (output 00): s goes to E and s' goes to CRAVINGS. From CRAVINGS (output 01): h goes to E+1 and h' goes to NG+1. From E+1 (output 11): h goes to BH and h' goes to NG. From NG+1 (output 00): always (1) goes to E."></pl-figure>
 </pl-answer-panel>

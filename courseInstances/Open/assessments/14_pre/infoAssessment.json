@@ -6,13 +6,14 @@
   "set": "PRE",
   "number": "14",
   "multipleInstance": false,
-  "maxPoints": 100,
+  "maxPoints": 125,
   "maxBonusPoints": 25,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -49,12 +50,12 @@
           "maxPoints": 20
         },
         {
-          "id": "performance/single_cycle_latency",
+          "id": "tutorials/14/single_cycle_latency",
           "points": 5,
           "maxPoints": 15
         },
         {
-          "id": "pipeline/latency",
+          "id": "tutorials/14/latency",
           "points": 5,
           "maxPoints": 20
         },
@@ -81,8 +82,18 @@
       ]
     },
     {
-      "title": "Optimizing Pipelines",
+      "title": "Data Depencies, Hazards, and Forwarding",
       "questions": [
+        {
+          "id": "tutorials/14/dependencies",
+          "points": 5,
+          "maxPoints": 20
+        },
+        {
+          "id": "tutorials/14/hazards",
+          "points": 5,
+          "maxPoints": 10
+        },
         {
           "id": "pipeline/forwarding",
           "points": 5,

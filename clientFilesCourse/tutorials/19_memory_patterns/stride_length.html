@@ -1,0 +1,649 @@
+<h2>Stride Length</h2>
+<p><b>Stride length</b> is the amount that memory addresses change between successive iterations of the same memory operation.</p>
+
+<h3>The size of data types multiply stride length</h3>
+<p>In the left example, the addresses for <code>array[i]</code> increment by 1 (i.e., 0x10010000, 0x100010001 0x10010002) each iteration, creating a stride length of 1. In the right example, the addresses for <code>array[i]</code> increment by 2 (i.e., 0x10010000, 0x100010002 0x10010004) each iteration, creating a stride length of 2.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-code language="c++">
+char sum_array(char* array, int len) {
+  char sum = 0;
+  for (int i = 0; i < len; i++){
+    sum += array[i];
+  }
+  return sum;
+}</pl-code>
+    </div>
+    <div class="col-sm-6">
+<pl-code language="c++">
+short sum_array(short* array, int len) {
+  short sum = 0;
+  for (int i = 0; i < len; i++){
+    sum += array[i];
+  }
+  return sum;
+}</pl-code>
+    </div>
+  </div>
+</div>
+
+<h3>Increasing increments increase stride length</h3>
+<p>In the left example, the addresses for <code>array[i]</code> increment by 1*4 = 4 (i.e., 0x10010000, 0x100010004 0x10010008) each iteration, creating a stride length of 4. In the right example, the addresses for <code>array[i]</code> increment by 2*4 = 8 (i.e., 0x10010000, 0x100010008 0x10010010) each iteration, creating a stride length of 8.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-code language="c++">
+int sum_array(int* array, int len) {
+  int sum = 0;
+  for (int i = 0; i < len; i++){
+    sum += array[i];
+  }
+  return sum;
+}</pl-code>
+    </div>
+    <div class="col-sm-6">
+<pl-code language="c++">
+int sum_array(int* array, int len) {
+  int sum = 0;
+  for (int i = 0; i < len; i+=2){
+    sum += array[i];
+  }
+  return sum;
+}</pl-code>
+    </div>
+  </div>
+</div>
+
+<h3>Sometimes the stride length is non-obvious</h3>
+<p>In the left example, the addresses for <code>matrix[i][j]</code> increment by 4 (i.e., 0x10010000, 0x100010004 0x10010008) each iteration, creating a stride length of 4. In the right example, the addresses for <code>matrix[i][j]</code> increment by <code>4*COL</code> each iteration because matrices are laid out in row-major order, creating a stride length of <code>4*COL</code>. For example, the 3x4 matrix (COL = 4) on the left, would be laid out sequentially like the array on the right. Traversing by columns (e.g., 0, 4, 8), would skip COL elements each iteration. Since each element is 4B, the stride length would be 4*4 = 16 addresses.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+$$
+\begin{bmatrix}
+0 & 1 & 2 & 3\\
+4 & 5 & 6 & 7\\
+8 & 9 & 10 & 11 \\
+\end{bmatrix}
+$$
+    </div>
+    <div class="col-sm-6">
+$$
+\fbox{0}\fbox{1}\fbox{2}\fbox{3}
+\fbox{4}\fbox{5}\fbox{6}\fbox{7}
+\fbox{8}\fbox{9}\fbox{10}\fbox{11}
+$$
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-code language="c++">
+int sum_matrix(int matrix[ROW][COL]) {
+  int sum = 0;
+  for (int i = 0; i < ROW; i++){
+    for (int j = 0; j < COL; j++){
+      sum += matrix[i][j];
+    }
+  }
+  return sum;
+}</pl-code>
+    </div>
+    <div class="col-sm-6">
+<pl-code language="c++">
+int sum_matrix(int matrix[ROW][COL]) {
+  int sum = 0;
+  for (int j = 0; j < COL; j++){
+    for (int i = 0; i < ROW; i++){
+      sum += matrix[i][j];
+    }
+  }
+  return sum;
+}</pl-code>
+    </div>
+  </div>
+</div>
+
+<h2>Cache block size and stride length affect cache performance when traversing an array</h2>
+<p>In the following examples, we will assume that the size of the arrays <code>LARGE</code> is very large (e.g., 1000 or more elements), which lets us think about how the cache performance when it really matters. Remember a cache hit takes 2-4 clock cycles in modern processors, but a cache miss takes 100-200 clock cycles.</p>
+
+
+<h3>Cache block size and miss rate</h3>
+<pl-code language="c++">
+for (int i = 0; i < LARGE; i++){
+  sum += A[i];
+}
+</pl-code>
+<p>The cache miss rates would be the following for the same piece of code above.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+      <p><b>Cache size: 32KB, Block size: 8B</b></p>
+<p>As we traverse the array, each cache miss (e.g., a miss on <code>A[0]</code> or <code>A[8]</code>) brings 8 <code>char</code> into a cache block (e.g., <code>A[0]</code>-<code>A[7]</code> or <code>A[8]</code>-<code>A[15]</code>). The remaining 7 accesses to that cache block (e.g., <code>A[1]</code>-<code>A[7]</code> or <code>A[9]</code>-<code>A[15]</code>) will all be hits, so the miss rate would be 1/8 [misses/accesses].</p>
+    </div>
+    <div class="col-sm-8">
+
+<div class="c-tbl-block-stride">
+<table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+  <thead>
+    <tr>
+      <th>Set Index</th>
+        <th class="block-edge-stride">Tag</th>
+          <th>Off 0</th>
+          <th>Off 1</th>
+          <th>Off 2</th>
+          <th>Off 3</th>
+          <th>Off 4</th>
+          <th>Off 5</th>
+          <th>Off 6</th>
+          <th>Off 7</th>
+    </tr>                    
+  </thead>
+  <tbody>
+    <tr>
+      <td>....0</td>
+        <td class="block-edge-stride">0x10010</td>
+          <td>A[0]</td>
+          <td>A[1]</td>
+          <td>A[2]</td>
+          <td>A[3]</td>
+          <td>A[4]</td>
+          <td>A[5]</td>
+          <td>A[6]</td>
+          <td>A[7]</td>
+    </tr>
+    <tr>
+      <td>....1</td>
+        <td class="block-edge-stride">0x10010</td>
+          <td>A[8]</td>
+          <td>A[9]</td>
+          <td>A[10]</td>
+          <td>A[11]</td>
+          <td>A[12]</td>
+          <td>A[13]</td>
+          <td>A[14]</td>
+          <td>A[15]</td>
+      </tr>
+    </tbody>
+</table>
+    </div>
+    </div>
+  </div>
+</div>
+<p><b>Cache size: 32KB, Block size: 16B</b></p>
+<p>As we traverse the array, each cache miss (e.g., a miss on <code>A[0]</code>) brings 16 <code>char</code> into a cache block (e.g., <code>A[0]</code>-<code>A[15]</code>). The remaining 15 accesses to that cache block (e.g., <code>A[1]</code>-<code>A[15]</code>) will all be hits, so the miss rate would be 1/16 [misses/accesses].</p>
+<div class="c-tbl-block-stride">
+  <table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+    <thead>
+      <tr>
+        <th>Set</th>
+        <th></th>
+        <th colspan="16" style="text-align: center">Offsets</th>
+      </tr>
+      <tr>
+        <th>Idx</th>
+          <th class="block-edge-stride">Tag</th>
+            <th>0</th>
+            <th>1</th>
+            <th>2</th>
+            <th>3</th>
+            <th>4</th>
+            <th>5</th>
+            <th>6</th>
+            <th>7</th>
+            <th>8</th>
+            <th>9</th>
+            <th>a</th>
+            <th>b</th>
+            <th>c</th>
+            <th>d</th>
+            <th>e</th>
+            <th>f</th>
+      </tr>                    
+    </thead>
+    <tbody>
+      <tr>
+        <td>....0</td>
+          <td class="block-edge-stride">0x10010</td>
+              <td>A[0]</td>
+              <td>A[1]</td>
+              <td>A[2]</td>
+              <td>A[3]</td>
+              <td>A[4]</td>
+              <td>A[5]</td>
+              <td>A[6]</td>
+              <td>A[7]</td>
+              <td>A[8]</td>
+              <td>A[9]</td>
+              <td>A[10]</td>
+              <td>A[11]</td>
+              <td>A[12]</td>
+              <td>A[13]</td>
+              <td>A[14]</td>
+              <td>A[15]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+      <p><b>Cache size: 32KB, Block size: 32B</b></p>
+<p>As we traverse the array, each cache miss (e.g., a miss on <code>A[0]</code>) brings 32 <code>char</code> into a cache block (e.g., <code>A[0]</code>-<code>A[31]</code>). The remaining 31 accesses to that cache block (e.g., <code>A[1]</code>-<code>A[31]</code>) will all be hits, so the miss rate would be 1/32 [misses/accesses].</p>
+
+<p>Larger block sizes lead to better cache performace (lower miss rate). For example, if LARGE is 10,000, the 8B cache block example would lose ~100 [cycles/miss] * 10,0000/8 [misses] = 125,000 clock cycles to cache misses. The 32B cache block example would lose ~100 [cycles/miss] * 10,000/32 [misses] = 31,250 clock cycles to cache misses.</p>
+
+<h3>Stride length and miss rate</h3>
+<pl-code language="c++">
+for (int i = 0; i < LARGE; i+=STRIDE){
+  sum += array[i];
+}</pl-code>
+<p>If our code skips over elements of the array (i.e., <code>STRIDE>1</code>), our miss rate will get worse (i.e., increase). If we traverse a <code>char</code> array on a cache with 4B blocks with <code>STRIDE=1</code>, we would get a miss rate of 1/4. The examples below illustrate how the miss rate changes as <code>STRIDE</code> increases. The elements that get accessed are bolded.</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<p><b><code>STRIDE=2</code></b></p>
+    <div class="c-tbl-block-stride">
+        <table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+            <thead>
+                <tr>
+                    <th>Set<br>Index</th>
+                        <th class="block-edge-stride">Tag</th>
+                            <th>Off 0</th>
+                            <th>Off 1</th>
+                            <th>Off 2</th>
+                            <th>Off 3</th>
+                </tr>                    
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>...0</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[0]</b></td>
+                                <td>A[1]</td>
+                                <td><b>A[2]</b></td>
+                                <td>A[3]</td>
+                    </tr>
+                    <tr>
+                        <td>...1</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[4]</b></td>
+                                <td>A[5]</td>
+                                <td><b>A[6]</b></td>
+                                <td>A[7]</td>
+                    </tr>
+                    <tr>
+                        <td>...2</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[8]</b></td>
+                                <td>A[9]</td>
+                                <td><b>A[10]</b></td>
+                                <td>A[11]</td>
+                    </tr>
+                    <tr>
+                        <td>...3</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[12]</b></td>
+                                <td>A[13]</td>
+                                <td><b>A[14]</b></td>
+                                <td>A[15]</td>
+                    </tr>
+                    <tr>
+                        <td>...4</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[16]</b></td>
+                                <td>A[17]</td>
+                                <td><b>A[18]</b></td>
+                                <td>A[19]</td>
+                    </tr>
+                    <tr>
+                        <td>...5</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[20]</b></td>
+                                <td>A[21]</td>
+                                <td><b>A[22]</b></td>
+                                <td>A[23]</td>
+                    </tr>
+                    <tr>
+                        <td>...6</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[24]</b></td>
+                                <td>A[25]</td>
+                                <td><b>A[26]</b></td>
+                                <td>A[27]</td>
+                    </tr>
+                    <tr>
+                        <td>...7</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[28]</b></td>
+                                <td>A[29]</td>
+                                <td><b>A[30]</b></td>
+                                <td>A[31]</td>
+                    </tr>
+            </tbody>
+        </table>
+    </div>
+<p>The code results in a pattern of a miss on offset 0 followed by a hit on offset 2, resulting in a miss rate of 1/2 (or 2/4, this will be helpful later).</p>
+
+    </div>
+    <div class="col-sm-6">
+<p><b><code>STRIDE=3</code></b></p>
+    <div class="c-tbl-block-stride">
+        <table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+            <thead>
+                <tr>
+                    <th>Set<br>Index</th>
+                        <th class="block-edge-stride">Tag</th>
+                            <th>Off 0</th>
+                            <th>Off 1</th>
+                            <th>Off 2</th>
+                            <th>Off 3</th>
+                </tr>                    
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>...0</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[0]</b></td>
+                                <td>A[1]</td>
+                                <td>A[2]</td>
+                                <td><b>A[3]</b></td>
+                    </tr>
+                    <tr>
+                        <td>...1</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[4]</td>
+                                <td>A[5]</td>
+                                <td><b>A[6]</b></td>
+                                <td>A[7]</td>
+                    </tr>
+                    <tr>
+                        <td>...2</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[8]</td>
+                                <td><b>A[9]</b></td>
+                                <td>A[10]</td>
+                                <td>A[11]</td>
+                    </tr>
+                    <tr>
+                        <td>...3</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[12]</b></td>
+                                <td>A[13]</td>
+                                <td>A[14]</td>
+                                <td><b>A[15]</b></td>
+                    </tr>
+                    <tr>
+                        <td>...4</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[16]</td>
+                                <td>A[17]</td>
+                                <td><b>A[18]</b></td>
+                                <td>A[19]</td>
+                    </tr>
+                    <tr>
+                        <td>...5</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[20]</td>
+                                <td><b>A[21]</b></td>
+                                <td>A[22]</td>
+                                <td>A[23]</td>
+                    </tr>
+                    <tr>
+                        <td>...6</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[24]</b></td>
+                                <td>A[25]</td>
+                                <td>A[26]</b></td>
+                                <td><b>A[27]</b></td>
+                    </tr>
+                    <tr>
+                        <td>...7</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[28]</td>
+                                <td>A[29]</td>
+                                <td><b>A[30]</b></td>
+                                <td>A[31]</td>
+                    </tr>
+            </tbody>
+        </table>
+      </div>
+
+<p>The code results in a pattern of a miss on offset 0 followed by a hit on offset 3 in the first cache block. The next cache block gets a miss on offset 2. The next cache block gets a miss on offset 1. The pattern then repeats, resulting in a miss rate of 3/4.</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<p><b><code>STRIDE=4</code></b></p>
+    <div class="c-tbl-block-stride">
+        <table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+            <thead>
+                <tr>
+                    <th>Set<br>Index</th>
+                        <th class="block-edge-stride">Tag</th>
+                            <th>Off 0</th>
+                            <th>Off 1</th>
+                            <th>Off 2</th>
+                            <th>Off 3</th>
+                </tr>                    
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>...0</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[0]</b></td>
+                                <td>A[1]</td>
+                                <td>A[2]</td>
+                                <td>A[3]</td>
+                    </tr>
+                    <tr>
+                        <td>...1</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[4]</b></td>
+                                <td>A[5]</td>
+                                <td>A[6]</td>
+                                <td>A[7]</td>
+                    </tr>
+                    <tr>
+                        <td>...2</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[8]</b></td>
+                                <td>A[9]</td>
+                                <td>A[10]</td>
+                                <td>A[11]</td>
+                    </tr>
+                    <tr>
+                        <td>...3</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[12]</b></td>
+                                <td>A[13]</td>
+                                <td>A[14]</td>
+                                <td>A[15]</td>
+                    </tr>
+                    <tr>
+                        <td>...4</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[16]</b></td>
+                                <td>A[17]</td>
+                                <td>A[18]</td>
+                                <td>A[19]</td>
+                    </tr>
+                    <tr>
+                        <td>...5</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[20]</b></td>
+                                <td>A[21]</td>
+                                <td>A[22]</td>
+                                <td>A[23]</td>
+                    </tr>
+                    <tr>
+                        <td>...6</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[24]</b></td>
+                                <td>A[25]</td>
+                                <td>A[26]</td>
+                                <td>A[27]</td>
+                    </tr>
+                    <tr>
+                        <td>...7</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[28]</b></td>
+                                <td>A[29]</td>
+                                <td>A[30]</td>
+                                <td>A[31]</td>
+                    </tr>
+            </tbody>
+        </table>
+    </div>
+<p>The code results in a pattern where every access is in a new cache block, resulting in a miss on every access: a miss rate of 1/1 (or 4/4, this will be helpful later).</p>
+
+    </div>
+    <div class="col-sm-6">
+<p><b><code>STRIDE=5</code></b></p>
+    <div class="c-tbl-block-stride">
+        <table class="cache-table-stride table table-hover table-striped table-condensed overflow-hidden" border="1">
+            <thead>
+                <tr>
+                    <th>Set<br>Index</th>
+                        <th class="block-edge-stride">Tag</th>
+                            <th>Off 0</th>
+                            <th>Off 1</th>
+                            <th>Off 2</th>
+                            <th>Off 3</th>
+                </tr>                    
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>...0</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[0]</b></td>
+                                <td>A[1]</td>
+                                <td>A[2]</td>
+                                <td>A[3]</td>
+                    </tr>
+                    <tr>
+                        <td>...1</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[4]</td>
+                                <td><b>A[5]</b></td>
+                                <td>A[6]</td>
+                                <td>A[7]</td>
+                    </tr>
+                    <tr>
+                        <td>...2</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[8]</td>
+                                <td>A[9]</td>
+                                <td><b>A[10]</b></td>
+                                <td>A[11]</td>
+                    </tr>
+                    <tr>
+                        <td>...3</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[12]</td>
+                                <td>A[13]</td>
+                                <td>A[14]</td>
+                                <td><b>A[15]</b></td>
+                    </tr>
+                    <tr>
+                        <td>...4</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[16]</td>
+                                <td>A[17]</td>
+                                <td>A[18]</td>
+                                <td>A[19]</td>
+                    </tr>
+                    <tr>
+                        <td>...5</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td><b>A[20]</b></td>
+                                <td>A[21]</td>
+                                <td>A[22]</td>
+                                <td>A[23]</td>
+                    </tr>
+                    <tr>
+                        <td>...6</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[24]</td>
+                                <td><b>A[25]</b></td>
+                                <td>A[26]</b></td>
+                                <td>A[27]</td>
+                    </tr>
+                    <tr>
+                        <td>...7</td>
+                            <td class="block-edge-stride">0x10010</td>
+                                <td>A[28]</td>
+                                <td>A[29]</td>
+                                <td><b>A[30]</b></td>
+                                <td>A[31]</td>
+                    </tr>
+            </tbody>
+        </table>
+      </div>
+
+<p>The code results in a pattern where every access is in a new cache block, resulting in a miss on every access: a miss rate of 1/1 (or 4/4. It's not 5/4 because we can't have more misses than accesses. Notice that the code traverses to the 5th cache block but it skips one cache block, so it accesses 4 cache blocks every 4 accesses).</p>
+    </div>
+  </div>
+</div>
+
+<p>In the examples above, we can see that the miss rate is a function of <code>STRIDE</code> and the size of the cache block (<code>BLOCK_SIZE</code>). The miss rate increases linearly until <code>STRIDE>=BLOCK_SIZE</code>, when the miss rate becomes 1 and stays 1: <code>miss rate = MIN(1, STRIDE/BLOCK_SIZE)</code></p>
+
+<h3>Data Size and Miss Rate</h3>
+<p>The size of the data type for an array creates a functional stride length that multiplies the code stride length (<code>STRIDE</code>) by the size of the data type (<code>SIZEOF_DATA</code>). For example, if we have an <code>int</code> array with <code>STRIDE = 1</code>, our functional stride length is 1*4, worsening our miss rate (i.e., increasing it).</p>
+
+<h3>Data Size, Stride length, Cache block size, and miss rate</h3>
+<pl-code language="c++">
+for (int i = 0; i < LARGE; i+=STRIDE){
+  ...array[i]...
+}
+</pl-code>
+
+<p>Putting it all together for code that traverses an array like above:</p>
+<ul>
+  <li><code>STRIDE</code> increases the miss rate linearly as it increases.</li>
+  <li><code>SIZEOF_DATA</code> multiplies <code>STRIDE</code> to create the stride length in addresses.</li>
+  <li><code>BLOCK_SIZE</code> decreases the miss rate as it increases.</li>
+  <li>The maximum miss rate is 1.</li>
+</ul>
+
+<p>The miss rate for the traversal of an array can be calculated as</p>
+<p class="fs-4" style="text-align: center;"><code>miss rate = min(1, STRIDE*SIZEOF_DATA/BLOCK_SIZE)</code>.</p>
+
+<h3>Stride Length Summary</h3>
+<p>The stride length affects the spatial locality of our code. As the <code>SIZEOF_DATA</code> and <CODE>STRIDE</CODE> increase, the spatial locality decreases. As the <code>BLOCK_SIZE</code> increases, it can provide more support for spatial locality.</p>
+
+<style>
+.c-tbl-block-stride {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cache-table-stride {
+  width: auto;
+}
+
+.block-edge-stride {
+  border-left: 1px solid
+}
+
+.cache-table-stride th, .cache-table-stride td {
+  text-align: center;
+  vertical-align:middle;
+  padding: 5px 5px 5px 5px;
+  margin: 0px;
+}
+
+.cache-table-stride th, td {
+  vertical-align: middle;
+}
+
+</style>

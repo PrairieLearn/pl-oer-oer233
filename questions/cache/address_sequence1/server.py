@@ -11,7 +11,7 @@ import address_sequence_template.server as template
 #   The imported generate function returns the rendered html itself in data['params']['question'].
 #   This is to avoid having to copy question.html into every question that uses the template.
 def generate(data):
-    data["_level"] = 1
+    data["params"]["_level"] = 1
     template.generate(data)
 
 #   The question template adds only these two functions, but each new function would require a similar declaration.

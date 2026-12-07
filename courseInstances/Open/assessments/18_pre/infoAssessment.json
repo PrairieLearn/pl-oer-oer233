@@ -6,13 +6,14 @@
   "set": "PRE",
   "number": "18",
   "multipleInstance": false,
-  "maxPoints": 70,
-  "maxBonusPoints": 15,
+  "maxPoints": 90,
+  "maxBonusPoints": 20,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,7 +22,11 @@
       "questions": [
         {
           "id": "Resources/18readings",
-          "points": 1
+          "autoPoints": 1
+        },
+        {
+          "id": "Resources/thrashing",
+          "autoPoints": 1
         }
       ]
     },
@@ -29,29 +34,34 @@
       "title": "Short Answer Questions",
       "questions": [
         {
+          "id": "tutorials/18/assoc_data",
+          "autoPoints": 5,
+          "maxAutoPoints": 20
+        },
+        {
           "id": "cache/address_components_assoc",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         },
         {
           "id": "cache/lru_1_mod",
-          "points": 5,
-          "maxPoints": 20
-        },
-        {
-          "id": "cache/address_seq_to_hit_miss",
-          "points": 5,
-          "maxPoints": 20
-        },
-        {
-          "id": "cache/l2",
-          "points": 3,
-          "maxPoints": 10
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         },
         {
           "id": "cache/lru_data_1_mod",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
+        },
+        {
+          "id": "tutorials/18/l2",
+          "autoPoints": 3,
+          "maxAutoPoints": 10
+        },
+        {
+          "id": "cache/address_seq_to_hit_miss",
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -60,9 +70,9 @@
       "questions": [
         {
           "id": "fsm_new/lru",
-          "points": 10,
-          "triesPerVariant": 100,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 100
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "uuid": "c40fa01e-e0a0-47d3-affb-9b92006661e9",
-  "title": "Finite State Machine (Three-Cycle Timer) - New",
+  "title": "Finite State Machine (Three-Cycle Timer)",
   "type": "v3",
   "topic": "Finite State Machine",
   "tags": [
@@ -10,7 +10,6 @@
   "sharePublicly": true,
   "authors": [
     "https://orcid.org/0000-0002-9501-2295",
-    "zilles@illinois.edu",
-    "glherman@illinois.edu"
+    "zilles@illinois.edu"
   ]
 }

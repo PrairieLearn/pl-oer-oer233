@@ -1,0 +1,165 @@
+<h1>Pipeline Instruction Execution Example</h1>
+<p>Suppose we had a MIPS program that started with the following two instructions. We will trace these two instructions as the propogate through the pipelined datapath. We're narrowing the focus of the example for simplicity, real programs would ideally be much longer to fully take advantage of the parallelism of the pipeline.</p>
+<pl-code language="bash">
+1000: add  $6, $4, $2
+1004: add  $3, $3, 1
+</pl-code>
+
+<h3>Clock Cycle 1 (a.k.a., Cycle 1)</h3>
+<p><code>add $6, $4, $2</code> is in the Fetch stage of the pipeline.
+<ul>
+	<li><code>PC</code> stores the address 1000, which fetches the <code>add $6, $4, $2</code> instruction from the instruction memory.</li>
+	<li><code>PC</code> is incremented by 4.</li>
+	<li>The instruction and incremented PC wait to be stored in the IF/ID pipeline register and <code>PC</code> until the clock edge hits.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation1.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<h3>Cycle 2</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $6, $4, $2</code> is in the Decode stage of the pipeline. <code>add $3, $3, 1</code> is in the Fetch stage of the pipeline.</p>
+<p>Fetch stage</p>
+<ul>
+	<li>Program Counter stores the address 1004, which fetches the <code>add $3, $3, 1</code> instruction from the instruction memory.</li>
+	<li><code>PC</code> is incremented by 4.</li>
+	<li>The instruction and incremented PC wait to be stored in the IF/ID pipeline register and <code>PC</code> until the clock edge hits.</li>
+</ul>
+<p>Decode stage</p>
+<ul>
+	<li><code>add $6, $4, $2</code> instruction is stored in the IF/ID pipeline register. It is decoded into a set of control signals for each future stage of the pipeline (bits not shown) that wait to be stored in the ID/EX pipeline register.</li>
+	<li><code>PC</code> propogates to the ID/EX pipeline register and waits.</li>
+	<li>The <code>$rs</code> (<code>$4</code>) and <code>$rt</code> (<code>$2</code>) are read from the register file. Their data (23 and 21) wait to be stored in the ID/EX pipeline register.</li>
+	<li>The immediate field (garbage), <code>$rt</code> (<code>$2</code>) and <code>$rd</code> (<code>$6</code>) are parsed from the instruction to be used in future stages and wait to be stored in the ID/EX pipeline register</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation2.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<p>Note: It's important that the signals wait until the positive clock edge to be stored so that later stages do not get prematurely overwritten by earlier stages.</p>
+
+<h3>Cycle 3</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $6, $4, $2</code> is in the Execute stage of the pipeline. <code>add $3, $3, 1</code> is in the Decode stage of the pipeline.</p>
+<p>Fetch stage: Fetching an unknown instruction. We will ignore for now.</p>
+
+<p>Decode stage</p>
+<ul>
+	<li><code>add $3, $3, 1</code> instruction is stored in the IF/ID pipeline register. It is decoded into a set of control signals for each future stage of the pipeline (bits not shown) that wait to be stored in the ID/EX pipeline register.</li>
+	<li><code>PC</code> propogates to the ID/EX pipeline register and waits.</li>
+	<li>The <code>$rs</code> (<code>$3</code>) and <code>$rt</code> (<code>$3</code>) are read from the register file. Their data (22 and 22) wait to be stored in the ID/EX pipeline register.</li>
+	<li>The immediate field (1), <code>$rt</code> (<code>$3</code>) and <code>$rd</code> (garbage) are parsed from the instruction to be used in future stages and wait to be stored in the ID/EX pipeline register</li>
+</ul>
+
+<p>Execute stage</p>
+<ul>
+	<li>Decoded values and register file read data from the <code>add $6, $4, $2</code> instruction are stored in the ID/EX pipeline register. </li>
+	<li><code>PC+4</code> (1004) gets added to garbage, resulting in garbage. The <code>PCSrc</code> control signal is set to 0 because <code>add</code> is not a branch instruction. <code>PC+4</code> is chosen for the Fetch stage (more on this next class). You can ignore <code>PC</code> for now.</li>
+	<li>Control signals <code>ALUSrc</code> (0) and <code>ALUOp</code> (010) from the ID/EX pipeline register cause <code>R[rs]</code> (23) and <code>R[rt]</code> (21) from the ID/EX pipeline register to be added in the ALU. The sum (44) waits to be stored in the EX/MEM pipeline register.</li>
+	<li><code>R[rt]</code> (21) is propogated directly to the EX/MEM pipeline register (and waits) so that it's value could potentially be used by a <code>sw</code> or <code>sb</code> instruction.</li>
+	<li>The control signal <code>RegDst</code> (1) from the ID/EX pipeline register chooses <code>$rd</code> (<code>$6</code>) to propogate to the EX/MEM pipeline register (and waits).</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation3.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<h3>Cycle 4</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $6, $4, $2</code> is in the Memory stage of the pipeline. <code>add $3, $3, 1</code> is in the Execute stage of the pipeline.</p>
+
+<p>Execute stage</p>
+<ul>
+	<li>Decoded values and register file read data from the <code>add $3, $3, 1</code> instruction are stored in the ID/EX pipeline register. </li>
+	<li><code>PC+4</code> (1008) gets added to garbage, resulting in garbage. The <code>PCSrc</code> control signal is set to 0 because <code>addi</code> is not a branch instruction. <code>PC+4</code> is chosen for the Fetch stage (more on this next class). You can ignore <code>PC</code> for now.</li>
+	<li>Control signals <code>ALUSrc</code> (1) and <code>ALUOp</code> (010) from the ID/EX pipeline register cause <code>R[rs]</code> (23) and the immediate field (1) from the ID/EX pipeline register to be added in the ALU. The sum (23) waits to be stored in the EX/MEM pipeline register.</li>
+	<li><code>R[rt]</code> (22) propogates directly to the EX/MEM pipeline register (and waits) so that it's value could potentially be used by a <code>sw</code> or <code>sb</code> instruction.</li>
+	<li>The control signal <code>RegDst</code> (0) from the ID/EX pipeline register chooses <code>$rt</code> (<code>$3</code>) to propogate to the EX/MEM pipeline register (and waits).</li>
+</ul>
+
+<p>Memory stage</p>
+<ul>
+	<li>The sum and decoded values from the <code>add $6, $4, $2</code> instruction are stored in the EX/MEM pipeline register. </li>
+	<li>Control signals <code>MemWrite</code> and <code>MemRead</code> are both 0, meaning the memory does nothing, <code>R[rt]</code> (21) is not written to data memory and garbage is read from the data memory (and waits).</li>
+	<li>The sum (44) calculated in the previous cycle is propogated to the MEM/WB pipeline register (and waits).</li>
+	<li>The write register address (6) propogates directly to the MEM/WB pipeline register (and waits).</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation4.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<h3>Cycle 5</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $6, $4, $2</code> is in the Writeback stage of the pipeline. <code>add $3, $3, 1</code> is in the Memory stage of the pipeline.</p>
+
+<p>Memory stage</p>
+<ul>
+	<li>The sum and decoded values from the <code>add $3, $3, 1</code> instruction are stored in the EX/MEM pipeline register. </li>
+	<li>Control signals <code>MemWrite</code> and <code>MemRead</code> are both 0, meaning the memory does nothing, <code>R[rt]</code> (22) is not written to data memory and garbage is read from the data memory (and waits).</li>
+	<li>The sum (23) calculated in the previous cycle is propogated to the MEM/WB pipeline register (and waits).</li>
+	<li>The write register address (3) propogates directly to the MEM/WB pipeline register (and waits).</li>
+</ul>
+
+<p>Writeback stage</p>
+<ul>
+	<li>The control signals <code>MemtoReg</code> is 0, so that the sum (44) is routed to the <code>Write Data</code> port of the register file (and waits).</li>
+	<li><code>$rd</code> (6) propogates directly to the <code>Write Address</code> port of the register file (and waits).</li>
+	<li>The control signal <code>RegWrite</code> (1) from the MEM/WB pipeline register tells the register file to store the sum (44) in <code>$6</code>.</li>
+	<li>The sum (44) propogates to <code>$6</code> after 1ns.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation5.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<h3>Cycle 6</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $6, $4, $2</code> has been fully processed (i.e., the sum (44) has been stored in <code>$6</code>). <code>add $3, $3, 1</code> is in the Writeback stage of the pipeline.</p>
+
+<p>Writeback stage</p>
+<ul>
+	<li>The control signals <code>MemtoReg</code> is 0, so that the sum (23) is routed to the <code>Write Data</code> port of the register file (and waits).</li>
+	<li><code>$rt</code> (3) propogates directly to the <code>Write Address</code> port of the register file (and waits).</li>
+	<li>The control signal <code>RegWrite</code> (1) from the MEM/WB pipeline register tells the register file to store the sum (23) in <code>$3</code>.</li>
+	<li>The sum (23) propogates to <code>$3</code> after 1ns.</li>
+</ul>
+
+<pl-figure file-name="tutorials/14_pipelines/propogation6.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<h3>Cycle 7</h3>
+<p>As soon as the positive clock edge happens, all registers are updated. <code>add $3, $3, 1</code> has been fully processed (i.e., the sum (23) has been stored in <code>$3</code>).
+
+<pl-figure file-name="tutorials/14_pipelines/propogation7.png" directory="clientFilesCourse" alt="Cycle 1 of the program propogating through the datapath pipeline"></pl-figure>
+
+<p>We can summarize the information above with a table view.</p>
+<table class="table table-sm table-bordered table-condensed mx-auto w-auto"><tbody>
+  <tr>
+    <td>Cycle</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+  </tr>
+  <tr>
+    <td><code>add $6, $4, $2</code></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $3, $3, 1</code></td>
+    <td></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Next instruction</td>
+    <td></td>
+    <td></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+  </tr>
+</tbody>
+</table>

@@ -1,0 +1,16 @@
+{
+  "uuid": "d5a4810c-31c8-4809-b8c0-43c350f4a0f7",
+  "title": "SUPPLEMENTARY - SPIMbot: decode a tile and enable interrupts (Fall 2026)",
+  "topic": "Spimbot",
+  "tags": [
+    "spimbot",
+    "generated",
+    "license:CC-BY-NC-4.0"
+  ],
+  "type": "v3",
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

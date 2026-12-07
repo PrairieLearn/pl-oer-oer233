@@ -1,0 +1,30 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="MSI protocol">
+<p><a href="{{options.client_files_course_url}}/MSI_reference.html" target="_blank" rel="noopener">Open the MSI diagram and table in a new tab</a></p>
+<pl-figure file-name="MSI_FSM.png" directory="clientFilesCourse" width="600" alt="Diagram of the MSI protocol finite state machine"></pl-figure>
+<pl-template directory="clientFilesCourse" file-name="MSI_table.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>Assume a two processor system that uses an MSI cache coherence
+protocol, where the processors have a
+single-level of cache with the initial state of the system shown below (P1 is Processor 1 and P2 is Processor 2). Variables <code>A</code>, <code>B</code>, and <code>C</code> map to different cache blocks.
+</p>
+<pl-overlay width="680" height="312">
+  <pl-background>
+    <img alt="Two parallel processors and caches that share a bus with main memory" src="{{options.client_files_question_url}}/multiprocessor_bg.png" width="680" height="312">
+  </pl-background>
+{{{params.figure}}}
+</pl-overlay>
+<p>
+What action does Processor 1's cache controller need to perform when it sees Processor 2 do a <b>{{params.prompt}}</b>.
+</p>
+
+</pl-question-panel>
+
+{{{params.element}}}
+
+<pl-answer-panel>
+{{params.explanation}}
+</pl-answer-panel>

@@ -19,21 +19,68 @@
   "text": "<p>For this part of the lab, you may make one submission per problem every 12 hours. You are strongly encouraged to develop and test your code in the workspace before submitting your code for grading.</p><p>The provided workspace will allow to view waveform timing diagrams of your circuit's behavior using a vcd viewer (double-click your .vcd file). See the READ0 reference materials (especially 04 Text and Videos and Verilog Reference) for relevant examples and readings to help you get started.</p><h4>Collaboration Policy Expectations</h4><p>You are expected to work together with your teammates on all parts of collaborative labs. You are expected to schedule time to work together synchronously on the lab as a group. By joining a team and adding your name to an assessment, you are certifying that the work submitted by your team has your approval and represents your efforts. You are responsible for whether all submissions are correct and ethically created. If you are concerned that a teammate did not contribute fairly or ethically to the completion of this lab, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
     {
-      "title": "3.1.1 Create a Register and control writing to a Register File",
+      "title": "3.1.1 Design a 3-way Least-Recently-Used (LRU) FSM",
       "questions": [
         {
-          "id": "lab03/register_control_fsm",
+          "id": "fsm_new/lru",
           "points": [
-            20,
-            20,
-            16,
+            15,
+            15,
             12,
             8,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3.1.2 Create a test bench for a simple machine",
+      "questions": [
+        {
+          "id": "verilogDatapathWorkspace/simple_machine",
+          "points": [
+            5,
+            5,
+            4,
+            3,
+            2,
             0,
             0,
             0,

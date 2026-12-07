@@ -9,5 +9,6 @@ def generate(data):
         "5": {"label": "5", "innerLabel": "0", "transitions": [{"to": "1", "label": "a'b'"}, {"to": "7", "label": "a'b"}, {"to": "3", "label": "ab'"}]},
         "6": {"label": "6", "innerLabel": "0", "transitions": [{"to": "1", "label": "a'b'"}, {"to": "2", "label": "a'b"}, {"to": "7", "label": "ab'"}]},
         "7": {"label": "7", "innerLabel": "1", "transitions": [{"to": "7", "label": "a'b'"}, {"to": "7", "label": "a'b"}, {"to": "7", "label": "ab'"}]}
-    }
+    },
+    "start": "0"
 }

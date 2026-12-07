@@ -49,7 +49,7 @@
 
 <pl-overlay width="750" height="675" clip="false">
     <pl-background>
-      <pl-figure file-name="mod_bz.png" directory="clientFilesQuestion"></pl-figure>
+      <pl-figure file-name="mod_bz.png" directory="clientFilesQuestion" alt="Arithmetic machine datapath modified for a branch instruction. A second ALU adds PC+4 and BranchAddr (the sign-extended immediate shifted left by 2), and a mux controlled by branch chooses PC+4 (input 0) or the branch target (input 1) as nextPC. The ALU B-input mux gains a fourth input, 32'b0, and the MIPS instruction decoder gains zero and negative inputs from the ALU and a branch output."></pl-figure>
     </pl-background>
     <pl-location left="280" top="307" halign="left">
       <pl-string-embed answers-name="rd_src" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>

@@ -274,7 +274,7 @@ def generate(data):
     #                11 for 1D array of structs
 
 
-    level = data["_level"]
+    level = data["params"]["_level"]
 
     num_bits = (level >> 1) & 3
     num_arrays = num_bits + (1 if num_bits == 0 else 0)

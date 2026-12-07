@@ -13,7 +13,8 @@
   "text": "<h2>Quiz Content/Format Information</h2><p>Practice Quiz 1 exactly mirrors the structure and format of the actual quiz. It includes short-answer questions about circuits and datapaths. All questions have appeared in previous PRE/GA/XC assignments, so you should be able to familiarize yourself with all questions and their expectations before the actual quiz by reviewing old assignments. </p><p>You should expect</p><ul><li>4 questions that ask you to translate from one representation of a Boolean function to another Boolean function.</li><li>8 questions about miscellaneous binary representation stuff (N-bit unsigned and N-bit two's complement representations), such as the number of bits needed to represent a decimal number, sign/zero extension, how to convert between different bases, and binary arithmetic.</li><li>1 question about translating a random verbal specification into a truth table. You will receive a novel specification.</li><li>1 question about identifying a bug using a Verilog waveform.</li><li>1 question about translating a random truth table into Verilog.</li></ul><h2>Accommodations</h2><p>If you have accommodations identified by the Division of Rehabilitation-Education Services (DRES) for quizzes/exams, please notify us before the first quiz so that we can provide your accomodation. Please send Prof. Herman your Letter of Accomodation (LOA) and fill out our DRES accommodation form. If you have already contacted Prof. Herman, your accomodations have been accounted for.</p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,11 +22,6 @@
       "title": "Boolean Functions",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "digital_logic/c2e_0"
@@ -39,14 +35,14 @@
             {
               "id": "digital_logic/c2t_0"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "digital_logic/c2e_1"
@@ -63,14 +59,14 @@
             {
               "id": "digital_logic/c2t_1"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "digital_logic/c3e_0"
@@ -87,14 +83,14 @@
             {
               "id": "digital_logic/c3t_0"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "digital_logic/e3t_1"
@@ -111,6 +107,11 @@
             {
               "id": "digital_logic/c3t_1"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         }
       ]
@@ -119,11 +120,6 @@
       "title": "Number Representation and Arithmetic",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "binary/numberOfBits"
@@ -140,21 +136,21 @@
             {
               "id": "conversion/u2h_v3"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "points": [
+          "id": "bitwise/OPS",
+          "autoPoints": [
             5,
             2
-          ],
-          "id": "bitwise/OPS"
+          ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "binary/maxOfBits_tscp"
@@ -165,14 +161,14 @@
             {
               "id": "binary/numberOfBits_tsc"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "conversion/u2d_v3"
@@ -195,54 +191,39 @@
             {
               "id": "conversion/d2h_v3"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "overflow_quiz_questions/binarySubtraction_u_v3",
+          "autoPoints": [
             5,
             2
-          ],
-          "alternatives": [
-            {
-              "id": "overflow_quiz_questions/binarySubtraction_u_v3"
-            }
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "overflow_quiz_questions/binaryAddition_decimal",
+          "autoPoints": [
             5,
             2
-          ],
-          "alternatives": [
-            {
-              "id": "overflow_quiz_questions/binaryAddition_decimal"
-            }
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "overflow_quiz_questions/binarySubtraction_t_decimal",
+          "autoPoints": [
             5,
             2
-          ],
-          "alternatives": [
-            {
-              "id": "overflow_quiz_questions/binarySubtraction_t_decimal"
-            }
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "bitshifts/shifting2",
+          "autoPoints": [
             5,
             2
-          ],
-          "alternatives": [
-            {
-              "id": "bitshifts/shifting2"
-            }
           ]
         }
       ]
@@ -251,11 +232,6 @@
       "title": "Verbal Specifications",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            20,
-            12
-          ],
           "alternatives": [
             {
               "id": "verbal_spec/exam1"
@@ -263,6 +239,11 @@
             {
               "id": "verbal_spec/exam2"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            10,
+            6
           ]
         }
       ]
@@ -271,15 +252,10 @@
       "title": "Verilog Debugging",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "verilogCombiWorkspace/sop_waveform_quiz",
+          "autoPoints": [
             10,
             4
-          ],
-          "alternatives": [
-            {
-              "id": "verilogCombiWorkspace/sop_waveform_quiz"
-            }
           ]
         }
       ]
@@ -288,15 +264,17 @@
       "title": "Verilog Coding",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "verilogCombiWorkspace/tt2verilog2",
+          "autoPoints": [
             10,
             6
-          ],
-          "alternatives": [
-            {
-              "id": "verilogCombiWorkspace/tt2verilog2"
-            }
+          ]
+        },
+        {
+          "id": "verilogCombiWorkspace/randcircuit",
+          "autoPoints": [
+            10,
+            6
           ]
         }
       ]

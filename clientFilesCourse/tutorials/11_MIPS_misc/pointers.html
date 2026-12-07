@@ -454,7 +454,7 @@ lw    $t2, 0($t3)    # dereference base+offset
     <div class="row">
         <div class="col-sm-6">
 <p><strong><code>cp</code> points to a pointer to a <code>char</code></strong></p>
-<pl-figure file-name="tutorials/11_MIPS_misc/pointer_data.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/11_MIPS_misc/pointer_data.png" directory="clientFilesCourse" alt="cp as a pointer to a pointer to a char"></pl-figure>
 <p><strong>C Code</strong></p>
 <pl-code language="c++">
 char c = *(*cp);
@@ -468,7 +468,7 @@ lb   $t1, 0($t1)  # char is byte sized
         </div>
         <div class="col-sm-6">
 <p><strong><code>cp</code> points to a pointer to an array of <code>char</code></strong></p>
-<pl-figure file-name="tutorials/11_MIPS_misc/pointer_array.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/11_MIPS_misc/pointer_array.png" directory="clientFilesCourse" alt="cp as a pointer to an array of char"></pl-figure>
 <p><strong>C Code</strong></p>
 <pl-code language="c++">
 char c = (*cp)[2];
@@ -488,7 +488,7 @@ lb   $t1, 2($t1)  # char is byte sized
     <div class="row">
         <div class="col-sm-6">
 <p><strong><code>cp</code> points to an array of pointers to <code>char</code></strong></p>
-<pl-figure file-name="tutorials/11_MIPS_misc/array_pointer.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/11_MIPS_misc/array_pointer.png" directory="clientFilesCourse" alt="cp as an array of pointers to char"></pl-figure>
 <p><strong>C Code</strong></p>
 <pl-code language="c++">
 char c = *(cp[0]);
@@ -502,7 +502,7 @@ lb   $t1, 0($t1)  # char is byte sized
         </div>
         <div class="col-sm-6">
 <p><strong><code>cp</code> points to an array of pointers that each point to arrays of <code>char</code></strong></p>
-<pl-figure file-name="tutorials/11_MIPS_misc/array_array.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/11_MIPS_misc/array_array.png" directory="clientFilesCourse" alt="cp as an array of pointers that each point to an array of char"></pl-figure>
 <p><strong>C Code</strong></p>
 <pl-code language="c++">
 char c = cp[1][2];

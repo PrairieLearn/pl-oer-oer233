@@ -63,21 +63,31 @@ def generate(data):
   wave_proc = "x"
   wave_bus = "x"
 
-  # Make sure we don't have multiple bus input values in a row
+  # Decide up front which input slots drive proc (1) or bus (0)
+  num_slots = len([ii for ii in range(1, ITERS) if ii % 2 == 1 and ii != ITERS - 1])
+  slot_choices = []
   prev_wire_val_idx = 0
-  
+  for _ in range(num_slots):
+    wire_val_idx = 0 if random.randint(0, 12) < WEIGHT else 1
+
+    # To prevent multiple bus inputs in a row
+    if RESTRICT_BUS_INPUT and prev_wire_val_idx == 0 and wire_val_idx == 0:
+      wire_val_idx = 1
+    prev_wire_val_idx = wire_val_idx
+    slot_choices.append(wire_val_idx)
+
+  # Make sure bus gets at least one value. All other slots are proc here, so
+  # this can't create back-to-back bus inputs. Slot 0 stays proc, as above.
+  if 0 not in slot_choices:
+    slot_choices[random.randint(1, num_slots - 1)] = 0
+
   curr_state = 'I'
   for ii in range(1, ITERS):    
     # Build input wave and store output values
     # on odd ii values, so transitions can happen
     # on positive clock edge
     if ii % 2 == 1 and ii != ITERS - 1:  
-      wire_val_idx = 0 if random.randint(0, 12) < WEIGHT else 1
-
-      # To prevent multiple bus inputs in a row
-      if RESTRICT_BUS_INPUT and prev_wire_val_idx == 0 and wire_val_idx == 0:
-        wire_val_idx = 1
-      prev_wire_val_idx = wire_val_idx
+      wire_val_idx = slot_choices.pop(0)
 
       wave_proc = wave_proc + wire_val[wire_val_idx] + '.'
       wave_bus = wave_bus + wire_val[not wire_val_idx] + '.'

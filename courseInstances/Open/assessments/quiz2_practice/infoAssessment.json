@@ -12,7 +12,8 @@
   "text": "<h2><strong>Quiz 2 Format</strong></h2><p>You can expect the following format for the quiz</p><ul><li>5 question about arithmetic circuits</li><li>1 question about implementing a random logic unit in Verilog, all variants available in 03GA</li><li>4 questions about FSMs and registers, including delay in circuits, and timing diagrams</li><li>2 questions about constructing FSMs: 1 you've seen before (e.g., sequence recognizer) and 1 you have not (novel). We provide several example novel FSMs in the practice quiz and the practice quiz will take your highest scoring FSM. The real quiz will provide you with only one novel FSM. We are providing multiple examples so that you don't need to generate lots of practice quizzes to see the novel problems. All FSMs can be solved with 10 or fewer states.</li></ul>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

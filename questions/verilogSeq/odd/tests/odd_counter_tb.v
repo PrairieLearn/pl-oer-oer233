@@ -21,7 +21,7 @@ always #1 clock = !clock;
     end
 
     initial begin
-        $monitor("i = %b  o = %b ", i, out);
+        $monitor("clk = %b i = %b  o = %b ", clock, i, out);
     end
 
 endmodule

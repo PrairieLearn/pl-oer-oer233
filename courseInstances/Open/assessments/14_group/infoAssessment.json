@@ -41,11 +41,14 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -120,9 +123,6 @@
         },
         {
           "id": "debriefFA21/pipelining",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5,
           "maxPoints": 5
         }
@@ -156,9 +156,6 @@
       "questions": [
         {
           "id": "debriefFA21/debrief15",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5,
           "maxPoints": 5
         },

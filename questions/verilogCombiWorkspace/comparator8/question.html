@@ -25,7 +25,7 @@ details.pl-hidden-hint {
 The circuit you implement in Verilog should match the diagram exactly, including the variable names! When creating circuits with multiple modules,  your job is to implement the circuit as shown and not try to come up with your own implementation. We're serious!</p>
 </div>
 
-<pl-figure file-name="comparator8.png"></pl-figure>
+<pl-figure file-name="comparator8.png" alt="8-bit comparator built from eight 1-bit comparator blocks chained from left to right, bit 7 to bit 0. Each block takes A[i] and B[i]. The leftmost block's p_i and q_i inputs are 0, each block passes p and q to the next block, and the rightmost block outputs P and Q."></pl-figure>
 
 <h2>Instructions</h2>
 <p>In the workspace below, we provide you with a correct Verilog implementation of a 1-bit comparator (<code>comparator1.v</code>) and a buggy implementation of an 8-bit comparator (<code>comparator8.v</code>). Using the debugging resources and tools that we have taught you so far, debug the 8-bit comparator circuit. Try to make as few edits to the provided <code>comparator8.v</code> as possible. You will need to write your own test bench, but we provide some test cases to help you get started.</p>

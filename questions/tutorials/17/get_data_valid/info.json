@@ -1,0 +1,10 @@
+{
+    "uuid": "666fbfb3-bf60-4d8b-a5e3-9e6613f30ad1",
+    "title": "Read from cache blocks w/ valid bit",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["license:CC-BY-NC-4.0"],
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

@@ -1,0 +1,145 @@
+<h1>Pipeline basics</h1>
+<h3>Latency/Throughput of sequential tasks</h3>
+<p>Some tasks involve many sequential sub-tasks to be completed. Some examples might include:
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+    	<p><b>Laundry</b></p>
+    	<ol>
+    		<li>Washing (40 minutes)</li>
+    		<li>Drying (70 minutes)</li>
+    		<li>Folding (10 minutes)</li>
+    	</ol>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Food preparation</b></p>
+    	<ol>
+    		<li>Washing (1 minute)</li>
+    		<li>Cutting (3 minutes)</li>
+    		<li>Cooking (20 minutes)</li>
+    		<li>Packaging (2 minutes)</li>
+    	</ol>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Preparing mailings</b></p>
+    	<ol>
+    		<li>Folding paper (10 seconds)</li>
+    		<li>Stuffing paper into envelopes (10 seconds)</li>
+    		<li>Addressing and stamping envelopes (12 seconds)</li>
+    	</ol>
+    </div>
+  </div>
+</div>
+
+<p>The latency to complete each of these tasks (the time it takes to complete one iteration of the task from start to finish) is the time each sub-task (or stage) takes.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+    	<p><b>Laundry</b>: Latency = 40+70+10 = 120 minutes</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Food preparation:</b> Latency = 1+3+20+2 = 25 minutes</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Preparing mailings:</b> Latency = 10+10+12 = 32 seconds</p>
+    </div>
+  </div>
+</div>
+
+<p>If we only allowed one iteration of the task to be completed at a time, our throughput (how many iterations of the task we could complete in a unit of time) would be 1 / latency.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+    	<p><b>Laundry</b>: Single Task Throughput = 1 / 120 minutes = 0.00833 loads of laundry per minute</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Food preparation:</b> Single Task Throughput = 1 / 25 minutes = 0.04 meals prepared per minute</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Preparing mailings:</b> Single Task Throughput = 1 / 32 seconds * 60 seconds per minute = 1.875 mailings per minute</p>
+    </div>
+  </div>
+</div>
+
+<h3>Pipelines create parallelism</h3>
+<p>However, there is no reason we cannot have different people or machines doing each of the stages of the task at the same time (i.e., in parallel). For example, once a load of laundry is done washing, we can put the washed clothes in the dryer and start a second load of laundry in the washer at the same time. Then, once the first load of laundry is dry, the second load of laundry will also have been washed (it takes less time to wash than dry). We can start folding the first load of laundry while we dry the second batch of laundry and start washing a third load of laundry. Once the dryer is done drying the second load of laundry, we will be ready to start folding the second load of laundry, drying the third load of laundry, and washing the fourth load of laundry. We can illustrate this sequence of events in a table like the one below. In this table, the time that each load can begin a new stage is listed on top, and stages that are happening at the same time are stacked on top of each other. </p>
+
+<table class="table table-bordered table-condensed mx-auto w-auto"><tbody>
+  <tr>
+    <td></td>
+    <td>0 min</td>
+    <td>40 min</td>
+    <td>110 min</td>
+    <td>180 min</td>
+    <td>250 min</td>
+    <td>320 min</td>
+  </tr>
+  <tr>
+    <td>Load 1</td>
+    <td>Wash</td>
+    <td>Dry</td>
+    <td>Fold</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Load 2</td>
+    <td></td>
+    <td>Wash</td>
+    <td>Dry</td>
+    <td>Fold</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Load 3</td>
+    <td></td>
+    <td></td>
+    <td>Wash</td>
+    <td>Dry</td>
+    <td>Fold</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Load 4</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Wash</td>
+    <td>Dry</td>
+    <td>Fold</td>
+  </tr>
+</tbody>
+</table>
+
+<h3>Latency/Throughput of pipelined systems</h3>
+<p>Based on the table above, we can see that the dryer is the rate-limiting step: even though washing and folding can finish faster than 70 minutes, we can only start a new washing or folding task every 70 minutes because we cannot put wet clothes into the dryer or take dry clothes out of the dryer until the washer is done with its task. Consequently, the throughput of a pipeline is determined by how long in minutes the rate-limiting step is. In other words, we can finish one load of laundry every N minutes where N is the time the rate-limiting step takes to complete.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+    	<p><b>Laundry</b>: Rate-limiting step = 70 minutes</p>
+    	<p>Pipelined throughput = 1 / 70 minutes = 0.014 loads of laundry per minute</p>
+    	<p>Speedup = 0.014 / 0.0083 = 1.71x</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Food preparation:</b>Rate-limiting step = 20 minutes</p>
+    	<p>Pipelined throughput = 1 / 20 minutes = 0.05 meals prepared per minute</p>
+    	<p>Speedup = 0.05/0.04 = 1.25x</p>
+    </div>
+    <div class="col-sm-4">
+    	<p><b>Preparing mailings:</b> Rate-limiting step = 12 seconds</p>
+    	<p>Pipelined throughput = 1 / 12 seconds * 60 second per minutes = 5 mailings per minute</p>
+    	<p>Speedup = 5 / 1.875 = 2.67x</p>
+    </div>
+  </div>
+</div>
+
+<p>From the examples above, we can see that pipelining generally increases the throughput of our systems. However, some pipelines increase throughput more than others. We can maximize the throughput gains of a pipeline by minimizing the latency of the rate-limiting step and the latency of all other steps. The food preparation example has a high disparity between the latency of the rate-limiting step (20 minutes) and the other steps (1, 2, or 3 minutes) with about a 10x higher latency. Consequently, the food preparation pipeline barely improves the throughput because the people cutting, washing, and packaging food are mostly waiting for the cooking to finish. In constrast, the latency of the rate-limiting step (12 seconds) and the other steps (10 and 10 seconds) is minimal (about 17%), so pipelining dramatically improves the throughput of the system. In theory, a well-designed pipeline with equal latency across all stages can achieve a Nx speedup in through, where N is the number of stages in the pipeline (i.e., the laundry pipeline could achieve a 3x improvement if latencies were balanced but the food preparation pipeline could achieve a 4x improvement if latencies were balanced).</p>
+
+<h3>Filling pipelines</h3>
+<p>Pipelines never achieve peak performance because they always waste a little time "filling" the pipeline. When a pipeline first starts, only the first stage operates while the other stages wait for something to do. After some time, the second-stage of the pipeline can begin working but the remaining stages are still waiting. In general, the time spent filling the pipeline will be small if the pipeline is running for a long time. When evaluating the latency of the rate-limiting step or throughput of a pipeline, we evaluate it in the limit (i.e., assuming the pipeline has been running a long time), which makes the filling of the pipeline negligible.</p>

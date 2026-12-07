@@ -1,0 +1,258 @@
+<h2>The Big Picture</h2>
+<p>Adding parallelism to our code is a powerful technique for increasing processor performance. However, we can add parallelism only if we <b>don't break dependencies</b> in our code. <b>Vectorization</b> is one parallelism technique that allows algorithms to operate on multiple data elements (e.g., multiple elements of an array) simultaneously. <b>S</b>ingle <b>I</b>nstruction <b>M</b>ultiple <b>D</b>ata (SIMD) is a hardware implementation of vectorization that applies a single assembly instruction to a vector of data (e.g., multiple elements of an array). This technique essentially reorders the execution of code in loops, which can break dependencies.</p>
+
+<p>We will first define dependencies in our code more rigorously before examining how vectorization/SIMD can add parallelism and improve performance. We will also consider how dependencies may prevent the use of SIMD.</p>
+
+<h3>Defining data dependencies</h3>
+<p>A statement T is said to be data dependent on statement S if</p>
+
+<ul>
+  <li>S executes before T in the original sequential/scalar program</li>
+  <li>S and T access the same data item</li>
+  <li>At least one of the accesses is a write.</li>
+</ul>
+
+<p>By this definition, we have three types of data dependencies</p>
+<ul>
+  <li><b>True</b> Dependence: A <b>R</b>ead <b>A</b>fter <b>W</b>rite (<b>RAW</b>) dependency</li>
+  <li><b>Anti</b> Dependence: A <b>W</b>rite <b>A</b>fter <b>R</b>ead (<b>WAR</b>) dependency</li>
+  <li><b>Output</b> Dependence: A <b>W</b>rite <b>A</b>fter <b>W</b>rite (<b>WAW</b>) dependency</li>
+</ul>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+  <thead>
+    <tr><th scope="col">Dependency</th><th scope="col">Example</th><th scope="col">What happens to <code>X</code></th><th scope="col">Why the order matters</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">True (RAW)</th><td style="white-space: nowrap;"><code>S: X = A + B;</code><br><code>T: C = X + D;</code></td><td>S writes X, then T reads X</td><td>If T runs first, it reads the old value of X, so C is wrong.</td></tr>
+    <tr><th scope="row">Anti (WAR)</th><td style="white-space: nowrap;"><code>S: A = X + B;</code><br><code>T: X = C + D;</code></td><td>S reads X, then T writes X</td><td>If T runs first, S reads the new value of X, so A is wrong.</td></tr>
+    <tr><th scope="row">Output (WAW)</th><td style="white-space: nowrap;"><code>S: X = A + B;</code><br><code>T: X = C + D;</code></td><td>S writes X, then T writes X</td><td>If T runs first, S's value is the one left in X at the end, so X is wrong.</td></tr>
+  </tbody>
+</table>
+
+<div class="simd-deps-row">
+  <div>
+    <div class="simd-deps-title" style="color: #1f5fa8;">True dependence (RAW)</div>
+    <div class="simd-deps" data-deps='[["so-raw-s", "so-raw-t", "RAW"]]'>
+<pre class="simd-code"><span class="lbl">S:</span>   <span id="so-raw-s">X</span> = A + B;
+<span class="lbl">T:</span>   C = <span id="so-raw-t">X</span> + D;</pre>
+    </div>
+  </div>
+  <div>
+    <div class="simd-deps-title" style="color: #8e44ad;">Anti dependence (WAR)</div>
+    <div class="simd-deps" data-deps='[["so-war-s", "so-war-t", "WAR"]]'>
+<pre class="simd-code"><span class="lbl">S:</span>   A = <span id="so-war-s">X</span> + B;
+<span class="lbl">T:</span>   <span id="so-war-t">X</span> = C + D;</pre>
+    </div>
+  </div>
+  <div>
+    <div class="simd-deps-title" style="color: #b5531d;">Output dependence (WAW)</div>
+    <div class="simd-deps" data-deps='[["so-waw-s", "so-waw-t", "WAW", {"bend": 30}]]'>
+<pre class="simd-code"><span class="lbl">S:</span>   <span id="so-waw-s">X</span> = A + B;
+<span class="lbl">T:</span>   <span id="so-waw-t">X</span> = C + D;</pre>
+    </div>
+  </div>
+</div>
+
+<p>We represent dependencies as an arrow from the earlier access to the later access. A plain arrow is a RAW dependency, an arrow with a slash is a WAR dependency, and an arrow with a circle is a WAW dependency. Two reads of the same variable (a "read after read") are <b>not</b> a dependency.</p>
+
+<p>Dependencies indicate an execution order in our program that must be honored (i.e., if T is dependent on S, we cannot execute T before S). A true dependency is an integral part of the code and cannot be removed. Anti-dependence and output dependencies are called name dependencies because they can potentially be removed from the code by changing the name of a variable.</p>
+
+<p><b>Example:</b> Identify the dependencies in the code below.</p>
+
+<pl-code language="c++">
+X = A + B;   // S1
+A = C + D;   // S2
+X = A + E;   // S3
+</pl-code>
+
+<ul>
+  <li><b>S1 and S2</b> share <code>A</code>. S1 reads A and S2 writes A: a <b>WAR</b> dependency.</li>
+  <li><b>S2 and S3</b> share <code>A</code>. S2 writes A and S3 reads A: a <b>RAW</b> dependency.</li>
+  <li><b>S1 and S3</b> share <code>X</code> and <code>A</code>. Both write X: a <b>WAW</b> dependency. Both only read A: no dependency on A.</li>
+</ul>
+
+<div class="simd-deps-row">
+  <div class="simd-deps" data-deps='[["so-3-a1", "so-3-a2", "WAR"], ["so-3-a2", "so-3-a3", "RAW"], ["so-3-x1", "so-3-x3", "WAW", {"bend": 40}]]'>
+<pre class="simd-code"><span class="lbl">S1:</span>     <span id="so-3-x1">X</span> = <span id="so-3-a1">A</span> + B;
+<span class="lbl">S2:</span>     <span id="so-3-a2">A</span> = C + D;
+<span class="lbl">S3:</span>     <span id="so-3-x3">X</span> = <span id="so-3-a3">A</span> + E;</pre>
+  </div>
+</div>
+
+<p>The WAR and WAW dependencies are name dependencies: if S2 and S3 wrote to new variables (e.g., <code>A2 = C + D; X2 = A2 + E;</code>), the dependencies would go away, but the RAW dependency from S2 to S3 cannot be removed.</p>
+
+<h3>Reordering instructions safely</h3>
+
+<p>Parallelism techniques like vectorization change the order in which statements execute. A reordering is <b>safe</b> if it does not change the order of any pair of dependent statements. In our figures, that means <b>every dependency arrow must still point down</b> (from the earlier statement to the later statement). Statements that are not connected by a dependency can be moved freely past each other.</p>
+
+<p><b>Example:</b> Can the code below be reordered as S3, S1, S2? As S2, S1, S3?</p>
+
+<pl-code language="c++">
+A = B + C;   // S1
+D = A * 2;   // S2
+E = B + F;   // S3
+</pl-code>
+
+<ul>
+  <li>First, find the dependencies. S1 writes A and S2 reads A: a <b>RAW</b> dependency from S1 to S2. S3 shares only <code>B</code> with S1, and both statements only read B, so S3 has no dependencies.</li>
+  <li><b>S3, S1, S2 is safe.</b> S1 still executes before S2, so the RAW arrow still points down. Moving S3 doesn't matter because it is not dependent on anything.</li>
+  <li><b>S2, S1, S3 is not safe.</b> S2 now executes before S1, so the RAW arrow points up: S2 would read the old value of A.</li>
+</ul>
+
+<div class="simd-deps-row">
+  <div>
+    <div class="simd-deps-title">Original</div>
+    <div class="simd-deps" data-deps='[["so-ro-0w", "so-ro-0r", "RAW"]]'>
+<pre class="simd-code"><span class="lbl">S1:</span> <span id="so-ro-0w">A</span> = B + C;
+<span class="lbl">S2:</span> D = <span id="so-ro-0r">A</span> * 2;
+<span class="lbl">S3:</span> E = B + F;</pre>
+    </div>
+  </div>
+  <div>
+    <div class="simd-deps-title">Reordered: safe</div>
+    <div class="simd-deps" data-deps='[["so-ro-1w", "so-ro-1r", "RAW"]]'>
+<pre class="simd-code"><span class="lbl">S3:</span> E = B + F;
+<span class="lbl">S1:</span> <span id="so-ro-1w">A</span> = B + C;
+<span class="lbl">S2:</span> D = <span id="so-ro-1r">A</span> * 2;</pre>
+    </div>
+  </div>
+  <div>
+    <div class="simd-deps-title" style="color: #c0392b;">Reordered: NOT safe</div>
+    <div class="simd-deps" data-deps='[["so-ro-2w", "so-ro-2r", "RAW", {"bad": true}]]'>
+<pre class="simd-code"><span class="lbl">S2:</span> D = <span id="so-ro-2r">A</span> * 2;
+<span class="lbl">S1:</span> <span id="so-ro-2w">A</span> = B + C;
+<span class="lbl">S3:</span> E = B + F;</pre>
+    </div>
+    <div class="simd-deps-note" style="color: #c0392b;">The RAW arrow now points up:<br>S2 reads the old value of A.</div>
+  </div>
+</div>
+
+<p>In general, for a short program, list the dependencies in the original order first. Then check the new order: if any dependent pair has been swapped, the reordering is not safe, no matter what type of dependency it is. RAW, WAR, and WAW dependencies all restrict the execution order equally.</p>
+
+<!--
+<p>Single-Instruction Multiple Data (SIMD) instructions take advantage of potential parallelism in our code by performing multiple loads or multiple arithmetic/logical operations with a single instruction. SIMD instructions use a separate datapath from the one we have discussed so far that has its own vector register file and its own vector ALU. In 32-bit Intel SSE processors, the vector registers store 128 bits and the vector ALU performs operations on 128 bits of data at a time. These vector registers/ALU can be parsed differently based on what data type we are working with. For example, if we were adding 1 to every element of an <code>int</code> (32 bit data type) array, we could load four elements (128/32 = 4) of the array at the same time, perform four integer additions at the same time, and store back to four elements of the array at the same time. In contrast, if we were adding 1 to every element of a <code>char</code> (8 bit data type) array, we could load 16 (128/8 = 16) elements of the array at the same time, perform 16 char additions at the same time, and store back to 16 elements of the array at the same time. We call this process, vectorizing our code.</p>
+
+<p>By performing multiple loads, adds, or stores at the same time, we are changing the execution order of a program. For example, if our original program had a load, add, store, load, add, store, the vectorized code would effectively perform load, load, add, add, store, store. Consequently, when vectorizing our code, we need to make sure that this reordering does not change the order of any dependencies.</p>
+-->
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

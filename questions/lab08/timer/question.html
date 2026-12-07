@@ -4,7 +4,18 @@
 <pl-hint hint-name="Allowed Verilog Operators">
 <pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
 </pl-hint>
+<pl-hint hint-name="Verilog Reference Guide">
+  <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
 </pl-hidden-hints>
+
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+
 <ol>
 <li>Understanding memory-mapped I/O (MMIO) in hardware</li>
 <li>Understanding interrupt handling in hardware</li>
@@ -33,14 +44,14 @@
 <h2>Instructions</h2>
 <h3>Equality Circuit</h3>
 <p>For our timer circuit, we'll need to compare addresses against known values. We'll use the following symbol to indicate this, where <code>A</code> and <code>B</code> can be any number of bits wide and <code>eq</code> is 1 if <code>A</code> and <code>B</code> are equal. In Verilog, you could simply write A == B.</p>
-<p><pl-figure file-name="equality.png" width="100"></pl-figure></p>
+<p><pl-figure file-name="equality.png" width="100" alt="Equality comparator symbol: a circle with an equals sign, with inputs A and B and output eq"></pl-figure></p>
 
 <h2>Buses and tri-state buffers</h2>
 <p>All external hardware devices use the memory bus to communicate, which means all devices need to output to the data bus. So far, we've been using muxes to select between multiple sources for the same output line, but a more scalable (and realistic) solution is the <i>tri-state buffer</i>.</p>
 <p>A tri-state buffer has a data input <code>d</code>, a control input <code>c</code>, and an output <code>o</code>. If <code>c</code> is 1, the input is passed to the output, <i>i.e.,</i> <code>o = d</code>. If <code>c</code> is 0, however, the output is <i>high impedance</i>, which is essentially equivalent to it being disconnected. You can think of a tri-state buffer as a switch, where <code>c = 0</code> means the switch is off and <code>c = 1</code> means the switch is on. In Verilog, a high impedance value is represented as z, or as a yellow line in the waveform viewer.</p>
-<p><pl-figure file-name="tristate-table.png" width="300"></pl-figure></p>
+<p><pl-figure file-name="tristate-table.png" width="300" alt="Tri-state buffer with data input d, control input c, and output o, and its truth table: when c is 0, o is z (high impedance) for any d; when c is 1, o equals d"></pl-figure></p>
 <p>A high impedance wire can be connected to other wires without affecting them. Tri-state buffers therefore allow multiple outputs to be connected to the same bus directly. Only one tri-state should be enabled at a time, and the output of the enabled tri-state becomes the output of the entire bus. For example, here's how to implement a 2-to-1 mux using tri-state buffers (and larger muxes are in fact usually made from tri-state buffers):</p>
-<p><pl-figure file-name="tristatemux.png" width="300"></pl-figure></p>
+<p><pl-figure file-name="tristatemux.png" width="300" alt="Two tri-state buffers forming a 2-to-1 multiplexer: A passes through a buffer enabled by ~control, B passes through a buffer enabled by control, and both buffer outputs connect to out"></pl-figure></p>
 <pl-code language="Verilog">
    // Example implementation of tristate mux above
    tristate t0(out, A, ~control);
@@ -82,7 +93,7 @@
   </table>
 
 <p>Here's what our timer circuit will look like:</p>
-<p><pl-figure file-name="timer.png"></pl-figure></p>
+<p><pl-figure file-name="timer.png" alt="Timer circuit. A 32-bit Cycle counter register, always enabled, feeds an ALU that adds 1 and writes the sum back to the counter. The counter value drives cycle through a tri-state buffer enabled by TimerRead, and is compared for equality with the 32-bit Interrupt cycle register, which loads data when TimerWrite is set. When the two are equal, the Interrupt line flip-flop (D = 1) is enabled and drives TimerInterrupt; it is reset by Acknowledge OR reset. The address is compared with 0xffff001c and with 0xffff006c, and TimerAddress is the OR of the two matches. TimerRead = (address equals 0xffff001c) AND MemRead, TimerWrite = (address equals 0xffff001c) AND MemWrite, and Acknowledge = (address equals 0xffff006c) AND MemWrite."></pl-figure></p>
 
 <h4>Inputs</h4>
 <ul>

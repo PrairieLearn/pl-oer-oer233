@@ -7,7 +7,7 @@
   },
   "dynamicDependencies": {
     "elementScripts": {
-      "fsm-validate": "fsm-validate.js",
+      "fsm-helpers": "fsm-helpers.js",
       "@zojize/fsm-builder": "node_modules/@zojize/fsm-builder/dist/fsm-builder.js"
     }
   }

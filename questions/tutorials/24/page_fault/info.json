@@ -1,0 +1,11 @@
+{
+    "uuid": "9f17d213-fecd-4d2d-b7ba-e6316bd92c26",
+    "title": "What happens on a page fault? (Tutorial)",
+    "type": "v3",
+    "topic": "virtual mem",
+    "tags": ["license:CC-BY-NC-4.0"],
+    "singleVariant": true,
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

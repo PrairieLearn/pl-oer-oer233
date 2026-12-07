@@ -19,10 +19,9 @@ module mips_decode(rd_src, wr_enable, alu_src2, alu_op, shift_op, shift, except,
     wire   [3:0] alu_op0;
     wire         op0, addu_inst, add_inst, sub_inst, and_inst, or_inst, xor_inst, nor_inst;
     wire         sll_inst, srl_inst, sra_inst;
-    wire         addi_inst, addiu_inst, andi_inst, ori_inst, xori_inst;
+    wire         addi_inst, andi_inst, ori_inst, xori_inst;
 
     assign op0 = (opcode == `OP_OTHER0);
-    assign addu_inst = op0 & (funct == `OP0_ADDU);
     assign add_inst = op0 & (funct == `OP0_ADD);
     assign sub_inst = op0 & (funct == `OP0_SUB);
     assign and_inst = op0 & (funct == `OP0_AND);
@@ -35,7 +34,6 @@ module mips_decode(rd_src, wr_enable, alu_src2, alu_op, shift_op, shift, except,
     assign sra_inst = op0 & (funct == `OP0_SRA);
 
     assign addi_inst = (opcode == `OP_ADDI);
-    assign addiu_inst = (opcode == `OP_ADDIU);
     assign andi_inst = (opcode == `OP_ANDI);
     assign ori_inst = (opcode == `OP_ORI);
     assign xori_inst = (opcode == `OP_XORI);
@@ -44,11 +42,11 @@ module mips_decode(rd_src, wr_enable, alu_src2, alu_op, shift_op, shift, except,
     assign alu_op[1] = add_inst | sub_inst | xor_inst | nor_inst | addi_inst | xori_inst;
     assign alu_op[2] = and_inst | or_inst | xor_inst | nor_inst | andi_inst | ori_inst | xori_inst;
 
-    assign except = ~(add_inst | addu_inst | sub_inst | and_inst | or_inst | xor_inst | nor_inst | addi_inst | addiu_inst | andi_inst | ori_inst | xori_inst | sll_inst | srl_inst | sra_inst);
+    assign except = ~(add_inst | sub_inst | and_inst | or_inst | xor_inst | nor_inst | addi_inst | andi_inst | ori_inst | xori_inst | sll_inst | srl_inst | sra_inst);
     assign wr_enable = ~except;
-    assign rd_src = addi_inst | addiu_inst | andi_inst | ori_inst | xori_inst;
+    assign rd_src = addi_inst | andi_inst | ori_inst | xori_inst;
 
-    assign alu_src2[0] = addi_inst | addiu_inst;
+    assign alu_src2[0] = addi_inst;
     assign alu_src2[1] = andi_inst | ori_inst | xori_inst;
 
     assign shift_op[0] = srl_inst;

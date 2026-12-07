@@ -1,9 +1,5 @@
 <pl-question-panel>
-  <div class="alert alert-warning" role="alert">
-    There is no guarantee that the following FSM correctly implements the desired behavior. The point of this question is for you to analyze what does the FSM actually cause the circuit to do and then reason about why or why not.
-  </div>
-
-<p>The following datapath and FSM are designed with the goal of implementing the following C code in a specialized hardware circuit</p>
+<p>The following datapath and FSM are designed with the goal of implementing the following C code in a specialized hardware circuit that empowers lots of parallelism in the C code.</p>
 <pl-code language="c++">
 int shift_add_multiply(unsigned short X, unsigned short Y) {
    unsigned int A = (unsigned int) X;
@@ -21,6 +17,8 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
 }
 </pl-code>
 
+<pl-hidden-hints>
+<pl-hint hint-name="Circuit definition">
 <ul>
   <li>Register <span style="color:#ff0000;">A</span> and Register <span style="color:#ff0000;">P</span> are 8-bits wide.</li>
   <li>Register <span style="color:#ff0000;">B</span> is 4-bits wide.</li>
@@ -36,8 +34,10 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
   <li><span style="color:#0000ff;">OP</span> controls the ALU. The ALU outputs 0 when <span style="color:#0000ff;">OP</span> is 0 and <span style="color:#ff0000;">A</span> + <span style="color:#ff0000;">P</span> when <span style="color:#0000ff;">OP</span> is 1</li>
   <li><span style="color:#0000ff;">Done (D)</span> sends information back to the calling hardware. <span style="color:#0000ff;">D</span> is 1 when the multiplication operation is completed and 0 otherwise.</li>
 </ul>
+</pl-hint>
+</pl-hidden-hints>
 
-<h2>FSM Candidate Implementation 1</h2>
+<h2>FSM Parallel Implementation</h2>
 <ul>
   <li>When the <span style="color:#0000ff;">Start</span> signal is 0 (i.e., <span style="color:#0000ff;">S</span> = 0), the FSM should wait, initializing A to X. When <span style="color:#0000ff;">S</span> = 1, it should begin executing the code.</li>
   <li><span style="color:#0000ff;">B</span> indicates whether the least significant bit of register <span style="color:#ff0000;">B</span> is 1 (i.e., <code>B[0]==1</code>).</li>
@@ -46,7 +46,7 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
 
 <p>The figure below provides a state diagram of the parallelized <span style="color:#0000ff;">control FSM</span> of this specification. Use the <span style="color:#0000ff;">FSM</span> and the <span style="color:#ff0000;">datapath</span> to complete the timing diagrams. The timing diagram is intended to trace the multiplication of 9*5.</p>
 <ul>
-  <li>Enter numeric values for A, B, and P as hex strings with the appropriate number of bits (i.e., make sure to include the 0x prefix and make sure that A and P have 8 bits).</li>
+  <li>Enter numeric values for A, B, and P as hex strings with the appropriate number of bits (i.e., make sure that A and P have 8 bits).</li>
   <li>Enter states as the single letters shown in the state diagram (e.g., 'W', 'N', 'A', 'S', 'D').</li>
   <li>Enter 1-bit values for the control signals as '1' or '0'. If the value of a control signal does not matter (can be 0 or 1 without adversely affecting the behavior of the datapath), enter 'X'.</li>
 </ul>
@@ -62,5 +62,6 @@ int shift_add_multiply(unsigned short X, unsigned short Y) {
     hscale="2"
     feedback="cell"
     input-mode="text"
+    allow-blank="true"
     signals-param="waveform">
 </pl-waveform>

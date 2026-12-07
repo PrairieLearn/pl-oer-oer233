@@ -14,13 +14,7 @@
 
 <p>If the dirty bit is 1 when the cache block is replaced, then we copy the contents of the cache block back to main memory.</p>
 
-<h2>Pre-fetching</h2>
-
-<p>One reason that caches are effective is that we can reasonably predict that if an address in memory is accessed that it will either be 1) accessed again soon (i.e., temporal locality) or 2) nearby addresses will be accessed as well soon (i.e., spatial locality). Pre-fetching takes the second, spatial-locality-based, prediction a step further by predicting that cache blocks that are a bit further away will also like be accessed soon. For example, if we are traversing a very long array, we will be able to detect that pattern in our code (either the programmer or the hardware can do make detect this pattern). We (or the hardware) can use pre-fetching to indicate to our cache/main memory that we expect that we will use data from future addresses based on a predictable pattern in the code and start getting that data copied to the cache before we actually access it with our program.</p>
-
-<p>Hardware can pretty much only pre-fetch addresses that are part of an array traversal or some other very predictable data structure.</p>
-
-<p>Humans can help hardware pre-fetching by enabling pre-fetching of unpredictable addresses such as those in linked lists or other linked data structures.</p>
+<pl-template directory="clientFilesCourse" file-name="tutorials/20_write_prefetch/prefetch.html" log-tag-warnings="false"></pl-template>
 
 <h4>Tips for solving code to hits/misses problems</h4>
 <ul>
@@ -32,7 +26,7 @@
   <li>After tracing several iterations, find a pattern and extrapolate</li>
 </ul>
 
-<p>Sorry we don't have more text for this section ready yet.</p>
+</pl-question-panel>
 <h2>Mark as read</h2>
 <pl-checkbox answers-name="read" weight="1">
   <pl-answer correct="true">I've read this!</pl-answer>

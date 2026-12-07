@@ -8,5 +8,6 @@ def generate(data):
         "4": {"label": "4", "innerLabel": "1", "transitions": [{"to": "0", "label": "n'd'"}, {"to": "1", "label": "nd'"}, {"to": "2", "label": "n'd"}, {"to": "3", "label": "nd"}]},
         "5": {"label": "5", "innerLabel": "1", "transitions": [{"to": "1", "label": "n'd'"}, {"to": "2", "label": "nd'"}, {"to": "3", "label": "n'd"}, {"to": "4", "label": "nd"}]},
         "6": {"label": "6", "innerLabel": "1", "transitions": [{"to": "2", "label": "n'd'"}, {"to": "3", "label": "nd'"}, {"to": "4", "label": "n'd"}, {"to": "5", "label": "nd"}]}
-    }
+    },
+    "start": "0"
 }

@@ -1,0 +1,54 @@
+<h1>Locality</h1>
+
+<p>When executing a program, we access instructions (in instruction memory) and data (in data memory) through a sequence of accesses. In most programs, there are patterns in how we access the instructions and data which we describe as having temporal or spatial locality.</p> 
+
+<ul>
+	<li><b>Temporal locality</b>: If we access an address at one point in time, we access the exact same address again a short time later.</li>
+	<li><b>Spatial locality</b>: If we access an address, we access a nearby address later.</li>
+</ul>
+
+<h3>Examples of spatial and temporal locality</h3>
+<p>Consider the following Fibonacci function that stores the first <code>iterations+1</code> Fibonacci numbers in an array.</p>
+	<pl-code language="c++">
+void fib(int *array, int iterations) {
+  array[0] = 0;
+  array[1] = 1;
+  int i = 1;
+  while (i < iterations){
+    array[i+1] = array[i] + array[i-1];
+    i++;
+  }
+  return;
+}
+	</pl-code>
+	<pl-code language="bash">
+fib:                                      # fib(int *array, int iterations)
+  0x0040004C: sw $0, 0($a0)               # store 0 at array[0]
+  0x00400050: li $t0, 1                   # create constant of 1
+  0x00400054: sw $t0, 4($a0)              # store 1 at array[1]
+loop:
+  0x00400058: bge $t0, $a1, done_loop     # while i < iterations
+  0x0040005C: lw $t1, 0($a0)              # read array[i-1]
+  0x00400060: lw $t2, 4($a0)              # read array[i]
+  0x00400064: add $t3, $t1, $t2           # array[i-1] + array[i]
+  0x00400068: sw $t3, 8($a0)              # array[i+1] = array[i-1] + array[i]
+  0x0040006C: addi $a0, $a0, 4            # array++
+  0x00400070: addi $t0, $t0, 1            # i++
+  0x00400074: j loop
+done_loop:
+  0x00400078: jr $ra                      # return
+	</pl-code>
+<ul>
+	<li><b>Temporal locality in instruction memory</b>: If the loop iterates, we will access the same addresses in the loop (<code>0x00400058-0x00400077</code>) multiple times and within about 8 cycles, creating strong temporal locality. The first three lines of assembly code and the last line will never have temporal locality from a single execution of <code>fib</code> since they execute only once each.
+	</li>
+	<li><b>Temporal locality in data memory</b>: In the first iteration of the loop, the code accesses <code>array[0]</code>, <code>array[1]</code>, and <code>array[2]</code>. The second iteration of the loop creates temporal locality as it accesses <code>array[1]</code> and <code>array[2]</code> again. The last iteration of the code will not have temporal locality for <code>array[iterations]</code> as that address is accessed only once.</li>
+	<li><b>Spatial locality in instruction memory</b>: Each instruction in the program is 4 addresses away from the previous instruction and all instructions are within 48 addresses, so the whole function has strong spatial locality in instruction memory. The function may not have spatial locality with the function that called it if for example the calling function was located at address <code>0x012080C0</code>, which would be over a million addresses away.</li>
+	<li><b>Spatial locality in data memory</b>: We successively access elements of <code>array</code> that are 4 addresses apart, so our accesses of all elements of <code>array</code> have spatial locality (including <code>array[iterations]</code>).</li>
+</ul>
+
+<h3>Locality and cache design</h3>
+<p>Because programs generally have spatial and temporal locality, we design caches to take advantage of these features.</p>
+<ul>
+	<li><b>Temporal locality support</b>: If we access an address, we predict that we will access the data/instructions at that address again, so we copy the accessed data/instructions from the main memory into the cache for faster future access.</li>
+	<li><b>Spatial locality support</b>: If we access an address, we predict that we will access data/instructions at nearby addresses in the future, so we copy a block of addresses (e.g., 16 contiguous addresses) from the main memory into the cache for faster future access.</li>
+</ul>

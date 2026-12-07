@@ -1,0 +1,70 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>We provide the basic arithmetic machine datapath (shown below). You must add the R-type <code>not</code> instruction to it: <pl-code language="bash">not  $rd, $rs</pl-code></p>
+
+<pl-code language="verilog">
+R[rd] = ~R[rs];
+</pl-code>
+
+<pl-figure file-name="arith_machine_zext.png" alt="Arithmetic machine datapath with support for arithmetic and logical R-type and I-type instructions"></pl-figure>
+
+<p>We provide the following supporting files that should NOT be modified.</p>
+<ul>
+    <li><code>alu32.v</code>: provides an ALU.</li>
+    <li><code>mux_lib.v</code>: implementations of muxes.</li>
+    <li><code>rf.v</code>: a 2<sup>5</sup> x 32b MIPS register file.</li>
+    <li><code>arith_machine_tb.v</code>: a test bench for testing your implementation of the <code>not</code> instruction.</li>
+</ul>
+
+<p>We provide the following file that should be modified.</p>
+<ul>
+    <li><code>arith_machine.v</code>: a bug-free implementation of the arithmetic machine without the <code>not</code> instruction.</li>
+</ul>
+
+<h3>What we've done for you</h3>
+<p>We have added the <code>NOT</code> signal to the module header for the <code>arith_machine</code> module in both <code>arith_machine.v</code> and <code>arith_machine_tb.v</code>. We have provided you with an exhaustive test bench in <code>arith_machine_tb.v</code>.</p>
+
+<h3>What you still need to do</h3>
+<ul>
+    <li>Figure out a plan for how you will add the <code>not</code> instruction to the datapath.</li>
+    <li>Your implementation must work with our test bench: Our test bench will send the control signals <code>alu_op = 110</code>, <code>rd_src = 0</code>, <code>alu_src2 = 00</code>, <code>wr_enable = 1</code>, and <code>NOT = 1</code> to your datapath when the <code>not</code> instruction should execute.</li>
+    <li>Do not modify any of the given components (e.g., <code>alu32</code>, <code>regfile</code>, <code>rd_mux</code>, or <code>alu_src2_mux</code>).</li>
+    <li>Any edits you make should not break the original instructions.</li>
+</ul> 
+
+<p>You will need to make the remaining edits that are needed in <code>arith_machine.v</code></p>
+
+<h1>Compiling, Running, and Testing</h1>
+<p>We've provided a Makefile you can use for compiling and running your code. You can compile and run your arithmetic machine with the following command</p>
+<pl-code>
+  make arith_machine
+</pl-code>
+
+<h2>The test bench</h2>
+<p>The test bench (<code>arith_machine_tb.v</code>) directly inputs the register numbers and control signals.</p>
+
+<h2>Things to do/test</h2>
+<ul>
+    <li>Resolve all error messages and warnings.</li>
+    <li>Make sure that your datapath modifications don't break the original instructions.</li>
+    <li>Make sure the <code>not</code> instruction works for as defined.</li>
+</ul>
+
+<h1> Workspace </h1>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<div class="alert alert-info" role="alert">
+Each failing test case reduces your score by 25%.
+</div>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>

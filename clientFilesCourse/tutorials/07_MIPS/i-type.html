@@ -1,7 +1,7 @@
 <h2>I-type Arithmetic/Logic Instruction Format</h2>
 <p>All I-type instructions have the following 32-bit machine code format.</p>
 
-<pl-figure file-name="tutorials/07_MIPS/I-type.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/07_MIPS/I-type.png" directory="clientFilesCourse" alt="I-type instruction format with fields annotated"></pl-figure>
 
 <p>I-type MIPS instructions that perform arithmetic or logical operations read from one register (source: <code style="color:#00aa00;">rs</code>) and an immediate constant value (<code style="color:#ff0000;">imm</code>), perform an arithmetic or logical operation on the content of those two registers, and then write to one register (destination <code style="color:#00aa00;">rt</code>). Register numbers are read as 5-bit unsigned binary values.</p>
 
@@ -10,7 +10,7 @@
 <table>
 <tr><td style="color:#0000ff">mnemonic&nbsp;&nbsp;&nbsp;</td></td><td  style="color:#00aa00">dest&nbsp;&nbsp;&nbsp;</td><td style="color:#00aa00">src</td><td style="color:#ff0000">immediate</td>
 <tr><td style="color:#0000ff; text-align:right;">addi</td><td style="color:#00aa00; text-align:center;">$rt,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#ff0000">imm</td></tr>
-<tr><td style="color:#0000ff; text-align:right;">ori</td><td style="color:#00aa00; text-align:center;">$rd,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#ff0000">imm</td></tr>
+<tr><td style="color:#0000ff; text-align:right;">ori</td><td style="color:#00aa00; text-align:center;">$rt,</td><td style="color:#00aa00; text-align:left;">$rs,</td><td style="color:#ff0000">imm</td></tr>
 </table>
 
 <p>To translate MIPS assembly code to machine code, we use our knowledge of how the assembly code is formatted, how machine code is parsed, and look-up tables like the partial table from the MIPS Reference Guide shown below.</p>
@@ -105,7 +105,7 @@ Careful! The ordering of registers in the machine code and the assembly code are
 <code>inst[31:0]</code> is a 32-bit machine code instruction. Notice how the signals rs, rt, rd, and imm16 are taken as subsets from the 32-bit instruction.
 </div>
 
-<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse"></pl-figure></p>
+<p><pl-figure file-name="tutorials/07_MIPS/arith_machine_zext.png" directory="clientFilesCourse" alt="Arithmetic machine with support for I-type instructions"></pl-figure></p>
 
 <p>We add a mux controlled by <code style="color:#0000ff">rd_src</code> to choose whether we want to write to <code style="color:#00aa00">rd</code> for R-type instructions (<code style="color:#0000ff">rd_src=0</code>) or <code style="color:#00aa00">rt</code> for some I-type instructions (<code style="color:#0000ff">rd_src=1</code>).</p>
 

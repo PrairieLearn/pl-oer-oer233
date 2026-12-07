@@ -37,4 +37,9 @@
     </div>
 </pl-question-panel>
 
-<pl-fsm-builder-new height="600" answers-name="q" inputs="dn" outputs="c" allowed-input-comb="[0,1,2]"></pl-fsm-builder-new>
+<pl-submission-panel>
+    <div class="alert alert-info" role="alert">
+        We are trying out a new grader for these problems. Let us know if you think you discover an error.
+    </div>
+</pl-submission-panel>
+<pl-fsm-builder-new height="600" answers-name="q" inputs="dn" outputs="c" allowed-input-comb="[0,1,2]" verify-equivalence simulation exclude-transition-label="/0/" make-lower="true"></pl-fsm-builder-new>

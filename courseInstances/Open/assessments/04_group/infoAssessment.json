@@ -46,7 +46,8 @@
   "advanceScorePerc": 0,
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -54,10 +55,10 @@
       "title": "Delay",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "delay/ALU",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -65,10 +66,10 @@
       "title": "Steps 0 and 1: Draw the state diagram",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "fsm_new/candy",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -76,10 +77,10 @@
       "title": "Step 2: Translate the state diagram into state table and next-state table",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "candy/fsm2tables",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -87,10 +88,10 @@
       "title": "Step 3: Translate the tables into Boolean expressions",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "candy/fsm2Boolean",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -98,10 +99,10 @@
       "title": "Candy Machine FSM Timing diagram",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "candy/timing",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -110,33 +111,21 @@
       "questions": [
         {
           "id": "debriefFA21/candyDebrief",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5,
-          "maxPoints": 5
+          ]
         }
       ]
     },
     {
-      "advanceScorePerc": 50,
       "title": "Debugging FSMs in Verilog",
+      "advanceScorePerc": 50,
       "questions": [
         {
           "id": "verilogSeq/adder",
-          "points": 4,
-          "maxPoints": 10
-        }
-      ]
-    },
-    {
-      "title": "Build FSMs in Verilog (example)",
-      "questions": [
-        {
-          "advanceScorePerc": 50,
-          "id": "verilogSeq/odd",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 4,
+          "maxAutoPoints": 10
         }
       ]
     },
@@ -144,9 +133,25 @@
       "title": "Build FSMs in Verilog",
       "questions": [
         {
-          "advanceScorePerc": 50,
+          "id": "verilogSeq/odd",
+          "autoPoints": 5,
+          "maxAutoPoints": 5,
+          "advanceScorePerc": 50
+        },
+        {
           "id": "verilogSeq/sequence3",
-          "points": 15
+          "autoPoints": 10,
+          "advanceScorePerc": 50
+        }
+      ]
+    },
+    {
+      "title": "Design an FSM",
+      "questions": [
+        {
+          "id": "fsm_new/at_least_once",
+          "autoPoints": 10,
+          "maxAutoPoints": 10
         }
       ]
     },
@@ -155,20 +160,20 @@
       "questions": [
         {
           "id": "debriefFA21/debrief04",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         },
         {
           "id": "General-questions/reflector-survey/00",
-          "canView": [
-            "Reflector"
-          ],
+          "autoPoints": 5,
           "canSubmit": [
             "Reflector"
           ],
-          "points": 5
+          "canView": [
+            "Reflector"
+          ]
         }
       ]
     }

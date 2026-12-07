@@ -1,0 +1,31 @@
+  {
+  "uuid": "d57661f6-2f8b-4fd3-b443-ea1e5ab33338",
+  "title": "Build a Multiplier Datapath Circuit",
+  "topic": "Verilog",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "cs233illinois/ubuntu:verilog",
+    "serverFilesCourse": ["verilog_lab3_autograder/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_lab3_autograder/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-cpp-spim",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "multiplier.v",
+          "multiplier_tb.v"
+      ]
+  },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

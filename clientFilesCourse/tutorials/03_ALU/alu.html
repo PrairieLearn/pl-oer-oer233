@@ -4,7 +4,7 @@
 <h4>Arithmetic Unit</h4>
 <p>Below is a 4-bit arithmetic unit that can perform 4-bit addition and subtraction. <code>Sub</code> is a control signal that makes the circuit perform addition when it is 0 and subtraction when it is 1. When <code>Sub==0</code>, the XOR gates do not complement the <code>B<sub>i</sub></code> signals, so the adders perform <code>A+B</code>. When <code>Sub==1</code>, the XOR gates bitwise complement the <code>B<sub>i</sub></code> signals, so that the adders perform <code>A+~B</code>. Also, the <code>Sub</code> signal is an input to the least-significant <code>c<sub>in</sub></code>, which adds 1 when <code>Sub==1</code>. Together, when <code>Sub==1</code> the adders perform <code>A+~B+1 = A+(~B+1) = A-B</code>.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/arithmetic_unit.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/arithmetic_unit.png" alt="Circuit diagram of a 4-bit adder-subtractor arithmetic unit"></pl-figure>
 
 <p>We can take just the full adder and the XOR gate (green-dotted box) to make a 1-bit ALU.</p>
 
@@ -38,7 +38,7 @@
     </tbody>
 </table>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/1bit_alu.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/1bit_alu.png" alt="Circuit diagram of 1-bit ALU"></pl-figure>
 
 <p>By combining the arithmetic unit with the logic unit using a MUX, the behavior table of this 1-bit ALU would be the following. Notice that each 1-bit ALU does not perform subtraction on its own, but performs <code>a<sub>i</sub></code> plus the complement of <code>b<sub>i</sub></code>. Without the extra "+1", the subtraction is incomplete. The "+1" only happens at the N-bit ALU level.</p>
 
@@ -92,11 +92,11 @@
 
 <p>Notice how <code>control[0]</code> is sent to the <code>c<sub>in</sub></code> of the least-significant bit just like what we did with the <code>Sub</code> signal in the arithmetic unit. When <code>c<sub>in</sub>==1</code>, it provides the "+1" in <code>A + (~B + 1)</code> to implement subtraction. <code>c<sub>in</sub></code> is <code>Sub</code> for the Arithmetic Unit portion of the ALU.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu.png" alt="Circuit diagram of 32-bit ALU"></pl-figure>
 
 <p>Rather than draw all 32, 1-bit ALUs, we draw an ALU with the following shape with buses.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu_schematic.png" width=150></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/32bit_alu_schematic.png" width=150 alt="Abstracted diagram of a 32-bit ALU"></pl-figure>
 
 <p>In this example, the 32-bit ALU has the following behavior table.</p>
 <table class="table-striped table-bordered truth-table">

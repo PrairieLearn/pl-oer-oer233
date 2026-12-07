@@ -1,0 +1,11 @@
+{
+    "uuid": "edddf5b7-076d-4919-b72d-6dcbc058d3c0",
+    "title": "FAIR FAQ",
+    "type": "v3",
+    "topic": "Documentation",
+    "tags": ["license:CC-BY-NC-4.0"],
+    "singleVariant": true,
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

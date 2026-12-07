@@ -3,7 +3,7 @@
   "title": "C to MIPS Load/Store Problem",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "gradingMethod": "External",
   "externalGradingOptions": {
     "enabled": true,

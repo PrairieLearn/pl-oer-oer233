@@ -46,7 +46,8 @@
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -54,22 +55,16 @@
       "title": "Arithmetic Machine Control Signals",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "lab04/arith_machine_control_table",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         },
         {
-          "advanceScorePerc": 50,
-          "id": "verilogDatapathWorkspace/arith_waveform",
-          "points": 5,
-          "maxPoints": 10
-        },
-        {
-          "advanceScorePerc": 50,
           "id": "verilogDatapathWorkspace/arith_debug",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -77,23 +72,24 @@
       "title": "Addressing the MIPS instruction memory",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "regfile/counter_timing",
-          "points": 5,
-          "maxPoints": 5
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         },
         {
           "id": "debriefFA21/counters",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         },
         {
-          "advanceScorePerc": 50,
           "id": "inst_mem/asm",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 5,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -101,10 +97,10 @@
       "title": "MIPS programming",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "mips_inbrowser/assignment_lvl2_GA",
-          "points": 5,
-          "maxPoints": 5
+          "autoPoints": 5,
+          "maxAutoPoints": 5,
+          "advanceScorePerc": 50
         }
       ]
     },
@@ -112,29 +108,29 @@
       "title": "Add the negate instruction to the MIPS datapath",
       "questions": [
         {
-          "advanceScorePerc": 50,
           "id": "mips_inbrowser/neg",
-          "points": 5,
-          "maxPoints": 5
+          "autoPoints": 5,
+          "maxAutoPoints": 5,
+          "advanceScorePerc": 50
         },
         {
-          "advanceScorePerc": 50,
           "id": "MIPSdatapath/modify_neg",
-          "points": 10,
-          "maxPoints": 10
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         },
         {
-          "advanceScorePerc": 50,
           "id": "verilogDatapathWorkspace/mod_neg",
-          "points": 5,
-          "maxPoints": 5
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
+          "advanceScorePerc": 50
         },
         {
           "id": "debriefFA21/neg",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         }
       ]
     },
@@ -143,28 +139,28 @@
       "questions": [
         {
           "id": "debriefFA21/debrief07",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         },
         {
           "id": "debriefFA21/debrief07b",
+          "manualPoints": 5,
           "canSubmit": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         },
         {
           "id": "General-questions/reflector-survey/00",
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
           "canSubmit": [
             "Reflector"
           ],
           "canView": [
             "Reflector"
-          ],
-          "points": 10,
-          "maxPoints": 10
+          ]
         }
       ]
     }

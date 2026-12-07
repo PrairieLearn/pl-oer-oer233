@@ -1,0 +1,141 @@
+<h1>Set-Associative Caches</h1>
+<p>Because direct-mapped caches cannot resolve hashing collisions and fully associative caches are generally too expensive to be practical, we generally use a hybrid strategy called <b>set-associative caches</b>. In set-associative caches, cache blocks are organized by both indices and Ways. Memory addresses are first parsed into tag, index, and offset, but each index has multiple ways that can be used to resolve collisions (similar to separate chaining).</p>
+
+<p>Let's reuse the same program from our thrashing example, but instead we will use a 8B <b>two-way</b> set associative cache with 2B cache blocks (illustrated in the cache diagrams on the right and below). The program has the following sequence of memory accesses.</p>
+<pl-code language="bash">
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+</pl-code>
+<p>We represent a set-associative cache such that the vertical axis corresponds to the set index (we call it a set index because each index now contains a set of blocks rather than a single block). The horizontal access is a set of Ways of cache blocks with an LRU FSM for each set on the far right of the table. Because there are multiple cache blocks in a set, we have fewer indices than in the direct-mapped cache of an equivalent size.</p>
+<div class="alert alert-info">
+<pl-template directory="clientFilesCourse" file-name="set_associative_formulas.html" log-tag-warnings="false"></pl-template>
+</div>
+<pl-cache-table 
+	answers-name="setassoc0"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<p>The first memory access <code>lb $t0, 0x51200014</code> maps to</p>
+<ul>
+	<li>Offset: 0x51200014 % 2 = 0</li>
+	<li>Index: 0x51200014 / 2 % 2 = 0</li>
+	<li>Tag: 0x51200014 / 2 / 2 = 0x14480005</li>
+</ul>
+<p>Both cache blocks in set 0 are invalid, which results in a <b>miss</b>.</p>
+<ul>
+	<li>One block in index 0 needs to get overwritten.</li>
+	<li>Since the LRU for index 0 is Way 1, Way 1 gets replaced.</li>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="setassoc1"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>The second memory access <code>lb $t1, 0x5120001C</code> maps to</p>
+<ul>
+	<li>Offset: 0x5120001C % 2 = 0</li>
+	<li>Index: 0x5120001C / 2 % 2 = 0</li>
+	<li>Tag: 0x5120001C / 2 / 2 = 0x14480007</li>
+</ul>
+<p>The tag does not match the tag in Way 1 and the other cache block in set 0 is invalid, which results in a <b>miss</b>.</p>
+<ul>
+	<li>One block in index 0 needs to get overwritten.</li>
+	<li>Since the LRU for index 0 is Way 0, Way 0 gets replaced.</li>
+	<li>Since Way 0 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="setassoc2"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>The third memory access <code>lb $t0, 0x51200014</code> maps to</p>
+<ul>
+	<li>Offset: 0x51200014 % 2 = 0</li>
+	<li>Index: 0x51200014 / 2 % 2 = 0</li>
+	<li>Tag: 0x51200014 / 2 / 2 = 0x14480005</li>
+</ul>
+<p>The cache block in Way 1 of set 0 is a match, which results in a <b>hit</b>.</p>
+<ul>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="setassoc3"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>The fourth memory access <code>lb $t1, 0x5120001C</code> maps to</p>
+<ul>
+	<li>Offset: 0x5120001C % 2 = 0</li>
+	<li>Index: 0x5120001C / 2 % 2 = 0</li>
+	<li>Tag: 0x5120001C / 2 / 2 = 0x14480007</li>
+</ul>
+<p>The cache block in Way 0 of set 0 is a match, which results in a <b>hit</b>.</p>
+<ul>
+	<li>Since Way 0 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="setassoc4"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>The fifth memory access <code>lb $t0, 0x51200014</code> maps to</p>
+<ul>
+	<li>Offset: 0x51200014 % 2 = 0</li>
+	<li>Index: 0x51200014 / 2 % 2 = 0</li>
+	<li>Tag: 0x51200014 / 2 / 2 = 0x14480005</li>
+</ul>
+<p>The cache block in Way 1 of set 0 is a match, which results in a <b>hit</b>.</p>
+<ul>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="setassoc3"
+	set-bits = "1"
+	num-ways = "2"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>Notice that the same sequence of memory accesses results in 3 more hits (i.e., better cache performance) despite having the same cache size as our direct-mapped cache. The set associativity with LRU FSM preserves the data with high temporal locality. Most modern processors use 4-way (i.e., 4 Ways per set) or 8-way set associativity.</p>

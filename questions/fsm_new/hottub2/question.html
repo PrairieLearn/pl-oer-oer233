@@ -57,8 +57,8 @@
   </table>
 </pl-question-panel>
 
-<pl-fsm-builder-new height="600" answers-name="q" inputs="et" outputs="TP"></pl-fsm-builder-new>
+<pl-fsm-builder-new height="600" answers-name="q" inputs="et" outputs="TP" exclude-transition-label="/0/" make-lower="true"></pl-fsm-builder-new>
 
 <pl-answer-panel>
-<pl-figure file-name="sol.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="sol.png" directory="clientFilesQuestion" alt="State diagram with inputs e and t and five states. L (output 00) is the start state. From L: et goes to B; e't, e't', and et' stay in L. From H (output 01): et goes to B; e't goes to HT; e't' and et' stay in H. From B (output 10): e't goes to BT; et, e't', and et' stay in B. From HT (output 01): e't goes to L; e't' and et' go to H; et goes to B. From BT (output 10): e't goes to H; et, e't', and et' go to B."></pl-figure>
 </pl-answer-panel>

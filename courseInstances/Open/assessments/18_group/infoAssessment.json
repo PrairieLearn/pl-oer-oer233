@@ -42,16 +42,19 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
     {
-      "title": "Warm-up FSM (new editor)",
+      "title": "Warm-up FSM",
       "questions": [
         {
           "id": "fsm_new/lru",
@@ -116,9 +119,6 @@
         },
         {
           "id": "debriefFA21/thrashing",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         }
       ]
@@ -128,9 +128,6 @@
       "questions": [
         {
           "id": "debriefFA21/debrief21",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {

@@ -1,0 +1,58 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Lecture Videos">
+<iframe id="kmsembed-1_u3wg91nz" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_u3wg91nz/uiConfId/26883701/pbc/178650472" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+<iframe id="kmsembed-1_im6l14n0" style="width:25vh" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_im6l14n0/uiConfId/26883701/pbc/178650472" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Kaltura Player"></iframe>
+</pl-hint>
+<pl-hint hint-name="Why Do We Need Multi-Core Processors?">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/multicore_motivation.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Threads and Shared Memory (FOCUS HERE)">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/shared_memory.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Cache Coherence and the MSI Protocol (We'll go over this in class)">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_coherence/msi.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+<p>Two processors, P1 and P2, each have a private write-back, write-allocate cache. The caches are connected to main memory by a shared bus, and there is <b>no</b> cache coherence protocol. {{{params.initial}}} Assume no blocks are evicted.</p>
+
+<pl-overlay width="520" height="290">
+  <pl-background>
+    <img src="{{options.client_files_question_url}}/processors_bg.png" width="520" height="290" alt="Diagram of two processors with private caches and main memory on a shared bus">
+  </pl-background>
+  <pl-location left="130" top="46"><span style="font-size:20px; font-weight:bold;">P1</span></pl-location>
+  <pl-location left="390" top="46"><span style="font-size:20px; font-weight:bold;">P2</span></pl-location>
+  <pl-location left="74" top="108"><span style="font-size:16px; color:#555; white-space:nowrap;">cache</span></pl-location>
+  <pl-location left="334" top="108"><span style="font-size:16px; color:#555; white-space:nowrap;">cache</span></pl-location>
+  <pl-location left="130" top="136"><span style="font-size:17px; color:#888; font-style:italic; white-space:nowrap;">empty</span></pl-location>
+  <pl-location left="390" top="136"><span style="font-size:17px; color:#888; font-style:italic; white-space:nowrap;">empty</span></pl-location>
+  <pl-location left="64" top="222"><span style="font-size:14px; color:#555; white-space:nowrap;">shared bus</span></pl-location>
+  <pl-location left="260" top="237"><span style="font-size:16px; color:#555; white-space:nowrap;">main memory</span></pl-location>
+  <pl-location left="260" top="263"><span style="font-size:19px; font-weight:bold; font-family:Consolas, 'DejaVu Sans Mono', monospace; white-space:pre;">{{params.mem_text}}</span></pl-location>
+</pl-overlay>
+
+<p>The processors perform the following memory operations, in order:</p>
+
+<table class="table table-bordered table-sm" style="width:auto;">
+<tr><th>#</th><th>P1</th><th>P2</th></tr>
+{{{params.ops_table}}}
+</table>
+
+<p>Do the processors' caches become <b>incoherent</b>? That is, at any point, do both caches hold a copy of the same variable with different values?</p>
+</pl-question-panel>
+
+<pl-multiple-choice answers-name="incoherent" weight="1" fixed-order="true" hide-letter-keys="true">
+  <pl-answer correct="{{params.yes}}">Yes, the caches become incoherent</pl-answer>
+  <pl-answer correct="{{params.no}}">No, the caches stay coherent</pl-answer>
+</pl-multiple-choice>
+
+<pl-answer-panel>
+<p>{{{params.summary}}}</p>
+<p>The contents of each cache and of main memory after each operation:</p>
+<table class="table table-bordered table-sm" style="width:auto;">
+<tr><th>#</th><th>Operation</th><th>P1's cache</th><th>P2's cache</th><th>Main memory</th><th></th></tr>
+{{{params.trace_table}}}
+</table>
+<p>With write-back caches, a store only updates the storing processor's cache. Any other copy of that variable, in the other cache or in main memory, keeps the old value. The caches become incoherent when one processor stores to a variable and the other processor has, or later gets, its own copy of that variable.</p>
+</pl-answer-panel>

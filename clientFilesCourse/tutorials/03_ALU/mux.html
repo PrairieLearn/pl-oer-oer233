@@ -4,7 +4,7 @@
 <div class="container">
   <div class="row">
     <div class="col-sm-6">
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/muxes.png" width="300" inline=true></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/muxes.png" width="300" inline=true alt="Circuit diagrams of a 4-to-1 and 8-to-1 multiplexers"></pl-figure>
 <br>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4:1 MUX &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8:1 MUX</p>
     </div>
@@ -111,7 +111,7 @@
 
 <p>When performing operations like bitwise logical operations or other multi-bit operations, we may want to perform the same operation on every wire in the bus. For example, in the image below we are using a single selection input bit for multiple MUXes so that they either choose all of the <code>a</code> inputs or all of the <code>b</code> inputs (and never mix and match). This is fine to draw for a 2-bit signal but painful to draw for signals with more bits, so we use a shorthand like on the right where we show whole buses going into a single MUX. While the schematic shows only one MUX, in reality our circuit will have N MUXes. We call this a N-bit wide MUX. Whenever we use this shorthand with gates or MUXes, we are indicating that we are performing the same operation to every bit-slice in the bus.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/multibit_mux.png" inline=true></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/multibit_mux.png" inline=true alt="Circuit diagrams for multiplexers with multi-bit inputs"></pl-figure>
 
 
 

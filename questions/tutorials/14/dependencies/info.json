@@ -1,0 +1,14 @@
+{
+  "uuid": "b47c4ae8-d571-4c8c-8dc0-3f01cb7dcd03",
+  "title": "Identifying Dependencies",
+  "topic": "Pipeline",
+  "type": "v3",
+  "tags": ["tag", "license:CC-BY-NC-4.0"],
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "hlwang3@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

@@ -6,6 +6,7 @@
 <ol>
 <li>First, each character in the message is encoded in 1 byte (8 bits) according to its <a href="http://www.asciitable.com">ASCII code</a>. For encoding/decoding purposes, the length of the message must be a multiple of 8 bytes.  The length of the message must be provided to the encoder/decoder along with the message itself.</li>
 <li>Each group of 8 bytes is encoded/decoded independently.</li>
+<li>The encoding and decoding algorithms are the same algorithm (i.e., run the algorithm on a message once to encode it, run the algorithm on the encoded message to decode it).</li>
 <li>Within each group of 8 bytes, we're going to "reflect" the bits, so that the bits of the $i$th byte of the input becomes the $i$th bit of each of the 8 bytes of the output, with the LSB of the $i$th byte becoming the $i$th bit of the 0th byte of the group.  (Alternatively, you could view this as  least significant bits (LSbs) of each group of 8 input bytes containing the bits of the first character of the group of 8 output bytes, the second LSbs containing the bits of the second character, ..., the most significant bits (MSbs) of the 8 characters containing the bits of the 8th character.)</li>
 </ol>
 

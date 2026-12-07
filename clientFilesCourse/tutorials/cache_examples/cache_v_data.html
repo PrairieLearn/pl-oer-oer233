@@ -3,10 +3,10 @@
 
 <pl-code language="c++">
 #define N 1000
-char A[N]; // A and B filled in elsewhere
+char A[N]; // A filled in elsewhere
 int total = 0;
 for (int i = 0; i < N; ++i) { // Loop 1
-  for (int j = 0; j < N; ++j) { // Loop 2
+  for (int j = 0; j < 8; ++j) { // Loop 2
     total += A[j];
   }
 }
@@ -61,95 +61,95 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td colspan="2">Step 6 (if you want): Use the information above to visualize the cache.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 2 sets that we illustrate as 2 rows labeled with the 1-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 2 sets that we illustrate as 2 rows labeled with the 1-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 4 sets that we illustrate as 4 rows labeled with the 2-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">There are 2B per block, that we illustrate as 2 columns labeled with the 1-bit block offset. There are 4 sets that we illustrate as 4 rows labeled with the 2-bit set index. Tags indicating which addresses is stored in each index are indicated on the right.<br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell">00</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">01</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">10</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
         </div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">11</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
 </div></td>
         </tr>
@@ -428,95 +428,95 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td colspan="2">Step 9: Determine whether the next memory access is a hit or miss. Using the last cache visualization, see if the data you want is in the cache. If the data is in the cache, the next memory access is a hit. Hurray! You are done with that access. If the data you want is not in the cache, that memory access is a miss. Bring an entire cache block of data into the cache, using the memory access&rsquo;s index and offset mapping. Be sure to consider the size of the data elements. Note, on your first memory access, you may assume that the cache is initially full of garbage values (a.k.a., empty). <strong>Repeat Step 9 for all remaining accesses</strong></td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
 </div></td>
-            <td style="vertical-align:top;">A[0] maps to index 10, offset 0. It's tag (0x024B) is not stored in index 10, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[0] maps to index 10, offset 0. It's tag (0x024B) is not stored in index 10, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell">00</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">01</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">10</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
         </div>
-        <div class="cell">11</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">11</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
 </div></td>
         </tr>
@@ -525,95 +525,95 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[1] maps to index 10, offset 1. It's tag (0x024B) is not stored in index 10, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not stored in index 1, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not stored in index 1, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
 </div></td>
-            <td style="vertical-align:top;">A[2] maps to index 11, offset 0. It's tag (0x024B) is not stored in index 11, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[2] maps to index 11, offset 0. It's tag (0x024B) is not stored in index 11, so it is a miss. Bring A[2]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell">00</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">01</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">10</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
         </div>
-        <div class="cell">11</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">11</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
 </div></td>
         </tr>
@@ -622,95 +622,95 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[3] maps to index 11, offset 1. It's tag (0x024B), is in index 11, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not stored in index 0, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not stored in index 0, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
 </div></td>
-            <td style="vertical-align:top;">A[4] maps to index 00, offset 0. It's tag (0x024C) is not in index 00, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[4] maps to index 00, offset 0. It's tag (0x024C) is not in index 00, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x024C</code></div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell">00</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x024C</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">?</div>
-        <div class="blck">?</div>
-        <div class="cell"><code>0x????</code></div>
+        <div class="cachecell">01</div>
+        <div class="cacheblck">?</div>
+        <div class="cacheblck">?</div>
+        <div class="cachecell"><code>0x????</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">10</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
         </div>
-        <div class="cell">11</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">11</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
 </div></td>
         </tr>
@@ -719,95 +719,95 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[5] maps to index 00, offset 1. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[6]</div>
+        <div class="cacheblck">A[7]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
 </div></td>
-            <td style="vertical-align:top;">A[6] maps to index 01, offset 0. It's tag (0x024C) is not in index 01, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[6] maps to index 01, offset 0. It's tag (0x024C) is not in index 01, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell">00</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x024C</code></div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell">00</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x024C</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">01</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="cell"><code>0x024C</code></div>
+        <div class="cachecell">01</div>
+        <div class="cacheblck">A[6]</div>
+        <div class="cacheblck">A[7]</div>
+        <div class="cachecell"><code>0x024C</code></div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">10</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">10</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
         </div>
-        <div class="cell">11</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x024B</code></div>
+        <div class="cachecell">11</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x024B</code></div>
     </div>
 </div></td>
         </tr>
@@ -822,42 +822,42 @@ for (int i = 0; i < N; ++i) { // Loop 1
           <td colspan="2">The code now starts traversing the code again. Pay attention to how the misses and hits change (or stay the same) even though we are accessing the same data again.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[0] maps to index 0, offset 0. It's tag (0x0497) is not in index 0, so it is a miss. Bring A[0]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[6]</div>
+        <div class="cacheblck">A[7]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
 </div></td>
             <td style="vertical-align:top;">A[0] maps to index 10, offset 0. It's tag (0x024B) is in index 10, so it is a hit. Hurray! Cache looks the same.</td>
@@ -867,42 +867,42 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[1] maps to index 10, offset 1. It's tag (0x024B) is in index 10, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not in index 1. Bring A[2]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[2] maps to index 1, offset 0. It's tag (0x0497) is not in index 1. Bring A[2]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[0]</div>
-        <div class="blck">A[1]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[0]</div>
+        <div class="cacheblck">A[1]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
 </div></td>
             <td style="vertical-align:top;">A[2] maps to index 11, offset 0. It's tag (0x024B) is in index 11, so it is a hit. Hurray! Cache looks the same</td>
@@ -912,42 +912,42 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[3] maps to index 11, offset 1. It's tag (0x024B) is in index 11, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[4] maps to index 0, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[4]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[2]</div>
-        <div class="blck">A[3]</div>
-        <div class="cell"><code>0x0497</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[2]</div>
+        <div class="cacheblck">A[3]</div>
+        <div class="cachecell"><code>0x0497</code></div>
     </div>
 </div></td>
             <td style="vertical-align:top;">A[4] maps to index 00, offset 0. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
@@ -957,42 +957,42 @@ for (int i = 0; i < N; ++i) { // Loop 1
             <td>A[5] maps to index 00, offset 1. It's tag (0x024C) is in index 00, so it is a hit. Hurray! Cache looks the same.</td>
         </tr>
         <tr>
-            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="tabl">
-    <div class="headerrow">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell"><strong>block</strong></div>
-        <div class="cell"><strong>offset</strong></div>
-        <div class="cell"></div>
+            <td style="vertical-align:top;">A[6] maps to index 1, offset 0. It's tag (0x0498) is not in index 1, so it is a miss. Bring A[6]'s entire cache block into the cache <br><div class="cachetabl">
+    <div class="cacheheaderrow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell"><strong>block</strong></div>
+        <div class="cachecell"><strong>offset</strong></div>
+        <div class="cachecell"></div>
     </div>
-    <div class="row">
-        <div class="cell"></div>
-        <div class="cell"></div>
-        <div class="cell">0</div>
-        <div class="cell">1</div>
-        <div class="cell">tag</div>
+    <div class="cacherow">
+        <div class="cachecell"></div>
+        <div class="cachecell"></div>
+        <div class="cachecell">0</div>
+        <div class="cachecell">1</div>
+        <div class="cachecell">tag</div>
     </div>
-    <div class="row">
-        <div class="cell">
+    <div class="cacherow">
+        <div class="cachecell">
           <div id="rotate-text">
             <strong>index</strong>
           </div>
         </div>
-        <div class="cell">0</div>
-        <div class="blck">A[4]</div>
-        <div class="blck">A[5]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">0</div>
+        <div class="cacheblck">A[4]</div>
+        <div class="cacheblck">A[5]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
-    <div class="row">
+    <div class="cacherow">
         <div style="width:10px;border:None;display:table-cell;vertical-align:left;">
           <div id="rotate-text">
             <strong>set</strong>
           </div>
         </div>
-        <div class="cell">1</div>
-        <div class="blck">A[6]</div>
-        <div class="blck">A[7]</div>
-        <div class="cell"><code>0x0498</code></div>
+        <div class="cachecell">1</div>
+        <div class="cacheblck">A[6]</div>
+        <div class="cacheblck">A[7]</div>
+        <div class="cachecell"><code>0x0498</code></div>
     </div>
 </div></td>
             <td style="vertical-align:top;">A[6] maps to index 01, offset 0. It's tag (0x024C) is in index 01, so it is a hit. Hurray! Cache looks the same.</td>
@@ -1144,25 +1144,25 @@ for (int i = 0; i < N; ++i) { // Loop 1
      transform: rotate(270deg);
   }
 
-  .tabl {
+  .cachetabl {
     display:table;text-align:center; 
     margin: 0 auto;
   }
-  .headerrow {
+  .cacheheaderrow {
     height:15;
     display:table-row
   }
-  .row {
+  .cacherow {
     height:50px;
     display:table-row
   }
-  .cell {
+  .cachecell {
     width:33px;
     border:None;
     display:table-cell;
     vertical-align:middle;
   }
-  .blck {
+  .cacheblck {
     width:50px;
     border:1px solid black;
     display:table-cell;

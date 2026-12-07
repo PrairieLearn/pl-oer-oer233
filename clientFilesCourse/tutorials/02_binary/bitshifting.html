@@ -4,7 +4,7 @@
 <h4>Left Shift</h4>
 <p>Shifting to the left one bit can be interpreted as multiplying a number by 2<sup>1</sup>. Shifting to the left by S bits can be interpreted as multiplying a number by 2, S times (i.e., *2<sup>S</sup>). Regardless of whether we are dealing with N-bit unsigned binary or N-bit two's complement representation, multiplying by 2, can be performed by inserting a 0 into the least significant bit position and moving all other bits to the left. In the bit shift examples below, we determine overflow by whether the interpretation of the bits aligns with multiplication by 2.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/shift_left-1.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/shift_left-1.png" alt="Signed and unsigned left shift"></pl-figure>
 
 <h4>Right Shift</h4>
 <p>Shifting to the right one bit can be interpreted as dividing a number by 2<sup>1</sup>. Shifting to the right by S bits can be interpreted as dividing a number by 2, S times (i.e., /2<sup>S</sup>). Shifting to the right is treated differently for N-bit unsigned binary and N-bit two's complement representation. In N-bit unsigned binary representation, we always insert a 0 into the most significant bit position and move all other bits to the right, because zero extending a N-bit unsigned binary number does not change its value. This type of right shift is also called a logical right shift.</p>
@@ -12,4 +12,4 @@
 <p>
 In all examples below, overflow never happens because each operation can be reasonably interpreted as division by 2 using integer division that rounds down to the nearest integer. Note: When a number is negative, rounding down to the nearest integer will look like rounding up (e.g., -1/2 round down = -1).</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/right_shift-1.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/right_shift-1.png" alt="Signed and unsigned right shift"></pl-figure>

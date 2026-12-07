@@ -133,7 +133,7 @@
 <p>Let's dive into each of the components of the game. We recommend you read this entire manual so that you're prepared to write working code for your bot.</p>
 <h2 id="map">1.1 The Map</h2>
 <p>You'll see the map when you run QtSpimbot. It looks like this.</p>
-<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/maponly_tournament_FA25.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/maponly_tournament_FA25.png" alt="SPIMbot map: a grass field with a wooden playpen in the center, flowers, many bunnies, and a red bot near the bottom. The status bar below shows Weight: 0, Score: 0, and 10 carrots."></pl-figure>
 <p>Here's what you should know:</p>
 <ul>
     <li>The map is a <strong>300x300</strong> grid of <strong>pixels</strong></li>
@@ -145,7 +145,7 @@
 </ul>
 <h2 id="hud">1.2 The HUD</h2>
 <p>The HUD is displayed directly below the map and contains information about each player. The image below labels each component.</p>
-<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/hud_FA25.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/hud_FA25.png" alt="SPIMbot HUD showing Weight: 0, Score: 0, and a carrot icon with 10"></pl-figure>
 <p>Here's what each field means:</p>
 <ul>
     <li><strong>Weight:</strong> amount of weight the bot is carrying. Limit is <storng>100 Zentners</storng> </li>
@@ -373,7 +373,7 @@
 <p>In the SPIM Universe, positions are given in pixels. Pixels start in the upper left at <code>(x=0,y=0)</code> and end in the bottom right at <code>(x=300,y=300)</code>. Just as with the Cartesian plane, the <strong>x-coordinate increases</strong> as you go to the <strong>right</strong>. However, unlike the Cartesian plane, the <strong>y-coordinate increases</strong> as you go <strong>down</strong>. This is the convention for computer graphics, so we're sticking with it.</p>
 <p>An angle of 0° is parallel to the positive x-axis. As the angle moves clockwise, it increases. When the angle is parallel to the positive y-axis (pointing <strong>down</strong>), it's at 90°.</p>
 <!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/3110425/preview" alt="Diagram of coordinate space" width="534" height="440" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/3110425" data-api-returntype="File"></p> -->
-<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/graphics_coordinates.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" width="330" height="330" file-name="spimbot/images/graphics_coordinates.png" alt="Coordinate system with the origin (0, 0) at the top left, the x-axis increasing to the right, and the y-axis increasing downward. A line from the origin to the point P(11, 9) makes an angle theta measured clockwise from the positive x-axis."></pl-figure>
 <p>When we describe the position of a SPIMBot, we refer to the coordinates of its center. The bot is just a circle with a radius of 3 pixels centered around a given point. It has a little stem pointing off in one direction to indicate which way the bot is facing.</p>
 <p>Your bot's velocity is measured in units of pixels/10,000 cycles. This means that at maximum speed (±10), the bot moves at a speed of 1 pixel per 1000 cycles, or 1 tile (8 pixels) per 8000 cycles.</p>
 <p>The SPIMBot has no inertia and does not quite obey the laws of real-world physics. This means that you can rotate your bot instantly by using the <code>ANGLE</code> and <code>ANGLE_CONTROL</code> commands, and it can accelerate to a given speed instantaneously using the <code>VELOCITY</code> command.</p>
@@ -385,7 +385,7 @@
 <p>If you use <code>-bot0</code>, your bot will play as <strong>Bot 0</strong>. If you use <code>-bot1</code>, your bot will play as <strong>Bot 1</strong>. Again, it is important that your code works for bot 0 <strong>and</strong> bot 1, because you will be randomly assigned one or the other during each round of the tournament.</p>
 <p>Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labelled.</p>
 <!-- <p><img src="https://canvas.illinois.edu/courses/18018/files/4135988/preview" alt="QtSpim window" width="430" height="343" data-api-endpoint="https://canvas.illinois.edu/api/v1/courses/18018/files/4135988" data-api-returntype="File"></p> -->
-<pl-figure directory="clientFilesCourse" width="600" height="600" file-name="spimbot/images/QtSpimLabelled.png"></pl-figure>
+<pl-figure directory="clientFilesCourse" width="600" height="600" file-name="spimbot/images/QtSpimLabelled.png" alt="QtSpim window with labels: the Start simulation button in the toolbar, the Data tab, which shows memory contents (anything in .data), and the Text panel, which shows your code (right-click a line to set a breakpoint). The left panel shows the integer registers."></pl-figure>
 <p>To enable lots of useful debug information to be printed to the command line, telling you what's going on in the game, you can use the <code>-debug</code> flag. You can also use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.</p>
 <p>In addition, QtSpimbot includes two arguments (<code>-maponly</code> and <code>-run</code>) to facilitate rapidly evaluating whether your program is robust under a variety of initial conditions (these options are most useful once your program is debugged).</p>
 <p>During the tournament, we'll run with the following parameters: <code>-maponly</code> <code>-run</code> <code>-tournament</code> <code>-exit_when_done</code></p>

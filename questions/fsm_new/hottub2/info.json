@@ -1,6 +1,6 @@
 {
   "uuid": "1b55c5cf-f9bf-4a47-afc1-7153388faf01",
-  "title": "Finite State Machine (Hot Tub) - New",
+  "title": "Finite State Machine (Hot Tub)",
   "type": "v3",
   "singleVariant": true,
   "topic": "Finite State Machine",
@@ -11,7 +11,6 @@
   "sharePublicly": true,
   "authors": [
     "https://orcid.org/0000-0002-9501-2295",
-    "zilles@illinois.edu",
-    "glherman@illinois.edu"
+    "zilles@illinois.edu"
   ]
 }

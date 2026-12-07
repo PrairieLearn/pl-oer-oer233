@@ -1,1 +1,51 @@
 <h1>Handling Interrupts and Exceptions</h1>
+<p>An interrupt handler is just an assembly code instruction, except that it is called by the hardware (i.e., CP0) rather than by the assembly code. It is also unique because it is a function that is run as part of the kernel (i.e., the operating system) rather than the user.</p>
+
+<div class="alert alert-info">
+<p>Up until now, we have not distinguished between the user and the kernel.</p>
+
+<p><b>User</b> programs are the types of programs that you have written up until now. User programs are generally written without a knowledge of the underlying architecture and have limited permissions for access to the hardware and system memory.</p>
+
+<p><b>Kernel</b> programs are responsible for making sure that user programs run. Kernel programs do things like call the main function of a user program, allocate/deallocate memory, or handle interrupts. Kernel programs generally have more permissions to modify aspects of the processor and system memory than user programs do.</p>
+
+<p>The limited permissions for user programs keep their errors contained (i.e., don't crash the whole computer). The unrestricted permissions of kernel programs mean that their errors can be catastrophic (i.e., crash the system).</p>
+</div>
+
+<h1>Interrupt handler control flow</h1>
+<h3>Step 1: Hardware determines if an interrupt or exception needs to be handled</h3>
+<p>CP0's Status and Cause registers are used to determine whether the interrupt handler should be called. We can build one circuit to determine if an interrupt has happened and another circuit to determine if an exception has occured. Note: an interrupt and an exception can both be flagged at the same time but exceptions will always have priority when the interrupt handler begins running.</p>
+
+<p>We determine whether an interrupt has happened by bitwise ANDing the device permissions in the Status register with the device interrupt flags in the Cause register. We OR the outputs of the bitwise ANDing to see if any device is both permitted to interrupt and wishes to interrupt (i.e., if this is true for any of the devices, then an interrupt might be possible). Finally, we AND the output of the OR gate with the global interrupt permission. If interrupts are globally permitted and any individual device is permitted and trying to interrupt, then an interrupt occurs.</p>
+
+<p>We determine whether an exception has happened if the Cause register's 5-bit exception field is not all 0s. We OR the bits of the exception field together because if any of the bits are 1, then we know that an exception has occured.</p>
+
+<pl-figure file-name="tutorials/13_interrupts/cause_status_handling.png" directory="clientFilesCourse" alt="Circuit diagram of circuits that determine whether an interrupt or exception has occured"></pl-figure>
+
+<h3>Step 2: Interrupt/exception flags call the interrupt handler function</h3>
+<p>Like all functions, the interrupt handler is stored beginning at an address in the instruction memory. We jump to this address when we call the function (e.g., <code>PC=JumpAddress</code> in <code>jal</code>). When we jump to the address of the function, we also want to remember the address of the instruction we want to return to when the function finishes executing (e.g., <code>R[31] = PC+4</code> in <code>jal</code>. In assembly, we use the <code>jal</code> instruction to implement both of these behaviors.</p>
+
+<p>For the interrupt handler, hardware needs to call the function, so we can't use <code>jal</code>. To make this work, we require the interrupt handler function to be stored starting at address <code>0x80000180</code>. This requirement lets us physically wire the address <code>0x80000180</code> into CP0. We can send this address to PC (i.e., <code>PC=0x80000180</code>) by adding a new mux that is controlled by the interrupt and exception flags. If the interrupt or exception flags are 1, then this mux will choose the hardwired jump address to jump to the interrupt handler.</p>
+
+<p>To replicate the "and link" part of the <code>jal</code> instruction, we use EPC rather the <code>R[31]</code>. If an interrupt happens, we want to return to either PC+4 or the target of one of our branches (i.e., <code>nextPC</code>). If an exception happens, we want to store the address of the instruction that caused the error (i.e., <code>PC</code>). We use a mux that chooses <code>PC</code> when there is an exception and <code>nextPC</code> when there is not one. Whichever value is chosen is then stored into EPC so we know where to return to after our interrupt handler is done.</p>
+
+<pl-figure file-name="tutorials/13_interrupts/hardware_jal.png" directory="clientFilesCourse" alt="Circuit diagram of datapath that jumps to interrupt handler and saves the return address in EPC"></pl-figure>
+
+<h3>Step 3: Interrupt handler runs and calling conventions</h3>
+<p>Once the interrupt handler is called by the hardware, the processor switches to kernel mode. The interrupt handler program runs on the main processor just like a user program but with stricter rules and more permissions. For example, the interrupt handler must treat all registers, except <code>$k0</code> and <code>$k1</code> as callee save registers (i.e., like <code>$s</code> registers). We will discuss this more during class. The interrupt handler is essentially a large switch statement that first determines if it should handle an interrupt or an exception. It then determines which exception occurred or which device is interrupting the processor. It then runs the handler for the identified exception or interrupt. We will provide examples of what these handlers look like in class.</p>
+
+<h3>Step 4: The interrupt handler returns</h3>
+<p>We cannot use <code>jr $ra</code> to return from the interrupt handler, because our return address is in the EPC. Instead we use a new instruction <code>eret</code> (<b>E</b>xception <b>RET</b>urn) that stores <code>EPC</code> in <code>PC</code> (i.e., <code>PC = EPC</code>). <code>eret</code> can be implemented by adding a mux in front of the PC register that selects EPC when <code>eret</code> instruction is executing.
+
+<pl-figure file-name="tutorials/13_interrupts/eret_datapath.png" directory="clientFilesCourse" alt="Datapath for eret instruction to store EPC in PC"></pl-figure>
+
+<h3>Example of an interrupt handler fixing an exception</h3>
+<p>Sometimes an ISA like MIPS will be updated to add new assembly instructions to make the ISA faster or more powerful. If this happens, newer MIPS assembly programs running on older hardware might trigger a reserved instruction exception. In this situation, the interrupt handler for this exception could fully simulate what the new instruction was trying to do by implementing the new instruction as a function in the kernel before returning control back to the user program. The program flow might look something like the following</p>
+
+<ol>
+	<li>User program triggers a reserved instruction exception</li>
+	<li>CP0 calls the interrupt handler</li>
+	<li>The interrupt handler recognizes that the opcode is part of the updated ISA</li>
+	<li>The interrupt handler calls a function to simulate the new instruction using instructions available on the old version of the ISA</li>
+	<li>The interrupt handler updates EPC so that the intended next instruction of the user program is run</li>
+	<li>The interrupt handler returns control to the user program (i.e., copies updated EPC back to PC)</li>
+</ol>

@@ -1,0 +1,12 @@
+{
+    "uuid": "cb92ea6e-4fb4-48a9-abac-d04ca3070b50",
+    "title": "Array miss rate comparison",
+    "type": "v3",
+    "topic": "Documentation",
+    "tags": ["license:CC-BY-NC-4.0"],
+    "singleVariant": true,
+    "gradingMethod": "Manual",
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

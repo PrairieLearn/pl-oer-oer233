@@ -1,13 +1,14 @@
 <h3>Data Dependencies</h3>
 
-<p>In the context of pipelining, a data dependency is any write to a register that is (eventually) followed by a read from that same register. For example, in the following code there is a dependency for <code>$t0</code> between lines 1 and 3 and lines 1 and 4. Likewise, there is a dependency for <code>$t3</code> between lines 2 and 3.</p>
+<p>In the context of pipelining, a data dependency is any write to a register that is (eventually) followed by a read from that same register. For example, in the following code there is a dependency for <code>$t0</code> between lines 1 and 3 and lines 1 and 4. Likewise, there is a dependency for <code>$t3</code> between lines 2 and 3. We can indicate dependencies by adding arrows that originate at the write and terminate at the read.</p>
 
-<pl-code language="bash" show-line-numbers="true">
+<div id="dep-ex" style="position: relative; display: inline-block;">
+    <pl-code language="bash" show-line-numbers="true">
 add $t0, $t1, $t2  # writes to $t0, reads from $t1 and $t2
 add $t3, $t2, $t2  # writes to $t3, reads from $t2
 add $t4, $t0, $t3  # writes to $t4, reads from $t0 and $t3
-add $t5, $t0, $t0  # writes to $t5, reads from $t0
-</pl-code>
+add $t5, $t0, $t0  # writes to $t5, reads from $t0</pl-code>
+</div>
 
 <p>A few instructions often cause problems for students when identifying dependencies because of their unusual instruction formats. Pay close attention to which registers are written to and which registers are read from for load, store, and branch instructions.</p>
 
@@ -32,12 +33,14 @@ sw  $t0, 0($t2)         # reads from $t1 and $t2
 <h3>Data Hazards</h3>
 <p>A data hazard is a data dependency that can result in an incorrect computation after we add pipelining to the datapath. Consider the following code snippet where the registers have the following values: <code>$t0</code> stores 20, <code>$t1</code> stores 21, <code>$t2</code> stores 22, <code>$t3</code> stores 23.</p>
 
+<div id="hazard-ex" style="position: relative; display: inline-block;">
 <pl-code language="bash" show-line-numbers="true">
 add $t0, $t1, $t1  # Should write 42 to $t0 (21+21)
 add $t2, $t1, $t1  # Should write 42 to $t2 (21+21) 
 add $t3, $t2, $t1  # Should write 63 to $t3 (42+21) but won't because of a data hazard
 add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency resolves in time
 </pl-code>
+</div>
 
 <p><b>Cycle 1</b></p>
 <p>Our first <code>add</code> instruction is getting fetched from the instruction memory, but we don't know yet what instruction it is because we won't have time to decode it before the clock cycle is done.</p>
@@ -100,3 +103,249 @@ add $t0, $t0, $t0  # Should write 84 to $t0 (42+42) because data dependency reso
 </ul>
 
 <pl-figure file-name="tutorials/14_pipelines/cycle6_noforwarding.png" directory="clientFilesCourse" alt="schematic depiction of pipelined datapath described in the bulleted list for cycle 6"></pl-figure>
+
+<h3>Pipelining Table</h3>
+<p>We can summarize the operation of the pipeline with a table like the following. The data dependency between <code>add $t2, $t1, $t1</code> and <code>add $t3, $t2, $t1</code> needed to be resolved by the 4th cycle (the decode stage), but the writeback for <code>add $t2, $t1, $t1</code> does not happen until the 6th cycle, requiring data to flow backward in time. The data dependency between <code>add $t0, $t1, $t1</code> and <code>add $t0, $t0, $t0</code> needed to be resolved by the 5th cycle. Because the writeback for <code>add $t0, $t1, $t1</code> was happening during the 5th cycle, the dependency can resolve and no data hazard is created (the data can flow straight down or forward in time).</p>
+
+<div id="hazard-table">
+<table class="table table-sm table-bordered table-condensed mx-auto w-auto"><tbody>
+  <tr>
+    <td>Cycle</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td><code>add $t0, $t1, $t1</code></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td id="dep-p">Writeback</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t2, $t1, $t1</code></td>
+    <td></td>
+    <td>Fetch</td>
+    <td>Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td id="haz-p">Writeback</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t3, $t2, $t1</code></td>
+    <td></td>
+    <td></td>
+    <td>Fetch</td>
+    <td id="haz-c">Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>add $t0, $t0, $t0</code></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Fetch</td>
+    <td id="dep-c">Decode</td>
+    <td>Execute</td>
+    <td>Memory</td>
+    <td>Writeback</td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+
+<script>
+function addArrowOverlay(containerId, arrows) {
+    const container = document.getElementById(containerId);
+    const codeBlock = container.querySelector(".pl-code");
+
+    if (!codeBlock) return;
+
+    codeBlock.style.position = "relative";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.style.position = "absolute";
+    svg.style.top = "0";
+    svg.style.left = "0";
+    svg.style.width = "100%";
+    svg.style.height = "100%";
+    svg.style.pointerEvents = "none";
+
+    svg.innerHTML = `
+        <defs>
+            <marker
+                id="${containerId}-arrowhead"
+                markerWidth="3"
+                markerHeight="3"
+                refX="2.5"
+                refY="1.5"
+                orient="auto">
+                <path d="M0,0 L3,1.5 L0,3 Z" fill="red"/>
+            </marker>
+        </defs>
+    `;
+
+    codeBlock.appendChild(svg);
+
+    arrows.forEach(([x1, y1, x2, y2]) => {
+        drawArrow(svg, containerId, x1, y1, x2, y2);
+    });
+}
+
+function drawArrow(svg, containerId, x1, y1, x2, y2) {
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    const line = document.createElementNS(svgNS, "line");
+
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+
+    line.setAttribute("stroke", "red");
+    line.setAttribute("stroke-width", "2");
+    line.setAttribute(
+        "marker-end",
+        `url(#${containerId}-arrowhead)`
+    );
+
+    svg.appendChild(line);
+}
+
+window.addEventListener("load", () => {
+    addArrowOverlay("dep-ex", [
+        [115, 38, 170, 50],
+        [115, 20, 135, 50],
+        [115, 20, 135, 65],
+        [115, 20, 170, 65]
+    ]);
+
+    addArrowOverlay("hazard-ex", [
+        [115, 38, 135, 50],
+        [115, 20, 135, 65],
+        [115, 20, 170, 65]
+    ]);
+
+});
+</script>
+
+<script>
+function addTableArrows(containerId, arrows) {
+
+    const container = document.getElementById(containerId);
+
+    if (!container) return;
+
+    container.style.position = "relative";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.style.position = "absolute";
+    svg.style.left = "0";
+    svg.style.top = "0";
+    svg.style.width = "100%";
+    svg.style.height = "100%";
+    svg.style.pointerEvents = "none";
+    svg.style.overflow = "visible";
+
+    container.appendChild(svg);
+
+    const containerRect = container.getBoundingClientRect();
+
+    arrows.forEach(([startId, endId, color = "red"], index) => {
+
+        const markerId = `${containerId}-arrowhead-${index}`;
+
+        const defs = document.createElementNS(svgNS, "defs");
+
+        defs.innerHTML = `
+            <marker
+                id="${markerId}"
+                markerWidth="3"
+                markerHeight="3"
+                refX="2.5"
+                refY="1.5"
+                orient="auto">
+                <path
+                    d="M0,0 L3,1.5 L0,3 Z"
+                    fill="${color}" />
+            </marker>
+        `;
+
+        svg.appendChild(defs);
+
+        const start = document.getElementById(startId);
+        const end = document.getElementById(endId);
+
+        if (!start || !end) return;
+
+        const startRect = start.getBoundingClientRect();
+        const endRect = end.getBoundingClientRect();
+
+        const x1 =
+            startRect.left -
+            containerRect.left +
+            startRect.width / 2;
+
+        const y1 =
+            startRect.top -
+            containerRect.top +
+            startRect.height / 2;
+
+        const x2 =
+            endRect.left -
+            containerRect.left +
+            endRect.width / 2;
+
+        const y2 =
+            endRect.top -
+            containerRect.top +
+            endRect.height / 2;
+
+        const line = document.createElementNS(svgNS, "line");
+
+        line.setAttribute("x1", x1);
+        line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2);
+        line.setAttribute("y2", y2);
+
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", "2");
+
+        line.setAttribute(
+            "marker-end",
+            `url(#${markerId})`
+        );
+
+        svg.appendChild(line);
+    });
+}
+
+window.addEventListener("load", () => {
+
+    addTableArrows("hazard-table", [
+        ["haz-p", "haz-c"],
+        ["dep-p", "dep-c", "green"]
+    ]);
+
+});
+</script>

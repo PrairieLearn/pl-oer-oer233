@@ -28,7 +28,7 @@
 <pl-hide-in-panel answer="true">
 <pl-overlay width="750" height="500" clip="false">
     <pl-background>
-      <pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+      <pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse" alt="Full MIPS datapath"></pl-figure>
     </pl-background>
     <pl-location left="200" top="50">
       <input type="checkbox" name="PC" value="PC" style="outline:1px solid #ff0000" {{feedback.checkedPC}}></input>
@@ -145,4 +145,8 @@
       <input type="checkbox" name="lbdata" value="lbdata" style="outline:1px solid #ff0000" {{correct_answers.lbdata}}></input>
     </pl-location>
 </pl-overlay>
+
+<p>
+  <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
+</p>
 </pl-answer-panel>

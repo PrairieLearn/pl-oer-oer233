@@ -4,7 +4,17 @@
 <pl-hint hint-name="Allowed Verilog Operators">
 <pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
 </pl-hint>
+<pl-hint hint-name="Verilog Reference Guide">
+  <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
 </pl-hidden-hints>
+
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
 <ol>
 <li>Understanding memory-mapped I/O in hardware</li>
 <li>Understanding interrupt handling in hardware</li>
@@ -38,7 +48,7 @@
 
 <p>The status "register" (coprocessor 0 register 12) controls which interrupts are enabled (Interrupt mask) and whether any are enabled at all (Interrupt enable). The status register is not built like a standard register as you will see by the end of this section. We're concerned with the following bits of the status register:</p>
 
-<p><pl-figure file-name="statusregister.png" width="400"></pl-figure></p>
+<p><pl-figure file-name="statusregister.png" width="400" alt="MIPS Status register layout: bits 15 to 8 are the interrupt mask, bit 1 is exception level, and bit 0 is interrupt enable. The other bits are unused."></pl-figure></p>
 
 <p>Each bit in the interrupt mask corresponds to disabling (if it's 0) or enabling (if it's 1) a particular type of interrupt; for us, bit 15 corresponds to the timer interrupt. The interrupt enable bit globally controls whether any interrupts are taken (i.e., if the global interrupt enable is 0, then all bits of the interrupt mask are treated as 0s). These bits can be set by the user's code executing the <code>mtc0</code> instruction.</p>
 
@@ -46,17 +56,17 @@
 
 <p>To enforce this, we'll actually construct the status "register" from two components: one 32-bit register to hold the bits which can be set by the user and a separate D flip flop to hold the exception level bit. We'll combine the outputs of the two components into a single <strong>bus</strong> according to the wiring diagram below:</p>
 
-<p><pl-figure file-name="statusbits.png" width="600"></pl-figure></p>
+<p><pl-figure file-name="statusbits.png" width="600" alt="Wiring of status_register: bits 31 to 16 are 0, bits 15 to 8 come from user_status[15] to user_status[8], bits 7 to 2 are 0, bit 1 is exception_level, and bit 0 is user_status[0]"></pl-figure></p>
 
 <h3>Cause "register"</h3>
 
 <p>The cause "register" (coprocessor 0 register 13) tells us which interrupt or exception occurred:</p>
 
-<p><pl-figure file-name="causeregister.png" width="400"></pl-figure></p>
+<p><pl-figure file-name="causeregister.png" width="400" alt="MIPS Cause register layout: bits 15 to 8 are pending interrupts and bits 6 to 2 are the exception code. The other bits are unused."></pl-figure></p>
 
 <p>Like the status "register", the cause "register" isn't implemented as a standard register. Instead, each of the pending interrupt bits is connected to the corresponding interrupt line; for us, bit 15 will be connected to the timer interrupt line. The exception code would be encoded from the incoming exception lines, but since we don't have any exceptions, we'll just hardcode the exception code bits to 0, forming the following <strong>bus</strong>:</p>
 
-<p><pl-figure file-name="causebits.png" width="600"></pl-figure></p>
+<p><pl-figure file-name="causebits.png" width="600" alt="Wiring of cause_register: bit 15 is TimerInterrupt and all other bits are 0"></pl-figure></p>
 
 <h3>EPC register</h3>
 
@@ -72,7 +82,7 @@
 
 <p>We can put all our components together to get a complete coprocessor 0 circuit:</p>
 
-<p><pl-figure file-name="cp0.png"></pl-figure></p>
+<p><pl-figure file-name="cp0.png" alt="Coprocessor 0 circuit with inputs wr_data, regnum, MTC0, next_pc, ERET, TimerInterrupt, clock, and reset. A decoder on regnum, enabled by MTC0, has outputs 12 and 14. Output 12 enables the 32-bit User status register, which loads wr_data and outputs user_status. The Exception level flip-flop has D = 1, is enabled by TakenInterrupt, is reset by reset OR ERET, and outputs exception_level. The 30-bit EPC register loads from a mux selected by TakenInterrupt that chooses wr_data[31:2] (input 0) or next_pc (input 1), and is enabled by decoder output 14 OR TakenInterrupt. The EPC value with 2'b0 appended is the EPC output and input 14 of a mux selected by regnum, whose other inputs are status_register (12) and cause_register (13), producing rd_data. TimerInterrupt drives cause_register[15]. TakenInterrupt = cause_register[15] AND status_register[15] AND (NOT status_register[1]) AND status_register[0]."></pl-figure></p>
 
 <p>It takes as input what coprocessor register number is being read or written, what data is being written to it, whther the current instruction is an <code>mtc0</code> or an <code>eret</code>, what the regular next <code>PC</code> would have been, whether a timer interrupt is being raised (from our timer circuit), and the <code>clock</code> and <code>reset</code> signals. It outputs whether an interrupt should be taken, the value of the coprocesor register being read, and the value of the EPC register.</p>
 

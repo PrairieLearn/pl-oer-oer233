@@ -2,7 +2,7 @@
   "uuid": "8513a5fc-a967-417f-a631-d9c19f3b2e02",
   "type": "Homework",
   "title": "Lab Spimbot (no extensions/late deadline)",
-  "module": "Week12",
+  "module": "Week14",
   "set": "Lab",
   "number": "14",
   "multipleInstance": false,
@@ -18,7 +18,8 @@
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -28,6 +29,10 @@
           "id": "lab_spimbot/sp26",
           "points": 100,
           "maxPoints": 100
+        },
+        {
+          "id": "Resources/spimbot_suppliment",
+          "autoPoints": 0
         }
       ]
     }

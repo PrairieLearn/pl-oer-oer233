@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Standalone MSI reference opened from the hints in questions/coherence/*.
+     The table is a copy of the one in tutorials/24_coherence/msi.html (and MSI_table.html). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MSI cache coherence protocol</title>
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.45; }
+  img { max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #bbb; padding: 0.4rem 0.6rem; vertical-align: top; text-align: left; }
+  th { background: #f2f2f2; }
+  code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f6f6f6; padding: 0 0.15rem; }
+</style>
+</head>
+<body>
+<h1>MSI cache coherence protocol</h1>
+<img src="MSI_FSM.png" width="800" alt="Diagram of the MSI protocol finite state machine">
+<p>The MSI state machine as a table:</p>
+<table class="table table-bordered table-sm" style="width:auto;">
+	<tr><th>State</th><th>Processor event input (this cache)</th><th>Snooped bus request (another cache)</th></tr>
+	<tr><td><b>Invalid (I)</b></td>
+		<td><code>load</code>: miss, go to <b>S</b>hared, send <code>GETS</code><br>
+			<code>store</code>: miss, go to <b>M</b>odified, send <code>GETX</code><br>
+			<code>evict</code>: stay <b>I</b>nvalid, no request</td>
+		<td><code>GETS</code>, <code>GETX</code>, <code>UPGRADE</code>: stay <b>I</b>nvalid (we have no copy, no action)</td></tr>
+	<tr><td><b>Shared (S)</b></td>
+		<td><code>load</code>: hit, stay <b>S</b>hared, no request<br>
+			<code>store</code>: hit, go to <b>M</b>odified, send <code>UPGRADE</code> <br>
+			<code>evict</code>: go to <b>I</b>nvalid (memory is up to date, no action)</td>
+		<td><code>GETS</code>: stay <b>S</b>hared (more readers are fine, no action)<br><code>GETX</code>, <code>UPGRADE</code>: go to <b>I</b>nvalid (someone else will write, no action)</td></tr>
+	<tr><td><b>Modified (M)</b></td>
+		<td><code>load</code>, <code>store</code>: hit, stay <b>M</b>odified, no action<br>
+			<code>evict</code>: go to <b>I</b>nvalid, <code>Writeback</code> to main memory</td>
+		<td><code>GETS</code>: go to <b>S</b>hared, <code>Writeback</code> block to main memory and <code>Source</code> block to the requesting cache<br>
+			<code>GETX</code>: go to <b>I</b>nvalid, <code>Source</code> block to the requesting cache<br>
+			<code>UPGRADE</code>: error (no other cache can have a <b>S</b>hared copy)</td></tr>
+</table>
+</body>
+</html>

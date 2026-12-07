@@ -1,0 +1,143 @@
+<h2>Basic Implementation of Virtual Memory</h2>
+
+<p>Virtual memory treats main memory as a fully associative cache for the disk. Just like a cache moves data in units of cache blocks, virtual memory moves data in units of <b>pages</b>. Every memory access must translate the virtual address used by the program into the physical address where the data actually lives. For our running examples, we will use <b>4KB pages</b> (4KB = 2<sup>12</sup> Bytes), 32-bit virtual addresses, and 28-bit physical addresses.</p>
+
+<h3>Parsing virtual addresses</h3>
+
+<p>A fully associative cache parses an address into a tag and a block offset (there is no index, because data can be placed in any cache block). Virtual memory parses addresses the same way, but with different names:</p>
+<ul>
+	<li>The <b>page offset</b> is the <code>o</code> least-significant bits of the address. It tells us which byte within a page we want (like the block offset).</li>
+	<ul>
+		<li>o=log<sub>2</sub>(size of page in Bytes)</li>
+	</ul>
+	<li>The <b>virtual page number (VPN)</b> is the remaining <code>n</code> most-significant bits of the virtual address. It tells us which page to look at in the page table.</li>
+	<ul>
+		<li>n=(number of bits in virtual address - <code>o</code>)</li>
+	</ul>
+	<li>The <b>physical page number (PPN)</b> is the <code>p</code> most-significant bits of the physical address. It tells us the most-significant bits of the actual address in main memory.</li>
+	<ul>
+		<li>p=(number of bits in physical address - <code>o</code>)</li>
+	</ul>
+</ul>
+
+<p>The page offset is copied as is to preserve spatial locality (i.e., relative physical arrangement) in the addresses. The VPN gets translated into a PPN through a page-table look up (more on that later). The physical address does not need to be the same size as the virtual address. If main memory is smaller than 4GB, the physical address can have fewer than 32 bits (e.g., 28 bits), which means the PPN has fewer bits than the VPN.</p>
+
+<p>The size of the page in Bytes determines how many bits are in the page offset.</p>
+
+<pl-figure alt="Diagram of virtual, physical, and cache address fields" file-name="tutorials/24_vm/vm_address_fields.png" directory="clientFilesCourse" width="600"></pl-figure>
+
+<p>With 4KB pages, the page offset is log<sub>2</sub>(2<sup>12</sup>) = 12 bits. Since every hex digit is 4 bits, the page offset is exactly the <b>last 3 hex digits</b> of the address, and the VPN is everything else. The figure below shows the first few pages of a program's virtual address space. Every address in the same page shares the same VPN, and the page offset runs from 0x000 to 0xFFF.</p>
+
+<pl-figure alt="Diagram of virtual page address ranges mapped to physical page address ranges" file-name="tutorials/24_vm/vm_page_ranges.png" directory="clientFilesCourse" width="600"></pl-figure>
+
+<p><b>Example:</b> Our MIPS processor has 32-bit virtual addresses and 4KB (K = 2<sup>10</sup>) pages. Using the image of the page table translation above, suppose we perform a <code>lw</code> on virtual address 0x00002930.</p>
+<ul>
+	<li>The page size is 4KB = 2<sup>2</sup> &times; 2<sup>10</sup> B = 2<sup>12</sup> B, so the page offset is <b>12 bits</b>, which is the 3 least-significant hex digits: page offset = <b>0x930</b>.</li>
+	<li>The VPN uses the remaining bits: 32 &minus; 12 = <b>20 bits</b>, which is the 5 most-significant hex digits: VPN = <b>0x00002</b>.</li>
+	<li>The PPN is translated from the page table (4 hex digits): PPN = <b>0x2A10</b>.</li>
+	<li>The physical address concatenates the PPN and page offset (7 hex digits): Physical address = <b>0x2A10930</b>.</li>
+</ul>
+
+<h4>Pages comprise many cache blocks</h4>
+
+<p>A page is much larger than a cache block to support more spatial locality: A single page contains many cache blocks of data. When a page is copied from disk into main memory, all of the cache blocks in that page come with it. The number of cache blocks that fit in a page depends on the page size and the block size:</p>
+<ul>
+	<li>cache blocks per page = page size / cache block size = 2<sup>(page offset bits &minus; block offset bits)</sup></li>
+</ul>
+
+<p><b>Example continued:</b> Suppose we have a 16KB direct-mapped cache with 32B cache blocks.</p>
+<ul>
+	<li>Each page is 2<sup>12</sup> B.</li>
+	<li>Each cache block is 32B = 2<sup>5</sup> B.</li>
+	<li>Each page contains 2<sup>12</sup> / 2<sup>5</sup> = 2<sup>7</sup> = <b>128</b> cache blocks.</li>
+</ul>
+
+<p>The physical address can be parsed into tag, index, and offset.</p>
+
+<p><b>Example continued:</b></p>
+<ul>
+	<li>Tag = Physical address (0x2A10930) / block size (32) / number of sets (512) = 0xA84</li>
+	<li>Index = 0x2A10930 / 32 % 512 = 0x49</li>
+	<li>Offset = 0x2A10930 % 32 = 0x10</li>
+</ul>
+
+<h3>Design of the page table</h3>
+
+<p>Because main memory is fully associative, a page can be placed in any physical page of memory. A fully associative cache would compare the tag against every block in the cache, but searching all of main memory would be far too slow. Instead, virtual memory keeps a <b>page table</b>: an array stored in main memory that is <b>indexed by the VPN</b>. Each entry of the page table stores the PPN for that virtual page and a <b>valid bit</b> that tells us whether the page is actually in main memory.</p>
+
+<pl-figure alt="Diagram of a page table translating a virtual address" file-name="tutorials/24_vm/vm_page_table_array.png" directory="clientFilesCourse" width="550"></pl-figure>
+
+<p>Each process (i.e., program that is running) gets its own page table, so the same virtual address can map to different physical addresses for different processes. Like any array, we use base+index addressing to uniquely identify each element in the array. The page table is essentially a struct array where the struct stores <code>PPN</code> and <code>Valid</code>.</p>
+
+<p>The base pointer for the page table of the running process is stored in a special register called the <b>page table base register (PTBR)</b>. When the operating system switches to a different process, it changes the PTBR to point to that process's page table. Since a user program cannot change the PTBR, it has no way to reach another process's page table.</p>
+
+<p>Note: In the image below, we show the PTBR for three different processes to illustrate that base pointers can be chosen so that page tables don't overlap. There is only one PTBR, which gets updated whenever the process changes, and not one PTBR per process.</p>
+
+<pl-figure alt="Diagram of page table base registers pointing to page tables in main memory" file-name="tutorials/24_vm/vm_ptbr.png" directory="clientFilesCourse" width="550"></pl-figure>
+
+<p>Since the VPN is the index into the page table, the page table entry for a virtual address is found at address <b>PTBR + VPN</b>. Translating a virtual address takes four steps:</p>
+<ol>
+	<li>Split the virtual address into the VPN and the page offset.</li>
+	<li>Find the page table entry at address PTBR + VPN.</li>
+	<li>Check the valid bit of that entry. If the valid bit is 0, the page is not in main memory and we have a page fault: the page must be copied from disk to memory before we can continue.</li>
+	<li>If the valid bit is 1, build the physical address by concatenating the PPN with the page offset.</li>
+</ol>
+
+<pl-figure alt="Diagram of the address translation datapath" file-name="tutorials/24_vm/vm_translation_datapath.png" directory="clientFilesCourse" width="500"></pl-figure>
+
+<h4>Worked examples</h4>
+
+<p>Suppose that our processor has two processes running. The operating system has assigned process 1 the PTBR 0x1500000 and process 2 the PTBR 0x3200000. The system uses 4KB pages. Parts of the page tables for these processes are shown below.</p>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto" style="text-align: center;">
+	<thead>
+		<tr><th style="text-align: center;">Base + VPN</th><th style="text-align: center;">PPN</th><th style="text-align: center;">Valid</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>0x1500000</td><td>0x2400</td><td>1</td></tr>
+		<tr><td>0x1500001</td><td>0x2401</td><td>1</td></tr>
+		<tr><td>0x1500002</td><td>0x2A10</td><td>1</td></tr>
+		<tr><td>0x1500003</td><td>0x2A11</td><td>1</td></tr>
+		<tr><td>...</td><td>...</td><td>...</td></tr>
+		<tr><td>0x3200000</td><td>0x2646</td><td>1</td></tr>
+		<tr><td>0x3200001</td><td>0x3100</td><td>0</td></tr>
+		<tr><td>0x3200002</td><td>0x1900</td><td>1</td></tr>
+	</tbody>
+</table>
+
+<p><b>Translation Example 1:</b> What is the physical address when <b>process 1</b> accesses virtual address 0x00002150?</p>
+<ul>
+	<li>With 4KB pages, the page offset is the last 3 hex digits. VPN = 0x00002 and page offset = 0x150.</li>
+	<li>Process 1's PTBR is 0x1500000, so the page table entry is at 0x1500000 + 0x2 = 0x1500002.</li>
+	<li>That entry has valid = 1 and PPN = 0x2A10, so there is no page fault.</li>
+	<li>The physical address is the PPN concatenated with the page offset: <b>0x2A10150</b>.</li>
+</ul>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<caption>Process 1 translates virtual address 0x00002150 into physical address 0x2A10150.</caption>
+	<thead>
+		<tr><th scope="col">Step</th><th scope="col">What to do</th><th scope="col">Work</th><th scope="col">Result</th></tr>
+	</thead>
+	<tbody>
+		<tr><th scope="row">1. Split the virtual address</th><td>VPN and page offset (last 3 hex digits)</td><td><code>0x<span style="color: #1f5fa8;">00002</span><span style="color: #c0392b;">150</span></code></td><td>VPN = <code><span style="color: #1f5fa8;">0x00002</span></code>, page offset = <code><span style="color: #c0392b;">0x150</span></code></td></tr>
+		<tr><th scope="row">2. Find the page table entry</th><td>PTBR + VPN</td><td><code>0x1500000 + 0x2</code></td><td><code>0x1500002</code></td></tr>
+		<tr><th scope="row">3. Read the entry</th><td>Check the valid bit</td><td>valid = 1</td><td>No page fault; PPN = <code><span style="color: #2e7d32;">0x2A10</span></code></td></tr>
+		<tr><th scope="row">4. Build the physical address</th><td>PPN concatenated with page offset</td><td><code><span style="color: #2e7d32;">0x2A10</span></code> and <code><span style="color: #c0392b;">0x150</span></code></td><td><code>0x<span style="color: #2e7d32;">2A10</span><span style="color: #c0392b;">150</span></code></td></tr>
+	</tbody>
+</table>
+
+<p><b>Translation Example 2:</b> Physical address when <b>process 2</b> accesses virtual address 0x00002150</p>
+<ul>
+	<li>VPN = 0x00002 and page offset = 0x150.</li>
+	<li>Process 2's PTBR is 0x3200000, so the page table entry is at 0x3200000 + 0x2 = 0x3200002.</li>
+	<li>That entry has valid = 1 and PPN = 0x1900.</li>
+	<li>The physical address is <b>0x1900150</b>.</li>
+</ul>
+<p>Both processes access the same virtual address. The same VPN 0x00002 translated to different physical pages (0x2A10 and 0x1900) because the processes have different page tables. The different page tables keep processes from accessing each other's data.</p>
+
+<p><b>Translation Example 3:</b> <b>Process 2</b> accesses virtual address 0x00001F00</p>
+<ul>
+	<li>VPN = 0x00001 and page offset = 0xF00.</li>
+	<li>The page table entry is at 0x3200000 + 0x1 = 0x3200001.</li>
+	<li>That entry has valid = 0, so the page is not in main memory. This access causes a <b>page fault</b>. Data must be copied from disk to data memory and the operating system will need to allocate a PPN for this data.</li>
+</ul>

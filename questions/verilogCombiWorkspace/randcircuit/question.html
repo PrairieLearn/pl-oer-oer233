@@ -1,0 +1,69 @@
+<pl-question-panel>
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Reference Guide">
+      <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+  <pl-hint hint-name="Verilog Style Guide">
+      <pl-template directory="clientFilesCourse" file-name="verilog_style.html" log-tag-warnings="false"></pl-template>
+  </pl-hint>
+</pl-hidden-hints>
+   <h4>Instructions</h4>
+
+<p>You will write Verilog code to implement the circuit diagram below. <b>Implementations of modules in the diagram are provided for you, do not implement the modules yourself.</b></p>
+
+<h4>Specification</h4>
+
+  <pl-figure file-name="{{{params.filename}}}" alt="A circuit with randomly defined circuit modules connected by wires."></pl-figure>
+
+<p>Truth tables for each module are provided below. You can use these truth tables to create test cases to test your circuit. Again, do not implement these modules yourself!</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm justify-content-center">
+<pl-truth-table
+    {{{params.table1}}}
+    is-material = "True">
+</pl-truth-table>
+    </div>
+    <div class="col-sm justify-content-center">
+<pl-truth-table
+    {{{params.table2}}}
+    is-material = "True">
+</pl-truth-table>
+    </div>
+  </div>
+</div>    
+<h4> Workspace </h4>
+<p> This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+  <pl-workspace></pl-workspace>
+
+    <h4>Instructions for testing your circuit</h4>
+
+<p>You can compile your code with the provided test bench with the following command:</p>
+
+<pl-code language="text">
+     iverilog -Wall -o modular modular.v modular_tb.v
+</pl-code>
+
+<p>which will generate an executable called 'modular' which can then be executed
+by the following command:</p>
+
+<pl-code language="text">
+     ./modular
+</pl-code>  
+
+</pl-question-panel>
+
+<pl-submission-panel>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided, but you can look at the desired output of each test and compare it to your output.
+</pl-answer-panel>

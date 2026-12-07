@@ -1,0 +1,106 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Allowed Verilog Operators">
+<pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<h2>Learning Objectives</h2>
+<ul>
+    <li>Build a datapath that implements a shift-add multiplication algorithm.</li>
+</ul>
+
+<h2>Multiplier Datapath Implementation</h2>
+<p>In class, you traced the shift-add multiplication algorithm and analyzed the parallel control FSM. In this question, you will implement the datapath for that circuit in Verilog.</p>
+
+<pl-code language="c++">
+int shift_add_multiply(unsigned short X, unsigned short Y) {
+   unsigned int A = (unsigned int) X;
+   unsigned short B = Y;
+   unsigned int P = 0;
+
+   while (B != 0) {
+      if ((B & 1) == 1) {
+         P = P + A;
+      }
+      B = B >> 1;
+      A = A << 1;
+   }
+   return P;
+}
+</pl-code>
+
+<p>The left side of the figure shows the datapath that you will implement, and the right side shows the provided control FSM.</p>
+
+<pl-figure file-name="datapath_fsm_correct.png" width="900" directory="clientFilesQuestion" alt="On the left side of the diagram is the multiplier datapath. On the right side is the parallel control FSM with five states: Wait, Do Nothing, Shift, Shift-Add, and Done."></pl-figure>
+
+<p>You will implement only the multiplier datapath circuit in <code>multiplier.v</code>. We provide implementations of all modules you need to build the multiplication circuit in <code>component_lib.v</code> (see Provided Component Module Declarations below to see how the module declarations for these components).</p>
+
+<pl-hidden-hints>
+<pl-hint hint-name="Provided Component Module Declarations">
+<p>The following modules are implemented for you in <code>component_lib.v</code>. Instantiate them using the port order shown below.</p>
+<pl-code language="verilog">
+// Stores d on a rising clock edge when enable is 1
+module register(q, d, clk, enable, reset);
+
+// Selects A when select is 0 and B when select is 1
+module mux2(out, A, B, select);
+
+// Shifts in left by one bit
+module left_shifter(out, in);
+
+// Shifts in right by one bit
+module right_shifter(out, in);
+
+// Outputs 0 when OP is 0 and A + B when OP is 1
+module alu(out, A, B, OP);
+
+// Outputs 1 when the 4-bit input is zero
+module isZero(zero, in);
+
+// Implements the parallel multiplier control FSM
+module multiplier_control(LAB, LP, SAB, OP, done, start, B_zero, B_lsb, clk, reset);
+</pl-code>
+</pl-hint>
+</pl-hidden-hints>
+
+<h2>Verilog parameters</h2>
+<p>The default width of each parameterized datapath component in <code>component_lib.v</code> is 4 bits. You need to override the width for any 8-bit components by adding <code>#(8)</code> after the module name and before the instance name (e.g., <code>module_type #(8) name(...);</code>).</p>
+
+<h2>Testing</h2>
+<p>We provide a test bench <code>multiplier_tb.v</code> that multiplies 9 by 5 like in the GA. You can compare your timing diagram with the one from the GA!</p>
+
+<h4>Friendly Advice</h4>
+<p>We recommend using the FSM diagram above to help you write additional test cases for your circuit. Think about delaying <code>start</code>, running multiple multiplications, changing <code>start</code> during a multiplication, holding <code>start</code> high for more than one cycle, and never setting <code>start</code> to 1.</p>
+
+<h4> Workspace </h4>
+<p>This question uses workspaces.  You can edit your code in the text editor and run your submission from within the workspace using the terminal. You can access the terminal with the keyboard shortcut <code>Ctrl+Shift+C</code> or by clicking on the three horizontal lines in the top-left corner, going to Terminal->New Terminal. Make sure you save your work in the workspace before grading your code.</p>
+
+<pl-workspace></pl-workspace>
+
+<h2>File that will be graded</h2>
+<ul>
+    <li><code>multiplier.v</code></li>
+</ul>
+
+<h2>Compiling</h2>
+<p>We have provided a Makefile that you can use for the compilation of all of your files.</p>
+<pl-code>
+make clean        - removes all executables and .vcd files
+make multiplier   - compiles and runs the multiplier test bench.
+</pl-code>
+
+<p>You will need to create additional test cases in <code>multiplier_tb.v</code>. Your test bench will not be autograded but it can be used for regrade requests.</p>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+<div class="alert alert-danger" role="alert">
+  We do not show our exact test cases because one of the learning objectives of this class is that we want you to determine how to derive your own test cases. We have given you hints about what to test above.
+</div>
+  <pl-file-preview></pl-file-preview>
+  <pl-external-grader-results></pl-external-grader-results>
+</pl-submission-panel>
+
+<pl-answer-panel>
+  No solution is provided.
+</pl-answer-panel>

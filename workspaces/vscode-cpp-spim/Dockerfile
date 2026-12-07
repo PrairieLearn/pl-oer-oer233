@@ -4,7 +4,7 @@ ARG CACHEBUST=2026-02-15-14-23-34
 USER root
 RUN apt-get update \
     && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends build-essential gdb pkg-config jq iverilog \
+    && apt-get install -y --no-install-recommends build-essential gdb pkg-config jq iverilog python3 python3-pip python-is-python3 clang \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && find /tmp -not -path /tmp -delete
@@ -51,8 +51,8 @@ RUN chmod +x /usr/local/bin/spim-vasm
 
 USER coder
 
-COPY vscode-settings.json /home/coder/.local/share/code-server/User/settings.json
-COPY teros-config.json /home/coder/.prj_config.teros
+COPY --chmod=0644 --chown=coder:coder vscode-settings.json /home/coder/.local/share/code-server/User/settings.json
+COPY --chmod=0644 --chown=coder:coder teros-config.json /home/coder/.prj_config.teros
 
 # hack to remove the teros release note
 RUN teros_version="$(code-server --list-extensions --show-versions \

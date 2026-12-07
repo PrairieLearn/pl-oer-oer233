@@ -1,0 +1,36 @@
+<h2>Why Do We Need Multi-Core Processors?</h2>
+
+<p>We previously studied parallelism within a single stream of instructions (i.e., <b>threads</b>): pipelining overlaps instructions and SIMD performs the same operation on several data elements at once. <b>Multi-core processors</b> create parallelism between multiple threads on the same chip.</p>
+
+<h3>Multi-core processors can be more power efficient than single-core processors</h3>
+
+<p>The performance of a processor can be improved by adding more transistors to increase the parallelism on the chip. Chip designers must choose between adding more parallelism within a core or adding more cores.</p>
+
+<p>For example, within a single core, a designer can create deeper pipelines to push higher clock frequencies. Unfortunately, this choice costs a lot more power. Across generations of Intel processors from the i486 to the Pentium 4, power grew roughly as performance<sup>1.73</sup>. That means doubling the performance of a single core requires about 2<sup>1.73</sup> &asymp; 3.3 times as much power.</p>
+
+<p>Instead of building one core that is twice as fast, we can build two cores. If a program can split its work between the two cores, it runs about twice as fast, and the two cores use about twice the power of one. In other words, with more cores, performance and power grow at the same rate, while with a single faster core, power grows much faster than performance.</p>
+
+<pl-figure alt="Graph of power versus performance" file-name="tutorials/24_coherence/coh_power.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p style="text-align:center;">Doubling performance with one faster core costs about 3.3&times; the power; doubling it with twice as many cores ideally costs 2&times;.</p>
+
+<p>We can achieve this idealized 2&times; performance <b>only if the cores can share data correctly.</b></p>
+
+<h3>Why does power matter?</h3>
+
+<p>Power is not just an engineering limit. Computing uses a large and growing share of the world's electricity, which raises a question worth thinking about: is it ethical to keep increasing our use of computing power? Some recent estimates:</p>
+<ul>
+	<li>Information and communication technology (data centers, networks, and user devices) uses about 4% of the world's electricity, nearly 1,100 TWh in 2024 (Ericsson).</li>
+	<li>Data centers alone used about 415 TWh in 2024, around 1.5% of global electricity, and their use has grown about 12% per year over the past five years. The International Energy Agency projects that this will more than double to about 945 TWh by 2030, slightly more than Japan uses today.</li>
+	<li>In the United States, data centers used about 4.4% of all electricity in 2023 and could use 6.7% to 12% by 2028 (Lawrence Berkeley National Laboratory).</li>
+	<li>The power needed to train the largest AI models has grown by more than 2&times; per year, and the largest training runs now draw over 100 megawatts (Epoch AI).</li>
+	<li>Bitcoin mining uses roughly 138 TWh per year (Cambridge Centre for Alternative Finance), more than entire countries such as Switzerland.</li>
+</ul>
+
+<p>Using power efficiently, for example by running work in parallel on many simple cores rather than on one power-hungry core, is one way computer architects respond to these concerns.</p>
+
+<p style="font-size:0.85em;">Sources:
+<a href="https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/ict-sustainability" target="_blank">Ericsson Mobility Report, ICT sustainability</a>;
+<a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai" target="_blank">IEA, Energy and AI (2025)</a>;
+<a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report" target="_blank">LBNL, 2024 United States Data Center Energy Usage Report</a>;
+<a href="https://epoch.ai/blog/power-demands-of-frontier-ai-training" target="_blank">Epoch AI, power demands of frontier AI training</a>;
+<a href="https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif" target="_blank">Cambridge Bitcoin electricity estimates</a>.</p>

@@ -6,7 +6,7 @@
 </pl-hint>
 </pl-hidden-hints>
 <p>Encoders are a common tool in digital circuits used to compress and simplify information. For example, a simple physical calculator may use an encoder to translate key presses into binary numbers to indicate which key was pressed. A 4-function calculator might have 16 keys (i.e., <code>0-9</code>, <code>C</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>=</code>), meaning we would need to design 16-input circuits to process key presses. Creating 16-input truth tables is not fun, so we can make our lives easier by encoding which key is pressed as a 4-bit unsigned binary number (e.g., button <code>0</code> might be encoded as 0000 and button <code>=</code> might be encoded as 1111). We would also want a bit to indicate whether any button was pressed, which we will call the <code>Valid</code> bit.</p>
-<pl-figure directory="clientFilesQuestion" file-name="4 func calc.png" width="200"></pl-figure>
+<pl-figure directory="clientFilesQuestion" file-name="4 func calc.png" width="200" alt="Calculator with a display showing 0 and buttons in rows: +, -, *, and /; 7, 8, 9, and C; 4, 5, and 6; 1, 2, 3, and =; and a wide 0 key"></pl-figure>
 
 <h2>4-to-2 Binary Encoder with Valid bit</h2>
 <p>Rather than have you implement a gigantic 16-to-4 binary encoder with Valid bit, you will build a simpler 4-to-2 binary encoder with a Valid bit to illustrate the main point. A standard 4-to-2 Binary encoder with Valid bit has </p>

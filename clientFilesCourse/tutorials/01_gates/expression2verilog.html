@@ -11,11 +11,19 @@ td, th {
 
 <pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_primitives.v" directory="clientFilesCourse"></pl-code>
 
-<p>Try naming your gates meaningful names like <code>nx</code> for a gate that <strong>N</strong>OTs <strong>x</strong>. Similarly, name your wires meaningful things like <code>a1_out</code> for the output of your first AND gate. The following verilog code provides a Verilog module for the Boolean expression <code>w = x'yz + xz</code>.</p>
+<p>Suppose you need to implement the Boolean expression <code>w = x'yz + xz</code>. First draw the circuit you need to implement. This diagram uses "hops" to show that two wires that cross each other are not connected.</p>
+
+<pl-figure file-name="tutorials/01_gates/w_example.png" directory="clientFilesCourse" alt="Circuit diagram of module example with output w shown below"></pl-figure>
+
+<p>Try labeling your gates with meaningful names like <code>nx</code> for a gate that <strong>N</strong>OTs <strong>x</strong>. Similarly, label your wires meaningful things like <code>a1_out</code> for the output of your first AND gate. With the components labeled, you can write your Verilog module by declaring every input, output, and wire in your diagram and then writing one line of code to match each component in the diagram.</p>
+
 
 <pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_example3.v" directory="clientFilesCourse"></pl-code>
 
 <p>A module can have multiple outputs if it comprises multiple Boolean expressions. For example, you could make a circuit comprised of <code>f = x'yz + xz</code> and <code>g = x'y + xy' + z</code></p>
+
+<pl-figure file-name="tutorials/01_gates/fg_example.png" directory="clientFilesCourse" alt="Circuit diagram of module example with outputs f and g shown below"></pl-figure>
+
 <pl-code language="Verilog" source-file-name="tutorials/01_gates/verilog_example4.v" directory="clientFilesCourse">
 </pl-code>
 

@@ -13,7 +13,8 @@
   "text": "<p>Practice Quiz 6 mirrors the format and content of Quiz 6 exactly, except that 1) we provide three example problems for the 30pt hit/miss calculation rather than 1 to give you more practice and 2) we allow extra 0 pt submissions in case you want to keep working on the 30pt hit/miss questions after you run out of credit.</p><h2>Quiz Format</h2><ul><li>2 short pipelining questions</li><li>1 big pipelined exectuion performance questions</li><li>1 question where you must determine the various dimensions of the cache</li><li>1 question about multi-level caches</li><li>1 question about reading data from a cache with multiple Bytes per block</li><li>1 smaller question about estimating the miss rate for a small piece of C code with a given cache configuration</li><li>1 big question about determining the number of misses/hits for a more complex piece of C code with a given cache configuration and some follow-up questions that explore how the number of misses/hits might change if the cache configuration were changed. The practice quiz has 3 variants of this type of question you can try so that you don't need to create multiple instances of this practice quiz to see all practice problems. On the real quiz, you will receive only 1 variant.</li></ul><p>All questions, except the \"big questions\", appear on past PRE/GA/XC assignments and either provide solution videos, text solutions, or enough feedback to prepare you for the quiz.</p><p><a href=\"<%= clientFilesCourse %>/set_associative_formulas.html\">Cache Formulas</a></p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

@@ -12,7 +12,7 @@ error prone than manual copying and editing.  As an example, consider
 this circuit that computes whether a bus is all zeros:
 </p>
 
-<pl-figure file-name="or_chain.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="or_chain.png" directory="clientFilesQuestion" alt="Chain of seven 2-input OR gates that combine in[0] through in[7] one after another, followed by an inverter whose output is zero"></pl-figure>
 
 <pl-code language="verilog">
    input  [7:0] in;
@@ -47,7 +47,7 @@ main() {
 <p>This technique can be helpful with writing many circuits in this course, especially building large circuits like our 32-bit ALU. Using the 1-bit ALU module interface below, write a code generator (in the language of your choice) to instantiate a 32-bit ALU out of 1-bit ALUs. Make sure that you correctly connect the carry chain and think about possible edge cases. The TAs will grade your code based on style and documentation/commenting. You are free to use or not use your code generator to complete your lab as you see fit. </p>
 <p>In the workspace, we provide an example generator in both C++ and Python. Instructions to <code>make</code> and run those example generators are in comments in each of the respective files (<code>example_generator.cpp</code> and <code>example_generator.py</code>). If you want to write your alu generator code in C++ or Python, you can write your code in <code>generator.cpp</code> or <code>generator.py</code>. Instructions to <code>make</code> and run those generators are in comments in each of the respective files. If you would prefer to use a different language, you can write your code in <code>generator.txt</code>. You need to write a generator in only one of those files.</p>
 
-<pl-figure file-name="alu32.png" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="alu32.png" directory="clientFilesQuestion" alt="A 32-bit ALU takes inputs A and B and a 3-bit control and is composed of 32 1-bit ALUs. The first ALU takes A[0] and B[0] as inputs, control[0] as the carryin, and outputs out[0]. For the remaining 1-bit ALUs, ALU number i takes A[i] and B[i] as inputs, control as the control, the carryout of the previous ALU as the carryin, and outputs out[i]."></pl-figure>
 
 
 <pl-code language="verilog">
@@ -58,11 +58,9 @@ main() {
   <h4>Upload code with style!</h4>
   <pl-file-upload file_names="code_generator.txt"></pl-file-upload>
 -->
-
+</pl-question-panel>
 <pl-workspace></pl-workspace>
 
 <div class="alert alert-danger" role="alert">
   ONLY THE REFLECTOR SHOULD CLICK "Save"!
 </div>
-
-</pl-question-panel>

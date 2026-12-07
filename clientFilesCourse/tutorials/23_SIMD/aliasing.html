@@ -1,0 +1,170 @@
+<h2>Aliasing</h2>
+
+<p>The function below looks like it should be easy to vectorize. It has three different arrays, and each iteration writes <code>a[i]</code> using only <code>b[i]</code> and <code>c[i]</code>, so there don't appear to be any dependencies at all.</p>
+
+<pl-code language="c++">
+void add_arrays(int *a, int *b, int *c, int n) {
+   for (int i = 0 ; i < n ; i ++) {
+      a[i] = b[i] + c[i];   // S
+   }
+}
+</pl-code>
+
+<p>However, <code>a</code>, <code>b</code>, and <code>c</code> are pointers, and nothing stops the caller from passing pointers into the <i>same</i> array. When two different names refer to the same memory, we call it <b>aliasing</b>. For example, suppose the function is called like this:</p>
+
+<pl-code language="c++">
+int x[100], y[100];
+add_arrays(&x[1], &x[0], y, 99);
+</pl-code>
+
+<p>Now <code>a</code> points to <code>x[1]</code> and <code>b</code> points to <code>x[0]</code>, so <code>a[0]</code> and <code>b[1]</code> are both names for <code>x[1]</code>, <code>a[1]</code> and <code>b[2]</code> are both names for <code>x[2]</code>, and so on.</p>
+
+<pl-figure alt="Diagram of pointers a and b pointing into the same array x" file-name="tutorials/23_SIMD/alias_pointers.png" directory="clientFilesCourse" width="550"></pl-figure>
+
+<p>With this call, the loop is really computing <code>x[i+1] = x[i] + y[i]</code>. Unrolling the loop shows a <b>RAW dependency from S to S with a distance of 1</b> that was hidden by the different names:</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["al1-0-a0", "al1-1-b1", "RAW"], ["al1-1-a1", "al1-2-b2", "RAW"], ["al1-2-a2", "al1-3-b3", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span class="lbl">i = 0:</span>  <span id="al1-0-a0">a[0]</span> = b[0] + c[0];</div><div class="ln"><span class="lbl">i = 1:</span>  <span id="al1-1-a1">a[1]</span> = <span id="al1-1-b1">b[1]</span> + c[1];</div><div class="ln"><span class="lbl">i = 2:</span>  <span id="al1-2-a2">a[2]</span> = <span id="al1-2-b2">b[2]</span> + c[2];</div><div class="ln"><span class="lbl">i = 3:</span>  a[3] = <span id="al1-3-b3">b[3]</span> + c[3];</div></div></div>
+</div></div>
+<p>With <code>a = &x[1]</code> and <code>b = &x[0]</code>, <code>a[i]</code> and <code>b[i+1]</code> are the same element, <code>x[i+1]</code>.</p>
+
+<p>This aliasing creates a RAW dependency back to the same statement with a distance of 1, which means the loop cannot be vectorized. If the compiler vectorized <code>add_arrays</code> anyway, this call would compute the wrong answer.</p>
+
+<h3>Why compilers are cautious</h3>
+
+<p>A compiler must translate <code>add_arrays</code> once, without knowing every way it will be called. Because it cannot prove that the arrays will never overlap, it must assume that they might, and a correct compiler is never allowed to introduce bugs into your program. So aliasing can stop a vectorizing compiler from vectorizing a loop that looks perfectly safe. Aliasing doesn't create new dependencies, but it <b>hides</b> them: you cannot find every dependency just by looking for repeated array names when the arrays are passed in as pointers.</p>
+
+<h3>Promising the compiler there is no aliasing</h3>
+
+<p>If you know that the arrays passed to a function will never overlap, you can tell the compiler by adding the <code>restrict</code> keyword (<code>__restrict__</code> with two underscores on either side in GCC and Clang) to each pointer parameter. This is a promise that, within the function, the memory accessed through each pointer is not accessed through any other pointer:</p>
+
+<pl-code language="c++">
+void add_arrays(int * __restrict__ a, int * __restrict__ b, int * __restrict__ c, int n) {
+   for (int i = 0 ; i < n ; i ++) {
+      a[i] = b[i] + c[i];
+   }
+}
+</pl-code>
+
+<p>With this promise, the compiler can treat <code>a</code>, <code>b</code>, and <code>c</code> as separate arrays and vectorize the loop. The compiler does not check the promise: if you call this version with overlapping arrays, the results are undefined, and the bug is yours, not the compiler's.</p>
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

@@ -3,7 +3,7 @@
   "title": "Code prism: Decomposing colors into RGB",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "singleVariant": true,
   "gradingMethod": "External",
   "externalGradingOptions": {

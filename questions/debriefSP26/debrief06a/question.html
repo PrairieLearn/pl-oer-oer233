@@ -2,8 +2,24 @@
   <div class="alert alert-warning" role="alert">
     The TAs will manually grade responses and award credit for thoughtful answers.
   </div>
+<pl-code language="c++">
+int shift_add_multiply(unsigned short X, unsigned short Y) {
+   unsigned int A = (unsigned int) X;
+   unsigned short B = Y;
+   unsigned int P = 0;
 
-<p>This first implementation mirrors how actual code would execute on a typical computer CPU. How could we make this code run faster?</p>
+   while (B != 0) {
+      if ((B & 1) == 1) {
+         P = P + A;
+      }
+      B = B >> 1;
+      A = A << 1;
+   }
+   return P;
+}
+</pl-code>
+
+<p>This first implementation mirrors how actual code would execute on a typical computer CPU. A primary strategy for making code faster is to make parts of it run in parallel. Which lines of code could be run at the same time on the datapath and not result in an error? Why do you think those lines could be run at the same time without creating an error?</p>
 <pl-hide-in-panel answer="true">
 <p><pl-file-editor
     file-name="explanation.txt" 

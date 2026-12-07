@@ -3,6 +3,15 @@
         lw      $t1, 4($a2)
         lw      $t2, 8($a2)
 
+        # Guard invalid inputs:
+        # if (row < 0 || col < 0 || row >= num_rows || col >= num_cols) return;
+        blt     $a0, $zero, DONE
+        blt     $a1, $zero, DONE
+        slt     $t8, $a0, $t0
+        beq     $t8, $zero, DONE
+        slt     $t8, $a1, $t1
+        beq     $t8, $zero, DONE
+
         # t3 = &board[0]
         addi    $t3, $a2, 12
 

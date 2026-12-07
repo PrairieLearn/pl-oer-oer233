@@ -1,0 +1,153 @@
+<h1>Pipelining a datapath</h1>
+<p>Pipelining a datapath has the same basic concepts as the abstract pipelines we've previously discussed.</p>
+<ul>
+	<li>A single-cycle datapath (what we've built so far) has a sequence of tasks performed by different components (Read from instruction memory, then read from register file, etc.)</li>
+	<li>The single-cycle datapath is called "single-cycle" becasue each instruction finishes in a single clock cycle</li>
+	<li>We can break the single-cycle datapath into a series of stages so that multiple instructions can be run in the datapath at a time, creating parallelism</li>
+	<li>Pipelining should improve throughput up to a maximum of N times, where N is the number of stages in the pipeline</li>
+	<li>The rate-limiting step constrains the maximum possible throughput gains</li>
+	<li>To maximize throughput gains, we want to divide the datapath stages that take roughly the same amount of time to complete to minimize the rate-limiting step</li>
+</ul>
+
+<p>To pipeline a datapath, we will refine a few of the concepts above</p>
+<ul>
+	<li>The rate-limiting step for a datapath is determined by the worst-case path delay from a register/memory read (henceforth just "a read") to a register/memory write (henceforth just "a write")</li>
+	<li>To minimize the delay between a read and a write, we need to add some additional registers, we call these extra registers pipeline registers</li>
+	<li>We will add pipeline registers between the pipeline stages, so the number of pipeline registers is N-1, where N is the number of pipeline stages</li>
+	<li>To maximize through gains, we want to to divide the datapath stages so that they have roughly the same worst-case path delays</li>
+	<li>Reducing the worst-case path delay allows us to use a faster clock speed, which means that writes can happen more often</li>
+	<li>In a pipelined architecture, each instruction will take N clock cycles to finish executing, where N is the number of pipeline stages</li>
+</ul>
+
+<h3>Single-cycle processor latency/throughput</h3>
+<p>Below is a very simplified view of the MIPS datapath, focusing on the main delay-inducing components of the single-cycle datapath.</p>
+<pl-figure file-name="tutorials/14_pipelines/simple_single_cycle.png" directory="clientFilesCourse" alt="Simplified MIPS datapath that includes only major components"></pl-figure>
+
+<p>Unless we specify otherwise in this class, we will assume that the major components in our datapath have the following latencies (i.e., worst-case delays). We will assume that all other components have negligible delay relative to these components unless we state otherwise. We give each major component a "stage name" based on its primary function in the datapath.</p>
+
+<table class="table table-bordered table-striped table-condensed mx-auto w-auto">
+  <thead>
+  <tr>
+    <th>Component</th>
+    <th>Latency</th>
+    <th>Stage name</th>
+  </tr>
+	</thead>
+  <tbody>
+  <tr>
+    <td>Instruction memory read</td>
+    <td>2 ns</td>
+    <td>Instruction Fetch (IF)</td>
+  </tr>
+  <tr>
+    <td>Register file read (rs/rt)</td>
+    <td>1 ns</td>
+    <td>Instruction Decode (ID)</td>
+  </tr>
+  <tr>
+    <td>ALU</td>
+    <td>2 ns</td>
+    <td>Execute (EXE)</td>
+  </tr>
+  <tr>
+    <td>Data memory read/write</td>
+    <td>2 ns</td>
+    <td>Memory (MEM)</td>
+  </tr>
+  <tr>
+    <td>Register file write (i.e., waddr/wdata)</td>
+    <td>1 ns</td>
+    <td>Writeback (WB)</td>
+  </tr>
+</tbody>
+</table>
+
+<p>With these component latencies, we can calculate the worst-case path delay for our datapath by noticing that each major component is used only at most once during a single cycle starting from a read from the Program Counter (PC) and ending with a write to the register file. All other paths through the datapath would be shorter (e.g., starting from a read from PC and ending with a write to the data memory). In this overly simplistic datapath, our worst-case path delay is the summation of the component latencies 2+1+2+2+1 = 8ns. The single-cycle clock can operate with a clock period of 8ns. This would then means that our <b>throughput would be 1/8x10<sup>-9</sup> = 125,000,000 instructions executed per second.</b></p>
+
+<h3>Pipelined processor latency/throughput</h3>
+<p>We could divide the single-cycle datapath into a variety of pipeline stage numbers, but our goal should be to balance the worst-case latencies as best we can. Below are two example datapaths we could try: a 3-stage and a 5-stage pipeline.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+		<pl-figure file-name="tutorials/14_pipelines/simple_3stage.png" directory="clientFilesCourse" alt="Simplified pipelined MIPS datapath with 3 stages"></pl-figure>
+		<p>To create this 3-stage pipeline, we add 2 pipeline registers to the datapath.</p>
+		<ol>
+			<li>The IF/DE register is inserted between the Instruction Fetch (IF) stage and the Decode and Execute (DE) stages</li>
+			<li>The DE/MW register is inserted between the Decode and Execute (DE) stages and the Memory and Writeback (MW) stages</li>
+		</ol>
+		<p>This pipeline design results in the following stage latencies</p>
+		<ul>
+			<li>IF stage: 2 ns (from read PC to write to IF/DE register)</li>
+			<li>DE stage: 1+2 = 3 ns (from read IF/DE register to write to DE/MW register)</li>
+			<li>MW stage: 2+1 = 3 ns (from read DE/MW register to write to register file)</li> 
+		</ul>
+		<p>The worst-case path delay for this pipeline is 3 ns, so we can operate the datapath with a clock period of 3ns. Each instruction takes 3, 3ns clock periods to run (3 stages), so the latency to run a single instruction is 9ns, slightly worse than our single-cycle datapath because the instruction memory has to wait an extra 1ns due to the clock period.</p>
+		<p>The throughput for this pipeline is roughly 1/3x10<sup>-9</sup> = 333,333,333 instructions executed per second: <b>a 2.6x gain in throughput relative to the single-cycle datapath</b></p>
+    </div>
+    <div class="col-sm-6">
+		<pl-figure file-name="tutorials/14_pipelines/simple_5stage.png" directory="clientFilesCourse" alt="Simplified pipelined MIPS datapath with 5 stages"></pl-figure>
+		<p>To create this 5-stage pipeline, we add 4 pipeline registers to the datapath.</p>
+		<ol>
+			<li>The IF/ID register is inserted between the Instruction Fetch (IF) stage and the Instruction Decode (ID)</li>
+			<li>The ID/EX register is inserted between the Instruction Decode (ID) stage and the Execute (EX) stage</li>
+			<li>The EX/MEM register is inserted between the Execute (EX) stage and the Memory (MEM) stage</li>
+			<li>The MEM/WB register is inserted between the Memory (MEM) stage and the Writeback(WB) stage</li>
+		</ol>
+		<p>This pipeline design results in the following stage latencies</p>
+		<ul>
+			<li>IF stage: 2 ns (from read PC to write to IF/ID register)</li>
+			<li>ID stage: 1 ns (from read IF/ID register to write to ID/EX register)</li>
+			<li>EX stage: 2 ns (from read ID/EX register to write to EX/MEM register)</li> 
+			<li>MEM stage: 2 ns (from read EX/MEM register to write to MEM/WB register)</li> 
+			<li>WB stage: 1 ns (from read MEM/WB register to write to register file)</li> 
+		</ul>
+		<p>The worst-case path delay for this pipeline is 2 ns, so we can operate the datapath with a clock period of 2ns. Each instruction takes 5, 2ns clock periods to run (5 stages), so the latency to run a single instruction is 10ns, slightly worse than our single-cycle datapath because the register file reads and writes need to wait an extra 1ns due to the clock period.</p>
+		<p>The throughput for this pipeline is roughly 1/2x10<sup>-9</sup> = 500,000,000 instructions executed per second: <b>a 4x gain in throughput relative to the single-cycle datapath</b></p>
+    </div>
+  </div>
+</div>
+<p>Increasing the number of stages in a pipeline can increase the throughput of the datapath but generally at the cost of a slight increase in latency and complexity. Since we care most about throughput, we are willing to make this tradeoff.</p>
+
+<h3>A more complete pipelined datapath</h3>
+<p>In the examples above, we ignored a few critical components of the datapath for the sake of simplicity: the MIPS instruction decoder and the adders used to update PC. If the components have latencies that are smaller than 2ns, a realistic assumption, the throughput and latency calculations we performed above would remain unchanged because these components operate in parallel with the components we focused on above.</p>
+
+<pl-figure file-name="pipeline.png" directory="clientFilesCourse" alt="More complete 5-stage pipelined MIPS datapath"></pl-figure>
+
+<p>The more complete datapath adds back two adders to calculate <code>PC+4</code> and then <code>PC+4+BranchAddr</code> for branch instructions. These adders generally have similar component latencies as the ALU. We'll focus on these adders more next class.</p>
+
+<p>The MIPS instruction decoder creates the control signals that control the components in each stage of the pipeline. These control signals get stored in the pipeline registers like all other data and are passed along to later pipeline registers until they are used.</p>
+
+<ul>
+	<li><b>EXE control signals</b>: <code>ALUSrc</code>, <code>ALUOp</code>, <code>RegDst</code>, and <code>PCSrc</code></li>
+		<ul><li>We will discuss <code>PCSrc</code> more next class, but for now, you need to know that it is in the execute stage because <code>PCSrc</code> determines whether we do <code>PC=PC+4</code> or <code>PC=PC+4+BranchAddr</code> and we don't finish computing <code>BranchAddr</code> until the execute stage. If you are noticing a potential problem, amazing! We will discuss how we fix this problem next class. If you aren't noticing a potential problem, no worries! We will help you see the problem next class.</li></ul>
+	<li><b>MEM control signals</b>: <code>MemWrite</code> and <code>MemRead</code></li>
+	<li><b>WB control signals</b>: <code>MemToReg</code> and <code>RegWrite</code></li>
+		<ul><li><code>RegWrite</code> is not in the ID stage! The ID stage is focused on <b>reading</b> from the register file, while the WB stage is focused on <b>writing</b> to the the register file. <code>RegWrite</code>, <code>Write register</code> and <code>Write data</code> are all part of the WB stage because they are the writing parts of the register file.</li></ul>
+</ul>
+
+<h3>More about pipeline registers</h3>
+<p>The pipeline registers are registers just like PC or the individual registers inside the register file, except that they have different bit-widths to accomodate the variety of pieces of data that they need to store. For example, the ID/EX pipeline register is storing <code>R[rs]</code> (32 bits), <code>R[rt]</code> (32 bits), the immediate field (16 bits), <code>$rt</code> (5 bits), <code>$rd</code> (5 bits), <code>PC+4</code> (32 bits), and several control signals. So, the ID/EX pipeline register is storing 100+ bits from a variety a variety of sources.</p>
+
+<h3>More about filling the pipeline</h3>
+<p>Pipelined datapaths take time to reach peak efficiency. During the first clock cycle, only the first stage is doing a useful computation. During the second clock cycle, only the first two stages are doing a useful computation. And so forth. We call this inefficient start-up time "filling the pipeline." A pipeline will start operating at peak efficiency when it's Nth stage gets something to do, we know that the pipeline will be operating at peak efficiency on its Nth clock cycle, where N is the number of pipeline stages. This means that the pipeline spends N-1 clock cycles not operating at peak efficiency. Or more importantly, the pipelined datapath spends N-1 clock cycles without completing the computation of single instruction.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+    	<p><b>3-stage pipeline filling:</b> The 3-stage pipeline will start operating at peak efficiency during the 3rd clock cycle, which means that the pipeline takes 2 clock cycles to fill.</p>
+    </div>
+    <div class="col-sm-6">
+    	<p><b>5-stage pipeline filling:</b> The 5-stage pipeline will start operating at peak efficiency during the 5th clock cycle, which means that the pipeline takes 4 clock cycles to fill.</p>
+	</div>
+  </div>
+</div>
+
+<p>Once a pipelined datapath has finished filling, it will finish executing one instruction every clock cycle.</p>
+
+<h3>More notes about worst-case path delays</h3>
+<p>In the original pipelining examples, we greatly simplified the datapath removing many components that have significant delay such as the MIPS instruction decoder and the adders that are used to update PC. If the delay for these components are significant, they can dramatically change the overly simple calculation we calculated above. In the assessments, you need to trace all possible paths through the datapath to find the worst-case path delay given the component latencies. The worst-case path might not be the one illustrated above!</p>
+
+<p>For example, suppose that the MIPS instruction decoder had a component latency of 3ns. The worst-case path delay of the ID stage would max(3ns, 1ns) = 3ns. This slower component latency would increase the worst-case path both the single-cycle datapath and the pipelined datapath.</p>
+
+<p>In real datapaths, it is likely that the component latencies for ALUs and memories (instruction and data) will be much much larger than the register file. Real pipelines split the computations for these components over multiple pipeline stages to better balance the latency of the stages.</p>

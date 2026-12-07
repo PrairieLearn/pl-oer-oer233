@@ -1,0 +1,398 @@
+<pl-question-panel>
+<pl-hidden-hints>
+    <pl-hint hint-name="Overview video">
+        <iframe id="kmsembed-1_8ejymsuk" width="640" height="394" src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_8ejymsuk/uiConfId/55779922/st/0" class="kmsembed" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0" title="Lab 3 Simple Machine Test Bench"></iframe>
+    </pl-hint>
+</pl-hidden-hints>
+<h2>Learning Objectives</h2>
+
+<ul>
+    <li>Learn how to modify and use a Verilog test bench.</li>
+</ul>
+
+<h2>Testing a Simple Register File + ALU Datapath</h2>
+
+<p>Below is a datapath for a simple machine that connects an ALU with a register file. This circuit can perform basic arithmetic and logical operations by reading two values from the register file, performing an operation on those values, and then storing the result back in the register file.</p>
+<pl-figure file-name="arith_machine_basic.png" alt="Arithmetic machine datapath that connects the register file and ALU"></pl-figure>
+
+<p>
+In this question, you will write a Verilog test bench for a small datapath
+containing a 32-register MIPS register file connected to a 32-bit ALU.
+</p>
+
+<p>
+Your job is to modify <code>simple_machine_tb.v</code> and create useful
+test sequences that:
+</p>
+
+<ul>
+    <li>select registers as ALU inputs,</li>
+    <li>select an ALU operation,</li>
+    <li>select a destination register, and</li>
+    <li>control whether the ALU result is written back into the register file.</li>
+</ul>
+
+<p>
+Your grade is based on whether your test bench creates the required register
+and ALU input sequences.
+</p>
+
+<h2>The Simple Machine</h2>
+
+<p>
+The <code>simple_machine</code> contains:
+</p>
+
+<ul>
+    <li>a 32x32b register file, and</li>
+    <li>a 32-bit ALU.</li>
+</ul>
+
+<p>
+The register file has two read-register inputs:
+</p>
+
+<ul>
+    <li><code>rs</code> selects the register connected to ALU input A.</li>
+    <li><code>rt</code> selects the register connected to ALU input B.</li>
+</ul>
+
+<p>
+The destination register is selected using:
+</p>
+
+<ul>
+    <li><code>rd</code> selects the register that may receive the ALU result.</li>
+    <li><code>wr_enable = 1</code> enables writing the ALU result into <code>rd</code>.</li>
+    <li><code>wr_enable = 0</code> prevents the register file from being modified.</li>
+</ul>
+
+<p>
+The ALU operation is selected using <code>alu_op</code>.
+</p>
+
+<pl-code language="verilog">
+ADD: alu_op = 3'h2 (3'b010)
+SUB: alu_op = 3'h3 (3'b011)
+AND: alu_op = 3'h4 (3'b100)
+OR: alu_op = 3'h5 (3'b101)
+NOR: alu_op = 3'h6 (3'b110)
+XOR: alu_op = 3'h7 (3'b111)
+</pl-code>
+
+<p>
+The ALU result is connected directly back to the write-data input of the
+register file.
+</p>
+
+
+<h2>Selecting Registers</h2>
+
+<p>
+To use two registers as inputs to the ALU, set <code>rs</code> and
+<code>rt</code>.
+</p>
+
+<p>
+For example:
+</p>
+
+<pl-code language="verilog">
+rs = 5'd9;
+rt = 5'd2;
+</pl-code>
+
+<p>
+This selects <code>R[9]</code> as ALU input A and <code>R[2]</code> as
+ALU input B.
+</p>
+
+<p>
+To select a destination register, set <code>rd</code>.
+</p>
+
+<pl-code language="verilog">
+rd = 5'd3;
+</pl-code>
+
+<h2>Understanding Register File Timing</h2>
+
+<p>
+We designed the register file so that every register initializes to the value 0x00000100 (256) + the register's address when <code>reset = 1</code>. For example, register 5 initially stores the value 0x00000105 (261).
+</p>
+
+<p>
+A result is written when all of the following are true at a positive clock edge:
+</p>
+
+<ul>
+    <li><code>wr_enable = 1</code>,</li>
+    <li><code>rd</code> contains the destination register number, and</li>
+    <li>the ALU has produced the result to be written.</li>
+</ul>
+
+<p>
+Therefore, setting <code>rs</code>, <code>rt</code>, <code>rd</code>,
+<code>alu_op</code>, and <code>wr_enable</code> does not immediately update
+the destination register. These signals must remain valid until a positive
+clock edge occurs.
+</p>
+
+<h2>Clock Timing</h2>
+
+<p>
+The provided test bench generates the clock using:
+</p>
+
+<pl-code language="verilog">
+reg clock = 0;
+always #2 clock = !clock;
+</pl-code>
+
+<p>
+The clock changes value every 2 simulation time units.
+Therefore, one complete clock cycle takes 4 simulation time units.
+</p>
+
+<pl-code>
+#2 = half of a clock cycle
+#4 = 1 complete clock cycle
+#8 = 2 complete clock cycles
+</pl-code>
+
+<p>
+For example, if <code>wr_enable</code> is held high for <code>#4</code>, at least one positive clock edge will occur during that interval.
+</p>
+
+<div class="alert alert-warning" role="alert">
+    <strong>Warning:</strong>
+    Keep each test operation stable long enough for a clock edge to occur.
+    After setting <code>rs</code>, <code>rt</code>, <code>rd</code>,
+    <code>alu_op</code>, and <code>wr_enable</code>, add a delay such as
+    <code>#4;</code> before changing the signals for the next test.
+</div>
+
+<h2>Required Test Cases</h2>
+
+<p>
+Your <code>simple_machine_tb.v</code> must perform each of the following operations.
+</p>
+
+<h3>1. Addition — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[3] = R[9] + R[2]
+</pl-code>
+
+<p>
+Use <code>ALU_ADD</code> for this operation.
+</p>
+
+<h3>2. OR — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[8] = R[2] | R[2]
+</pl-code>
+
+<p>
+Use <code>ALU_OR</code> for this operation.
+</p>
+
+<h3>3. Subtraction — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[7] = R[5] - R[6]
+</pl-code>
+
+<p>
+Use <code>ALU_SUB</code> for this operation.
+</p>
+
+<h3>4. XOR — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[12] = R[10] ^ R[11]
+</pl-code>
+
+<p>
+Use <code>ALU_XOR</code> for this operation.
+</p>
+
+<h3>5. AND — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[13] = R[10] & R[4]
+</pl-code>
+
+<p>
+Use <code>ALU_AND</code> for this operation.
+</p>
+
+<h3>6. NOR — 10 points</h3>
+
+<p>
+Perform:
+</p>
+
+<pl-code>
+R[6] = ~(R[7] | R[5])
+</pl-code>
+
+<p>
+Use <code>ALU_NOR</code> for this operation.
+</p>
+<h3>7. Undefined / No-Write Operation — 10 points</h3>
+
+<p>
+Create a test where:
+</p>
+
+<ul>
+    <li><code>alu_op = 3'b000</code>,</li>
+    <li><code>rs</code>, <code>rt</code>, and <code>rd</code> are valid register numbers, and</li>
+    <li><code>wr_enable = 0</code>.</li>
+</ul>
+
+<p>
+The ALU does not define an operation for <code>alu_op = 3'b000</code>.
+Even though the datapath still contains valid register selections and the
+ALU may produce an output value, the destination register should not be
+updated.
+</p>
+
+<p>
+This is why <code>wr_enable</code> is important: not every processor cycle
+writes a value into the register file! For example, a no-operation
+(<code>NOP</code>) instruction should not modify the architectural state.
+</p>
+
+<p>
+Keep this configuration active for at least one complete clock cycle so
+that it includes a positive clock edge.
+</p>
+
+<p>
+For each test, think about the sequence required:
+select the source registers, select the ALU operation, choose the destination
+register, and decide whether the result should be written.
+</p>
+
+<h2>Running Your Test Bench</h2>
+
+<p>
+From the workspace terminal, run:
+</p>
+
+<pl-code>
+make simple_machine
+</pl-code>
+
+<p>
+This compiles and runs your test bench.
+After making changes to <code>simple_machine_tb.v</code>, save the file and
+run the command again.
+</p>
+
+<p>
+To remove generated executable and waveform files, run:
+</p>
+
+<pl-code>
+make clean
+</pl-code>
+
+<h2>Simulation Output</h2>
+
+<p>
+The provided test bench contains a <code>$monitor</code> block that prints important signals whenever their values change.
+</p>
+
+<p>
+Use this output to follow:
+</p>
+
+<ul>
+    <li>the source registers selected by <code>rs</code> and <code>rt</code>,</li>
+    <li>the destination register selected by <code>rd</code>,</li>
+    <li>whether register writing is enabled,</li>
+    <li>the selected ALU operation, and</li>
+    <li>the resulting ALU behavior.</li>
+</ul>
+
+<h2>Use the waveform viewer!</h2>
+<p>
+The test bench also creates <code>simple_machine.vcd</code>, which can be used to inspect the waveform. The waveform viewer lets you see all values in the circuit, but you may want to focus on how values change in the register file. To see the values of all registers, navigate to <code>simple_machine_test/machine/rf</code> and scroll down to find the bus that stores register 0 <code>R0[31:0]</code> and the other registers. You can see that example test case above causes addition to be performed 6 time clicks into the simulation.</p>
+<pl-figure file-name="vcd_signals_annotated.png" alt="vcd viewer annotated with registers values"></pl-figure>
+
+<h2>Organizing Your Tests</h2>
+
+<p>
+Place all of your test sequences inside the existing <code>simple_machine_test</code> module.
+</p>
+
+<p>
+Do not create additional modules named <code>simple_machine_test</code>.
+</p>
+
+<p>
+Place <code>$finish</code> only after all required test cases have had time
+to execute.
+</p>
+
+<h2>What We Will Grade</h2>
+
+<p>
+We will grade <code>simple_machine_tb.v</code>.
+</p>
+
+<p>
+During grading, we will check whether your test bench creates the required register-file and ALU input sequences for:
+</p>
+
+<ul>
+    <li><code>R[3] = R[9] + R[2]</code>,</li>
+    <li><code>R[8] = R[2] | R[2]</code>,</li>
+    <li><code>R[7] = R[5] - R[6]</code>,</li>
+    <li><code>R[12] = R[10] ^ R[11]</code>,</li>
+    <li><code>R[13] = R[10] & R[4]</code>,</li>
+    <li><code>R[6] = ~(R[7] | R[5])</code>, and</li>
+    <li>Undefined operation </li>
+</ul>
+
+<p>
+Your test bench does not need to automatically determine whether each
+result is correct. The goal is to practice creating useful Verilog test
+sequences and understanding how the register file, ALU, and write-enable
+control interact.
+</p>
+
+<h4>Workspace</h4>
+
+<pl-workspace></pl-workspace>
+
+</pl-question-panel>
+
+<pl-submission-panel>
+    <pl-external-grader-results></pl-external-grader-results>
+    <pl-file-preview></pl-file-preview>
+</pl-submission-panel>

@@ -1,0 +1,90 @@
+<h2>Impact of Virtual Memory on Cache Performance (hint: it's bad!)</h2>
+
+<p>Virtual memory solves some critical problems, but creates a new problem: cache accesses are slow! Let's illustrate and recap by exploring what happens on a memory access like <code>lw $t0, 0($a0)</code>. There are three possible scenarios:</p>
+<ol>
+	<li>The data is in the cache (<b>cache hit</b>).</li>
+	<li>The data is not in the cache, but its page is in main memory (<b>cache miss</b>).</li>
+	<li>The data is not in the cache and its page is not in main memory (<b>page fault</b>).</li>
+</ol>
+
+<p>Remember</p>
+<ul>
+	<li>The <b>page table is stored in main memory</b>. Reading a page table entry is a main memory access.</li>
+	<li>The <b>cache uses physical addresses</b>. We must know the physical address, and therefore the PPN, before we can parse the address into the tag, index, and block offset for the cache.</li>
+</ul>
+
+<p>Throughout this tutorial, we will use the same timing estimates as before: a cache access takes ~1 cycle, a main memory access takes ~100 cycles, and a disk access takes ~10,000,000 cycles. We will reuse the page tables from the previous tutorial: process 1 has the PTBR 0x1500000, process 2 has the PTBR 0x3200000, and pages are 4KB.</p>
+
+<h3>Scenario 1: Cache hit</h3>
+
+<p>Process 1 loads from virtual address 0x00002150, and the data at that address is already in the cache.</p>
+
+<pl-figure alt="Diagram of a memory access with a cache hit" file-name="tutorials/24_vm/vm_scenario_hit.png" directory="clientFilesCourse" width="600"></pl-figure>
+
+<ol>
+	<li><b>Split the virtual address</b> into the VPN (0x00002) and the page offset (0x150).</li>
+	<li><b>Read the page table entry from main memory</b> at PTBR + VPN = 0x1500002. <i>This is a main memory access (~100 cycles).</i></li>
+	<li><b>Build the physical address.</b> The entry is valid with PPN 0x2A10, so the physical address is 0x2A10150.</li>
+	<li><b>Access the cache.</b> Re-parse the physical address into tag, index, and block offset. Use the index to choose a set, and compare tags. The tags match, so we have a cache hit (~1 cycle).</li>
+	<li><b>Copy the data</b> from the cache into the register file.</li>
+</ol>
+
+<p>Total: one main memory access plus one cache access, or about <b>100 + 1 = ~101 cycles</b>. <b>Our cache hit is slow!</b></p>
+
+<h3>Scenario 2: Cache miss, page in main memory</h3>
+
+<p>Let's repeat the previous example, but the data is <b>not</b> in the cache. However, the page containing the data is in main memory, so the page table entry is valid.</p>
+
+<pl-figure alt="Diagram of a memory access with a cache miss" file-name="tutorials/24_vm/vm_scenario_miss.png" directory="clientFilesCourse" width="600"></pl-figure>
+
+<ol>
+	<li><b>Split the virtual address</b> into the VPN (0x00002) and the page offset (0x150).</li>
+	<li><b>Read the page table entry from main memory</b> at 0x1500002. Main memory access #1 (~100 cycles).</li>
+	<li><b>Build the physical address.</b> The entry is valid with PPN 0x2A10, so the physical address is 0x2A10150.</li>
+	<li><b>Access the cache (~1 cycle).</b> The tags do not match, so we have a cache miss.</li>
+	<li><b>Read the cache block from main memory</b> using the physical address 0x2A10150. Main memory access #2 (~100 cycles).</li>
+	<li><b>Copy the block into the cache.</b></li>
+	<li><b>Copy the data</b> from the cache into the register file (~1 cycle)</li>
+</ol>
+
+<p>Total: two main memory accesses plus two cache accesses, or about <b>100 + 1 + 100 + 1 = ~202 cycles</b>.</p>
+
+<h3>Scenario 3: Page fault</h3>
+
+<p>Finally, suppose process 2 loads from virtual address 0x00001F00. Process 2's page table entry for VPN 0x00001 has its valid bit set to 0, so the page is not in main memory.</p>
+
+<pl-figure alt="Diagram of a memory access with a page fault" file-name="tutorials/24_vm/vm_scenario_fault.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<ol>
+	<li><b>Split the virtual address</b> into the VPN (0x00001) and the page offset (0xF00).</li>
+	<li><b>Read the page table entry from main memory</b> at PTBR + VPN = 0x3200001. Main memory access #1 (~100 cycles). The valid bit is 0, so we have a <b>page fault</b>. A page fault is an exception, and the operating system takes over to handle it.</li>
+	<li><b>Copy the page from disk into main memory.</b> The operating system finds a free physical page (for example, PPN 0x0C47) and copies the entire 4KB page from disk into it. Disk access (~10,000,000 cycles).</li>
+	<li><b>Update the page table entry.</b> The operating system writes the new PPN (0x0C47) into the entry at 0x3200001 and sets its valid bit to 1, so that future accesses to this page will find it.</li>
+	<li><b>Build the physical address.</b> The physical address is 0x0C47F00.</li>
+	<li><b>Access the cache.</b> This is always a cache miss: the page was just copied into main memory, so none of its blocks can be in the cache yet. (~1 cycle)</li>
+	<li><b>Copy the cache block from main memory into the cache.</b> <i>Main memory access #2 (~100 cycles).</i></li>
+	<li><b>Copy the data</b> from the cache into the register file (~1 cycle).</li>
+</ol>
+
+<p>Total: about <b>10,000,000 cycles</b>. The disk access is so slow that everything else is a rounding error. This is why page faults are something we want to avoid even more than cache misses.</p>
+
+<h3>The problem: cache hits require a memory access and are slow!</h3>
+
+<p>Let's compare the three scenarios against a system without virtual memory:</p>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<thead>
+		<tr><th scope="col">Scenario</th><th scope="col">Without virtual memory</th><th scope="col">With virtual memory (page table only)</th></tr>
+	</thead>
+	<tbody>
+		<tr><th scope="row">Cache hit</th><td>~1 cycle (cache)</td><td>~101 cycles (page table + cache)</td></tr>
+		<tr><th scope="row">Cache miss</th><td>~101 cycles (cache + memory)</td><td>~202 cycles (page table + cache + memory + cache)</td></tr>
+		<tr><th scope="row">Page fault</th><td>not possible</td><td>~10,000,000 cycles (disk dominates)</td></tr>
+	</tbody>
+</table>
+
+<p>The whole point of a cache is that a hit is fast: we don't go to main memory. Unfortunately, with virtual memory, we cannot use the cache until we know the physical address, and we cannot know the physical address until we read the page table, which lives in main memory. <b>Every memory access, even a cache hit, now requires a slow main memory access first.</b> Our ~1 cycle cache hits have become ~101 cycle cache hits, which is no better than a cache miss without virtual memory!</p>
+
+<p>Every problem in computer science can be solved by adding a layer of indirection, except too much indirection.</p>
+
+<p>We can fix this problem of too much indirection by adding a new cache called the <b>translation lookaside buffer (TLB)</b>. The TLB keeps a record of recently used entries in the page table, so a cache hit can be fast. We will discuss the TLB more later.</p>

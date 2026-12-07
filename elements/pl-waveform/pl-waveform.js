@@ -736,7 +736,8 @@ function buildEditableDigitalWave(container, rowModel, waveChars, cellMap, allow
     return waveChars.map(function (ch, absIndex) {
         var cell = cellMap[absIndex];
         if (cell) {
-            var value = getControlValue(container, cell, allowedValues, busWidth) || 'x';
+            // WaveDrom digital states must be lowercase, even if allowed_values uses X or Z.
+            var value = normalizeRawValue(getControlValue(container, cell, allowedValues, busWidth)) || 'x';
             if (value !== 'x' && value === prevValue) return '.';
             // Reset prevValue on 'x' so the next cell always emits a full
             // character rather than '.'. Without this, a sequence like 0->x->0
@@ -1266,6 +1267,14 @@ function positionTextInputs(container, measurements) {
         var slotWidth = m.unitWidth * slotPeriod;
         var contentW = getBusWidth(inp) ? (getBusWidth(inp) * 12 + 16) : 44;
         var inputW = Math.max(24, Math.min(Math.max(44, contentW), Math.round(slotWidth - 8)));
+        if (inp.getAttribute('data-allowed-values-label') === 'hexadecimal') {
+            // Center the prefix and expected digits as a group, keeping the
+            // original control width. Clamp the inset for narrow waveform slots.
+            var digits = getBusWidth(inp) || 1;
+            inp.style.setProperty('--pl-waveform-hex-inset',
+                'max(2px, calc((' + (Math.max(38, inputW) - 2) + 'px - ' +
+                (digits + 2) + 'ch) / 2))');
+        }
         var centreX = getSlotCenterX(
             m,
             inp.getAttribute('data-abs-index'),

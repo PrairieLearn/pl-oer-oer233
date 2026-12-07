@@ -1,16 +1,18 @@
 <h1>Exceptions</h1>
-<p>An exception is an error.</p>
+<p>An exception is an error. Unlike welcomed questions from students during class, exceptions are undesirable, like a fire alarm going off or a projector breaking.</p>
 
-<p>Exceptions are caused by a program trying to do something it is not allowed to. For example, an overflow flag of 1 during an <code>add</code> instruction would raise an arithmetic overflow exception. Similarly, an opcode that does not match a known instruction (the <code>except</code> output of the MIPS instruction decoder you implemented in Lab 5) would raise a reserved instruction exception.</p>
+<p>Exceptions are caused by a program trying to do something it is not allowed to. For example, an overflow flag of 1 during an <code>add</code> instruction would raise an arithmetic overflow exception. Similarly, an opcode that does not match a known instruction (the <code>except</code> output of the MIPS instruction decoder) would raise a reserved instruction exception.</p>
 
-<p>Exceptions in MIPS are encoded with a 5-bit unsigned binary number. Some example exceptions (non-exhaustive).</p>
+<pl-figure file-name="tutorials/13_interrupts/RI_exception.png" directory="clientFilesCourse" alt="Circuit diagram of circuits that determine whether an interrupt or exception has occured"></pl-figure>
+
+<p>Like interrupts, exceptions use co-processor 0 to indicate that they wish to interrupt the program. Various devices inside the processor (e.g., the ALU for overflow exceptions or the MIPS instructor decoder for reserved instruction exceptions) will send values to a special register in co-processor to indicate what type of error just occurred. Exceptions in MIPS are encoded with a 5-bit unsigned binary number. Some example exceptions (non-exhaustive) are in the table below.</p>
 
 <table class="table-condensed table-striped table-bordered">
 <tr>
    <th>Number</th><th>Binary</th><th>Name</th><th>Cause of Exception</th>
 </tr>
 <tr>
-   <td>0</td><td>00000</td><td>Int</td><td>No exception occurred. An hardware interrupt possible.</td>
+   <td>0</td><td>00000</td><td>Int</td><td>No exception occurred. A hardware interrupt possible.</td>
 </tr>
 <tr>
    <td>4</td><td>00100</td><td><code>AdEL</code></td><td>Address error exception (load or instruction fetch). Usually an unaligned address error such as trying to perform a <code>lw</code> from an address that is not divisible by 4.</td>
@@ -37,3 +39,6 @@
    <td>13</td><td>01101</td><td><code>Tr</code></td><td>It's a trap!</td>
 </tr>
 </table>
+
+<p>If the exception code is non-zero, co-processor 0 will interrupt the program so that the error can be handled (much like interrupts).</p>
+

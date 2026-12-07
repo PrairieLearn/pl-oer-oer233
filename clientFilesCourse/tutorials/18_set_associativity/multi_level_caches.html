@@ -1,0 +1,67 @@
+<h1>Multi-level caches</h1>
+<p>The instruction cache and data cache that are in the main processor datapath are fast but they are too small to effectively hold the amount of data we would want to use for a typical program, causing costly cache misses. Main memory is big enough to hold most instructions and data that programs need but they are too slow. Most modern architectures bridge the gap between the too small caches and too slow main memory by creating a multi-level hierarchy of caches that increase in size but are also increasingly slow.</p>
+
+<pl-figure file-name="tutorials/18_set_associativity/multi_level_caches.png" directory="clientFilesCourse" alt="Image of a processor with L1 caches and L2 cache highlighted"></pl-figure>
+
+<p>The caches we have been using so far are called Level 1 (L1) caches. Most modern processors also have L2 and L3 caches. L2 and L3 caches get progressively larger in size but also get slower. While we typically have two L1 caches (an instruction cache and a data cache), we will have only one L2 and one L3 cache that each store instructions and data. Typical cache sizes in modern processor are shown in the table below.</p>
+
+<table class="table table-sm table-striped table-bordered table-condensed mx-auto w-auto">
+  <thead>
+  <tr>
+  <th>Characteristic</th>
+  <th>L1</th>
+  <th>L2</th>
+  <th>L3</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Size of Cache</td>
+    <td>32KB Inst/32KB Data</td>
+    <td>256KB</td>
+    <td>8 MB</td>
+  </tr>
+  <tr>
+    <td>Associativity</td>
+    <td>4-way Inst/8-way Data</td>
+    <td>8-way</td>
+    <td>16-way</td>
+  </tr>
+  <tr>
+    <td>Access latency</td>
+    <td>4 cycles</td>
+    <td>10 cycles</td>
+    <td>35 cycles</td>
+  </tr>
+  <tr>
+    <td>Block Size</td>
+    <td>64B</td>
+    <td>64B</td>
+    <td>64B</td>
+  </tr>
+  </tbody>
+</table>
+
+<p>Generally, the data/instructions in the L1 caches are strict subset of the data/instructions in the L2 cache which are a strict subset of the data/instructions in the L3 cache which are a strict subset of the data/instructions in the main memory. If we ever need to overwrite data/instructions in our L1 cache, a copy of those data/instructions are likely still going to be in our L2 or L3 caches. If we want to recover our overwritten data, we can recover it more quickly from L2 or L3 cache rather than having to slowly copy it from main memory.</p>
+
+<h3>Hits/misses in multi-level caches</h3>
+<ul>
+<li>Whenever a memory address is accessed, we first access the L1 cache.</li>
+<li>If it's a hit, we copy the data into our register file.</li>
+<ul>
+	<li>If we have a miss in the L1 cache, we access the L2 cache.</li>
+	<li>If it's a hit, we copy the data to the L1 cache and then to the register file.</li>
+	<ul>
+		<li>If we have a miss in the L2 cache, we access the L3 cache.</li>
+		<li>If it's a hit, we copy the data to the L2 cache, then the L1 cache, and then to the register file.</li>
+		<ul>
+			<li>If we have a miss in the L3 cache, we access the main memory.</li>
+			<li>We copy the data the L3 cache, then the L2 cache, then the L1 cache, and then to the register file</li>
+		</ul>
+	</ul>
+</ul>
+</ul>
+
+<p>The extra complexity makes our worst-case scenario (a miss in all cache levels), worse but it improves performance in the common cases, so we are willing to make this trade-off.</p>
+
+<p>

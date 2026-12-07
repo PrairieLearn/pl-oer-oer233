@@ -42,11 +42,14 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -55,31 +58,31 @@
       "questions": [
         {
           "id": "debriefSP26/debrief17",
-          "points": 5
+          "manualPoints": 5
         }
       ]
     },
     {
-      "advanceScorePerc": 50,
       "title": "Cache design and basic behavior",
+      "advanceScorePerc": 50,
       "questions": [
         {
           "id": "cache/address_parse_2by2",
-          "points": 5,
-          "triesPerVariant": 3,
-          "maxPoints": 10
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 3
         },
         {
           "id": "cache/get_data",
-          "points": 5,
-          "triesPerVariant": 3,
-          "maxPoints": 10
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 3
         },
         {
           "id": "cache/get_data_valid",
-          "points": 5,
-          "triesPerVariant": 3,
-          "maxPoints": 10
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
+          "triesPerVariant": 3
         }
       ]
     },
@@ -87,45 +90,43 @@
       "title": "Tracking changes in the cache contents",
       "questions": [
         {
-          "advanceScorePerc": 50,
-          "id": "cache/direct_16_mod",
-          "points": 5,
-          "triesPerVariant": 3,
-          "maxPoints": 15
-        },
-        {
-          "id": "debriefFA21/spatial",
-          "canSubmit": [
-            "Reflector"
-          ],
-          "points": 5,
-          "maxPoints": 5
-        },
-        {
-          "advanceScorePerc": 50,
           "id": "cache/load_blocks_6",
-          "points": 10,
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
           "triesPerVariant": 3,
-          "maxPoints": 20
+          "advanceScorePerc": 50
         }
       ]
     },
     {
       "title": "Connecting programs and data structures to caches",
+      "advanceScorePerc": 50,
       "questions": [
         {
-          "advanceScorePerc": 50,
+          "id": "cache/direct_array_char",
+          "autoPoints": 15,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "cache/direct_array_short",
+          "autoPoints": 10,
+          "triesPerVariant": 10
+        },
+        {
+          "id": "debriefSP26/debrief17b",
+          "manualPoints": 5,
+          "advanceScorePerc": 0
+        },
+        {
           "id": "cache/array_to_tio_mod",
-          "points": 10,
-          "triesPerVariant": 5
+          "autoPoints": 10,
+          "triesPerVariant": 5,
+          "advanceScorePerc": 50
         },
         {
           "id": "debriefFA21/debrief20b",
-          "canSubmit": [
-            "Reflector"
-          ],
-          "points": 5,
-          "maxPoints": 5
+          "manualPoints": 5,
+          "advanceScorePerc": 0
         }
       ]
     },
@@ -134,21 +135,17 @@
       "questions": [
         {
           "id": "debriefFA21/debrief20",
-          "canSubmit": [
-            "Reflector"
-          ],
-          "points": 5,
-          "maxPoints": 5
+          "manualPoints": 5
         },
         {
           "id": "General-questions/reflector-survey/00",
+          "autoPoints": 5,
           "canSubmit": [
             "Reflector"
           ],
           "canView": [
             "Reflector"
-          ],
-          "points": 5
+          ]
         }
       ]
     }

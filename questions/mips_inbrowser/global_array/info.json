@@ -3,7 +3,7 @@
   "title": "MIPS assembly: Modifying an Array in Data Memory",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "gradingMethod": "External",
   "singleVariant": true,
   "externalGradingOptions": {

@@ -1,0 +1,367 @@
+<h1>Cache Basics</h1>
+<p>Main memory is massive, storing billions of addresses of data, but it is slow. We use smaller caches (thousands of addresses) that allow fast accesses. Since we can store only a small amount of data in the caches, we need to strategically decide what data to temporarily store in our caches. We design our caches to take advantage of the spatial and temporal locality of our programs.</p>
+
+<h3>Terminology</h3>
+<ul>
+	<li><b>Cache size</b>: The total number of Bytes that can be stored in a cache.</li>
+	<li><b>Cache block</b>: A fixed-size chunk of contiguous data that gets copied from main memory to the cache.</li>
+	<li><b>Cache block size</b> or just <b>Block size</b>: The total number of Bytes stored in a cache block.</li>
+	<li><b>Block offset (<code>O</code>)</b>: <code>o</code> least-significant bits of the address. OR O = Address % Block size. Used to find a Byte of data in a cache block.</li>
+	<li><b>Block index (<code>I</code>)</b>: <code>i</code> next set of least-significant bits after stripping off the block offset bits. OR I = Address / Block Size % # of cache blocks. Used to find which cache block has the data we want to access.</li>
+	<li><b>Tag (<code>T</code>)</b>: <code>t</code> remaining bits after stripping off the block offset bits and index bits. OR T = Address / Block Size / # of cache blocks. Used to identify which memory block is stored at an index.</li>
+	<li><b>Direct-mapped</b>: A cache design that uses a simple hash function that statically maps many memory addresses to each cache location.</li>
+</ul>
+
+<h3>Anatomy of a cache</h3>
+<p>Cache blocks correspond to a group of contiguous addresses in memory. The table below shows part of the data memory to illustrate how addresses map to cache blocks. A group of contiguous addresses that form a cache block share a common color (e.g., addresses <code>0x10010000</code>-<code>0x10010003</code> map to the same cache block and addresses <code>0x10010004</code>-<code>0x10010007</code> map to the same cache block). The thick border shows the boundary between cache blocks</p>
+<p>The tables on the right illustrate two ways of visualizing a cache. Each row of the table is a cache block, and the index of the cache block is the left-most column. The next column to the right shows the tag that is stored in a cache block. Each remaining column of the table is an offset within each cache block. Each offset stores 1B of data. These caches store 16B of data. While tags are stored in each cache blocks, they are not considered as part of the data that is stored.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+		<table class="table table-condensed table-small mx-auto w-auto">
+		    <thead>
+		    	<tr><td><b>Address</b></td><td><b>Data</b></td><td><b>Maps to Index</b></tr>
+		    </thead>
+		    <tbody>
+				<tr><td class="left-col">0x10010000</td><td class="right-col bg-danger-subtle">Data0</td><td rowspan="4" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x10010001</td><td class="right-col bg-danger-subtle">Data1</td></tr>
+				<tr><td class="left-col">0x10010002</td><td class="right-col bg-danger-subtle">Data2</td></tr>
+				<tr><td class="left-col">0x10010003</td><td class="right-col-bound bg-danger-subtle">Data3</td></tr>
+
+				<tr><td class="left-col">0x10010004</td><td class="right-col bg-primary-subtle">Data4</td><td rowspan="4" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x10010005</td><td class="right-col bg-primary-subtle">Data5</td></tr>
+				<tr><td class="left-col">0x10010006</td><td class="right-col bg-primary-subtle">Data6</td></tr>
+				<tr><td class="left-col">0x10010007</td><td class="right-col-bound bg-primary-subtle">Data7</td></tr>
+
+				<tr><td class="left-col">0x10010008</td><td class="right-col bg-success-subtle">Data8</td><td rowspan="4" style="border-bottom: 4px solid #000">10</td></tr>
+				<tr><td class="left-col">0x10010009</td><td class="right-col bg-success-subtle">Data9</td></tr>
+				<tr><td class="left-col">0x1001000A</td><td class="right-col bg-success-subtle">Data10</td></tr>
+				<tr><td class="left-col">0x1001000B</td><td class="right-col-bound bg-success-subtle">Data11</td></tr>
+
+				<tr><td class="left-col">0x1001000C</td><td class="right-col bg-secondary-subtle">Data12</td><td rowspan="4" style="border-bottom: 4px solid #000">11</td></tr>
+				<tr><td class="left-col">0x1001000D</td><td class="right-col bg-secondary-subtle">Data13</td></tr>
+				<tr><td class="left-col">0x1001000E</td><td class="right-col bg-secondary-subtle">Data14</td></tr>
+				<tr><td class="left-col">0x1001000F</td><td class="right-col-bound bg-secondary-subtle">Data15</td></tr>
+
+				<tr><td class="left-col">0x10010010</td><td class="right-col bg-danger-subtle">Data16</td><td rowspan="4" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x10010011</td><td class="right-col bg-danger-subtle">Data17</td></tr>
+				<tr><td class="left-col">0x10010012</td><td class="right-col bg-danger-subtle">Data18</td></tr>
+				<tr><td class="left-col">0x10010013</td><td class="right-col-bound bg-danger-subtle">Data19</td></tr>
+
+				<tr><td class="left-col">0x10010014</td><td class="right-col bg-primary-subtle">Data20</td><td rowspan="4" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x10010015</td><td class="right-col bg-primary-subtle">Data21</td></tr>
+				<tr><td class="left-col">0x10010016</td><td class="right-col bg-primary-subtle">Data22</td></tr>
+				<tr><td class="left-col">0x10010017</td><td class="right-col-bound bg-primary-subtle">Data23</td></tr>
+
+				<tr><td class="left-col">0x10010018</td><td class="right-col bg-success-subtle">Data24</td><td rowspan="4" style="border-bottom: 4px solid #000">10</td></tr>
+				<tr><td class="left-col">0x10010019</td><td class="right-col bg-success-subtle">Data25</td></tr>
+				<tr><td class="left-col">0x1001001A</td><td class="right-col bg-success-subtle">Data26</td></tr>
+				<tr><td class="left-col">0x1001001B</td><td class="right-col-bound bg-success-subtle">Data27</td></tr>
+
+				<tr><td class="left-col">0x1001001C</td><td class="right-col bg-secondary-subtle">Data28</td><td rowspan="4" style="border-bottom: 4px solid #000">11</td></tr>
+				<tr><td class="left-col">0x1001001D</td><td class="right-col bg-secondary-subtle">Data29</td></tr>
+				<tr><td class="left-col">0x1001001E</td><td class="right-col bg-secondary-subtle">Data30</td></tr>
+				<tr><td class="left-col">0x1001001F</td><td class="right-col-bound bg-secondary-subtle">Data31</td></tr>
+
+				<tr><td class="left-col">0x10010020</td><td class="right-col bg-danger-subtle">Data32</td><td rowspan="4" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x10010021</td><td class="right-col bg-danger-subtle">Data33</td></tr>
+				<tr><td class="left-col">0x10010022</td><td class="right-col bg-danger-subtle">Data34</td></tr>
+				<tr><td class="left-col">0x10010023</td><td class="right-col-bound bg-danger-subtle">Data35</td></tr>
+
+				<tr><td class="left-col">0x10010024</td><td class="right-col bg-primary-subtle">Data36</td><td rowspan="4" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x10010025</td><td class="right-col bg-primary-subtle">Data37</td></tr>
+				<tr><td class="left-col">0x10010026</td><td class="right-col bg-primary-subtle">Data38</td></tr>
+				<tr><td class="left-col">0x10010027</td><td class="right-col-bound bg-primary-subtle">Data39</td></tr>
+		    </tbody>
+		</table>
+    </div>
+    <div class="col-md-8">
+    	<p><b>Bit parsing mapping</b></p>
+		<pl-cache-table 
+			answers-name="cache_basics0x"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "2"
+			weight = "1"
+			display-base = "bin"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    	<p>A contiguous sequence of addresses will vary only in their least significant bits. Consequently, we can distinguish between addresses within a cache block by focusing only on the least significant bits of the address. For example,</p>
+    	<ul>
+    		<li><code>0x10010000</code>: 0001 0000 0000 0001 0000 0000 0000 00<b>00</b></li>
+    		<li><code>0x10010001</code>: 0001 0000 0000 0001 0000 0000 0000 00<b>01</b></li>
+    		<li><code>0x10010002</code>: 0001 0000 0000 0001 0000 0000 0000 00<b>10</b></li>
+    		<li><code>0x10010003</code>: 0001 0000 0000 0001 0000 0000 0000 00<b>11</b></li>
+    	</ul>
+    	<p>Since these addresses are part of the same 4B cache block, we can use the 2 least-significant bits (log<sub>2</sub> 4 = 2) of the address to distinguish between each of the addresses in the cache block. We represent this with the 2-bit unsigned binary offsets in the table below.</p>
+    	<p>Likewise, each contiguous block of addresses will start a new cycle of offsets 00-11 but vary in more significant bits. If we compare the 00 offset of four blocks of contiguous addresses, they vary in their next set of least significant bits.</p> 
+    	<ul>
+    		<li><code>0x10010000</code>: 0001 0000 0000 0001 0000 0000 0000 <b>00</b>00</li>
+    		<li><code>0x10010004</code>: 0001 0000 0000 0001 0000 0000 0000 <b>01</b>00</li>
+    		<li><code>0x10010008</code>: 0001 0000 0000 0001 0000 0000 0000 <b>10</b>00</li>
+    		<li><code>0x1001000C</code>: 0001 0000 0000 0001 0000 0000 0000 <b>11</b>00</li>
+    	</ul>
+    	<p>The 2 bits that vary between these addresses are the block index (also called set index). As you can see in the table, Data0's block maps to index 00 and Data12's block maps to index 11.</p>
+    	<p>The remaining most significant bits are the tag.
+    	<ul>
+    		<li><code>0x10010009</code>: <b>0001 0000 0000 0001 0000 0000 0000</b> 1001</li>
+    		<li><code>0x10010019</code>: <b>0001 0000 0000 0001 0000 0000 0001</b> 1001</li>
+    	</ul>
+    	<p>Both Data9's block and Data25's block map to index 10, but we can store only one block in the cache at a time. If Data25's block was accessed more recently, we would store Data25's block and its tag <code>0x1001001</code> in the block. The tag lets us know that the data in the offsets came from addresses <code>0x10010018</code>-<code>0x1001001B</code> rather than any other contiguous block that maps to index 2.</p>
+    	<p><b>Div-mod hex hash function mapping</b></p>
+		<pl-cache-table 
+			answers-name="cache_basics0"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "2"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+		<p>Alternatively, we can describe the bit parsings above using hexadecimal, div-mod hashing functions by noting that the offsets and index bits increase in a modular fashion as the addresses increase. We represent the offsets and index's as hexadecimal numbers rather than multi-bit binary numbers in a cache table to reflect the outcome of the following div-mod hashing functions.</p>
+		<ul>
+			<li>Offset = Address % # Bytes in cache block</li>
+			<li>Index = Address / # Bytes in cache block % # of cache blocks</li>
+			<li>Tag = Address / # Bytes in cache block / # of cache blocks</li>
+		</ul>
+		<p>We call these functions hashing functions because they map a large address space (main memory) to a small address space (block index or block offset) with a many-to-one mapping. For example, address <code>0x10010019</code> would map to</p>
+		<ul>
+			<li>Offset = <code>0x10010019</code> % 4 = 0x1</li>
+			<li>Index = <code>0x10010019</code> / 4 % 4  = 0x2</li>
+			<li>Tag = <code>0x10010019</code> / 4 / 4  = 0x1001001</li>
+		</ul>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info">
+<pl-template directory="clientFilesCourse" file-name="direct_mapped_formulas.html" log-tag-warnings="false"></pl-template>
+</div>
+
+<h3>Cache dimensions and mapping functions</h3>
+<p>The block index and block offset mapping functions described above change based on the design of the cache. Below are two more examples with different numbers of Bytes per block and numbers of cache blocks.</p>
+<pl-hidden-hints>
+	<pl-hint hint-name="Example 1: 32B Cache with 2B blocks">
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+		<table class="table table-condensed table-small mx-auto w-auto">
+		    <thead>
+		    	<tr><td><b>Address</b></td><td><b>Data</b></td><td><b>Maps to Index</b></tr>
+		    </thead>
+		    <tbody>
+				<tr><td class="left-col">0x10010000</td><td class="right-col">Data0</td><td rowspan="2" style="border-bottom: 4px solid #000">0000</td></tr>
+				<tr><td class="left-col">0x10010001</td><td class="right-col-bound">Data1</td></tr>
+				<tr><td class="left-col">0x10010002</td><td class="right-col">Data2</td><td rowspan="2" style="border-bottom: 4px solid #000">0001</td></tr>
+				<tr><td class="left-col">0x10010003</td><td class="right-col-bound">Data3</td></tr>
+
+				<tr><td class="left-col">0x10010004</td><td class="right-col">Data4</td><td rowspan="2" style="border-bottom: 4px solid #000">0010</td></tr>
+				<tr><td class="left-col">0x10010005</td><td class="right-col-bound">Data5</td></tr>
+				<tr><td class="left-col">0x10010006</td><td class="right-col">Data6</td><td rowspan="2" style="border-bottom: 4px solid #000">0011</td></tr>
+				<tr><td class="left-col">0x10010007</td><td class="right-col-bound">Data7</td></tr>
+
+				<tr><td class="left-col">0x10010008</td><td class="right-col">Data8</td><td rowspan="2" style="border-bottom: 4px solid #000">0100</td></tr>
+				<tr><td class="left-col">0x10010009</td><td class="right-col-bound">Data9</td></tr>
+				<tr><td class="left-col">0x1001000A</td><td class="right-col">Data10</td><td rowspan="2" style="border-bottom: 4px solid #000">0101</td></tr>
+				<tr><td class="left-col">0x1001000B</td><td class="right-col-bound">Data11</td></tr>
+
+				<tr><td class="left-col">0x1001000C</td><td class="right-col">Data12</td><td rowspan="2" style="border-bottom: 4px solid #000">0110</td></tr>
+				<tr><td class="left-col">0x1001000D</td><td class="right-col-bound">Data13</td></tr>
+				<tr><td class="left-col">0x1001000E</td><td class="right-col">Data14</td><td rowspan="2" style="border-bottom: 4px solid #000">0111</td></tr>
+				<tr><td class="left-col">0x1001000F</td><td class="right-col-bound">Data15</td></tr>
+
+				<tr><td class="left-col">0x10010010</td><td class="right-col">Data16</td><td rowspan="2" style="border-bottom: 4px solid #000">1000</td></tr>
+				<tr><td class="left-col">0x10010011</td><td class="right-col-bound">Data17</td></tr>
+				<tr><td class="left-col">0x10010012</td><td class="right-col">Data18</td><td rowspan="2" style="border-bottom: 4px solid #000">1001</td></tr>
+				<tr><td class="left-col">0x10010013</td><td class="right-col-bound">Data19</td></tr>
+
+				<tr><td class="left-col">0x10010014</td><td class="right-col">Data20</td><td rowspan="2" style="border-bottom: 4px solid #000">1010</td></tr>
+				<tr><td class="left-col">0x10010015</td><td class="right-col-bound">Data21</td></tr>
+				<tr><td class="left-col">0x10010016</td><td class="right-col">Data22</td><td rowspan="2" style="border-bottom: 4px solid #000">1011</td></tr>
+				<tr><td class="left-col">0x10010017</td><td class="right-col-bound">Data23</td></tr>
+
+				<tr><td class="left-col">0x10010018</td><td class="right-col">Data24</td><td rowspan="2" style="border-bottom: 4px solid #000">1100</td></tr>
+				<tr><td class="left-col">0x10010019</td><td class="right-col-bound">Data25</td></tr>
+				<tr><td class="left-col">0x1001001A</td><td class="right-col">Data26</td><td rowspan="2" style="border-bottom: 4px solid #000">1101</td></tr>
+				<tr><td class="left-col">0x1001001B</td><td class="right-col-bound">Data27</td></tr>
+
+				<tr><td class="left-col">0x1001001C</td><td class="right-col">Data28</td><td rowspan="2" style="border-bottom: 4px solid #000">1110</td></tr>
+				<tr><td class="left-col">0x1001001D</td><td class="right-col-bound">Data29</td></tr>
+				<tr><td class="left-col">0x1001001E</td><td class="right-col">Data30</td><td rowspan="2" style="border-bottom: 4px solid #000">1111</td></tr>
+				<tr><td class="left-col">0x1001001F</td><td class="right-col-bound">Data31</td></tr>
+
+				<tr><td class="left-col">0x10010020</td><td class="right-col">Data32</td><td rowspan="2" style="border-bottom: 4px solid #000">0000</td></tr>
+				<tr><td class="left-col">0x10010021</td><td class="right-col-bound">Data33</td></tr>
+				<tr><td class="left-col">0x10010022</td><td class="right-col">Data34</td><td rowspan="2" style="border-bottom: 4px solid #000">0001</td></tr>
+				<tr><td class="left-col">0x10010023</td><td class="right-col-bound">Data35</td></tr>
+
+				<tr><td class="left-col">0x10010024</td><td class="right-col">Data36</td><td rowspan="2" style="border-bottom: 4px solid #000">0010</td></tr>
+				<tr><td class="left-col">0x10010025</td><td class="right-col-bound">Data37</td></tr>
+				<tr><td class="left-col">0x10010026</td><td class="right-col">Data38</td><td rowspan="2" style="border-bottom: 4px solid #000">0011</td></tr>
+				<tr><td class="left-col">0x10010027</td><td class="right-col-bound">Data39</td></tr>
+		    </tbody>
+		</table>
+    </div>
+    <div class="col-md-8">
+    	<p><b>Bit parsing mapping</b></p>
+    	<ul>
+    		<li>2B per block => log<sub>2</sub> 2 = 1 bit to encode block offset</li>
+    		<li>16 cache blocks => log<sub>2</sub> 16 = 4 bits to encode block index</li>
+    		<li>32-1-4 = 27 remaining bits used for tag</li>
+    	</ul>
+		<pl-cache-table 
+			answers-name="cache_basics1"
+			set-bits = "4"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "bin"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    	<p><b>Div-mod hex hash function mapping</b></p>
+    	<ul>
+    		<li>Block offset = Address % 2 (Bytes per block)</li>
+    		<li>Block index = Address / 2 (Bytes per block) % 16 (# of cache blocks)</li>
+    		<li>Tag = Address / 2 (Bytes per block) / 16 (# of cache blocks)</li>
+    	</ul>
+		<pl-cache-table 
+			answers-name="cache_basics1x"
+			set-bits = "4"
+			num-ways = "1"
+			block-bits = "1"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    </div>
+  </div>
+</div>
+	</pl-hint>
+	<pl-hint hint-name="Example 2: 32B Cache with 8B blocks">
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+		<table class="table table-condensed table-small mx-auto w-auto">
+		    <thead>
+		    	<tr><td><b>Address</b></td><td><b>Data</b></td><td><b>Maps to Index</b></tr>
+		    </thead>
+		    <tbody>
+				<tr><td class="left-col">0x10010000</td><td class="right-col">Data0</td><td rowspan="8" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x10010001</td><td class="right-col">Data1</td></tr>
+				<tr><td class="left-col">0x10010002</td><td class="right-col">Data2</td></tr>
+				<tr><td class="left-col">0x10010003</td><td class="right-col">Data3</td></tr>
+
+				<tr><td class="left-col">0x10010004</td><td class="right-col">Data4</td></tr>
+				<tr><td class="left-col">0x10010005</td><td class="right-col">Data5</td></tr>
+				<tr><td class="left-col">0x10010006</td><td class="right-col">Data6</td></tr>
+				<tr><td class="left-col">0x10010007</td><td class="right-col-bound">Data7</td></tr>
+
+				<tr><td class="left-col">0x10010008</td><td class="right-col">Data8</td><td rowspan="8" style="border-bottom: 4px solid #000">01</td></tr>
+				<tr><td class="left-col">0x10010009</td><td class="right-col">Data9</td></tr>
+				<tr><td class="left-col">0x1001000A</td><td class="right-col">Data10</td></tr>
+				<tr><td class="left-col">0x1001000B</td><td class="right-col">Data11</td></tr>
+
+				<tr><td class="left-col">0x1001000C</td><td class="right-col">Data12</td></tr>
+				<tr><td class="left-col">0x1001000D</td><td class="right-col">Data13</td></tr>
+				<tr><td class="left-col">0x1001000E</td><td class="right-col">Data14</td></tr>
+				<tr><td class="left-col">0x1001000F</td><td class="right-col-bound">Data15</td></tr>
+
+				<tr><td class="left-col">0x10010010</td><td class="right-col">Data16</td><td rowspan="8" style="border-bottom: 4px solid #000">10</td></tr>
+				<tr><td class="left-col">0x10010011</td><td class="right-col">Data17</td></tr>
+				<tr><td class="left-col">0x10010012</td><td class="right-col">Data18</td></tr>
+				<tr><td class="left-col">0x10010013</td><td class="right-col">Data19</td></tr>
+
+				<tr><td class="left-col">0x10010014</td><td class="right-col">Data20</td></tr>
+				<tr><td class="left-col">0x10010015</td><td class="right-col">Data21</td></tr>
+				<tr><td class="left-col">0x10010016</td><td class="right-col">Data22</td></tr>
+				<tr><td class="left-col">0x10010017</td><td class="right-col-bound">Data23</td></tr>
+
+				<tr><td class="left-col">0x10010018</td><td class="right-col">Data24</td><td rowspan="8" style="border-bottom: 4px solid #000">11</td></tr>
+				<tr><td class="left-col">0x10010019</td><td class="right-col">Data25</td></tr>
+				<tr><td class="left-col">0x1001001A</td><td class="right-col">Data26</td></tr>
+				<tr><td class="left-col">0x1001001B</td><td class="right-col">Data27</td></tr>
+
+				<tr><td class="left-col">0x1001001C</td><td class="right-col">Data28</td></tr>
+				<tr><td class="left-col">0x1001001D</td><td class="right-col">Data29</td></tr>
+				<tr><td class="left-col">0x1001001E</td><td class="right-col">Data30</td></tr>
+				<tr><td class="left-col">0x1001001F</td><td class="right-col-bound">Data31</td></tr>
+
+				<tr><td class="left-col">0x10010020</td><td class="right-col">Data32</td><td rowspan="8" style="border-bottom: 4px solid #000">00</td></tr>
+				<tr><td class="left-col">0x10010021</td><td class="right-col">Data33</td></tr>
+				<tr><td class="left-col">0x10010022</td><td class="right-col">Data34</td></tr>
+				<tr><td class="left-col">0x10010023</td><td class="right-col">Data35</td></tr>
+
+				<tr><td class="left-col">0x10010024</td><td class="right-col">Data36</td></tr>
+				<tr><td class="left-col">0x10010025</td><td class="right-col">Data37</td></tr>
+				<tr><td class="left-col">0x10010026</td><td class="right-col">Data38</td></tr>
+				<tr><td class="left-col">0x10010027</td><td class="right-col-bound">Data39</td></tr>
+		    </tbody>
+		</table>
+    </div>
+    <div class="col-md-8">
+    	<p><b>Bit parsing mapping</b></p>
+    	<ul>
+    		<li>8B per block => log<sub>2</sub> 8 = 3 bits to encode block offset</li>
+    		<li>4 cache blocks => log<sub>2</sub> 4 = 2 bits to encode block index</li>
+    		<li>32-3-2 = 27 remaining bits used for tag</li>
+    	</ul>
+		<pl-cache-table 
+			answers-name="cache_basics2"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "3"
+			weight = "1"
+			display-base = "bin"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    	<p><b>Div-mod hex hash function mapping</b></p>
+    	<ul>
+    		<li>Block offset = Address % 8 (Bytes per block)</li>
+    		<li>Block index = Address / 8 (Bytes per block) % 4 (# of cache blocks)</li>
+    		<li>Tag = Address / 8 (Bytes per block) / 4 (# of cache blocks)</li>
+    	</ul>
+		<pl-cache-table 
+			answers-name="cache_basics2x"
+			set-bits = "2"
+			num-ways = "1"
+			block-bits = "3"
+			weight = "1"
+			display-base = "hex"
+			show-valid = "false"
+			show-data = "true"
+			is-material = "true"
+		></pl-cache-table>
+    </div>
+  </div>
+</div>
+	</pl-hint>
+</pl-hidden-hints>
+
+
+<style>
+    /* Left column: only right border */
+    .left-col {
+        border: none !important;
+    }
+
+    /* Right column: full borders */
+    .right-col {
+        border: 1px solid #000 !important;
+    }
+    /* Right column: full borders */
+    .right-col-bound {
+        border: 1px solid #000 !important;
+        border-bottom: 4px solid #000 !important;
+    }
+</style>

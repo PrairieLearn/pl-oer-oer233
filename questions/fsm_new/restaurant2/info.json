@@ -1,6 +1,6 @@
 {
   "uuid": "79aa45e6-3609-4823-9ea5-a2d7c8ad005d",
-  "title": "Finite State Machine (Restaurant) - New",
+  "title": "Finite State Machine (Restaurant)",
   "type": "v3",
   "topic": "Finite State Machine",
   "singleVariant": true,
@@ -11,7 +11,6 @@
   "sharePublicly": true,
   "authors": [
     "https://orcid.org/0000-0002-9501-2295",
-    "zilles@illinois.edu",
-    "glherman@illinois.edu"
+    "zilles@illinois.edu"
   ]
 }

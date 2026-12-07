@@ -13,7 +13,8 @@
   "text": "<div class=\"alert alert-danger\" role=\"alert\">You have 20 tries to correctly draw each finite state machine in this assessment before it resets and gives you more feedback.</div>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

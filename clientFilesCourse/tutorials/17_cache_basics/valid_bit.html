@@ -1,0 +1,57 @@
+<h1>Valid Bit</h1>
+<p>When the processor first powers on, the cache blocks hold leftover garbage values rather than data copied from main memory. It's possible that a garbage tag in a cache block might match the tag of an address that your program is trying to access, triggering an improper cache hit. To avoid this problem, we add a <b>Valid</b> bit to each cache block to indicate if the cache block holds real data copied from main memory. When the processor powers on, all cache blocks are invalid (i.e., <code>Valid=0</code>). Whenever a cache block gets replaced with a block of data from main memory, the data in that cache block becomes valid (i.e., <code>Valid=1</code>).</p>
+
+<p>To determine if a memory access is a hit or a miss, we need to determine if the data from the memory address we are trying to access is in the cache and is valid. That can be done with a few steps.</p>
+<ol>
+	<li>Parse the memory address we want to access into a tag (T<sub>a</sub>), index (I<sub>a</sub>), and offset (O<sub>a</sub>).</li>
+	<li>Access the block at the cache index (I<sub>c</sub>) that matches the access index (I<sub>a</sub>).</li>
+	<li>Check if the cache block is valid. If <code>Valid=1</code> for a cache index, proceed to the next step, otherwise the access is a cache miss and jump to the cache miss procedure.</li>
+	<li>Compare the tag stored in the cache index (T<sub>c</sub>) with the access tag (T<sub>a</sub>).</li>
+	<li>If the tags match, it's a hit and the data is accessed in the cache (i.e., the data is read from or written to), otherwise it's a cache miss.</li>
+</ol>
+<p>If an access is a miss, the cache block needs to be replaced with the data we want to access</li>
+	<ul>
+		<li>The cache block is marked as valid (<code>Valid=1</code>)</li>
+		<li>T<sub>c</sub> is overwritten with T<sub>a</sub></li>
+		<li>All data in the cache block gets overwritten with a block of data from main memory. The placement of each piece of data in the block is done so that O<sub>a</sub> matches the cache offset O<sub>c</sub>.</li>
+		<li>The data is accessed in the cache once everything is overwritten</li>
+	</ul>
+
+<h3>Invalid Miss Example</h3>
+<p>Suppose the cache has the state shown below and the program executes the instruction <code>lb $t0, 0x1001008E</code>
+	<pl-cache-table 
+		answers-name="cache_hit"
+		set-bits = "1"
+		num-ways = "1"
+		block-bits = "3"
+		weight = "1"
+		display-base = "bin"
+		show-valid = "true"
+		show-data = "true"
+		is-material = "true"
+	></pl-cache-table>
+
+<p>Step 1: Parse the memory address</p>
+	<ul>
+		<li>O<sub>a</sub> = <code>0x1001008E</code> % 8 = 0x6</li>
+		<li>I<sub>a</sub> = <code>0x1001008E</code> / 8 % 2  = 0x1</li>
+		<li>T<sub>a</sub> = <code>0x1001008E</code> / 8 / 2  = 0x1001008</li>
+	</ul>
+
+<p>Step 2: Access the cache block at I<sub>a</sub>. The cache block is not valid: Cache miss! (note: the tag is irrelevant because the block is invalid)</p>
+
+<p>T<sub>c</sub> is overwritten with T<sub>a</sub>. All data in the cache block gets overwritten with a block of data from main memory. The updated cache looks like the following.</p>
+
+	<pl-cache-table 
+		answers-name="cache_miss"
+		set-bits = "1"
+		num-ways = "1"
+		block-bits = "3"
+		weight = "1"
+		display-base = "bin"
+		show-valid = "true"
+		show-data = "true"
+		is-material = "true"
+	></pl-cache-table>
+
+<p>The value 'O' is copied to <code>$t0</code></p>

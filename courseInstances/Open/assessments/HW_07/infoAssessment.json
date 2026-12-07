@@ -5,14 +5,15 @@
   "module": "Week7",
   "set": "HW",
   "number": "7",
-  "maxPoints": 100,
-  "maxBonusPoints": 25,
+  "maxPoints": 130,
+  "maxBonusPoints": 35,
   "allowIssueReporting": false,
   "requireHonorCode": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,8 +22,8 @@
       "questions": [
         {
           "id": "data_mem/load_or_store",
-          "points": 2,
-          "maxPoints": 20
+          "autoPoints": 2,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -31,25 +32,25 @@
       "questions": [
         {
           "id": "mips_inbrowser/array_recursion2",
-          "points": 10,
-          "maxPoints": 30,
+          "autoPoints": 10,
+          "maxAutoPoints": 30,
           "triesPerVariant": 10
         },
         {
           "id": "mips_inbrowser/find_element_recursion",
-          "points": 30,
-          "maxPoints": 30
+          "autoPoints": 30,
+          "maxAutoPoints": 30
         },
         {
           "id": "mips_inbrowser/math_recursion_randmath",
-          "points": 10,
-          "maxPoints": 30,
+          "autoPoints": 10,
+          "maxAutoPoints": 30,
           "triesPerVariant": 10
         },
         {
           "id": "mips_inbrowser/palindrome_recursive",
-          "points": 1,
-          "maxPoints": 1
+          "autoPoints": 1,
+          "maxAutoPoints": 1
         }
       ]
     },
@@ -58,8 +59,23 @@
       "questions": [
         {
           "id": "MMIO/cause_status",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "C code review",
+      "questions": [
+        {
+          "id": "cache/address_sequence",
+          "autoPoints": 8,
+          "maxAutoPoints": 20
+        },
+        {
+          "id": "cache/address_sequence1",
+          "autoPoints": 8,
+          "maxAutoPoints": 20
         }
       ]
     }

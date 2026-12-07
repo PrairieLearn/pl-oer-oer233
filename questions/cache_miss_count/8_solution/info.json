@@ -1,0 +1,22 @@
+{
+    "uuid": "c4b3382e-7935-4587-a80d-ce2b8a72dedd",
+    "title": "Cache Miss Count: Fixed size 2D array column access",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["license:CC-BY-NC-4.0"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "msm6@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

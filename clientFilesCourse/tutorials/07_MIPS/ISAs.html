@@ -9,7 +9,7 @@
 <div class="container">
   <div class="row">
     <div class="col-sm-6">
-<pl-figure file-name="tutorials/03_ALU/32bit_alu_schematic.png" directory="clientFilesCourse" width="350"></pl-figure>
+<pl-figure file-name="tutorials/03_ALU/32bit_alu_schematic.png" directory="clientFilesCourse" width="350" alt="Circuit diagram of 32-bit ALUs"></pl-figure>
     </div>
     <div class="col-sm-6">
 <table class="table-striped table-bordered truth-table">
@@ -61,7 +61,7 @@
 <h2>MIPS register file</h2>
 <p>The MIPS ISA specifies the following features of the MIPS register file. This is the register file you implemented in Lab 3.</p>
 
-<pl-figure file-name="tutorials/05_registers/register_file.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/05_registers/register_file.png" directory="clientFilesCourse" alt="Circuit diagram of 32-bit MIPS register file"></pl-figure>
 
 <ul>
     <li>It is a 2<sup><span style="color:#00aa00;">5</span></sup>x<span style="color:#ff0000;">32</span> register file (32 registers each storing 32 bits) that has two read ports and one write port.</li>
@@ -74,7 +74,7 @@
 <h2>The Arithmetic Machine</h2>
 <p>We combine the register file and ALU to create the core of a MIPS processor called the arithmetic machine. The arithmetic machine performs one arithmetic or logic operation per clock cycle. These arithmetic and logic instruction are generally performed in a single clock cycle by the arithmetic machine: state data is read from the register file, the state data is manipulated by the ALU, and then sent back to the register file just before the next positive clock so that the result can be written to a register.</p>
 
-<pl-figure file-name="tutorials/07_MIPS/arithmetic_machine_base.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/07_MIPS/arithmetic_machine_base.png" directory="clientFilesCourse"alt="Arithmetic machine created by connecting register file with ALU"></pl-figure>
 
 <p>The ISA specifies the name of three registers as address variables for the arithmetic machine: <code style="color:#00aa00;">rs</code>, <code style="color:#00aa00;">rt</code>, and <code style="color:#00aa00;">rd</code>. For example we might use <code style="color:#00aa00;">rs</code> and <code style="color:#00aa00;">rt</code> to indicate <span style="color:#00aa00;">where</span> we want to read from and <code style="color:#00aa00;">rd</code> to indicate <span style="color:#00aa00;">where</span> we want to write to.</p>
 
@@ -85,7 +85,7 @@
 
 <p>Machine code is designed so that it can be parsed into a series of smaller bit fields. We will teach you about three ways that MIPS machine code can be parsed: R-, I-, and J-type. For example, the add machine code instruction above would be parsed using the R-type format <code style="color:#0000ff;">000000</code> <code style="color:#00aa00;">01011</code> <code style="color:#00aa00;">01100</code> <code style="color:#00aa00;">00101</code> <code style="color:#ff0000;">00000</code> <code style="color:#0000ff;">100000</code> and the bitwise OR instruction using the I-type format <code style="color:#0000ff;">001101</code> <code style="color:#00aa00;">00011</code> <code style="color:#00aa00;">00101</code> <code style="color:#ff0000;">1010101010101010</code>.</p>
 
-<pl-figure file-name="instruction_formats.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="instruction_formats.png" directory="clientFilesCourse" alt="MIPS instruction formats"></pl-figure>
 
 <ul>
     <li><span style="color:#0000ff;"><strong>opcode</strong></span> (operation code): 6-bit field. Specificies which operation the operation or instruction should perform (e.g., addition or bitwise OR).</li>

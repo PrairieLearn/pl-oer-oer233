@@ -218,7 +218,7 @@
 The circuit diagram and the definition of the control signals and the module definition for the instruction decoder are provided below.
 </p>
 
-<pl-figure file-name="full_inst_decoder_SP20.png"></pl-figure>
+<pl-figure file-name="full_inst_decoder_SP20.png" alt="MIPS instruction decoder block. Inputs: zero (from the ALU), opcode[5:0] from inst[31:26], and funct[5:0] from inst[5:0]. Outputs: alu_op[2:0], write_enable, rd_src, alu_src2[1:0], control_type[1:0], lui, slt, byte_load, word_we, byte_we, mem_read, and except."></pl-figure>
 
 <pl-code language="Verilog">
 // mips_decode: a decoder for MIPS arithmetic instructions
@@ -249,6 +249,7 @@ module mips_decode(alu_op, writeenable, rd_src, alu_src2, except, control_type,
 <p>For your reference, a diagram of the full MIPS datapath is available below for your reference.</p>
 
 <pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+<a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_full.html" target="_blank">Image description</a>
 
 <p>We provided an updated mips_defines.v for you to use.</p>
 <ul>

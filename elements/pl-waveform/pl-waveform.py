@@ -13,6 +13,7 @@ FEEDBACK_DEFAULT = "cell"
 FEEDBACK_OPTIONS = {"cell", "row", "element", "none"}
 INPUT_MODE_DEFAULT = "toggle"
 INPUT_MODE_OPTIONS = {"toggle", "text"}
+ALLOW_BLANK_DEFAULT = False
 VALID_VALUES = {"0", "1", "x", "z"}
 DEFAULT_BINARY_ALLOWED_VALUES = ["0", "1"]
 HEX_ALLOWED_VALUES = list("0123456789ABCDEF")
@@ -232,7 +233,12 @@ def _normalize_wave_segment(
     if sig.get(data_field) is not None:
         data = _normalize_values(sig.get(data_field), sig_name, data_field)
     expected_data_count = sum(1 for char in raw_wave if char in BUS_WAVE_CHARS)
-    if data and len(data) != expected_data_count:
+    if expected_data_count > 0 and not data:
+        raise Exception(
+            f"pl-waveform: signal '{sig_name}' has {expected_data_count} bus segment(s) in "
+            f"'{wave_field}' but '{data_field}' is missing or empty"
+        )
+    if len(data) != expected_data_count:
         raise Exception(
             f"pl-waveform: signal '{sig_name}' has {len(data)} entries in '{data_field}' "
             f"but wave expects {expected_data_count}"
@@ -771,8 +777,7 @@ def _build_value_rendered_signal(
                 bus_width,
                 from_json=from_json,
             )
-            if val is None:
-                val = "x"
+            val = _normalize_value(val) or "x"
             state = _wave_state(val)
             if state is not None and state == previous_state:
                 new_chars.append(".")
@@ -872,12 +877,14 @@ def prepare(element_html, data):
         "signals-param",
         "feedback",
         "input-mode",
+        "allow-blank",
     ]
     pl.check_attribs(element, required_attribs, optional_attribs)
 
     answers_name = pl.get_string_attrib(element, "answers-name")
     feedback = pl.get_string_attrib(element, "feedback", FEEDBACK_DEFAULT)
     input_mode = pl.get_string_attrib(element, "input-mode", INPUT_MODE_DEFAULT)
+    allow_blank = pl.get_boolean_attrib(element, "allow-blank", ALLOW_BLANK_DEFAULT)
     signals = _get_signals(element, data)
 
     if feedback not in FEEDBACK_OPTIONS:
@@ -898,6 +905,10 @@ def prepare(element_html, data):
             raise Exception(
                 "pl-waveform: editable signals with 'bus_width' require input-mode=\"text\"; "
                 f"found {bus_width_signals}"
+            )
+        if allow_blank:
+            raise Exception(
+                "pl-waveform: allow-blank is only supported with input-mode=\"text\""
             )
 
     _validate_signals(signals, answers_name)
@@ -948,6 +959,8 @@ def _question_editable_rows(
             )
             value = canonical_raw or ""
             aria_label = f"{sig['signal_label']} cycle {cell['editable_index']} answer"
+            if allowed_values_label == "hexadecimal":
+                aria_label += " (hexadecimal digits; fixed 0x prefix)"
             if allowed_values_label in {"hexadecimal", "binary"}:
                 text_input_hint = (
                     f"Type {bus_width} {allowed_values_label} characters"
@@ -1341,6 +1354,7 @@ def parse(element_html, data):
     element = lxml.html.fragment_fromstring(element_html)
     answers_name = pl.get_string_attrib(element, "answers-name")
     input_mode = pl.get_string_attrib(element, "input-mode", INPUT_MODE_DEFAULT)
+    allow_blank = pl.get_boolean_attrib(element, "allow-blank", ALLOW_BLANK_DEFAULT)
     signals = _get_signals(element, data)
     format_errors = data.setdefault("format_errors", {})
 
@@ -1356,9 +1370,10 @@ def parse(element_html, data):
 
             if val_normalized is None:
                 data["submitted_answers"][cell["key"]] = None
-                format_errors[cell["key"]] = _invalid_value_message(
-                    allowed_values, bus_width, allowed_values_label
-                )
+                if not allow_blank:
+                    format_errors[cell["key"]] = _invalid_value_message(
+                        allowed_values, bus_width, allowed_values_label
+                    )
             else:
                 canonical = _canonical_signal_value(val, allowed_values, bus_width)
                 if canonical is None and (

@@ -1,6 +1,14 @@
 <pl-question-panel>
-<p>Below is a 2x4 register file - it has 2, 4-bit registers. The value of all inputs overlay the diagram and the current state of the registers overlay the registers (i.e., Q = 0x?). All current input values will remain the same until at least the next positive clock edge. All sets of signals (e.g., <code>wdata[3:0]</code> or <code>D3-D0</code>) order bits from most- to least-significant in hex. The value of the registers can change only when their individual <code>enable</code> signal is 1 and on the positive clock edge (when the clock rises from 0 to 1). Because of the 1-to-2 to binary decoder, at most one register's state can change at a positive clock edge. The multiplexers are asynchronous and can change their output value at any time in response to any change from either the register's state or in a change in the address bits.</p>
-<p>Determine the output of the register file (i.e., <code>rdataA[3:0]</code> and <code>rdataB[3:0]</code>) immediately <b>after the next positive clock edge.<b></p>
+<p>Below is a 2x4 register file - it has 2, 4-bit registers. Color coding indicates the role the signal plays in the circuit: <span style="color:blue">Blue</span> means control (i.e., <b>which</b> behavior a circuit does), <span style="color:green">Green</span> means an address (i.e., <b>where</b> data goes or is read from), and <span style="color:red">Red</span> means data.</p>
+<ul>
+    <li>The value of all inputs overlay the diagram and the current state of the registers overlay the registers (i.e., Q = 0x?).</li>
+    <li>All current input values will remain the same indefinitely.</li>
+    <li>Signals (e.g., <code style="color:red">wdata[3:0]</code> or <code style="color:red">D3-D0</code>) order bits from most- to least-significant in hex.</li>
+    <li>Registers can change only when their individual <code style="color:blue">enable</code> signal is 1 and on the positive clock edge (when the clock rises from 0 to 1).</li>
+    <li>The 1-to-2 to binary decoder allows at most one register's state to change on a positive clock edge.</li>
+    <li>Multiplexers are asynchronous and change their output in response to any change to their inputs.</li>
+</ul>
+<p>Determine the output of the register file (i.e., <code style="color:red">rdataA[3:0]</code> and <code style="color:red">rdataB[3:0]</code>) immediately <b>after the next positive clock edge.<b></p>
 </pl-question-panel>
 
 <pl-overlay width="750" height="680" clip="false">

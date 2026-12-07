@@ -6,13 +6,14 @@
   "set": "PRE",
   "number": "09",
   "multipleInstance": false,
-  "maxPoints": 90,
-  "maxBonusPoints": 20,
+  "maxPoints": 100,
+  "maxBonusPoints": 25,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,7 +22,7 @@
       "questions": [
         {
           "id": "Resources/09readings",
-          "points": 1
+          "autoPoints": 1
         }
       ]
     },
@@ -30,18 +31,18 @@
       "questions": [
         {
           "id": "tutorials/09/arrays_in_mem",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         },
         {
           "id": "tutorials/09/datapath_MIPS_data",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         },
         {
           "id": "tutorials/09/mips_load_store_registers",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -50,13 +51,13 @@
       "questions": [
         {
           "id": "MIPSdatapath/find_component_data",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         },
         {
           "id": "mips_short/Bits_Data",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -64,14 +65,19 @@
       "title": "MIPS assembly coding with loads and stores warmup",
       "questions": [
         {
+          "id": "cache/address_sequence",
+          "autoPoints": 4,
+          "maxAutoPoints": 20
+        },
+        {
           "id": "data_mem/load_editor_simple",
-          "points": 4,
-          "maxPoints": 10
+          "autoPoints": 4,
+          "maxAutoPoints": 10
         },
         {
           "id": "data_mem/store_editor_simple",
-          "points": 4,
-          "maxPoints": 10
+          "autoPoints": 4,
+          "maxAutoPoints": 10
         }
       ]
     }

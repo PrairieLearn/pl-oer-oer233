@@ -14,9 +14,9 @@
             <li>Size of page in Bytes = 2<sup>o</sup></li>
             <li>Page Offset = Virtual Address % Page Size in Bytes = Physical Address % Page Size in Bytes</li>
         </ul>
-    <li><strong>Physical Page Number (PPN)</strong>: The n most-significant bits of the physical address (analogous to a tag in the cache) interpreted as a n-bit unsigned binary number</li>
+    <li><strong>Physical Page Number (PPN)</strong>: The p most-significant bits of the physical address (analogous to a tag in the cache) interpreted as a n-bit unsigned binary number</li>
         <ul>
-            <li>n = number of bits in physical address - log<sub>2</sub>(size of page in Bytes)</li>
+            <li>p = number of bits in physical address - log<sub>2</sub>(size of page in Bytes)</li>
             <li>Number of Physical Pages = 2<sup>n</sup></li>
             <li>Physical Page Number = Phyisical Address / Page Size in Bytes</li>
         </ul>

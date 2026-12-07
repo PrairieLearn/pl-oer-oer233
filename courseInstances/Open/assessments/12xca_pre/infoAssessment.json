@@ -12,7 +12,8 @@
   "text": "<p>Text to read: <a href=\"http://courses.engr.illinois.edu/cs232/fa2011/lectures/lecture6/lecture6.html\">Compilers, assemblers, and linkers</a>, <br> Videos to watch: <a href=\"https://youtu.be/RaiWMKHRTpo\">History of ISAs</a>, <a href=\"https://youtu.be/gUKt3rT7ZQ8\">x86 vs. MIPS</a>, <a href=\"https://youtu.be/N2y6csonII4\">Compiling, Assembling, Linking</a>, and <a href=\"https://youtu.be/8pTc3LFWZF0\">MIPS memory image</a></p><p><b>This is an extra credit activity but is highly recommended. The 50 points will contribute to your preflight points. Yes, this means that your preflight percentage can exceed 5%. There is no corresponding GA.</b></p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

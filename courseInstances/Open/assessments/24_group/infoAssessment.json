@@ -42,11 +42,14 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -55,44 +58,41 @@
       "questions": [
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/parse_virtual_address",
+          "id": "tutorials/24/parse_virtual_address",
           "points": 2,
           "maxPoints": 5
         },
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/blocks_in_page",
+          "id": "tutorials/24/blocks_in_page",
           "points": 2,
           "maxPoints": 5
         },
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/page_table",
+          "id": "tutorials/24/page_table",
           "points": 5,
           "maxPoints": 10
         },
         {
           "id": "debriefFA21/va2pa",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/page_table_size",
+          "id": "tutorials/24/page_table_size",
           "points": 2,
           "maxPoints": 5
         },
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/translation_lookaside_buffer",
+          "id": "tutorials/24/translation_lookaside_buffer",
           "points": 5,
           "maxPoints": 10
         },
         {
           "advanceScorePerc": 50,
-          "id": "virtual_mem/page_fault",
+          "id": "tutorials/24/page_fault",
           "points": 5,
           "maxPoints": 5
         }
@@ -103,9 +103,6 @@
       "questions": [
         {
           "id": "debriefFA21/debrief26",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         }
       ]
@@ -141,9 +138,6 @@
       "questions": [
         {
           "id": "debriefFA21/debrief28",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {

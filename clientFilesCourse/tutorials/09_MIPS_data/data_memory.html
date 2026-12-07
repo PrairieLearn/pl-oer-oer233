@@ -23,7 +23,7 @@
 </table>
 
 <p>We schematically draw the data memory in this class as the following. It has one 32-bit <span style="color:#00aa00;">address</span> input (<code style="color:#00aa00">addr[31:0]</code>). The <span style="color:#00aa00;">address</span> input indicates both where to write <span style="color:red;">data</span> (<code style="color:red;">data_in[31:0]</code>) when enabled, and where <span style="color:red;">data</span> (<code style="color:red;">data_out[31:0]</code> was read from in the data memory. There are two write enable inputs <code style="color:blue;">word_we</code> and <code style="color:blue;">byte_we</code> that enable writing data of different bit widths to the data memory. We explain why later in the "Storing Data in the Data Memory" sub-section.</p>
-<pl-figure file-name="tutorials/09_MIPS_data/data memory.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/09_MIPS_data/data memory.png" directory="clientFilesCourse" alt="Data memory circuit diagram"></pl-figure>
 
 <h3>Why Use a Data Memory</h3>
 <p>We use a data memory to store large amounts of data and to create variables with different levels of scope. In contrast, the register file is typically used for temporary variables with limited scope. Examples:

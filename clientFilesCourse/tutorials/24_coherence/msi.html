@@ -1,0 +1,133 @@
+<h2>Cache Coherence and the MSI Protocol</h2>
+
+<p>A cache coherence protocol must keep all copies of each memory block coherent. Coherence requires two properties:</p>
+<ul>
+	<li><b>Write propagation:</b> every write eventually becomes visible to all other processors.</li>
+	<li><b>Write serialization:</b> all processors see the writes to the same block in the same order.</li>
+</ul>
+
+<p>One way to guarantee both properties is to require that each block of memory is in exactly one of three states:</p>
+<ul>
+	<li><b>Uncached:</b> no cache has a copy. Memory has the only copy.</li>
+	<li><b>Writable:</b> exactly one cache has a copy, and only that processor can read or write it.</li>
+	<li><b>Read-only:</b> any number of caches can have a copy, and their processors can read it, but no one can write it.</li>
+</ul>
+
+<p>This rule is an <b>invariant</b>: a property that must stay true no matter what happens. It is often summarized as <b>"single writer or multiple readers."</b></p>
+
+<h3>A cache controller "snoops" on the bus</h3>
+
+<p>To maintain the invariant, each private cache has a <b>cache controller</b> that "snoops" on the shared bus: it watches every data transaction that any cache puts on the bus. The cache controller replaces the valid and dirty bits with a finite state machine that updates when:</p>
+<ul>
+	<li>its own processor accesses the block, or</li>
+	<li>it snoops a bus transaction for that block from another cache.</li>
+</ul>
+
+<p>If necessary, the controller must announce some of its own transactions on the bus.</p>
+
+<h3>The MSI protocol</h3>
+
+<p>There are many cache coherence protocols, but we will focus on the <b>Modified, Shared, Invalid (MSI)</b> protocol because it extends the concepts of valid and dirty bits:</p>
+<table class="table table-bordered table-sm table-striped" style="width:auto;">
+	<tr><th>State</th><th>Valid/dirty equivalent</th><th>Meaning</th></tr>
+	<tr><td><b>Invalid (I)</b></td><td>invalid</td><td>The data in this cache is not valid.</td></tr>
+	<tr><td><b>Shared (S)</b></td><td>valid, clean</td><td>One or more caches may have a copy, all in the Shared state. Memory's copy matches the cached copies. (This is the read-only situation.)</td></tr>
+	<tr><td><b>Modified (M)</b></td><td>valid, dirty</td><td>Only this cache has a copy, and memory's copy may be out of date. Memory must be updated when the block is evicted or when another processor wants it. (This is the writable situation.)</td></tr>
+</table>
+
+<p>Two kinds of actions cause the state of the FSM to update:</p>
+<ul>
+	<li><span style="color:#e3120b;"><b>Processor events</b></span> (from this cache's own processor): <code>load</code>, <code>store</code>, and <code>evict</code> (the processor wants to replace the block, e.g.,  a miss or a switch to a new thread invalidates a processor's cache).</li>
+	<li><span style="color:#1a6fc4;"><b>Bus requests</b></span>, which a cache snoops from the bus when another cache says it needs a cache block or has done something with that block:
+		<ul>
+			<li><code>GETS</code>: another cache wants to get the data in the Shared state (to read it).</li>
+			<li><code>GETX</code>: another cache wants to get the data in the Modified state, with eXclusive access (to write it).</li>
+			<li><code>UPGRADE</code>: another cache wants to get exclusive access to data it already has in the Shared state.</li>
+		</ul>
+	</li>
+</ul>
+
+<p>In response to a change in state, the FSM must make two types of announcements:</p>
+<ul>
+	<li><span style="color:#1a6fc4;"><b>Bus requests</b></span>, which a cache sends to the bus to tell the other caches what it needs:
+		<ul>
+			<li><code>GETS</code>: a request to get the data in the Shared state (to read it).</li>
+			<li><code>GETX</code>: a request to get the data in the Modified state, with eXclusive access (to write it).</li>
+			<li><code>UPGRADE</code>: a request to get exclusive access to data this cache already has in the Shared state.</li>
+		</ul>
+	</li>
+	<li><span style="color:#1e9e45;"><b>Data bus actions</b></span>:
+		<ul>
+			<li><code>Source</code> (source data): this cache provides a modified cache block of data to the cache that requested it.</li>
+			<li><code>Writeback</code>: this cache writes a modified cache block of data back to memory.</li>
+		</ul>
+	</li>
+</ul>
+
+<p>Bus requests are broadcast on the shared request bus, so they are both inputs and outputs from each FSM. Inputs from the processor may result in outputs to the shared request bus. Inputs from the shared request bus may result in outputs to a shared data bus.</p>
+
+<p>The figure below shows the MSI protocol FSM for one block of one cache (each block of each cache has the same FSM). Each arrow is labeled <b>input</b>/<b>output</b>. The output appears on the transition rather than inside the state bubble because this FSM generates an output as a function of the state and the input rather than just the state. <span style="color:#e3120b;">Solid red arrows</span> represent <span style="color:#e3120b;"><b>processor event inputs</b></span> that can lead to <span style="color:#1a6fc4;"><b>request bus outputs</b></span>. <span style="color:#1a6fc4;">Dashed blue arrows</span> represent <span style="color:#1a6fc4;"><b>request bus inputs</b></span> from snooping the bus that can lead to <span style="color:#1e9e45;"><b>data bus outputs</b></span>.</p>
+
+
+<pl-figure alt="Diagram of the MSI protocol finite state machine" file-name="tutorials/24_coherence/coh_msi_fsm.png" directory="clientFilesCourse" width="760"></pl-figure>
+
+<p>The MSI FSM represented as a table:</p>
+<table class="table table-bordered table-sm" style="width:auto;">
+	<tr><th>State</th><th>Processor event input (this cache)</th><th>Snooped bus request (another cache)</th></tr>
+	<tr><td><b>Invalid (I)</b></td>
+		<td><code>load</code>: miss, go to <b>S</b>hared, send <code>GETS</code><br>
+			<code>store</code>: miss, go to <b>M</b>odified, send <code>GETX</code><br>
+			<code>evict</code>: stay <b>I</b>nvalid, no request</td>
+		<td><code>GETS</code>, <code>GETX</code>, <code>UPGRADE</code>: stay <b>I</b>nvalid (we have no copy, no action)</td></tr>
+	<tr><td><b>Shared (S)</b></td>
+		<td><code>load</code>: hit, stay <b>S</b>hared, no request<br>
+			<code>store</code>: hit, go to <b>M</b>odified, send <code>UPGRADE</code> <br>
+			<code>evict</code>: go to <b>I</b>nvalid (memory is up to date, no action)</td>
+		<td><code>GETS</code>: stay <b>S</b>hared (more readers are fine, no action)<br><code>GETX</code>, <code>UPGRADE</code>: go to <b>I</b>nvalid (someone else will write, no action)</td></tr>
+	<tr><td><b>Modified (M)</b></td>
+		<td><code>load</code>, <code>store</code>: hit, stay <b>M</b>odified, no action<br>
+			<code>evict</code>: go to <b>I</b>nvalid, <code>Writeback</code> to main memory</td>
+		<td><code>GETS</code>: go to <b>S</b>hared, <code>Writeback</code> block to main memory and <code>Source</code> block to the requesting cache<br>
+			<code>GETX</code>: go to <b>I</b>nvalid, <code>Source</code> block to the requesting cache<br>
+			<code>UPGRADE</code>: error (no other cache can have a <b>S</b>hared copy)</td></tr>
+</table>
+
+<h3>Revisit incoherent cache example with MSI</h3>
+
+<p>Let's repeat the example from before, but now every cache uses the MSI protocol. Every block starts in the Invalid state.</p>
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_0.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>0. <b>Initial</b>: <code>u = 5</code> in memory, and every cache's copy of <code>u</code> is <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_1.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>1. <b>P1 loads <code>u</code></b>: P1's block goes <b>I</b>nvalid → <b>S</b>hared: P1 sends <code>GETS</code> on the bus, and memory supplies <code>u = 5</code>. P2 and P3 snoop and stay in <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_2.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>2. <b>P3 loads <code>u</code></b>. P3's block goes <b>I</b>nvalid → <b>S</b>hared: P3 sends <code>GETS</code> on the bus. P1 snoops <code>GETS</code> and stays <b>S</b>hared. P2 snoops and stays in <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_3.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>3. <b>P3 stores <code>u = 7</code></b>. P3's block goes <b>S</b>hared → <b>M</b>odified: P3 sends <code>UPGRADE</code> on the bus. P1 snoops <code>UPGRADE</code> and goes <b>S</b>hared → <b>I</b>nvalid. P2 snoops and stays in <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_4.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>4. <b>P1 loads <code>u</code> and gets 7</b>. P1's block goes <b>I</b>nvalid → <b>S</b>hared: P1 sends <code>GETS</code> on the bus. P3 snoops <code>GETS</code> and goes <b>M</b>odified → <b>S</b>hared, P3's block does a <code>Writeback</code> to main memory and a <code>Source</code> to P1's cache block. P2 snoops and stays in <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_msi_example_5.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>5. <b>P2 loads <code>u</code> and gets 7</b>. P2's block goes <b>I</b>nvalid → <b>S</b>hared: P2 sends <code>GETS</code> on the bus. P1 and P3 snoop and stay <b>S</b>hared; memory supplies <code>u = 7</code>.</p>
+</div>
+</div>
+</div>
+
+
+<p>This time, all caches agree on the value of <code>u</code> or do not have a valid copy. Every load returns the most recent value of <code>u</code>.</p>
+
+<h3>Other cache coherence protocols</h3>
+
+<p>More complex protocols, such as MESI and MOESI, add states to reduce bus traffic. Many modern chips also don't use a shared bus, because one bus is too slow for many cores; they use <b>directory-based</b> protocols, which don't require snooping.</p>

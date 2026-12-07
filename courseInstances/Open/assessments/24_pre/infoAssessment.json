@@ -12,7 +12,8 @@
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -44,24 +45,19 @@
       "title": "Virtual Memory MCQ",
       "questions": [
         {
-          "id": "virtual_mem/mcq",
+          "id": "tutorials/24/mcq",
           "points": 5,
           "maxPoints": 20
         }
       ]
     },
     {
-      "title": "Misc. Cache Stuff MCQ",
+      "title": "Cache Coherence",
       "questions": [
         {
-          "id": "performance/mc7",
+          "id": "tutorials/24/cache_incoherence",
           "points": 5,
-          "maxPoints": 10
-        },
-        {
-          "id": "performance/tf4",
-          "points": 5,
-          "maxPoints": 10
+          "maxPoints": 20
         }
       ]
     }

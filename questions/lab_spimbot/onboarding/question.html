@@ -153,11 +153,24 @@ void interrupt_handler() {
   </pl-hint>
 </pl-hidden-hints>
 
+### 1.2a Open the Spimbot desktop
 
+After running `docker compose up -d`, open
+[http://localhost:3000](http://localhost:3000) in your browser.
+This displays the Spimbot desktop running inside Docker. QtSpimbot opens several windows. Drag their title bars and resize their edges so you can see all of them:
 
-### 1.2 Run QtSpimbot
+<div style="text-align: center; margin: 16px 0;">
+    <pl-figure
+        file-name="spimbot_desktop.png"
+        directory="clientFilesCourse"
+        width="100%"
+        alt="Spimbot desktop with Terminal on the left, Map in the middle, QtSpimbot on the right, and Console below">
+    </pl-figure>
+</div>
 
-The structure of the `spimbot_release` folder:
+### 1.2b Run QtSpimbot
+
+The structure of the `spimbot_release` folder will eventually look like:
 ```
 spimbot_release
 ├── bots
@@ -168,7 +181,7 @@ spimbot_release
 └── README.md
 ```
 
-We've provided a starter code for you inside `bots/onboarding.s` with some helpful comments incase you are stuck.
+Currently, we've provided a starter code for you inside `bots/onboarding.s` with some helpful comments incase you are stuck.
 
 For the onboarding assignment, run the following command inside your **docker container's terminal**:
 <pl-code>
@@ -196,6 +209,7 @@ QtSpimbot -onboarding -bot0 bots/onboarding.s -debug -drawcycles 200
 ### 1.4 Tips
 It may help to look at the timer example in GA13.
 
+### 
 ---
 
 ## Upload file

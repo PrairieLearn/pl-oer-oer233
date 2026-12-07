@@ -1,7 +1,7 @@
 <h2>FSM circuits: One-hot encoding</h2>
 <p>There are many approaches to converting state diagrams into sequential circuits, we will teach you only the easiest to do reliably: One-hot encoding. This design paradigm does not optimize the size of the circuit, but it does optimize how quickly you can implement and prototype the circuit. We will illustrate how to do this with a more complicated example FSM for a sequential addition circuit.</p>
 
-<pl-figure file-name="adder_fsm.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="adder_fsm.png" directory="clientFilesCourse" alt="Finite state diagram of an adder FSM"></pl-figure>
 
 <h4>Number of D flip-flops</h4>
 <p>In one-hot encoding, each state corresponds to exactly one D flip-flop in the circuit. If we are in a state, its corresponding D flip-flop is 1, otherwise it is 0. Since we have 4 states in this example, we need 4 D flip-flops. We will name these flip-flops to correspond to the state names in the state diagram Cout0,Sum0 (<code>C0S0</code>), Cout0,Sum1 (<code>C0S1</code>), Cout1,Sum0 (<code>C1S0</code>), and Cout1,Sum1 (<code>C1S1</code>).</p>

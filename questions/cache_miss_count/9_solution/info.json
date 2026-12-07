@@ -1,0 +1,22 @@
+{
+    "uuid": "eab151bf-d292-4ffa-8001-ea105b9f0920",
+    "title": "Cache Miss Count: Fixed size 2D array row access",
+    "type": "v3",
+    "topic": "Cache",
+    "tags": ["license:CC-BY-NC-4.0"],
+    "gradingMethod": "External",
+    "externalGradingOptions": {
+        "enabled": true,
+        "image": "suleman23/cachesim:pytcc",
+        "serverFilesCourse": ["cachesim/"],
+        "timeout": 30,
+        "entrypoint": "/grade/serverFilesCourse/cachesim/run.sh"
+    },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "msm6@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

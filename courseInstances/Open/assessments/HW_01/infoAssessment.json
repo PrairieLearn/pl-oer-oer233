@@ -13,7 +13,8 @@
   "text": "Problems to help you practice core concepts. Highly recommended!",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

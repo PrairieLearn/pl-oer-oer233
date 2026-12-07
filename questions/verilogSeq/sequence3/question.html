@@ -4,6 +4,8 @@
 
   <h4>Instructions</h4>
 
+<pl-hidden-hints>
+  <pl-hint hint-name="Verilog Code Requirements">
 <pl-code>
 WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
 
@@ -13,22 +15,20 @@ WHEN YOU WRITE YOUR Verilog, YOU SHOULD LIMIT YOURSELF TO:
 4. Verilog constants (e.g., 2'b10, 6'h37)
 5. wires
 </pl-code>
+</pl-hint>
+</pl-hidden-hints>
 
 <h4>Specification</h4>
 
 <p>
-  We have provided a skeleton of Verilog code for you in the workspace. Read the comments to remind yourself about how to write Verilog for each major part of the circuit: creating a flip-flop for each state, using the current state and inputs to determine the next state of each flip-flop using logic gates, and using the current state to determine the output using logic gates.
+  Implement in Verilog the circuit below that implements the FSM. We have provided skeleton Verilog code for you in the workspace. 
 </p>
   
   <pl-figure file-name="sequence3_fsm.png" alt="The FSM has four states: start (output=0), A - '1' (output=0), B - '10' (output=0), and C - '100' (output=1). From the start state, the transition to state A - '1' is labelled i and the self-loop is labelled i'. From state A - '1', the transition to state B - '10' is labelled i' and the self-loop is labelled i. From state B - '10', the transition to C - '100' is labelled i' and the transition to B - '10' is labelled i. From state C - '100', the transition to the start state is labelled i' and to A - '1' is labelled i."></pl-figure>
 
-  <p> 
-    Above is a state diagram for a sequence detector FSM that detects the sequence 100. The sequence detector sets the output to 0 when the last three inputs were not the desired sequence and sets the output to 1 when the last three input were the desired sequence. Resets <b>synchronously</b> go back to the start state. Implement the sequence detector FSM in Verilog in the workspace.
-  </p>
+<p><code>sA_next</code> would technically be assigned <code>(sStart & i | sA & i | sB & i | sC & i) & ~reset</code> if we exactly followed the method we taught you for deriving these expressions. We have simplied this expression to make a simpler diagram and code for you. Our simplification works because unless <code>reset=1</code>, any time the input <code>i=1</code>, the next state is <code>sA</code>. You do not need to know how to make this simplication. The input <code>i</code> and output <code>o</code> are colored red and written in a larger font.</p>
+<pl-figure file-name="sequence3_circuit.png" alt="Circuit diagram that implements the sequence3 FSM"></pl-figure>
 
-<div class="alert alert-danger" role="alert">
-Read the comments in the workspace for information on how to implement the FSM in Verilog. See resource linked above for examples if you are uncertain of what to do.
-</div>
 
 <h4> Workspace </h4>
 

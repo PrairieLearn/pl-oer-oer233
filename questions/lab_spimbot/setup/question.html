@@ -88,7 +88,7 @@ but we will have you follow the docker installtion guide below should you requir
 
 ### 1.3 Running and Testing Your Code
 
-Again, the structure of the folder:
+Again, the structure of the folder will eventually look like:
 ```
 spimbot_release
 ├── bots
@@ -99,6 +99,8 @@ spimbot_release
 └── README.md
 ```
 
+Currently, bots/ will only contain onboarding.s
+
 To specify the MIPS file that will control your bot, use the `-bot0` or `-bot1` arguments followed by the file's name. 
 
 For example to test run your solution as bot0 for the upcoming onboarding assignment, you will need to use:
@@ -107,7 +109,21 @@ For example to test run your solution as bot0 for the upcoming onboarding assign
 QtSpimbot -onboarding -bot0 bots/onboarding.s
 ```
 
-The output from your terminal should look like this:
+
+After running `docker compose up -d`, open
+[http://localhost:3000](http://localhost:3000) in your browser.
+This displays the Spimbot desktop running inside Docker. QtSpimbot opens several windows. Drag their title bars and resize their edges so you can see all of them:
+
+<div style="text-align: center; margin: 16px 0;">
+    <pl-figure
+        file-name="spimbot_desktop.png"
+        directory="clientFilesCourse"
+        width="100%"
+        alt="Spimbot desktop with Terminal on the left, Map in the middle, QtSpimbot on the right, and Console below">
+    </pl-figure>
+</div>
+
+The successfull output from your terminal on http://localhost:3000/ should look like this:
 
 ```
 map seed: 42
@@ -123,10 +139,9 @@ Test: Acknowledged the TIMER_INT interrupt
 Points: 5/5
 
 Test: Move the but 20 tiles down (south)
-Points: 7.4995/10
-Did your bot moved 20 tiles down?
+Points: 10/10
 
-Total Grade: 17.4995/20
+Total Grade: 20/20
 ```
 Note:
 
@@ -136,7 +151,7 @@ Note:
 - For `scores`, the two numbers represent the final score of bot1 and bot2 respectively. This will be used for the tournament later in the semester.
 - Besides the map window, you'll see one that looks like the one below. The button to start the simulation is labelled.
 
-  <pl-figure directory="clientFilesCourse" file-name="spimbot/images/QtSpimLabelled.png"></pl-figure>
+  <pl-figure directory="clientFilesCourse" file-name="spimbot/images/QtSpimLabelled.png" alt="QtSpim window with labels: the Start simulation button in the toolbar, the Data tab, which shows memory contents (anything in .data), and the Text panel, which shows your code (right-click a line to set a breakpoint). The left panel shows the integer registers."></pl-figure>
 
 - To enable lots of useful debug information to be printed to the command line, telling you what's going on in the game, you can use the <code>-debug</code> flag. 
 - You can use the <code>-drawcycles</code> flag to slow down the action and get a better look at what is going on; try a number around <strong>1000</strong> to slow the game down a little or <strong>100</strong> to slow it down a lot more.

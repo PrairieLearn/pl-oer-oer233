@@ -109,7 +109,7 @@ def main():
         desired_output = e.output
         pass
     desired_output = desired_output.decode('UTF-8')
-    desired_lines = desired_output.split('\n')
+    desired_lines = desired_output.splitlines()
 
     try:
         student_output = sp.check_output('./{}'.format(file_to_run)) # , stderr=sp.STDOUT)
@@ -118,8 +118,8 @@ def main():
         # will throw this error even if runs correctly but if not all tests pass
         student_output = e.output
         pass
-    student_output = student_output.decode('UTF-8').splitlines()
-    student_lines = [line for line in student_output if '$finish called' not in line]
+    student_output = student_output.decode('UTF-8')
+    student_lines = [line for line in student_output.splitlines() if '$finish called' not in line]
 
     s_lines = len(student_lines)-1
     d_lines = len(desired_lines)-1

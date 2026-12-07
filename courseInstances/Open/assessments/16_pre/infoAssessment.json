@@ -13,7 +13,8 @@
   "text": "<p>No new content for this preflight. In class, we will discuss two programming techniques - loop unrolling and branchless programmig to improve the performance of your code given that pipelines exist.</p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

@@ -98,6 +98,7 @@ The element supports the following attributes. Only `answers-name` is required.
 | `sidebar`                          | boolean          | `true`           | Shows a toolbar with Select, Transition, Add Node, Start State, Remove, Move Canvas, Undo, Redo, Validate, and Clear All tools.                                                         |
 | `auto-validate`                    | boolean          | `false`          | When `true`, validation runs automatically after each change. When `false`, a manual Validate button appears in the sidebar.                                                             |
 | `scale`                            | number           | `1`              | Zoom factor for the SVG viewBox. Values < 1 zoom out (show more area), values > 1 zoom in.                                                                                               |
+| `default-radius`                   | number           | `30`             | Radius of newly created state circles in SVG units.                                                                                                                                     |
 | `edge-font-size`                   | string or number | —                | Fixed font size for edge labels, e.g., `"16px"` or `16`. Overridden by breakpoints if both are provided.                                                                                 |
 | `inner-node-font-size`             | string or number | —                | Fixed font size for the inner label (inside the node circle).                                                                                                                            |
 | `outer-node-font-size`             | string or number | —                | Fixed font size for the outer label (state name under the node).                                                                                                                         |
@@ -112,6 +113,8 @@ The element supports the following attributes. Only `answers-name` is required.
 | `semantic-validation`              | boolean          | `false`          | Enables live semantic validation in the browser, mirroring the server-side `parse()` checks. Reports missing/duplicate transitions, invalid expressions, missing start state, etc.        |
 | `verify-equivalence`               | boolean          | `false`          | Enables exhaustive equivalence checking instead of randomized simulation. Uses a product-machine BFS to provably verify the student FSM against the reference on all inputs. When a mismatch is found, feedback includes the shortest counterexample input sequence with per-bit output comparison. |
 | `highlight-on-hover`               | boolean          | `false`          | When enabled (with `validate`), invalid inputs are only highlighted when hovering over the corresponding error message in the validation panel. Keeps the diagram clean until the student focuses on a specific error.                                                                             |
+| `make-lower`                       | boolean          | `false`          | Normalizes transition labels to lowercase while editing and when loading or parsing an FSM. State names and state-output labels are unchanged.                                                                                         |
+| `exclude-transition-label`         | string or regex  | —                | Rejects edits producing an exact transition label, or one matched by a slash-delimited regex. Applies to typing and paste, even with `validate="false"`. Preloaded or submitted excluded labels still fail validation. Regex flags: `i`, `m`, `s`. |
 
 ### Attribute examples
 
@@ -140,6 +143,24 @@ With validation UI, custom fonts, and grading controls:
 ```
 
 `allowed-input-comb` is specified in decimal over all possible input bits (in lexicographic order of `inputs`). For example, with `inputs="ab"` there are 4 combinations `00, 01, 10, 11` which correspond to decimal `[0,1,2,3]`. If you set `allowed-input-comb="[1,3]"`, simulations only use `01` and `11`, and transition coverage checks only require those.
+
+To prevent students from entering any `0` in transition labels while also making Caps Lock harmless:
+
+```html
+<pl-fsm-builder-new
+  answers-name="q"
+  inputs="ab"
+  outputs="x"
+  make-lower
+  exclude-transition-label="/0/"
+></pl-fsm-builder-new>
+```
+
+A plain value uses exact matching: `exclude-transition-label="0"` rejects only `0`, not `00`, `a+0`, or ` 0 `. Use `exclude-transition-label="/0/"` to reject every label containing a zero, as in the example above. `exclude-transition-label="/^\s+$/"` rejects whitespace-only labels. Regex matching uses search semantics and supports the `i`, `m`, and `s` flags.
+
+Rejected edits restore the previous value and selection without changing the saved FSM. Clearing a label remains possible. Existing invalid labels are not silently rewritten; the frontend validator reports them and the backend rejects them as format errors before grading. Seeing a diagram in a submission preview does not mean it passed validation. Exclusions only apply when the attribute is configured, and only to transition labels, not state-output bits.
+
+When both attributes are present, lowercase normalization happens before exclusion matching. For example, `make-lower exclude-transition-label="a"` rejects either `a` or an entered `A`.
 
 ## Initial FSM schema (UI preload)
 

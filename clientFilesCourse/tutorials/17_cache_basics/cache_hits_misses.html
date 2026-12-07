@@ -1,0 +1,90 @@
+<h1>Cache Hits and Misses</h1>
+<p>Because caches have such limited storage capacity, it is far from guaranteed that a cache is storing the data we want to access. On a memory access (e.g., a load or store instruction), if the data we need is in the cache, we get a <b>cache hit</b>, and we access the data quickly. If the data we need is not in the cache, we get a <b>cache miss</b>, and the data must be slowly fetched from main memory.</p>
+
+<p>To determine if a memory access is a hit or a miss, we need to determine if the data from the memory address we are trying to access is in the cache. That can be done with a few steps.</p>
+<ol>
+	<li>Parse the memory address we want to access into a tag (T<sub>a</sub>), index (I<sub>a</sub>), and offset (O<sub>a</sub>).</li>
+	<li>Access the block at the cache index (I<sub>c</sub>) that matches the access index (I<sub>a</sub>).</li>
+	<li>Compare the tag stored in the cache index (T<sub>c</sub>) with the access tag (T<sub>a</sub>).</li>
+	<li>If the tags match, it's a hit and the data is accessed in the cache (i.e., the data is read from or written to), otherwise it's a cache miss.</li>
+</ol>
+<p>If an access is a miss, the cache block needs to be replaced with the data we want to access</li>
+	<ul>
+		<li>T<sub>c</sub> is overwritten with T<sub>a</sub></li>
+		<li>All data in the cache block gets overwritten with a block of data from main memory. The placement of each piece of data in the block is done so that O<sub>a</sub> matches the cache offset O<sub>c</sub></li>
+		<li>The data is accessed in the cache once everything is overwritten</li>
+	</ul>
+
+<div class="alert alert-info">
+<p>We replace cache blocks on a miss because we expect temporal locality in the program (i.e., if we just accessed a memory address, we expect to access it again in the near future).</p>
+
+<p>We replace entire cache blocks and not individual Bytes of data because we expect spatial locality in the program (i.e., if we just accessed a memory address, we expect to access nearby addresses in the near future).</p>
+</div>
+
+<h3>Hit Example</h3>
+<p>Suppose the cache has the state shown below and the program executes the instruction <code>lb $t0, 0x10010055</code>
+	<pl-cache-table 
+		answers-name="cache_hit"
+		set-bits = "1"
+		num-ways = "1"
+		block-bits = "3"
+		weight = "1"
+		display-base = "bin"
+		show-valid = "false"
+		show-data = "true"
+		is-material = "true"
+	></pl-cache-table>
+
+<p>Step 1: Parse the memory address</p>
+	<ul>
+		<li>O<sub>a</sub> = <code>0x10010055</code> % 8 = 0x5</li>
+		<li>I<sub>a</sub> = <code>0x10010055</code> / 8 % 2  = 0x0</li>
+		<li>T<sub>a</sub> = <code>0x10010055</code> / 8 / 2  = 0x1001005</li>
+	</ul>
+
+<p>Step 2: Access the cache block at I<sub>a</sub>. Tag at Index 0 is T<sub>c</sub>=0x1001005</p>
+
+<p>Step 3: Compare T<sub>a</sub> and T<sub>c</sub>. 0x1001005 == 0x1001005</p>
+
+<p>Tags match: Cache hit! The value 'F' is copied to <code>$t0</code>.</p>
+
+<h3>Miss Example</h3>
+<p>Suppose the cache has the state shown below and the program executes the instruction <code>lb $t0, 0x1001005E</code>
+	<pl-cache-table 
+		answers-name="cache_valid"
+		set-bits = "1"
+		num-ways = "1"
+		block-bits = "3"
+		weight = "1"
+		display-base = "bin"
+		show-valid = "false"
+		show-data = "true"
+		is-material = "true"
+	></pl-cache-table>
+
+<p>Step 1: Parse the memory address</p>
+	<ul>
+		<li>O<sub>a</sub> = <code>0x1001005E</code> % 8 = 0x6</li>
+		<li>I<sub>a</sub> = <code>0x1001005E</code> / 8 % 2  = 0x1</li>
+		<li>T<sub>a</sub> = <code>0x1001005E</code> / 8 / 2  = 0x1001005</li>
+	</ul>
+
+<p>Step 2: Access the cache block at I<sub>a</sub>. Tag at Index 1 is T<sub>c</sub>=0x1001008</p>
+
+<p>Step 3: Compare T<sub>a</sub> and T<sub>c</sub>. 0x1001005 != 0x1001008</p>
+
+<p>Tag mismatch: Cache miss! T<sub>c</sub> is overwritten with T<sub>a</sub>. All data in the cache block gets overwritten with a block of data from main memory. The updated cache looks like the following.</p>
+
+	<pl-cache-table 
+		answers-name="cache_valid_miss"
+		set-bits = "1"
+		num-ways = "1"
+		block-bits = "3"
+		weight = "1"
+		display-base = "bin"
+		show-valid = "false"
+		show-data = "true"
+		is-material = "true"
+	></pl-cache-table>
+
+<p>The value 'O' is copied to <code>$t0</code></p>

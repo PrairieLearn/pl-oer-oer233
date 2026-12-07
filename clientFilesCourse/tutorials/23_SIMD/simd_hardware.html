@@ -1,0 +1,229 @@
+<h2>SIMD Hardware</h2>
+
+<p>Consider the function below, which adds two arrays element by element and stores the sums in a third array.</p>
+
+<pl-code language="c++">
+void array_add(int A[], int B[], int C[], int length) {
+   for (int i = 0 ; i < length ; ++ i) {
+      C[i] = A[i] + B[i];
+   }
+}
+</pl-code>
+
+<p>We are primarily concerned with four instructions in the body of this loop: the two memory loads from the arrays, the addition of array elements, and the memory store to an array. The MIPS instructions that we care about might look something like</p>
+
+<pl-code language="bash">
+lw    $t0, 0($a0)       # load A[i]
+lw    $t1, 0($a1)       # load B[i]
+add   $t2, $t0, $t1     # A[i] + B[i]
+sw    $t2, 0($a2)       # store C[i]
+</pl-code>
+
+<p>Each iteration reads and writes different elements of the arrays: iteration 0 only accesses A[0], B[0], and C[0], iteration 1 only accesses A[1], B[1], and C[1], and so on. There are no dependencies between iterations: nothing stops us from loading several elements of A at once, loading several elements of B at once, performing several additions at once, and storing to several elements of C at once.</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["hw1-0-0-a0-1", "hw1-0-2-a0-1", "RAW"], ["hw1-0-1-b0-1", "hw1-0-2-b0-1", "RAW"], ["hw1-0-2-c0-1", "hw1-0-3-c0-1", "RAW"], ["hw1-1-0-a1-1", "hw1-1-2-a1-1", "RAW"], ["hw1-1-1-b1-1", "hw1-1-2-b1-1", "RAW"], ["hw1-1-2-c1-1", "hw1-1-3-c1-1", "RAW"], ["hw1-2-0-a2-1", "hw1-2-2-a2-1", "RAW"], ["hw1-2-1-b2-1", "hw1-2-2-b2-1", "RAW"], ["hw1-2-2-c2-1", "hw1-2-3-c2-1", "RAW"]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-col"><div class="simd-deps-title">i = 0</div><div class="simd-code"><div class="ln"><span class="lbl">load: </span> <span id="hw1-0-0-a0-1">a0</span> = A[0];</div><div class="ln"><span class="lbl">load: </span> <span id="hw1-0-1-b0-1">b0</span> = B[0];</div><div class="ln"><span class="lbl">add:  </span> <span id="hw1-0-2-c0-1">c0</span> = <span id="hw1-0-2-a0-1">a0</span> + <span id="hw1-0-2-b0-1">b0</span>;</div><div class="ln"><span class="lbl">store:</span> C[0] = <span id="hw1-0-3-c0-1">c0</span>;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 1</div><div class="simd-code"><div class="ln"><span class="lbl">load: </span> <span id="hw1-1-0-a1-1">a1</span> = A[1];</div><div class="ln"><span class="lbl">load: </span> <span id="hw1-1-1-b1-1">b1</span> = B[1];</div><div class="ln"><span class="lbl">add:  </span> <span id="hw1-1-2-c1-1">c1</span> = <span id="hw1-1-2-a1-1">a1</span> + <span id="hw1-1-2-b1-1">b1</span>;</div><div class="ln"><span class="lbl">store:</span> C[1] = <span id="hw1-1-3-c1-1">c1</span>;</div></div></div>
+<div class="simd-col"><div class="simd-deps-title">i = 2</div><div class="simd-code"><div class="ln"><span class="lbl">load: </span> <span id="hw1-2-0-a2-1">a2</span> = A[2];</div><div class="ln"><span class="lbl">load: </span> <span id="hw1-2-1-b2-1">b2</span> = B[2];</div><div class="ln"><span class="lbl">add:  </span> <span id="hw1-2-2-c2-1">c2</span> = <span id="hw1-2-2-a2-1">a2</span> + <span id="hw1-2-2-b2-1">b2</span>;</div><div class="ln"><span class="lbl">store:</span> C[2] = <span id="hw1-2-3-c2-1">c2</span>;</div></div></div></div>
+</div></div>
+
+<p>Each iteration's loaded values and sum are labeled with that iteration's number (e.g., <code>a0</code>, <code>b0</code>, and <code>c0</code> for iteration 0). Every dependency arrow stays inside one iteration: no arrow connects two different iterations.</p>
+
+<p>Loading, adding, or storing on multiple pieces of data at the same time is called <b>vectorization</b>. Vectorization can be performed with special assembly instructions called <b>Single Instruction Multiple Data (SIMD)</b> instructions.</p>
+
+<h3>The vector datapath</h3>
+
+<p>SIMD instructions use a separate datapath from the scalar datapath we previously built: it has its own <b>vector register file</b> and its own <b>vector ALU</b>. In Intel processors with the SSE instruction set, the vector registers are called <b>XMM registers</b> (MM stands for multimedia, a common use of vectorization). There are 8 XMM registers in 32-bit mode (16 in 64-bit mode), and each XMM register holds <b>128 bits</b>.</p>
+
+<p>A 128-bit XMM register is divided into equal-sized slots that all hold the same data type. The number of elements that fit is 128 divided by the size of the data type in bits:</p>
+
+<table class="table table-striped table-bordered table-condensed mx-auto w-auto">
+	<thead>
+		<tr><th scope="col">Data type</th><th scope="col">Size</th><th scope="col">Elements per 128-bit register</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>char</code></td><td>8 bits (1 Byte)</td><td>128 / 8 = 16</td></tr>
+		<tr><td><code>short</code></td><td>16 bits (2 Bytes)</td><td>128 / 16 = 8</td></tr>
+		<tr><td><code>int</code>, <code>float</code></td><td>32 bits (4 Bytes)</td><td>128 / 32 = 4</td></tr>
+		<tr><td><code>long long</code>, <code>double</code></td><td>64 bits (8 Bytes)</td><td>128 / 64 = 2</td></tr>
+	</tbody>
+</table>
+
+<pl-figure alt="Diagram of data types packed into a 128-bit XMM register" file-name="tutorials/23_SIMD/simd_xmm_lanes.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<p>If working with 32-bit elements (i.e., words) like <code>int</code>, we can fit 128/32 = 4 <code>int</code> in an XMM register. In this case, instead of four scalar instructions per element (i.e., 4 &times; 4 = 16 instructions), a vectorized <code>array_add</code> uses four vector instructions for every four elements:</p>
+<ul>
+	<li>A <b>vector load</b> copies four consecutive elements of A from the cache into one XMM register.</li>
+	<li>A second <b>vector load</b> copies four elements of B into another XMM register.</li>
+	<li>A <b>vector add</b> sends both XMM registers through the vector ALU, which performs four additions at the same time.</li>
+	<li>A <b>vector store</b> copies the four sums from an XMM register into four consecutive elements of C.</li>
+</ul>
+
+<p>This vectorization gives a 4x speedup on these instructions.</p>
+
+<pl-figure alt="Diagram of a scalar ALU and a vector ALU" file-name="tutorials/23_SIMD/simd_scalar_vs_vector.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<p>The vector ALU receives a single control signal (e.g., <code>addv</code> for vector add), so every element in the register has the same operation performed on it. A vector add performs four additions, and a vector AND performs four ANDs, but no single instruction can perform two additions and two ANDs. If a loop needs a different operation for different elements (e.g., <code>C[i] = A[i] + B[i]</code> for some elements and <code>C[i] = A[i] &amp; B[i]</code> for others), those elements cannot share a vector instruction.</p>
+
+<p>Based on the design of the ALU, there are two rules the vector registers must follow:</p>
+<ul>
+	<li><b>One data type per register.</b> Each XMM register can hold a different data type, but a single register cannot mix types. For example, a register cannot hold 8 chars and 2 ints, or 1 double and 2 floats, even though both combinations add up to 128 bits. The vector ALU needs to know where every element starts and ends, and it treats all of the slots the same way.</li>
+	<li><b>The register is always divided evenly.</b> A register of ints always has exactly 4 int slots, and a vector instruction operates on all 4 of them. We can't make a register of 3 ints, and we can't fit 8 doubles into one register (only 2 fit).</li>
+</ul>
+
+<p>The data type also determines how much parallelism we get. Changing <code>array_add</code> to use <code>double</code> arrays instead of <code>int</code> arrays means each vector add performs only 2 additions instead of 4 (A reduction to a 2x speedup for the instructions). Changing it to use <code>char</code> arrays means each vector add performs 16 additions (An increase to a 16x speedup for the instructions).</p>
+
+<h3>Using SIMD in your code</h3>
+
+<p>There are three ways to use SIMD instructions:</p>
+<ol>
+	<li><b>Assembly language.</b> Write the vector instructions yourself. This gives you the most control, but it is the most difficult.</li>
+	<li><b>Intrinsics.</b> Call special functions (provided by the compiler for a specific processor) that each translate into one vector instruction.</li>
+	<li><b>A vectorizing compiler.</b> Write ordinary C code and let the compiler generate the vector instructions for you. Vectorizing compilers will only vectorize a loop if they can prove that doing so will not change what the program computes.</li>
+</ol>
+
+<p>For example, a vectorizing compiler might turn the body of <code>array_add</code> for 32-bit <code>int</code> into the following x86 SSE assembly. In this assembly syntax, the destination is the last operand. Notice that the increment (i.e., <code>i++</code>) was changed to <code>i+=4</code> because the vectorization is completing 4 scalar iterations each iteration of the vectorized loop.</p>
+
+<pl-code language="bash">
+movdqa (%eax,%edx,4), %xmm0    # vector load:  xmm0 = A[i], A[i+1], A[i+2], A[i+3]
+movdqa (%ebx,%edx,4), %xmm1    # vector load:  xmm1 = B[i], B[i+1], B[i+2], B[i+3]
+paddd  %xmm1, %xmm0            # vector add:   four 32-bit (int) additions
+movdqa %xmm0, (%ecx,%edx,4)    # vector store: C[i], C[i+1], C[i+2], C[i+3] = xmm0
+addl   $4, %edx                # i += 4
+</pl-code>
+
+<p>The same loop written with intrinsics looks like this:</p>
+
+<pl-code language="c++">
+for (int i = 0 ; i < length ; i += 4) {
+   __m128i a = _mm_load_si128((__m128i*) &A[i]);   // vector load
+   __m128i b = _mm_load_si128((__m128i*) &B[i]);   // vector load
+   __m128i c = _mm_add_epi32(a, b);                // four 32-bit adds
+   _mm_store_si128((__m128i*) &C[i], c);           // vector store
+}
+</pl-code>
+
+<p>These versions of the code assume that the length of the array is a multiple of 4. If the length of the array is not a multiple of 4, leftover elements will need to be handled with scalar iterations. Modern compilers can probably handle that for you.</p>
+
+<p>Vectorization changes the order in which the loop's work is done: all four loads of A happen before any of the additions, and all four additions happen before any of the stores. That reordering was safe for <code>array_add</code> because its iterations were independent. <b>We can only vectorize a loop if this reordering does not break dependencies in the code.</b></p>
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

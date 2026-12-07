@@ -1,7 +1,9 @@
 from cache_tables import generate_cache
+from tutorial_caches import generate_caches 
 import random
 
 def generate(data):
+  generate_caches(data)
 
   # generate_cache(data, num_ways, index_bits, num_addr)
   addr_hex_size = random.randint(2,3)

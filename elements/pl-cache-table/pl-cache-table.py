@@ -347,7 +347,7 @@ def render(element_html: str, data: pl.QuestionData) -> str:
     if grade_mode == 'blocks':
         grade_info = 'Reset button will reset the contents of the cache to the initial state for this problem.<br>Cache is graded per cache block and per LRU FSM. If any cell in a block or LRU FSM is incorrect, then entire block is marked as incorrect (solid outline). Dotted outline indicates a block is correct'
     elif grade_mode == 'cells':
-        grade_info = 'Reset button will reset the contents of the cache to the initial state for this problem.<br>Each text box in the cache will be graded independently. Correct cells have a solid outline, incorrect cells have a dotted outline.'
+        grade_info = 'Reset button will reset the contents of the cache to the initial state for this problem.<br>Each text box in the cache will be graded independently. Correct cells have a dotted outline, incorrect cells have a solid outline.'
     else:
         grade_info = 'Reset button will reset the contents of the cache to the initial state for this problem.<br>Each text box in the cache will be graded independently. If any cell is incorrect, no credit will be awarded'
 

@@ -3,7 +3,7 @@
   "title": "Arrays in Data Memory",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "tags": [
     "license:CC-BY-NC-4.0"
   ],

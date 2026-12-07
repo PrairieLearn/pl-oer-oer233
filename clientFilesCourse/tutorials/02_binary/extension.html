@@ -4,12 +4,12 @@
 <h4>Zero extension</h4>
 <p>Zero extension is when you add zeros in front of the most significant bits to add bits without changing the value of a number. Use zero extension when working with <code>unsigned</code> numbers (e.g., <code>unsigned char</code> or <code>unsigned int</code>). For example, to extend from <code>unsigned char</code> (8 bits) to <code>unsigned int</code> (32 bits), add 24 bits of 0 onto the most-significant bits. The figure below zero extends 5 from 4-bit unsigned to 7-bit unsigned.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/zero extension.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/zero extension.png" width="500" alt="Zero extension of 0101 to 0000101"></pl-figure>
 
 <h4>Sign extension</h4>
 <p>Sign extension is when you add copies of the sign bit in front of the most significant bits without changing the value of a number. If dealing with <code>signed</code> numbers (e.g., <code>char</code> or <code>int</code>), we cannot just add zeros to the front of the number, because that could turn a negative number into a positive number. Rather, we need to copy the sign bit however many times are needed to make the desired N-bit notation. The figure below sign extends 5 and -5 from 4-bit two's complement to 7-bit two's complement. Notice that sign extension works because replicating the sign bit changes the weights such that the added bits cancel themselves out: $0*(-2^3)=0*(-2^6) + 0*(2^5) + 0*(2^4) + 0*(2^3) = -0+0+0+0 = 0$ and $1*(-2^3)=1*(-2^6) + 1*(2^5) + 1*(2^4) + 1*(2^3) = -64+32+16+8 = -8$.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/sign extension.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/02_binary/sign extension.png" width="500" alt="Sign extension of 0101 to 0000101 and 1011 to 1111011"></pl-figure>
 
 <h2>N-bit unsigned and N-bit two's complement representations in C/C++</h2>
 <p>In strongly typed languages like C/C++, the variable type tells you what type of N-bit binary representation is being used. The type of representation being used will affect how the result of binary bit manipulations are interpreted (e.g., whether overflow occured) or what type of operation will be performed (e.g., arithmetic right shift or logical right shift).</p>

@@ -18,11 +18,11 @@
 <pl-code language="C">
 // Declared earlier
 // float foo_arr[48][48];
-// float bar[48];
+// float bar_array[48];
 
 for (int j = 0; j < 48; j+=2) {
     for (int i = 0; i < 48; i+=2) {
-        foo_arr[i][j] = foo_arr[i][j] * bar[j];
+        foo_arr[i][j] = foo_arr[i][j] * bar_array[j];
     }
 }
 </pl-code>

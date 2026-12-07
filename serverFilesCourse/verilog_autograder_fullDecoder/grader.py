@@ -120,8 +120,8 @@ def main():
         # will throw this error even if runs correctly but if not all tests pass
         student_output = e.output
         pass
-    student_output = student_output.decode('UTF-8').splitlines()
-    student_lines = [line for line in student_output if '$finish called' not in line]
+    student_output = student_output.decode('UTF-8')
+    student_lines = [line for line in student_output.splitlines() if '$finish called' not in line]
 
 
 #    regex = re.compile(r'(in = (\w)) (out = (\w))')
@@ -180,7 +180,7 @@ def main():
     desired_lines = output # data["correct_answers"]["output"]
 
     s_lines = len(student_lines)-1
-    d_lines = len(desired_lines)
+    d_lines = len(desired_lines) - 1
     if d_lines != s_lines:
         msg = 'Expected ' + str(d_lines) + ' lines of output, received ' + str(s_lines) + ' lines of output'
         unexpected(msg, student_output)

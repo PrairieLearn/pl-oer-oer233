@@ -1,16 +1,24 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
 <p> 
 Please enter the control signal values <b>in binary</b> in the highlighted boxes, for the following instruction:
-<p><pl-code language="tasm">{{params.inst}}</pl-code></p>
 </p>
+<p><pl-code language="bash">{{params.inst}}</pl-code></p>
+
 <p>
-<b>Assume that branches are taken (i.e., the zero flag is 1 for <code>beq</code> and 0 for <code>bne</code>).</b> If the value of a control signal can be any value without negatively affecting the functionality of an instruction, enter an 'x' for each bit.
+<b>Assume that branches are taken (i.e., the zero flag is 1 for <code>beq</code> and 0 for <code>bne</code>).</b> If the value of a control signal can be any value without negatively affecting the functionality of an instruction, enter an 'x' for each bit. <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download>
 </p>
+</pl-question-panel>
 <pl-overlay width="700" height="600" clip="false">
     <pl-background>
       <pl-figure file-name="MIPS_datapath_control.png" directory="clientFilesCourse" alt="See link below for full alt text. There are text boxes over the image to fill in the values for the signals: control_type, rd_src, wr_enable, alu_src2, alu_op, slt, and lui."></pl-figure>
     </pl-background>
     <pl-location left="420" top="75" halign="left">
-      <pl-string-embed answers-name="control_type" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+      <pl-string-embed answers-name="control_type" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="25" display ="inline"></pl-string-embed>
     </pl-location>
     <pl-location left="330" top="276" halign="left">
       <pl-string-embed answers-name="wr_enable" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
@@ -22,7 +30,7 @@ Please enter the control signal values <b>in binary</b> in the highlighted boxes
       <pl-string-embed answers-name="lui" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
     </pl-location>
     <pl-location left="475" top="370" halign="left">
-      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="20" display ="inline"></pl-string-embed>
+      <pl-string-embed answers-name="alu_src2" show-help-text="false" placeholder="??" ignore-case="true" remove-leading-trailing="true" size="25" display ="inline"></pl-string-embed>
     </pl-location>
     <pl-location left="540" top="360" halign="left">
       <pl-string-embed answers-name="alu_op" show-help-text="false" placeholder="???" ignore-case="true" remove-leading-trailing="true" size="30" display ="inline"></pl-string-embed>
@@ -31,12 +39,12 @@ Please enter the control signal values <b>in binary</b> in the highlighted boxes
       <pl-string-embed answers-name="slt" show-help-text="false" placeholder="?" ignore-case="true" remove-leading-trailing="true" size="15" display ="inline"></pl-string-embed>
     </pl-location>
 </pl-overlay>
-
+<pl-question-panel>
 <p>
   <a href="{{ options.client_files_course_url }}/alt_text/MIPS_datapath_control.html" target="_blank">Image description</a>
 </p>
 
-<table style="width:100%" class="table table-bordered">
+<table style="width:auto" class="table table-bordered table-small">
   <tr>
     <th>alu_op</th>
     <td>3'b000</td>
@@ -59,11 +67,8 @@ Please enter the control signal values <b>in binary</b> in the highlighted boxes
     <td>NOR</td>
     <td>XOR</td> 
   </tr>
-</div>
-
-<p>
-A copy of the <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download> is available for your reference.
-</p>
+</table>
+</pl-question-panel>
 
 <pl-answer-panel>
 <p>Example Solution Video</p>

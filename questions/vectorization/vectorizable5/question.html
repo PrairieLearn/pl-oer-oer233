@@ -1,4 +1,12 @@
 <pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Dependencies in Loops">
+<pl-template directory="clientFilesCourse" file-name="tutorials/23_SIMD/loop_dependencies.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+<pl-hint hint-name="Vectorizing Loops">
+<pl-template directory="clientFilesCourse" file-name="tutorials/23_SIMD/vectorizing_loops.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
 <p>
 Determine if the following loop is <B>vectorizable</B> (potentially using techniques like loop fusion/fission, loop interchange, statement re-ordering, or use of temporary arrays) or <B>not vectorizable</B> due to a fundamental dependence.  <B>Assume arrays do not alias</B>.  Assume that the type of the elements in the arrays are floats and that the vector registers can hold 128 bits. 
 

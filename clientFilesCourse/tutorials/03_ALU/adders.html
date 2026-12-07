@@ -1,12 +1,12 @@
 <h2>Binary Addition Circuit for one bit slice</h2>
 <p>If we want to add two N-bit binary numbers, we typically start from the least-significant bits from each number. If we add these two bits together, we have three possible outcomes: their sum is 0<sub>10</sub>, 1<sub>10</sub>, or 2<sub>10</sub>. Because we cannot represent 2 (i.e., 10<sub>2</sub>) with one bit, we carry the most significant bit from the addition to the next bit position. This process reveals that we need two output bits to represent the sum of these bits: a sum bit and a carry bit. We can represent the behavior of a circuit that implements this addition operation with the following truth table. We call the circuit represented by this truth table a half adder, because it does only half of the job of addition.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/half_adder.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/half_adder.png" width="500" alt="Illustration of a half adder operation with sum and carry bits"></pl-figure>
 
 <p>If we continue our addition operation to the next position, we realize that we must add three bits together: <code>x</code>, <code>y</code>, and <code>cin</code>. Consequently, this operation can output the binary numbers 0-3. Fortunately, we can still encode those numbers with just two bits &ndash; our sum and carry bits. We can represent the behavior of a circuit that implements this addition operation with the following truth table. We call the circuit represented by this truth table a full adder.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/full_adder.png" width="500"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/full_adder.png" width="500" alt="Illustration of a full adderr operation with carry-in bits as well as sum and carry-out bits"></pl-figure>
 
 <p>We can implement this circuit using logic gates. We typically encapsulate this circuit as a module that has the following appearance, often using the abbreviation FA for Full Adder.</p>
 
-<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/full_adder_image.png" width="300"></pl-figure>
+<pl-figure directory="clientFilesCourse" file-name="tutorials/03_ALU/full_adder_image.png" width="300" alt="Im"></pl-figure>

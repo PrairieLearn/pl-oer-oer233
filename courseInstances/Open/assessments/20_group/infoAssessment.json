@@ -42,11 +42,14 @@
     "Manager"
   ],
   "canSubmit": [
-    "Recorder"
+    "Reflector",
+    "Recorder",
+    "Manager"
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -73,9 +76,6 @@
         },
         {
           "id": "debriefFA21/prefetch",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         }
       ]
@@ -91,9 +91,6 @@
         },
         {
           "id": "debriefFA21/struct_analysis",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         }
       ]
@@ -114,9 +111,6 @@
       "questions": [
         {
           "id": "debriefFA21/debrief23",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {

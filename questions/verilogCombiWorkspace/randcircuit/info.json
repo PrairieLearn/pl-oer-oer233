@@ -1,0 +1,30 @@
+{
+  "uuid": "fef6b8ef-34c0-4be7-86a0-ffd1c44e3dd4",
+  "title": "Verilog Modules (Random modules)",
+  "topic": "Verilog",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_randcircuit/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_randcircuit/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+    "image": "cs233illinois/workspace-cpp-spim",
+    "port": 8080,
+    "home": "/home/coder/workspace",
+    "gradedFiles": [
+      "modular.v"
+    ]
+  },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

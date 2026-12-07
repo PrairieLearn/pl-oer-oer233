@@ -1,0 +1,68 @@
+<h2>Threads and Shared Memory</h2>
+
+<p>A <b>thread</b> is a sequence of instructions from a process. A program can be split into several threads that run <b>concurrently</b>, meaning their executions overlap in time.</p>
+<ul>
+	<li>A <b>single-core</b> processor can only simulate concurrency. The operating system runs one thread for a short time slice, then switches to another, so the threads take turns.</li>
+	<li>A <b>multi-core</b> processor can have true concurrency: each core runs a different thread at the same time. If there are more threads than cores, the cores still take turns among the threads.</li>
+</ul>
+
+<pl-figure alt="Diagram of threads running on one core and on two cores" file-name="tutorials/24_coherence/coh_concurrency.png" directory="clientFilesCourse" width="540"></pl-figure>
+
+
+<p>The threads of one process share the process's code, data, heap, and kernel context (such as its virtual memory structures). Each thread has its own <b>program context</b> (its own registers, stack pointer, and program counter) and its own stack.</p>
+
+<pl-figure alt="Diagram of two threads in one process" file-name="tutorials/24_coherence/coh_threads.png" directory="clientFilesCourse" width="460"></pl-figure>
+
+
+<p>Because each thread has its own registers, threads cannot read each other's registers. Instead, threads communicate <b>through data memory</b>: one thread writes a value to a memory location, and later another thread reads that same location.</p>
+
+<h3>Shared memory</h3>
+
+<p>Multi-core processors usually provide a single global physical address space, so that every core can read and write the same memory locations. When designing the memory system, we have two goals:</p>
+<ul>
+	<li><b>Minimize memory latency</b>, by keeping data close to the core that uses it (for example, in caches).</li>
+	<li><b>Maximize memory bandwidth</b>, by letting many cores access memory in parallel (again, caches help, because a cache hit doesn't use the shared memory at all).</li>
+</ul>
+
+<p>There are many ways to organize the caches and memory of a multi-core processor, such as a shared cache, "dancehall" designs, and distributed memory. In this course, we will describe only a <b>bus-based shared memory</b> design: each processor has its own private cache, and all of the caches, main memory, and I/O devices are connected by a single shared bus (see figure below).</p>
+
+<p>In the figure, each circle with a P is a processor that reads/writes the data memory or cache (i.e., a core). Each processor has its own cache that the other processors cannot access, making it private. The caches are connected to each other and main memory (and MMIO devices) through a shared bus.</p>
+
+<pl-figure alt="Diagram of three processors with private caches on a shared bus" file-name="tutorials/24_coherence/coh_bus.png" directory="clientFilesCourse" width="560"></pl-figure>
+
+<h3>Data dependencies complicate parallelism: Private caches can disagree (i.e., become <b>incoherent</b>)</h3>
+
+<p>Data dependencies (writing to data with one instruction that is also accessed by other instructions) again make it difficult to implement parallelism. Private caches give each core fast access to the data it uses, but they create a new problem: <b>cache incoherence</b>. Incoherence means that several caches can hold copies of the same block of data, and those copies can get out of sync.</p>
+
+<p>In the example below, three processors access a variable <code>u</code>, which for the sake of simplicity is the only relevant data in its cache block. The caches are write-back caches: a store that hits in the cache only updates the cache, and memory is updated only when the block is evicted. A data dependency created by P3 writing to <code>u</code> creates problems.</p>
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_0.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>0. <b>Initial</b>: <code>u = 5</code> in memory, and no cache has a copy.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_1.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>1. <b>P1 loads <code>u</code></b>: a miss, so P1 copies <code>u = 5</code> from memory into its cache.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_2.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>2. <b>P3 loads <code>u</code></b>: a miss, so P3 also copies <code>u = 5</code> from memory.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_3.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>3. <b>P3 stores <code>u = 7</code></b>: a hit. With a write-back cache, only P3's copy changes.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_4.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>4. <b>P1 loads <code>u</code></b>: a hit, so P1 incorrectly reads its own stale copy.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of three parallel processors" file-name="tutorials/24_coherence/coh_incoherence_5.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>5. <b>P2 loads <code>u</code></b>: a miss, so P2 incorrectly reads the stale value from memory.</p>
+</div>
+</div>
+</div>
+
+<p>After P3's write, the processors' caches are incoherent. A <b>cache coherence protocol</b> is a method for ensuring that all caches agree on the current values in a cache block.</p>

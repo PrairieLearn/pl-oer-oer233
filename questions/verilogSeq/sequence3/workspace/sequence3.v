@@ -5,28 +5,19 @@ module sequence3(o, i, clock, reset);
 
   output o;
 
-  // Declare one wire per current state variable.
-  // We recommend the naming convention of starting with
-  // the letter 's' followed by a meaningful name
-  // to help you know that the wire is for a state
+  // Declared wires match the necessary wires in the circuit diagram
 
   wire sStart, sA, sB, sC; 
 
   // Declare one wire per next-state variable
-  // Each next-state wire should match the Boolean expression derived from the next-state table
-  // The reset signal is synchronously resetting the FSM to the sEven state
-  // The Boolean expression for your start state should be OR'd with reset. 
-  // All other states' Boolean expressions should be AND'd with ~reset.
+  // Each next-state wire should be assigned a Boolean expression that matches
+  // the circuit diagram.
+  // The reset signal is synchronously resetting the FSM to the sStart state
 
   wire sStart_next; // FINISH THIS LINE
-  // DERIVE A BOOLEAN EXPRESSION FOR EACH NEXT STATE EXPRESSION 
-  // BASED ON THE STATE AND INPUTS
-  // FINISH THE REST OF THE NEXT STATES
+  // IMPLEMENT THE BOOLEAN EXPRESSION FOR EACH NEXT STATE EXPRESSION 
+  // AS SHOWN IN THE CIRCUIT DIAGRAM
 
-  // dffe stands for d flip-flop with enable
-  // dffe module is defined below
-  // The reset of the flip-flop is asynchronous, set it to 0
-  
   dffe fsStart(sStart, sStart_next, clock, 1'b1, 1'b0);
 
   // FINISH THE REST OF THE FLIP-FLOP MODULES
@@ -36,6 +27,7 @@ module sequence3(o, i, clock, reset);
   // DERIVE A BOOLEAN EXPRESSION FOR THE OUTPUT BASED ON THE STATE
 endmodule // end odd_counter
 
+// DO NOT TOUCH ANYTHING BELOW HERE
 // dffe: D-type flip-flop with enable
 //
 // q      (output) - Current value of flip flop

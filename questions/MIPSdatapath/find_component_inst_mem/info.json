@@ -1,0 +1,10 @@
+{
+  "uuid": "0ef8a46e-5a28-47eb-acdd-cee8945af1b7",
+  "title": "Find the Component",
+  "type": "v3",
+  "topic": "MIPS Datapath",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

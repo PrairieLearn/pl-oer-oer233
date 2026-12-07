@@ -1,0 +1,31 @@
+{
+  "uuid": "45ef844f-ea54-4473-8cdd-e395275239a7",
+  "title": "Modify the MIPS datapath - Add LI instruction",
+  "topic": "Verilog",
+  "tags": ["license:CC-BY-NC-4.0"],
+  "type": "v3",
+  "singleVariant": true,
+  "gradingMethod": "External",
+  "externalGradingOptions": {
+    "enabled": true,
+    "image": "prairielearn/centos7-verilog",
+    "serverFilesCourse": ["verilog_autograder_strict/", "shared/"],
+    "entrypoint": "grade/serverFilesCourse/verilog_autograder_strict/run.sh",
+    "timeout": 30
+  },
+  "workspaceOptions": {
+      "image": "cs233illinois/workspace-cpp-spim",
+      "port": 8080,
+      "home": "/home/coder/workspace",
+      "gradedFiles": [
+          "arith_machine.v",
+          "arith_machine_tb.v"
+      ]
+  },
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

@@ -9,44 +9,13 @@
   "autoClose": false,
   "allowIssueReporting": true,
   "requireHonorCode": false,
-  "groupWork": true,
-  "groupMaxSize": 3,
-  "groupMinSize": 1,
-  "studentGroupCreate": true,
-  "studentGroupJoin": true,
-  "studentGroupLeave": true,
-  "groupRoles": [
-    {
-      "name": "Manager",
-      "minimum": 1,
-      "maximum": 1,
-      "canAssignRoles": true
-    },
-    {
-      "name": "Recorder",
-      "minimum": 1,
-      "maximum": 1
-    },
-    {
-      "name": "Reflector",
-      "minimum": 1,
-      "maximum": 1
-    }
-  ],
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "text": "<h2>Learning Objectives</h2><p>Memory is essentially just a very large array of 8-bit (1-byte) data types. We map all data structures to this array. Larger data structures will occupy multiple addresses in the array. In this assessment you will practice manipulating pointers and mapping data structures to main memory.</p><h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
   "advanceScorePerc": 0,
-  "canView": [
-    "Reflector",
-    "Recorder",
-    "Manager"
-  ],
-  "canSubmit": [
-    "Recorder"
-  ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -75,9 +44,6 @@
       "title": "Pointer Arithmetic",
       "questions": [
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/strlen_predict",
           "points": 3
         },
@@ -87,16 +53,10 @@
           "points": 5
         },
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/strlen_debrief",
           "points": 2
         },
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/arrlen_predict",
           "points": 3
         },
@@ -106,9 +66,6 @@
           "points": 5
         },
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/arrlen_debrief",
           "points": 2
         }
@@ -118,9 +75,6 @@
       "title": "Calling a function within a function",
       "questions": [
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/hash_copy_predict",
           "points": 3
         },
@@ -130,9 +84,6 @@
           "points": 5
         },
         {
-          "canSubmit": [
-            "Reflector"
-          ],
           "id": "mips_debug/hash_copy_debrief",
           "points": 2
         },
@@ -159,16 +110,10 @@
       "questions": [
         {
           "id": "debriefFA21/when_ld_st",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {
           "id": "debriefFA21/debrief11",
-          "canSubmit": [
-            "Reflector"
-          ],
           "points": 5
         },
         {
@@ -184,5 +129,37 @@
       ]
     }
   ],
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "groups": {
+    "minMembers": 1,
+    "maxMembers": 3,
+    "studentPermissions": {
+      "canCreateGroup": true,
+      "canJoinGroup": true,
+      "canLeaveGroup": true,
+      "canNameGroup": true
+    },
+    "roles": [
+      {
+        "name": "Manager",
+        "minMembers": 1,
+        "maxMembers": 1
+      },
+      {
+        "name": "Recorder",
+        "minMembers": 1,
+        "maxMembers": 1
+      },
+      {
+        "name": "Reflector",
+        "minMembers": 1,
+        "maxMembers": 1
+      }
+    ],
+    "rolePermissions": {
+      "canAssignRoles": [
+        "Manager"
+      ]
+    }
+  }
 }

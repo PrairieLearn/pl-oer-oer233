@@ -1,9 +1,11 @@
 import random 
 import string
 import math
+from tutorial_caches import generate_caches 
 from random import choice
 
 def generate(data): 
+  generate_caches(data)
   associativity = 1
 
   # set to 4 or 8 sets 

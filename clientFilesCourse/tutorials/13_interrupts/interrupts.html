@@ -1,9 +1,31 @@
 <h1>Interrupts</h1>
-<p>Interrupts are welcome events that need to briefly stop the processor from running your program so that other things can happen. For example, a key being pressed on a keyboard will create an interrupt. If your program requests data from an external storage device, your program will receive an interrupt some time later (external storage devices are very slow) when that data is available. Interrupts generally come from devices that are external from the central processing unit (i.e., things other than the register file, ALU, data memory, and instruction memory).</p>
+<h3>A useful conceptual analogy</h3>
+<p>If an instructor is lecturing, they typically want to keep presenting information unless a student has a question. If something an instructor said or presented is unclear, a good instructor wants you to interrupt so that they can get that valuable feedback/information. They can occasionally poll the class to see if students have questions ("any questions?"), but no one would like it if an instructor asked "any questions?" after every word to make sure they didn't miss any questions. Rather than continuously polling, we prefer to have students raise a hand (i.e., a flag) to signal that a student would like to interrupt the lecture to ask a question. Students cannot interrupt the lecture with a question unless the instructor gives them permission. An instructor might immediately acknowledge the raised hand or they might wait for until they finish a thought before giving the student permission to ask their question. Once a student is given permission to interrupt, they may ask their question. The instructor will then choose how to handle the students' question: they could answer the question right away or they defer the question to a later time.</p>
 
-<p>Interrupts are the way programs get the information they need want from external devices. A useful analogy is a classroom. We instructors value your input and questions. If something we said or presented is unclear, we want you to interrupt us so that we can get that valuable feedback/information. When a external device wants to interrupt, it raises an interrupt flag - <code>flag = 1</code> (kind of like raising your hand to ask a question). The program can set permission flags to indicate whether a device is allowed to interrupt (kind of like an instructor saying "any questions?" <code>permission = 1</code> or "please hold your questions for a moment" <code>permission = 0</code>).</p>
+<p>Here are some important features of the interactions between instructors and students that we will use to think about the concept of <b>interrupts</b></p>
+<ol>
+   <li>Interruptions are good! We want them! They contain valuable information for operations.</li>
+   <li>We don't want to rely only on the primary means of operation (the instructor talking) to get information ("any questions?"), we need a side channel that allows students to signal their desire to interrupt. For example, classroom interrupts are handled using visual communication rather than verbal communication.</li>
+   <li>A student can signal their desire to interrupt with a designated flag (their hand).</li>
+   <li>Just because a student flagged the instructor, doesn't mean they get to interrupt, they need permission from the instructor to interrupt.</li>
+   <li>When an instructor gives a student permission to interrupt, they must acknowledge the student so that student knows to put their hand down.</li>
+   <li>An instructor will handle students' questions either quickly deferring a question or deferring the lecture to fully answer the question.</li>
+</ol>
 
-<table class="table-condensed table-striped table-bordered" style="margin:0 auto">
+<h3>Interrupts in hardware</h3>
+<p>Interrupts are welcome events that need to briefly stop the processor from running your program so that data can be transferred between external devices and the processor, much like students asking a question during a lecture. For example, when a key is pressed on a keyboard, they keyboard will raise a digital flag to signal its desire to interrupt the processor. Another example: if your program requests data from an external storage device, your program will send a request for data and some time later (external storage devices are very slow) when that data is available, the external storage device will raise a flag to request to interrupt your program to give it the requested data.</p>
+
+<p>To build on our analogy of the classroom, processors use some of the same principles to receive data from external devices.</p>
+<ol>
+   <li>Interrupts are good! They may contain valuable information from our external devices.</li>
+   <li>We don't use the primary datapath we built to process interrupts. In MIPS, we use co-processor 0 to allow external devices to signal their desire to interrupt and to determine whether those interrupts should happen. Co-processor 0 has its own registers and circuits to perform this extra processing.</li>
+   <li>An external device can signal their desire to interrupt with a flag. <code>flag = 1</code> if they want to interrupt. <code>flag = 0</code> if they don't</li>
+   <li>A program can give for when certain devices can interrupt. If <code>permission = 1</code> for a device, it is allowed to interrupt. If <code>permission = 0</code>, the device must wait (i.e., "please hold your questions").</li>
+   <li>A program must acknowledge a device by performing a write (i.e., <code>sw</code>) to that device's designated MMIO address so that the device knows that it's interrupt request is being handled.</li>
+   <li>We will write typically small functions to handle interrupts (aptly called interrupt handlers). These interrupt handlers will either defer further handling to the main program (e.g., transfer data from the device to a designated data structure in the program) or fully handle the interrupt (e.g., tell a robot to stop moving or to turn around if it runs into a wall).</li>
+</ol>
+
+<table class="table table-condensed table-striped table-bordered w-auto mx-auto">
 <tr>
    <td>Interrupt permission?</td><td>Interrupt flag</td><td>What happens next?</td>
 </tr>
@@ -20,4 +42,4 @@
    <td>Yes</td><td>Yes</td><td>Program is interrupted</td>
 </table>
 
-<p>If an interrupt happens, a special function called the interrupt handler will be automatically called by the hardware. The interrupt handler will run some code on the main processor that will collect the data being sent by the device and then send an acknowledgement flag to the device (like an instructor acknowledging a student who is raising their hand). When the device is acknowledged, it will lower its interrupt flag - <code>flag = 0</code>. 
+<p>Interrupt handlers are special functions that are called by the hardware of co-processor 0 rather than by software. The interrupt handler will run some code on the main processor that will collect the data being sent by the device and then send an acknowledgement flag to the device (like an instructor acknowledging a student who is raising their hand). When the device is acknowledged, it will lower its interrupt flag - <code>flag = 0</code>.</p>

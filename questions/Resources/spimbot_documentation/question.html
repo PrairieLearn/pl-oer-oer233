@@ -1,7 +1,18 @@
+{{! Never changes: the manual is clientFilesCourse/spimbot/spimbot_documentation_fa26.html, a complete
+    page PrairieLearn serves as is (pushed by pl/sync-to-course.sh). It can't be framed (PrairieLearn sends
+    frame-ancestors 'none'), so this question is only the link; the same file ships next to the QtSpimbot binary. }}
 <pl-question-panel>
-<pl-template directory="clientFilesCourse" file-name="spimbot/spimbot_documentation_sp26.html" log-tag-warnings="false"></pl-template>
+  <div class="card mathjax_ignore">
+    <div class="card-body">
+      <h5 class="card-title">SPIMbot documentation</h5>
+      <p class="card-text">Game rules, memory-mapped devices, interrupts, simulator commands and debugging guidance.</p>
+      <a class="btn btn-primary btn-lg" href="{{options.client_files_course_url}}/spimbot/spimbot_documentation_fa26.html"
+         target="_blank" rel="noopener">Open the documentation</a>
+      <p class="card-text mt-3 text-muted">It opens in a new tab. The same file is in your QtSpimbot download (<code>docs.html</code>), so it works offline too.</p>
+    </div>
+  </div>
 </pl-question-panel>
-<h2>Mark as read</h2>
+<h2 class="h5 mt-3">Mark as read</h2>
 <pl-checkbox answers-name="read" weight="1">
-  <pl-answer correct="true">I've read this!</pl-answer>
+  <pl-answer correct="true">I've read the SPIMbot documentation</pl-answer>
 </pl-checkbox>

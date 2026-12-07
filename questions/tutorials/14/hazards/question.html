@@ -1,0 +1,19 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Data Hazards">
+<pl-template directory="clientFilesCourse" file-name="tutorials/14_pipelines/data_hazards.html" log-tag-warnings="false"></pl-template>
+\</pl-hint>
+</pl-hidden-hints>
+
+<p>Suppose there is NO forwarding and we are using the 5-stage pipelined machine. Which line of code would create a data hazard (i.e., read the wrong data value from the register file) and would not execute correctly?</p>
+<pl-code language="bash" show-line-numbers="true">
+{{{params.mips}}}
+</pl-code>
+</pl-question-panel>
+<p></p>
+<pl-multiple-choice answers-name="acc" weight="1" order="fixed">
+  <pl-answer correct={{params.answer1}}>Line 1</pl-answer>
+  <pl-answer correct={{params.answer2}}>Line 2</pl-answer>
+  <pl-answer correct={{params.answer3}}>Line 3</pl-answer>
+  <pl-answer correct={{params.answer4}}>No data hazards</pl-answer>
+</pl-multiple-choice>

@@ -27,9 +27,11 @@
 <p><pl-string-input answers-name="large_tag" label="Tag = 0x" ignore-case="true"></pl-string-input>
 <p><pl-string-input answers-name="large_index" label="Index = 0x" ignore-case="true"></pl-string-input>
 <p><pl-string-input answers-name="large_offset" label="offset = 0x" ignore-case="true"></pl-string-input>
-<div class="alert alert-danger" role="alert">
-Remember to use the correct base! 32 is in DECIMAL.
-</div>
+<pl-hidden-hints>
+ <pl-hint hint-name="Got the second one wrong?">
+  Remember to use the correct base! 32 is in DECIMAL but your address is in HEXADECIMAL.
+ </pl-hint>
+</pl-hidden-hints>
     </div>
     <div class="col-sm-3">
       <pl-question-panel>

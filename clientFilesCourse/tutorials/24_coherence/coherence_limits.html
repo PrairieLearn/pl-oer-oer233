@@ -1,0 +1,105 @@
+<h2>Cache Coherence Isn't Enough to Solve Data Dependency Problems!!</h2>
+
+<p>A cache coherence protocol makes caches agree about the contents of a cache block, but it can make programs slower, and it doesn't resolve all of the problems created by data dependencies in programs that run on multiple cores.</p>
+
+<h3>False sharing</h3>
+
+<p>Consider the following code, which increments two independent counters:</p>
+
+<pl-code language="c">
+unsigned counter1 = 0, counter2 = 0;
+
+void *do_stuff(void *arg) {
+    for (int i = 0; i < 200000000; ++i) {
+        counter1++;
+        counter2++;
+    }
+    return arg;
+}
+</pl-code>
+
+<p>Since <code>counter1</code> and <code>counter2</code> are independent, it seems like we could make this code faster by running each loop on a separate core:</p>
+
+<pl-code language="c">
+void *do_stuff1(void *arg) {                 void *do_stuff2(void *arg) {
+    for (int i = 0; i < 200000000; ++i) {        for (int i = 0; i < 200000000; ++i) {
+        counter1++;                                  counter2++;
+    }                                            }
+    return arg;                                  return arg;
+}                                            }
+</pl-code>
+
+<p>Surprisingly, the two-core version can run <b>slower</b> than the one-core version. If <code>counter1</code> and <code>counter2</code> are in the <b>same cache block</b>, cache coherence makes the block thrash (bounce back and forth) between the two caches. While there is no data dependency between the variables, the cache block has a data dependency.</p>
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_0.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>0. <b>Initial</b>. <code>counter1 = counter2 = 0</code> in main memory. Both are in the same cache block. Both caches' copies of the block are <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_1.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>1. <b>P1 loads <code>counter1</code> (miss)</b>: block goes to <b>S</b>hared, sends <code>GETS</code>.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_2.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>2. <b>P2 loads <code>counter2</code> (miss)</b>: block goes to <b>S</b>hared, sends <code>GETS</code>. P1 snoops and stays in <b>S</b>hared.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_3.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>3. <b>P1 stores <code>counter1 = 1</code> (hit)</b>: block goes to <b>M</b>odified, sends <code>UPGRADE</code>. P2 snoops <code>UPGRADE</code>, block goes to <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_4.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>4. <b>P2 stores <code>counter2 = 1</code> (miss!)</b>: block goes to <b>M</b>odified, sends <code>GETX</code>. P1 sources the block and becomes <b>I</b>nvalid.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_5.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>5. <b>P1 loads <code>counter1</code> (miss!)</b>: block goes to <b>S</b>hared, sends <code>GETS</code>. P2 does a <code>Writeback</code> to memory and is a <code>Source</code> of the block to P1 and becomes <b>S</b>hared.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_6.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>6. <b>P2 loads <code>counter2</code> (hit)</b>: stays in the <b>S</b>hared state. No bus transaction.</p>
+</div>
+<div class="col-lg-6" style="margin-bottom:1.2rem;">
+<pl-figure alt="Diagram of two parallel processors" file-name="tutorials/24_coherence/coh_false_sharing_7.png" directory="clientFilesCourse" width="520"></pl-figure>
+<p>7. <b>P1 stores <code>counter1 = 2</code> (hit)</b>: block goes to <b>M</b>odified, sends <code>UPGRADE</code>. P2 snoops <code>UPGRADE</code>, block goes to <b>I</b>nvalid. Thrashing of the block repeats.</p>
+</div>
+</div>
+</div>
+
+<p>This multi-core thrashing of cache blocks for independent data is called <b>false sharing</b>. To avoid false sharing, <b>have each thread work on a different chunk of data</b>, so that different threads rarely write to the same cache block. For example, if four threads process an array, giving each thread a contiguous chunk is much better than handing out elements round robin. With round robin, every cache block is written by all four threads; with chunks, each block is written by only one thread.</p>
+
+<pl-figure alt="Diagram of an array divided among four threads" file-name="tutorials/24_coherence/coh_distribute.png" directory="clientFilesCourse" width="640"></pl-figure>
+
+
+<h3>Memory consistency</h3>
+
+<p>Cache coherence defines the order of reads and writes to the <b>same</b> cache block. Unfortunately it says nothing about the order of reads and writes to <b>different</b> cache blocks. That is defined by the processor's <b>memory consistency model</b>, which is one of the most difficult topics in computer science. We only want you to be aware of the issue.</p>
+
+<p>Consider two threads that share three variables, all initially 0:</p>
+
+<pl-code language="c">
+/* initially, A = B = flag = 0 */
+
+/* P1 */            /* P2 */
+A = 1;              while (flag == 0);  /* spin */
+B = 1;              print A;
+flag = 1;           print B;
+</pl-code>
+
+<p>Intuitively, P2 can only get past its loop after P1 sets <code>flag</code>, which happens after P1 sets <code>A</code> and <code>B</code>, so P2 should print <code>1 1</code>. However, in some circumstances, the writes to <code>A</code>, <code>B</code>, and <code>flag</code> can become visible to P2 in a different order than P1 performed them, so P2 could print <code>0 0</code>, <code>0 1</code>, or <code>1 0</code>!!</p>
+
+<p>Our intuition assumes <b>sequential consistency</b> (defined by Leslie Lamport in 1979): the result is the same as if all of the processors' memory operations ran in some single order, with each processor's own operations in program order. Sequential consistency is surprisingly hard to guarantee.</p>
+
+<p>When the order of loads and stores between processors matters, programmers can use <b>fence</b> instructions: all memory operations before a fence must complete before any memory operation after it. Here, P1 needs a fence before <code>flag = 1</code>, and P2 needs a fence after its loop:</p>
+
+<pl-code language="c">
+/* P1 */            /* P2 */
+A = 1;              while (flag == 0);  /* spin */
+B = 1;              fence;
+fence;              print A;
+flag = 1;           print B;
+</pl-code>
+
+<p><b>Don't try to write your own thread synchronizations like the <code>flag</code> variable above!</b> You will learn to use standard libraries like <code>pthread_mutex</code> in C or <code>std::mutex</code> for C++ in future classes.</p>

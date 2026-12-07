@@ -1,9 +1,21 @@
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
 <pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Conceptual Pipeline Basics">
+<iframe style="width:25vh" src="https://www.youtube.com/embed/doJpguZFTe0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<pl-template directory="clientFilesCourse" file-name="tutorials/14_pipelines/pipeline_basics.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
     <p>
         Consider the following process:
         <ol>
             <li>a washer that can wash a load of laundry in {{params.wash}} minutes</li>
-            <li>a drier that can dry a load of laundry in {{params.dry}} minutes</li>
+            <li>a dryer that can dry a load of laundry in {{params.dry}} minutes</li>
             <li>a single person that can fold a load of laundry in {{params.fold}} minutes</li>
         </ol>
     </p>

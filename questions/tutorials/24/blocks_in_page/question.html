@@ -1,0 +1,23 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Implementation of Virtual Memory">
+<pl-template directory="clientFilesCourse" file-name="tutorials/24_vm/address_translation.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+	<pl-hint hint-name="Virtual Memory Terminology">
+		<pl-template file-name="virtual_memory_terminology.html" directory="clientFilesCourse" log-tag-warnings="false"></pl-template>
+	</pl-hint>
+</pl-hidden-hints>
+<p>Reminder: K=2<sup>10</sup>, M=2<sup>20</sup></p>
+<p>Consider the following processor design
+</p>
+<ul>
+	<li>{{params.v_addr}}-bit virtual addresses</li>
+	<li>{{params.cache_size}}KB cache</li>
+	<li>{{params.block_size}}B cache blocks</li>
+	<li>{{{params.page_description}}}</li>
+</ul>
+</pl-question-panel>
+<p>
+How many cache blocks will fit in a page?
+<pl-integer-input answers_name="ans"></pl-integer-input>
+</p>

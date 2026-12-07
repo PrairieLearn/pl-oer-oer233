@@ -2,12 +2,8 @@
 
 <p>A 4-to-1 multiplexer has four data inputs (<span style="color:#ff0000;">d3-d0</span>) and 2 selection or control inputs (<span style="color:#0000ff;">s[1], s[0]</span>). A 4-to-1 multiplexer has the following behavior output = d0 (when <span style="color:#0000ff;">s[1:0]</span> == 00) or d1 (when <span style="color:#0000ff;">s[1:0]</span> == 01) or d2 (when <span style="color:#0000ff;">s[1:0]</span> == 10) or d3 (when <span style="color:#0000ff;">s[1:0]</span> == 11). Notice how the binary encoding of <span style="color:#0000ff;">s[1:0]</span> matches the decimal suffix of the data inputs. In this problem, you will examine whether two proposed implementations accurately implement the desired behavior of a 4-to-1 multiplexer.</p>
 
-<div class="alert alert-danger" role="alert">
-We do not promise that both implementations are correct. You need to determine which implementation is correct
-</div>
-
-<h2>First configuration</h2>
- <p>Below is a proposed implementation of a 4-to-1 multiplexer using a set of 2-to-1 multiplexers. Is it correct?</p>
+<h2>First (INCORRECT) configuration</h2>
+ <p>Below is a proposed implementation of a 4-to-1 multiplexer using a set of 2-to-1 multiplexers. It looks good but is incorrect, trace the datapath to build your intuition about why.</p>
  <p>Trace the datapath when <span style="color:#0000ff;">s[1]</span> = {{params.s1}} and <span style="color:#0000ff;">s[0]</span> = {{params.s0}}.</p>
 </pl-question-panel>
 
@@ -80,7 +76,7 @@ We do not promise that both implementations are correct. You need to determine w
   </tbody>
 </table>
 
-<h2>Second configuration</h2>
+<h2>Second (CORRECT) configuration</h2>
 <pl-question-panel>
 
 <p>Repeat the prior analysis with a different configuration of S[1:0] for the multiplexers</p>

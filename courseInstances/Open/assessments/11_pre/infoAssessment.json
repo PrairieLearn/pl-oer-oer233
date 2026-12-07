@@ -6,13 +6,14 @@
   "set": "PRE",
   "number": "11",
   "multipleInstance": false,
-  "maxPoints": 50,
-  "maxBonusPoints": 10,
+  "maxPoints": 70,
+  "maxBonusPoints": 20,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,7 +22,7 @@
       "questions": [
         {
           "id": "Resources/11readings",
-          "points": 1
+          "autoPoints": 1
         }
       ]
     },
@@ -30,18 +31,18 @@
       "questions": [
         {
           "id": "tutorials/11/load_or_store_easy",
-          "points": 2,
-          "maxPoints": 10
+          "autoPoints": 2,
+          "maxAutoPoints": 10
         },
         {
           "id": "tutorials/11/mc_spiral0",
-          "points": 2,
-          "maxPoints": 10
+          "autoPoints": 2,
+          "maxAutoPoints": 10
         },
         {
           "id": "tutorials/11/map_struct_to_mem",
-          "points": 2,
-          "maxPoints": 10
+          "autoPoints": 2,
+          "maxAutoPoints": 10
         }
       ]
     },
@@ -50,8 +51,8 @@
       "questions": [
         {
           "id": "data_mem/struct_size",
-          "points": 2,
-          "maxPoints": 10
+          "autoPoints": 2,
+          "maxAutoPoints": 10
         }
       ]
     },
@@ -60,27 +61,32 @@
       "questions": [
         {
           "id": "mips_inbrowser/strlen_char",
-          "points": 10,
-          "maxPoints": 10,
+          "autoPoints": 10,
+          "maxAutoPoints": 10,
           "triesPerVariant": 10
         },
         {
           "id": "mips_inbrowser/pointer_manipulations",
-          "points": 5,
-          "maxPoints": 10,
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
           "triesPerVariant": 10
         },
         {
           "id": "mips_inbrowser/array_traversals2",
-          "points": 5,
-          "maxPoints": 10,
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
           "triesPerVariant": 10
         },
         {
           "id": "mips_inbrowser/func_stack",
-          "points": 5,
-          "maxPoints": 10,
+          "autoPoints": 5,
+          "maxAutoPoints": 10,
           "triesPerVariant": 10
+        },
+        {
+          "id": "cache/address_sequence16",
+          "autoPoints": 8,
+          "maxAutoPoints": 20
         }
       ]
     }

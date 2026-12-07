@@ -4,7 +4,17 @@
 <pl-hint hint-name="Allowed Verilog Operators">
 <pl-template directory="clientFilesCourse" file-name="verilog_guidelines.html" log-tag-warnings="false"></pl-template>
 </pl-hint>
+<pl-hint hint-name="Verilog Reference Guide">
+  <pl-template directory="clientFilesCourse" file-name="verilog_reference.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
 </pl-hidden-hints>
+
+<style>
+details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
 <ol>
 <li>Understanding memory-mapped I/O in hardware</li>
 <li>Understanding interrupt handling in hardware</li>
@@ -37,8 +47,8 @@
 <p>Finally, you'll need to adjust control flow to account for interrupts and interrupt returns. When the <code>TakenInterrupt</code> output from coprocessor 0 is 1, the <code>PC</code> should be set to <code>0x80000180</code> (the MIPS interrupt handler address), and on an <code>eret </code>instruction, the <code>PC</code> should be set to the <code>EPC</code> output from coprocessor 0. <strong>Be careful; this machine uses a 30-bit <code>PC</code>, which means you cannot just use <code>0x80000180</code> without modification.</strong> Hint: How did we deal with a 30-bit PC in the datapath exam?</p>
 <p>Make all these changes to the single cycle datapath in <code>machine.v</code>, and then compile and run your circuit using <code>make machine</code>. You can modify <code>test.s</code> to change the assembly code being executed.</p>
 <h5>Datapath Before and After Extension</h5>
-<figure><pl-figure file-name="single_cycle.png"></pl-figure><figcaption>Single-cycle datapath as given<figcaption></figure>
-<figure><pl-figure file-name="single_cycle_w_cp0_timer.png"></pl-figure><figcaption>Single-cycle datapath extended so that it can be connected to the timer and co-processor 0 modules</figcaption></figure>
+<figure><pl-figure file-name="single_cycle.png" alt="Single-cycle MIPS datapath: PC, an adder for PC + 4, instruction memory, a decoder for opcode and funct, a register file whose write register is chosen by RegDst (Rt or Rd), a sign extender, an ALU whose second input is chosen by ALUSrc (rd2_data or imm) and which outputs zero and negative, data memory controlled by MemRead and MemWrite, and a MemToReg mux choosing alu_out_data or load_data as wr_data. A branch adder adds PC + 4 and the immediate shifted left by 2 to form PC_target, and a PCSrc mux (PCSrc = BEQ AND zero) chooses PC_plus4 or PC_target as next_PC."></pl-figure><figcaption>Single-cycle datapath as given<figcaption></figure>
+<figure><pl-figure file-name="single_cycle_w_cp0_timer.png" alt="The single-cycle MIPS datapath extended with a coprocessor 0 (CP0) and a timer. Before the PC, a mux selected by ERET chooses next_PC or EPC, and a mux selected by TakenInterrupt chooses that value or 0x80000180. The decoder also produces mfc0, mtc0, and eret. A mux selected by mfc0 chooses the normal write-back value or c0:rd_data as wr_data. alu_out_data goes to t:address, and rd2_data goes to t:data and c0:wr_data. Data memory's MemRead and MemWrite are each ANDed with NotIO, where NotIO = NOT TimerAddress, and a mux selected by TimerAddress chooses load_data or the timer's cycle value. The CP0 block takes regnum, c0:wr_data, next_PC, TimerInterrupt, mtc0, eret, clock, and reset, and outputs c0:rd_data, EPC, and TakenInterrupt. The Timer block takes t:address, t:data, MemRead, MemWrite, clock, and reset, and outputs TimerInterrupt, TimerAddress, and cycle."></pl-figure><figcaption>Single-cycle datapath extended so that it can be connected to the timer and co-processor 0 modules</figcaption></figure>
 
 
 <pl-workspace></pl-workspace>

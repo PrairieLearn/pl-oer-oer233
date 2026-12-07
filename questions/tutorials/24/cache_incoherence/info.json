@@ -1,0 +1,13 @@
+{
+    "uuid": "9ce05baa-f8b6-4f9a-abab-e8d8fa5574e1",
+    "title": "Cache Incoherence (Tutorial)",
+    "type": "v3",
+    "topic": "Coherence",
+    "tags": ["license:CC-BY-NC-4.0"],
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ],
+  "sharePublicly": true,
+  "shareSourcePublicly": true
+}

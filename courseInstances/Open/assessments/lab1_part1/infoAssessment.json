@@ -20,7 +20,8 @@
   "advanceScorePerc": 0,
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [

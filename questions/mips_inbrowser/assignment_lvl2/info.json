@@ -3,7 +3,7 @@
   "title": "Introduction to MIPS assembly - Level 2",
   "type": "v3",
   "topic": "MIPS Assembly",
-  "partialCredit": false,
+  "partialCredit": true,
   "singleVariant": false,
   "gradingMethod": "External",
   "externalGradingOptions": {

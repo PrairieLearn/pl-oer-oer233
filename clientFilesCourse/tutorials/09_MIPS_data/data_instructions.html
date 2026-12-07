@@ -297,11 +297,11 @@ The load and store instructions use a physical analogy in their formatting: the 
 <h3>Implementing the Load and Store Instructions</h3>
 <p>The datapath diagram below illustrates our implementation of the <code>lw</code>, <code>lbu</code>, <code>sw</code>, and <code>sb</code> instructions. Notice the register file on the left and the data memory on the right, matching the physical layout of the assembly instructions of the load and store instructions.</p>
 
-<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="MIPS_datapath_full.png" directory="clientFilesCourse" alt="Implementation of MIPS datapath with data movement instructions"></pl-figure>
 
 <p>We calculate the base+offset addressing sent to the data memory for all instructions by taking the data from <code>$rs</code> as the base pointer address and then choosing the <code>SignExtImm</code> with the <code>alu_src2</code> mux and then performing addition with the ALU, resulting in <code>R[rs]+SignExtImm</code>. This value is sent to the <code style="color:#00aa00">addr</code> input of the data memory.</p>
 
-<pl-figure file-name="tutorials/09_MIPS_data/mem_address_zoom.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/09_MIPS_data/mem_address_zoom.png" directory="clientFilesCourse" alt="Detailed implementation of load instructions"></pl-figure>
 
 <h5><code>sw</code> and <code>sb</code> implementation</h5>
 <p>To copy data from <code>R[rt]</code> to the data memory, we connect the <code>B_data</code> read port directly to the data memory <code>data_in</code>. We use the control signals <code style="color: blue;">word_we</code> and <code style="color: blue;">byte_we</code> to differentiate between <code>sw</code> and <code>sb</code>.</p>
@@ -324,7 +324,7 @@ The load and store instructions use a physical analogy in their formatting: the 
     </tr>
 </table>
 
-<pl-figure file-name="tutorials/09_MIPS_data/sw_and_sb.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/09_MIPS_data/sw_and_sb.png" directory="clientFilesCourse" alt="Detailed implementation of store instruction"></pl-figure>
 
 <h5><code>lb</code> and <code>lbu</code> implementation</h5>
 <p>For <code>lw</code>, we nee to copy all 32 bits read from the data memory to <code>R[rt]</code>. We route <code>data_out[31:0]</code> from the data memory to the <code>W_data</code> port of the register file (set <code style="color: blue;">byte_load</code>=0, <code style="color: blue;">mem_read</code>=1, and <code style="color: blue;">lui</code>=0).</p>
@@ -351,7 +351,7 @@ The load and store instructions use a physical analogy in their formatting: the 
 
 <p>The table above translates to the 4:1 mux to the right of the data memory. The mux chooses exactly one Byte from <code>data_out[31:0]</code>. The chosen Byte is zero-extended by concatenating <code>24'b0</code> to the left. The Byte is routed to <code>W_data</code> port of the register file (set <code style="color: blue;">byte_load</code>=1, <code style="color: blue;">mem_read</code>=1, and <code style="color: blue;">lui</code>=0).</p>
 
-<pl-figure file-name="tutorials/09_MIPS_data/lw_and_lb.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="tutorials/09_MIPS_data/lw_and_lb.png" directory="clientFilesCourse" alt="Detailed implementation of load byte instruction"></pl-figure>
 <style>
     .memory-data{
         border-style: solid;

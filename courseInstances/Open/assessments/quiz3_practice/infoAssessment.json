@@ -12,117 +12,59 @@
   "text": "<h2><strong>Quiz 3 Format</strong></h2><p>You can expect the following format for the quiz&nbsp;</p><ul><li>4 review questions covering all topics</li><li>4 questions about MIPS datapaths</li><li>6 questions about basic MIPS programming, including at least two questions that require you to write MIPS assembly code from scratch</li></ul><h2>Solution Videos and Example Solution Code</h2><p>Additional videos or example code solutions on how to solve each problem are embedded within each question individually. If stuck on any one problem, you can watch a video or look at the solution there for help.</p>",
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
     {
-      "title": "Miscellaneous and Review",
+      "title": "Short answer MIPS architecture",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "bitwise/OPS"
-            },
-            {
-              "id": "binary/Addition_t"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
-          "alternatives": [
-            {
-              "id": "digital_logic/c3e_1"
-            },
-            {
-              "id": "digital_logic/e3t_1"
-            },
-            {
-              "id": "digital_logic/t3e_1"
-            },
-            {
-              "id": "digital_logic/v3e_1"
-            },
-            {
-              "id": "digital_logic/c2t_1"
-            },
-            {
-              "id": "digital_logic/c3t_1"
-            }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "inst_mem/little_endian"
             },
             {
               "id": "inst_mem/big_endian"
+            },
+            {
+              "id": "overflow_quiz_questions/binaryAddition_decimal"
+            },
+            {
+              "id": "overflow_quiz_questions/binarySubtraction_t_decimal"
+            },
+            {
+              "id": "overflow_quiz_questions/binaryAddition_t_decimal"
+            },
+            {
+              "id": "overflow_quiz_questions/binarySubtraction_u_decimal"
             }
-          ]
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            10,
-            7
           ],
-          "alternatives": [
-            {
-              "id": "datapath/mult"
-            },
-            {
-              "id": "datapath/shift_adder"
-            },
-            {
-              "id": "datapath/min"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Short answer MIPS architecture",
-      "questions": [
-        {
-          "id": "MIPSdatapath/control",
-          "points": [
+          "numberChoose": 1,
+          "autoPoints": [
             5,
             2
           ]
         },
         {
-          "id": "mips_short/Bits_Branches2",
-          "points": [
+          "id": "MIPSdatapath/control",
+          "autoPoints": [
             5,
             2
           ]
         },
         {
           "id": "MIPSdatapath/data",
-          "points": [
-            10,
-            5
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "id": "mips_short/Bits_All",
-          "points": [
+          "id": "inst_mem/asm_2inst",
+          "autoPoints": [
+            15,
             10,
             5
           ]
@@ -133,40 +75,20 @@
       "title": "Basic MIPS programming",
       "questions": [
         {
-          "numberChoose": 1,
-          "points": [
+          "id": "mips_short/register3",
+          "autoPoints": [
             5,
             2
-          ],
-          "alternatives": [
-            {
-              "id": "data_mem/load_editor_simple"
-            },
-            {
-              "id": "data_mem/store_editor_simple"
-            }
           ]
         },
         {
-          "points": [
+          "id": "data_mem/load_or_store_arrays",
+          "autoPoints": [
             5,
             2
-          ],
-          "id": "mips_short/register3"
+          ]
         },
         {
-          "points": [
-            5,
-            2
-          ],
-          "id": "data_mem/load_or_store_arrays"
-        },
-        {
-          "numberChoose": 1,
-          "points": [
-            5,
-            2
-          ],
           "alternatives": [
             {
               "id": "data_mem/arrays"
@@ -174,21 +96,21 @@
             {
               "id": "data_mem/load_store_registers"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
           "id": "mips_inbrowser/assignment_lvl2",
-          "points": [
-            10,
-            7
+          "autoPoints": [
+            5,
+            2
           ]
         },
         {
-          "numberChoose": 1,
-          "points": [
-            15,
-            10
-          ],
           "alternatives": [
             {
               "id": "mips_inbrowser/if_else_random"
@@ -196,6 +118,54 @@
             {
               "id": "mips_inbrowser/biconditional_random"
             }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            10,
+            5
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "id": "mips_inbrowser/array_traversals"
+            }
+          ],
+          "numberChoose": 1,
+          "autoPoints": [
+            20,
+            15,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Modify MIPS datapath (real quiz will give you only one variant)",
+      "bestQuestions": 1,
+      "questions": [
+        {
+          "id": "verilogDatapathWorkspace/mod_not_pq",
+          "autoPoints": [
+            20,
+            15,
+            10
+          ]
+        },
+        {
+          "id": "verilogDatapathWorkspace/mod_li",
+          "autoPoints": [
+            20,
+            15,
+            10
+          ]
+        },
+        {
+          "id": "verilogDatapathWorkspace/mod_mov",
+          "autoPoints": [
+            20,
+            15,
+            10
           ]
         }
       ]

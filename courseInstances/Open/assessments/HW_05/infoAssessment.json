@@ -6,13 +6,14 @@
   "set": "HW",
   "number": "5",
   "multipleInstance": false,
-  "maxPoints": 150,
-  "maxBonusPoints": 30,
+  "maxPoints": 170,
+  "maxBonusPoints": 35,
   "allowIssueReporting": false,
   "accessControl": [{ "dateControl": { "release": { "date": "2026-08-20T09:00:00" } } }],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -21,18 +22,18 @@
       "questions": [
         {
           "id": "binary/Arithmetic_modulus",
-          "points": 3,
-          "maxPoints": 20
+          "autoPoints": 3,
+          "maxAutoPoints": 20
         },
         {
           "id": "binary/Addition_t_decimal",
-          "points": 3,
-          "maxPoints": 20
+          "autoPoints": 3,
+          "maxAutoPoints": 20
         },
         {
           "id": "alu/flags_32bit",
-          "points": 5,
-          "maxPoints": 20
+          "autoPoints": 5,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -41,8 +42,8 @@
       "questions": [
         {
           "id": "MIPSdatapath/control",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         }
       ]
     },
@@ -51,13 +52,13 @@
       "questions": [
         {
           "id": "data_mem/load_or_store_easy",
-          "points": 2,
-          "maxPoints": 30
+          "autoPoints": 2,
+          "maxAutoPoints": 30
         },
         {
           "id": "mips_inbrowser/array_traversals",
-          "points": 10,
-          "maxPoints": 30,
+          "autoPoints": 10,
+          "maxAutoPoints": 30,
           "triesPerVariant": 10
         }
       ]
@@ -67,13 +68,30 @@
       "questions": [
         {
           "id": "mips_short/Bits_Data2",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
         },
         {
           "id": "MIPSdatapath/data",
-          "points": 4,
-          "maxPoints": 20
+          "autoPoints": 4,
+          "maxAutoPoints": 20
+        }
+      ]
+    },
+    {
+      "title": "C code review",
+      "questions": [
+        {
+          "id": "cache/address_sequence",
+          "autoPoints": 8,
+          "maxAutoPoints": 20,
+          "triesPerVariant": 2
+        },
+        {
+          "id": "cache/address_sequence1",
+          "autoPoints": 8,
+          "maxAutoPoints": 20,
+          "triesPerVariant": 2
         }
       ]
     }

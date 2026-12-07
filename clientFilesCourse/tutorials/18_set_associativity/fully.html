@@ -1,0 +1,108 @@
+<h1>Fully Associative Caches</h1>
+<p>Fully associative caches solve this problem by not hashing addresses into indices and instead creating a set of cache <b>ways</b> that are functionally equivalent. Rather than using a hash function, we determine which cache block to place data in based solely on temporal locality: keep only the most-recently used data in the cache blocks. A finite state machine keeps track of which cache block was least-recently used (LRU) and the LRU block gets replaced on any cache miss.</p>
+
+<p>We can model the LRU FSM as a queue where anytime a cache block is used, its associated way number is moved to the end of the queue (the right) and all other numbers are shifted toward the front of the queue (the left). The front of the queue is the LRU and is the way we should replace on a cache miss.</p>
+
+<p>Let's reuse the same program from our thrashing example, but instead we will use a 8B <b>fully associative</b> cache with 2B cache blocks (illustrated in the cache diagrams on the right and below). The program has the following sequence of memory accesses.</p>
+<pl-code language="bash">
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+lb $t1, 0x5120001C
+lb $t0, 0x51200014
+</pl-code>
+<p>We represent a fully associative cache as one <b>set</b> of <b>ways</b> (all ways are in parallel in one row). The cache starts empty (all blocks are invalid). The LRU FSM is on the far right of the table. It indicates that Way 1 (the left-most way number in the FSM) is the LRU.</p>
+<pl-cache-table 
+	answers-name="fully0"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+
+<p>A fully associative cache has no block index (or alternatively only one set), we don't need to use the div-mod hash function to determine block index. Instead, we just need to divide by the size of our cache blocks to determin
+<ul>
+	<li>The first memory access <code>lb $t0, 0x51200014</code> has tag = 0x51200014 / 2 = 0x2890000A.</li>
+	<li>Since <b>all</b> cache blocks are invalid, the access results in a <b>miss</b> and Way 1 gets overwritten because it is the LRU.</li>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="fully1"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<ul>
+	<li>The second memory access <code>lb $t1, 0x5120001C</code> has tag = 0x51200014 / 2 = 0x2890000E.</li>
+	<li>Since this tag does not match the tag in Way 1 and all other cache blocks are invalid, the access results in a <b>miss</b> and Way 3 gets overwritten because it is the LRU.</li>
+	<li>Since Way 3 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="fully2"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<ul>
+	<li>The third memory access <code>lb $t0, 0x51200014</code> has tag = 0x51200014 / 2 = 0x2890000A.</li>
+	<li>Since the tag matches the tag in Way 1, the access results in a <b>hit</b>, no cache blocks get overwritten.</li>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="fully3"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<ul>
+	<li>The fourth memory access <code>lb $t1, 0x5120001C</code> has tag = 0x51200014 / 2 = 0x2890000E.</li>
+	<li>Since the tag matches the tag in Way 3, the access results in a <b>hit</b> no cache blocks get overwritten.</li>
+	<li>Since Way 3 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="fully4"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<ul>
+	<li>The fifth memory access <code>lb $t0, 0x51200014</code> has tag = 0x51200014 / 2 = 0x2890000A.</li>
+	<li>Since the tag matches the tag in Way 1, the access results in a <b>hit</b>, no cache blocks get overwritten.</li>
+	<li>Since Way 1 was just accessed, it becomes the most recently used (moved to the end of the queue) and all other Way numbers get shifted to the left.</li>
+</ul>
+<pl-cache-table 
+	answers-name="fully5"
+	set-bits = "0"
+	num-ways = "4"
+	block-bits = "1"
+	weight = "1"
+	display-base = "hex"
+	show-valid = "false"
+	show-data = "true"
+	is-material = "true"
+></pl-cache-table>
+<p>Notice that the same sequence of memory accesses results in 3 more hits (i.e., better cache performance) despite having the same cache size as our direct-mapped cache. The LRU FSM preserves the data with high temporal locality. The main problem with fully associative caches is that we need to compare the tag from every address with every tag from every block in the cache to check for a hit. For a typical cache, this would require thousands of comparators to run in parallel, which would be very expensive.</p>

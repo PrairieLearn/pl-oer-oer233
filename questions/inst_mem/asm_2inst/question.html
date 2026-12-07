@@ -1,0 +1,55 @@
+<style>
+  details.pl-hidden-hint {
+    background-color: rgba(0,0,0,0);
+}
+</style>
+
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="MIPS Reference Guide">
+<pl-template directory="clientFilesCourse" file-name="MIPS_core_instructions.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+
+  <p>
+    Below is a short MIPS assembly program (left) that needs to be loaded into the MIPS instruction memory (right). The MIPS instruction memory is a little endian system. Your program should start at the first legal address for an instruction.  <pl-file-download file-name="MIPS_reference.html" directory="clientFilesCourse" force-download="false" label = "MIPS Reference Guide"></pl-file-download></p>
+
+  <ul>
+    <li>If the contents of an address can be determined, enter the hexadecimal value stored at the address; <b>include the 0x prefix</b>.</li>
+    <li>If the contents of an address cannot be determined, <b>enter "NA" (without the "")</b>.</li>
+    <li>If a field of an instruction (e.g., <code>shamt</code>) is not defined, <b>fill it with all 0s</b>.</li>
+  </ul>
+
+</pl-question-panel>
+<div class="container">
+  <div class="row">
+    <div class="col-sm">
+      <pl-question-panel>
+    <pl-code language="tasm">
+      {{params.mips_inst0}}
+      {{params.mips_inst1}}
+    </pl-code>
+
+<pl-file-editor
+  file-name="scratch_work.txt"
+  ace-mode="ace/mode/plain-text"
+>
+Available for scratch work
+</pl-file-editor>
+  </pl-question-panel>
+    </div>
+    <div class="col-sm">
+      <pl-array-input
+        answers-name="inst_mem"
+        index="{{params.addr}}"
+        index-base="hex"
+        column-names="[Addr, Data]"
+        placeholder="0x or NA"
+        data-base="hex"
+        unknown-value="NA"
+        show-partial-score="false"
+        partial-credit="true"
+      ></pl-array-input>
+    </div>
+  </div>
+</div>

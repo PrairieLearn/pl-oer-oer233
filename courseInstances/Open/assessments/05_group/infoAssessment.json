@@ -45,7 +45,8 @@
   ],
   "tools": {
     "calculator": {
-      "enabled": true
+      "enabled": true,
+      "type": "scientific"
     }
   },
   "zones": [
@@ -80,7 +81,7 @@
       ]
     },
     {
-      "title": "Build a 4-bit register (Verilog)",
+      "title": "Build a 4-bit and 32-bit register (Verilog)",
       "questions": [
         {
           "advanceScorePerc": 50,
@@ -89,10 +90,8 @@
           "maxPoints": 10
         },
         {
-          "id": "debriefFA21/register",
-          "canSubmit": [
-            "Reflector"
-          ],
+          "advanceScorePerc": 50,
+          "id": "lab03/register32",
           "points": 5,
           "maxPoints": 5
         }

@@ -12,7 +12,7 @@
 <h2>Scaling up a least-recently-used FSM</h2>
 <p>The least-recently-used (LRU) FSM essentially keeps track of every permutation of each way that can be accessed within the system. As you learned in discrete math, the number of permutations of a set scales as a factorial function. For example, the LRU FSM for 3 ways can be minimally implemented with 3! = 6 states (012, 021, 102, 120, 201, 210), one for each permutation of 3 numbers. Scaling to a 4-way LRU FSM would lead to 4! = 24 states (see following figure). We <b>thought</b> about asking you to design and implement the FSM, but that seemed like a terrible idea.</p>
 
-<pl-figure file-name="4way-lru.png" directory="clientFilesCourse"></pl-figure>
+<pl-figure file-name="4way-lru.png" directory="clientFilesCourse" alt="Finite state diagram for a 4-way LRU, with one state for each of the 24 orderings of the four ways"></pl-figure>
 
 <p>Because there are patterns in what state transitions are possible, we can design a conceptually simpler circuit to implement the behavior of the LRU FSM. To build your intuition for this implementation, notice that the right-most number in each set is always the number that was just accessed (e.g., the transition from 0123 to 0132 is caused by accessing 2). Also notice that the relative order of the numbers that were not accessed stay the same (e.g., continuing the example, we have 0 before 1 before 3 for both 0123 and 0132). Each access moves the accessed number to the far right and then shifts the remaining numbers to the left without reordering them. This operation is analogous to bit-shifting that we previously taught you.</p>
 
@@ -25,7 +25,7 @@
 
 <p>You will implement the LRU shifter circuit in <code>lru_shifter.v</code> and NOT the FSM directly. We provide implementations of the D flip-flops and the comparator in <code>component_lib.v</code>.</p>
 
-<pl-figure file-name="lru_shifter.png" width="700" directory="clientFilesQuestion"></pl-figure>
+<pl-figure file-name="lru_shifter.png" width="700" directory="clientFilesQuestion" alt="LRU shift register circuit for a 4-way cache. The 2-bit input num_access feeds a chain of four 2-bit registers, Q3 to Q2 to Q1 to Q0, and Q0 is the lru output. The reset values are Q3 = 3, Q2 = 2, Q1 = 1, and Q0 = 0. Q3 is always enabled. Three equality comparators compare num_access with Q2, Q1, and Q0. Q0 is enabled when num_access equals Q0; Q1 is enabled when num_access equals Q1 or Q0; Q2 is enabled when num_access equals Q2, Q1, or Q0."></pl-figure>
 
 <h2>Verilog parameters</h2>
 <p>If you look at the implementation of the D flip-flops in <code>component_lib.v</code>, you can see that the reset value gets set by a parameter (<code>parameter reset_val = 0;</code>). You can set the desired value for this parameter by adding <code>#(parameter_value)</code> after the name of the module name and before the instance name (e.g., <code>dffe #(1) ff0(q0, d0, clk, enable, reset);</code> or <code>dffe #(0) ff0(q0, d0, clk, enable, reset);</code>). </p>

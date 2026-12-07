@@ -31,6 +31,7 @@ module arith_machine(except, clock, reset);
 
     instruction_memory im (/* FILL IN THE BLANKS*/);
 
+    alu32 adder( /* FILL IN THE BLANKS */ ); // Unused outputs can be left blank (e.g., (out, in, , , in2))
 
     // Arithmetic Machine Datapath
 

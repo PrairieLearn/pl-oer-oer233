@@ -48,7 +48,7 @@ def generate(data):
     raddr_b_wave, raddr_b_data = _encode_bus(raddr_b_vals)
 
     data["params"]["signals"] = [
-        {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "P...", "editable": False},
+        {"name": ["tspan", {"class": "h4"}, "clk"], "wave": "lP..", "editable": False},
         {"name": ["tspan", {"class": "h4"}, "w_en"], "wave": _encode_binary(w_en_vals), "period": 0.5, "editable": False},
         {"name": ["tspan", {"class": "success h4"}, "waddr"], "wave": waddr_wave, "data": waddr_data, "period": 0.5, "editable": False},
         {"name": ["tspan", {"class": "error h4"}, "wdata"], "wave": wdata_wave, "data": wdata_data, "period": 0.5, "editable": False},

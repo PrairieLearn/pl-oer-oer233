@@ -63,6 +63,16 @@
     text-align: center;
 }
 
+/* Painted separately so selecting, deleting, or scrolling digits cannot edit
+   the prefix. The input value and maxlength still contain only digits. */
+.pl-waveform-proxy[data-allowed-values-label="hexadecimal"] {
+    padding-left: calc(var(--pl-waveform-hex-inset, 2px) + 2ch);
+    text-align: left;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Ctext x='0' y='11' font-family='monospace' font-size='12' fill='%23212529'%3E0x%3C/text%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: var(--pl-waveform-hex-inset, 2px) center;
+}
+
 .pl-waveform-proxy::placeholder {
     color: #6c757d;
     opacity: 1;
@@ -115,8 +125,7 @@
 
 .pl-waveform-question-control.pl-waveform-invalid {
     border-color: #ffc107 !important;
-    background: var(--pl-waveform-interactive-warning) !important;
-    background-image: none !important;
+    background-color: var(--pl-waveform-interactive-warning) !important;
 }
 
 .pl-waveform-proxy.pl-waveform-control-error {
@@ -124,7 +133,7 @@
 }
 
 .pl-waveform-proxy.pl-waveform-invalid {
-    background: #fff3cd !important;
+    background-color: #fff3cd !important;
 }
 
 .pl-waveform-question-control:disabled {
