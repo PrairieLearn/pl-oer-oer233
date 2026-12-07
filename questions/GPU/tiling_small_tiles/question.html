@@ -1,0 +1,70 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Tiling Matrix Multiplication on a GPU">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_tiling.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A GPU multiplies <code>C</code>=<code>A</code>&times;<code>B</code>.</p>
+
+<pl-code language="c++">
+float A[M][{{params.K}}];
+float B[{{params.K}}][N];
+float C[M][N];
+</pl-code>
+
+<p>Each <code>float</code> is 4 B. Each Streaming Multiprocessor (SM) has <b>128 KB</b> of shared memory.</p>
+
+<ul>
+<li>Each warp computes a 32&times;32 tile of <code>C</code>, working through matching 32&times;32 tiles of <code>A</code> and <code>B</code> one at a time.</li>
+<li>Each thread block has {{params.warps}} warps, arranged as {{params.R}} rows &times; {{params.Cw}} columns of warp tiles for <code>C</code>.</li>
+<li>The warps in the thread block work on the same step at the same time. Warps in the same row share a tile of <code>A</code>, and warps in the same column share a tile of <code>B</code>.</li>
+</ul>
+</pl-question-panel>
+
+<p>How many steps (pairs of <code>A</code> and <code>B</code> tiles) does each warp need to finish its tile of <code>C</code>? <pl-integer-input answers-name="steps"></pl-integer-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<ul>
+<li>Steps: {{params.K}} / 32 = {{correct_answers.steps}}.</li>
+</ul></div>
+</pl-answer-panel>
+
+<hr>
+<p>How much shared memory does the thread block need at each step for its tiles of <code>C</code>, <code>A</code>, and <code>B</code>? <pl-integer-input answers-name="ws" suffix="KB"></pl-integer-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p>Each 32&times;32 tile is 32 &times; 32 &times; 4 B = 4 KB.</p>
+<ul>
+<li>Tiles of <code>C</code> (one per warp): {{params.R}} &times; {{params.Cw}} &times; 4 KB = {{params.ckb}} KB</li>
+<li>Tiles of <code>A</code> (one per row of warps): {{params.R}} &times; 4 KB = {{params.akb}} KB</li>
+<li>Tiles of <code>B</code> (one per column of warps): {{params.Cw}} &times; 4 KB = {{params.bkb}} KB</li>
+<li><b>Total</b>: {{correct_answers.ws}} KB, which {{params.fit_word}} in 128 KB.</li>
+</ul></div>
+</pl-answer-panel>
+
+<p>Does this fit in the SM's shared memory?</p>
+<pl-multiple-choice answers-name="fit" weight="1" fixed-order="true" hide-letter-keys="true">
+  <pl-answer correct="{{params.fit_yes}}">Yes, it fits</pl-answer>
+  <pl-answer correct="{{params.fit_no}}">No, it does not fit</pl-answer>
+</pl-multiple-choice>
+
+<hr>
+
+<p>The thread block also prefetches the <b>next</b> tiles of <code>A</code> and <code>B</code> while it computes. How much shared memory does it need now? <pl-integer-input answers-name="pf" suffix="KB"></pl-integer-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p>Each 32&times;32 tile is 32 &times; 32 &times; 4 B = 4 KB.</p>
+<ul>
+<li>Prefetching adds another {{params.R}} tiles of <code>A</code> and {{params.Cw}} tiles of <code>B</code>: {{params.pfkb}} KB, for a total of {{correct_answers.pf}} KB, which {{params.pffit_word}} in 128 KB.</li>
+</ul></div>
+</pl-answer-panel>
+
+
+<p>Does this fit in the SM's shared memory?</p>
+<pl-multiple-choice answers-name="pffit" weight="1" fixed-order="true" hide-letter-keys="true">
+  <pl-answer correct="{{params.pffit_yes}}">Yes, it fits</pl-answer>
+  <pl-answer correct="{{params.pffit_no}}">No, it does not fit</pl-answer>
+</pl-multiple-choice>

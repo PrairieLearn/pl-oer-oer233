@@ -3,11 +3,14 @@
   "title": "Building a 4-to-2 encoder in Verilog (truth table)",
   "topic": "Verilog",
   "tags": [
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "singleVariant": true,
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ]
 }

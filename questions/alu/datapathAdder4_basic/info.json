@@ -6,8 +6,6 @@
   "tags": [
     "adder",
     "datapath",
-    "zilles",
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "clientFiles": [
@@ -17,5 +15,10 @@
     "adder4.png"
   ],
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "zilles@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

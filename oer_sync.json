@@ -1,9 +1,8 @@
 {
-  "_help": "Settings for pl-cs233/utils/sync_to_oer.py; the script's docstring explains each one. Update course_instances each semester.",
+  "_help": "Settings for pl-cs233/utils/sync_to_oer.py; the script's docstring explains each one. The OER assessments decide what is shared. Update course_instances each semester.",
   "course_instances": ["Fa26"],
-  "shared_sets": ["PRE", "GA", "HW", "Practice Quiz", "Lab", "Reading"],
-  "secure_sets": ["Quiz"],
-  "both_shared_and_secure": "include",
+  "oer_course_instance": "Open",
+  "keep_oer_assessment_fields": ["accessControl", "allowAccess", "shareSourcePublicly", "text"],
   "include_questions": [],
   "exclude_questions": [],
   "shared_dirs": ["clientFilesCourse", "serverFilesCourse", "elements", "workspaces"],

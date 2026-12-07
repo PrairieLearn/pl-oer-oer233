@@ -1,0 +1,22 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Single Instruction Multiple Threads (SIMT)">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_simt.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A GPU computes <code>C = A &times; B</code>, where <code>A</code> is 8&times;16, <code>B</code> is 16&times;8, and <code>C</code> is 8&times;8, using one thread per output cell of <code>C</code>.</p>
+<p>For each pair of output cells below, what input data do the two threads computing them have in common?</p>
+</pl-question-panel>
+
+<pl-matching answers-name="shared" fixed-options-order="true" weight="1">
+  <pl-statement match="{{params.k0}}">{{{params.p0}}}</pl-statement>
+  <pl-statement match="{{params.k1}}">{{{params.p1}}}</pl-statement>
+  <pl-statement match="{{params.k2}}">{{{params.p2}}}</pl-statement>
+  <pl-option name="row">They read the same row of <code>A</code></pl-option>
+  <pl-option name="col">They read the same column of <code>B</code></pl-option>
+  <pl-option name="none">They read no input data in common</pl-option>
+</pl-matching>
+
+<pl-answer-panel>
+<p>Output cell <code>C[i][j]</code> reads row i of A and column j of B. Two cells in the same row of C (same i) read the same row of A, two cells in the same column of C (same j) read the same column of B, and two cells in different rows and different columns read no input data in common.</p>
+</pl-answer-panel>

@@ -1,0 +1,68 @@
+{
+  "uuid": "c439e381-b637-4059-aefc-558326cd245c",
+  "type": "Homework",
+  "title": "GPUs",
+  "module": "Week14",
+  "set": "GA",
+  "number": "25",
+  "multipleInstance": false,
+  "autoClose": false,
+  "allowIssueReporting": true,
+  "requireHonorCode": false,
+  "groupWork": true,
+  "groupMaxSize": 3,
+  "groupMinSize": 1,
+  "studentGroupCreate": true,
+  "studentGroupJoin": true,
+  "studentGroupLeave": true,
+  "groupRoles": [
+    { "name": "Manager", "minimum": 1, "maximum": 1, "canAssignRoles": true },
+    { "name": "Recorder", "minimum": 1, "maximum": 1 },
+    { "name": "Reflector", "minimum": 1, "maximum": 1 }
+  ],
+  "accessControl": [
+    {
+      "dateControl": { "release": { "date": "2026-12-03T09:00:00" } },
+      "afterComplete": { "questions": { "hidden": false } }
+    }
+  ],
+  "text": "<h2>Learning Objective</h2>\n<ol>\n<li>Understand how multiply-accumulates can be run in parallel during a matrix multiplication</li>\n<li>Describe how GPUs share instructions and data caches to implement SIMT</li>\n<li>Calculate how much data a GPU can handle during a matrix multiplication</li>\n<li>Evaluate whether a piece of code might benefit from running on a GPU</li>\n</ol>\n<h2>Troubleshooting</h2><p>To request help, use the <a href=\"https://queue.illinois.edu/q/queue/624\">queue</a>. If you have a teammate who did not show up or did not contribute, please <a href=\"https://forms.gle/sbppBMBPhm3ecNu98\">let us know</a></p>.",
+  "advanceScorePerc": 0,
+  "canView": ["Reflector", "Recorder", "Manager"],
+  "canSubmit": ["Reflector", "Recorder", "Manager"],
+  "tools": { "calculator": { "enabled": true, "type": "scientific" } },
+  "zones": [
+    {
+      "title": "GPU basics",
+      "questions": [
+        { "id": "GPU/parallel_mac", "autoPoints": 5, "maxAutoPoints": 10, "advanceScorePerc": 50 },
+        { "id": "GPU/shared_inputs", "autoPoints": 5, "maxAutoPoints": 10, "advanceScorePerc": 50 },
+        { "id": "GPU/debrief1", "manualPoints": 5 },
+        { "id": "GPU/matmul_speedup", "autoPoints": 15, "advanceScorePerc": 50 },
+        { "id": "GPU/debrief2", "manualPoints": 5 }
+      ]
+    },
+    {
+      "title": "GPU tiling",
+      "questions": [
+        { "id": "GPU/tiling_sizes", "autoPoints": 10, "advanceScorePerc": 50 },
+        { "id": "GPU/tiling_tile_size_fit", "autoPoints": 10, "advanceScorePerc": 50 },
+        { "id": "GPU/tiling_small_tiles", "autoPoints": 15, "advanceScorePerc": 50 },
+        { "id": "GPU/debrief3", "manualPoints": 5 }
+      ]
+    },
+    {
+      "title": "Debrief",
+      "questions": [
+        { "id": "GPU/debrief4", "manualPoints": 5 },
+        {
+          "id": "General-questions/reflector-survey/00",
+          "autoPoints": 10,
+          "canSubmit": ["Reflector"],
+          "canView": ["Reflector"]
+        }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

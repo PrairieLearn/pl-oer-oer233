@@ -3,11 +3,14 @@
   "title": "Bitwise and Logical Operations in C",
   "topic": "Binary Arithmetic",
   "tags": [
-    "glherman",
-    "mkhan259",
     "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "mkhan259@illinois.edu"
+  ]
 }

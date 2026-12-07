@@ -1,0 +1,28 @@
+<h2>Putting It All Together</h2>
+
+<h3>Combining SIMT with techniques we already know</h3>
+
+<p>SIMT does not replace the other performance techniques we have learned. A GPU can use them inside each thread to go even faster:</p>
+<ul>
+	<li><b>SIMD within each thread.</b> A thread can use vector instructions to perform several multiply-accumulates at once, just like a CPU.</li>
+	<li><b>Lower precision.</b> Smaller data types mean more elements fit in each register (and each tile in shared memory). For example, a 128-bit register holds 4 32-bit floats but 8 16-bit floats, which doubles the number of multiply-accumulates per instruction. Many machine learning workloads use 16-bit or even 8-bit numbers for exactly this reason.</li>
+	<li><b>Loop unrolling.</b> With 32&times;32 tiles, we know that the loop over one tile always runs exactly 32 iterations. The compiler can completely unroll it, which removes the loop's branch instructions (and the pipeline flushes they can cause) from the inner-most loop.</li>
+</ul>
+
+<h3>Recap</h3>
+<ul>
+	<li>The output cells of a matrix multiplication are independent of each other, which enables <b>Single Instruction Multiple Threads (SIMT)</b>:
+		<ul>
+			<li>Each thread computes one output cell (or a few).</li>
+			<li>One program, and one copy of the instruction fetch and control logic, controls many threads.</li>
+			<li>This maximizes throughput, at the cost of latency.</li>
+		</ul>
+	</li>
+	<li>A GPU has many simple cores. Groups of 32 threads (<b>warps</b>) share instruction fetch and control, and teams of warps (<b>thread blocks</b>) share part of the L1 data cache (<b>shared memory</b>).</li>
+	<li>The amount of parallelism is limited by the size of shared memory:
+		<ul>
+			<li>Use <b>tiling</b> to choose working sets that fit in shared memory.</li>
+			<li><b>Prefetch</b> the next tiles so that threads can keep computing without stalls.</li>
+		</ul>
+	</li>
+</ul>

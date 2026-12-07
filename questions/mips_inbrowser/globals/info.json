@@ -14,10 +14,13 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
   },
   "tags": [
-    "glherman",
-    "fcifuen1",
     "license:CC-BY-NC-4.0"
   ],
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "fcifuen1@illinois.edu"
+  ]
 }

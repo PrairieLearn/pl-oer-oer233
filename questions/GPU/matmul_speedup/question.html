@@ -1,0 +1,55 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Estimating the Speedup of a GPU">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_speedup.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>We want to estimate the speedup of a GPU over a CPU for multiplying a {{params.M}}&times;{{params.K}} matrix <code>A</code> by a {{params.K}}&times;{{params.N}} matrix <code>B</code>.</p>
+<ul>
+<li><b>CPU:</b> {{params.cpu_cores}} cores. Each core performs one {{params.lanes}}-lane SIMD multiply-accumulate instruction per cycle. The clock frequency is {{params.f_cpu}} GHz.</li>
+<li><b>GPU:</b> {{params.gpu_cores}} cores. The GPU uses one thread per output cell, and each core runs one thread at a time, performing one multiply-accumulate per cycle. The clock frequency is {{params.f_gpu}} GHz.</li>
+</ul>
+<p>Assume every datapath is busy on every cycle and ignore the time spent accessing memory. Answers within 2% of the correct value are accepted.</p>
+</pl-question-panel>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p>Total multiply-accumulates = {{params.M}} &times; {{params.N}} &times; {{params.K}} = {{params.macs}}.</p>
+</div>
+</pl-answer-panel>
+
+<p><pl-number-input answers-name="cpu_us" label="CPU execution time:" suffix="&micro;s" rtol="0.02"></pl-number-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p><b>CPU:</b></p>
+<ul>
+<li>MACs per cycle = {{params.cpu_cores}} cores &times; {{params.lanes}} lanes = {{params.cpu_rate}}</li>
+<li>Cycles = {{params.macs}} / {{params.cpu_rate}} = {{params.cpu_cycles}}</li>
+<li>Time = {{params.cpu_cycles}} cycles / ({{params.f_cpu}} &times; 10<sup>9</sup> cycles/s) &asymp; {{params.cpu_us_s}} &micro;s</li>
+</ul>
+</div>
+</pl-answer-panel>
+
+<p><pl-integer-input answers-name="rounds" label="Number of rounds of threads on the GPU:"></pl-integer-input></p>
+<p><pl-number-input answers-name="gpu_us" label="GPU execution time:" suffix="&micro;s" rtol="0.02"></pl-number-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p><b>GPU:</b></p>
+<ul>
+<li>Threads = {{params.M}} &times; {{params.N}} = {{params.threads}}</li>
+<li>Rounds = &lceil;{{params.threads}} / {{params.gpu_cores}}&rceil; = &lceil;{{params.ratio}}&rceil; = {{correct_answers.rounds}}</li>
+<li>Cycles = {{correct_answers.rounds}} rounds &times; {{params.K}} cycles per round = {{params.gpu_cycles}}</li>
+<li>Time = {{params.gpu_cycles}} cycles / ({{params.f_gpu}} &times; 10<sup>9</sup> cycles/s) &asymp; {{params.gpu_us_s}} &micro;s</li>
+</ul>
+</div>
+</pl-answer-panel>
+
+<p><pl-number-input answers-name="speedup" label="Speedup of the GPU over the CPU:" rtol="0.02"></pl-number-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<p><b>Speedup</b> = CPU time / GPU time = {{params.cpu_us_s}} / {{params.gpu_us_s}} &asymp; {{params.speedup_s}}</p>
+</div>
+</pl-answer-panel>

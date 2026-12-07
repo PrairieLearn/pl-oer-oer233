@@ -5,11 +5,14 @@
   "type": "v3",
   "tags": [
     "tag",
-    "hlwang3",
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "hlwang3@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

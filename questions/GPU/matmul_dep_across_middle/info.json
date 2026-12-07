@@ -1,0 +1,16 @@
+{
+    "uuid": "c627a2ab-7a1e-4bbd-834b-9801f589b64d",
+    "title": "Matrix Multiplication: Dependencies Across Middle-Loop Iterations",
+    "type": "v3",
+    "topic": "GPU",
+    "tags": [
+    "license:CC-BY-NC-4.0"
+  ],
+    "singleVariant": true,
+    "shareSourcePublicly": true,
+    "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ]
+}

@@ -1,0 +1,24 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Parallelism in Matrix Multiplication">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_parallel_mac.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A GPU computes <code>C</code> = <code>A</code> &times; <code>B</code> for the 2&times;3 matrix <code>A</code> and 3&times;2 matrix <code>B</code> below using four multiply-accumulate (MAC) units, one for each output cell of <code>C</code>. All four MAC units start at 0, and at each step <code>k</code> every MAC unit performs one multiply-accumulate at the same time:</p>
+<pl-code language="c++">
+C[i][j] = C[i][j] + A[i][k] * B[k][j];   // for every (i, j) at once
+</pl-code>
+<div style="display:flex; gap:2rem; align-items:center; margin-bottom:1rem;"><table class="table table-bordered text-center" style="width:auto; display:inline-table; vertical-align:middle;"><caption style="caption-side:top; text-align:center;">A</caption><tr><td style="width:3em;">{{params.a00}}</td><td style="width:3em;">{{params.a01}}</td><td style="width:3em;">{{params.a02}}</td></tr><tr><td style="width:3em;">{{params.a10}}</td><td style="width:3em;">{{params.a11}}</td><td style="width:3em;">{{params.a12}}</td></tr></table><span style="font-size:1.5em;">&times;</span><table class="table table-bordered text-center" style="width:auto; display:inline-table; vertical-align:middle;"><caption style="caption-side:top; text-align:center;">B</caption><tr><td style="width:3em;">{{params.b00}}</td><td style="width:3em;">{{params.b01}}</td></tr><tr><td style="width:3em;">{{params.b10}}</td><td style="width:3em;">{{params.b11}}</td></tr><tr><td style="width:3em;">{{params.b20}}</td><td style="width:3em;">{{params.b21}}</td></tr></table></div>
+<p>What is the value in each output cell of C after each step?</p>
+</pl-question-panel>
+
+<p>After the <code>k = 0</code> step:</p>
+<table class="table table-bordered" style="width:auto;"><tr><td>C[0][0] = <pl-integer-input answers-name="c0_00" size="5" label=""></pl-integer-input></td><td>C[0][1] = <pl-integer-input answers-name="c0_01" size="5" label=""></pl-integer-input></td></tr><tr><td>C[1][0] = <pl-integer-input answers-name="c0_10" size="5" label=""></pl-integer-input></td><td>C[1][1] = <pl-integer-input answers-name="c0_11" size="5" label=""></pl-integer-input></td></tr></table>
+<p>After the <code>k = 1</code> step:</p>
+<table class="table table-bordered" style="width:auto;"><tr><td>C[0][0] = <pl-integer-input answers-name="c1_00" size="5" label=""></pl-integer-input></td><td>C[0][1] = <pl-integer-input answers-name="c1_01" size="5" label=""></pl-integer-input></td></tr><tr><td>C[1][0] = <pl-integer-input answers-name="c1_10" size="5" label=""></pl-integer-input></td><td>C[1][1] = <pl-integer-input answers-name="c1_11" size="5" label=""></pl-integer-input></td></tr></table>
+<p>After the <code>k = 2</code> step:</p>
+<table class="table table-bordered" style="width:auto;"><tr><td>C[0][0] = <pl-integer-input answers-name="c2_00" size="5" label=""></pl-integer-input></td><td>C[0][1] = <pl-integer-input answers-name="c2_01" size="5" label=""></pl-integer-input></td></tr><tr><td>C[1][0] = <pl-integer-input answers-name="c2_10" size="5" label=""></pl-integer-input></td><td>C[1][1] = <pl-integer-input answers-name="c2_11" size="5" label=""></pl-integer-input></td></tr></table>
+
+<pl-answer-panel>
+<p>At step <code>k</code>, every MAC unit adds the product of column <code>k</code> of A and row <code>k</code> of B for its own cell: <code>C[i][j] += A[i][k] * B[k][j]</code>. All four products in a step are independent, so all four MAC units work at the same time. After the last step (<code>k = 2</code>), C holds the full matrix product.</p>
+</pl-answer-panel>

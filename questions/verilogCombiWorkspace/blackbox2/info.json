@@ -3,8 +3,6 @@
   "title": "Verilog Black Box",
   "topic": "Verilog",
   "tags": [
-    "zilles",
-    "glherman",
     "truth tables",
     "license:CC-BY-NC-4.0"
   ],
@@ -16,5 +14,10 @@
   },
   "singleVariant": true,
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "zilles@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

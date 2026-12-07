@@ -1,0 +1,137 @@
+<h2>Tiling Matrix Multiplication on a GPU</h2>
+
+<p>The warps in a thread block share part of an SM's L1 cache, called shared memory. Because we are running so many threads, we need to carefully manage the cache. Unfortunately, most matrices are much too large to fit in the shared cache. We can use tiling to optimize cache performance.</p>
+
+<p>To illustrate how we can use tiling in a GPU, we'll use a running example with the following matrices.</p>
+
+<pl-code language="c++">
+  float A[1024][512];
+  float B[512][1024];
+  float C[1024][1024];
+
+  for (int i = 0; i < N; i += TILE_SIZE)
+    for (int j = 0; j < N; j += TILE_SIZE)
+      for (int k = 0; k < N; k += TILE_SIZE)
+      /* B x B mini matrix multiplications */
+        for (int ii = i; ii < min(N,i+TILE_SIZE); ii++)
+          for (int jj = j; jj < min(N,j+TILE_SIZE); jj++)
+            for (int kk = k; kk < (min(N,k+TILE_SIZE); kk++)
+              C[ii*N+jj] += A[ii*N + kk]*B[kk*N + jj];
+</pl-code>
+
+<h3>The matrices are too big for the cache</h3>
+
+<p>Each <code>float</code> is 4B. The total size of each matrix is:</p>
+<ul>
+	<li><code>C</code>: 1024 &times; 1024 &times; 4 B = 4 MB</li>
+	<li><code>A</code>: 1024 &times; 512 &times; 4 B = 2 MB</li>
+	<li><code>B</code>: 512 &times; 1024 &times; 4 B = 2 MB</li>
+</ul>
+
+<p>Altogether the matrices need 8 MB, but each SM has only 128 KB of L1 cache and shared memory (using the NVIDIA RTX 4080 as an example). We cannot keep all of the data in the caches.</p>
+
+<p>The figure below shows a convenient way to draw a matrix multiplication. <code>B</code> sits above <code>C</code> and <code>A</code> sits to the left of <code>C</code>, so the row of <code>A</code> and the column of <code>B</code> that an output cell needs line up with that cell.</p>
+
+<pl-figure alt="Diagram of matrices A, B, and C arranged for multiplication" file-name="tutorials/25_GPU/gpu_tiling_full.png" directory="clientFilesCourse" width="350"></pl-figure>
+
+<h3>Tiling: giving each warp and thread block its own working set</h3>
+
+<p>We can tile matrix multiplication to create a separate, smaller working set for each warp and each thread block. In our example:</p>
+<ul>
+	<li>Each of the 8 <b>warps</b> computes a 32&times;32 tile of <code>C</code>. There are 32&times;32 = 1024 output cells, so each of the warp's 32 threads computes 32 of them.</li>
+	<li>Each <b>thread block</b> has 8 warps arranged as 4 rows &times; 2 columns of warp tiles, so it computes a 128&times;64 tile of <code>C</code>.</li>
+	<li>To compute its 32&times;32 tile of <code>C</code>, a warp needs the matching 32 rows of <code>A</code> (32&times;512) and the matching 32 columns of <code>B</code> (512&times;32).</li>
+</ul>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-figure alt="Diagram of a thread block&#x27;s tile of C" file-name="tutorials/25_GPU/gpu_tiling_threadblock.png" directory="clientFilesCourse" width="400"></pl-figure>
+	</div>
+    <div class="col-sm-6" style="display: flex; justify-content: center; flex-direction: column;">
+<p><span style="color: #8E45AD;">Hatched cells of <code>C</code>: 32x32 output cells</span> computed from <br><span style="color: #E74C3C;">rows 0-31 of <code>A</code> (Dark Red)</span> and <br><span style="color: #1F6FB5;">columns 0-31 of <code>B</code> (Dark Blue)</span></p>
+<p><span style="color: #8E45AD;">Purple cells of <code>C</code>: 128x64 output cells for one thread block (8 warps)</span> computed from <br><span style="color: #E74C3C;">128x512 rows of <code>A</code> (all shades of red)</span> and <br><span style="color: #1F6FB5;">512x64 columns of <code>B</code> (all shades of blue)</span>
+</p>
+	</div>
+  </div>
+</div>
+
+<h3>Calculating the size of our initial tiles</h3>
+
+<p>Space needed for these initial tiles</p>
+<ul>
+	<li>Tile of <code>A</code>: 32 &times; 512 &times; 4 B &times; 4 = <b>256 KB</b></li>
+	<li>Tile of <code>B</code>: 512 &times; 32 &times; 4 B &times; 2 = <b>128 KB</b></li>
+	<li>Tile of <code>C</code>: 32 &times; 32 &times; 4 B &times; 8 = <b>32 KB</b></li>
+	<li>Total: 416 KB</li>
+</ul>
+
+<p>416 KB is too big for the 128 KB of shared memory in a streaming multiprocessor!</p>
+
+<p>Even a single warp would need 64 KB of <code>A</code> plus 64 KB of <code>B</code>, which is already all 128 KB of shared memory. We need smaller tiles.</p>
+
+<h3>Making smaller tiles</h3>
+<p>Instead of loading all 512 columns of <code>A</code> (and all 512 rows of <code>B</code>) at once, each warp can work through them one <b>32&times;32 tile</b> at a time:</p>
+<ol>
+	<li>Load one 32&times;32 tile of <code>A</code> and one 32&times;32 tile of <code>B</code>.</li>
+	<li>Multiply them, accumulating the results into the warp's 32&times;32 tile of <code>C</code>.</li>
+	<li>Load the next tile of <code>A</code> and the next tile of <code>B</code>, and repeat.</li>
+</ol>
+
+<p>Each tile is 32 &times; 32 &times; 4 B = <b>4 KB</b>. Since K = 512, the warp will work across 512 / 32 = 16 small tiles of <code>A</code> and <code>B</code> to finish its tile of <code>C</code>.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+<pl-figure alt="Diagram of a warp&#x27;s tiles of A and B" file-name="tutorials/25_GPU/gpu_tiling_warp.png" directory="clientFilesCourse" width="550"></pl-figure>
+	</div>
+    <div class="col-sm-6" style="display: flex; justify-content: center; flex-direction: column;">
+<p>16 steps needed to complete a tile of <code>C</code>: 512/32 = 16</p>
+<p>Step 1: Multiply <code>A</code> tile 0 &times; <code>B</code> tile 0 (darkest shade) and accumulate into the <code>C</code> tile.</p>
+<p>Step 2: Multiply <code>A</code> tile 1 &times; <code>B</code> tile 1 (medium shade) and accumulate into the <code>C</code> tile.</p>
+<p>Steps 3-16: Repeat for remaining tiles (light shade).</p>
+<p></p>
+<p><b>Each tile is 32 &times; 32 &times; 4 B = 4 KB</b></p>
+	</div>
+  </div>
+</div>
+
+
+<p>The warps in a thread block can synchronize, so that they all work on the same step at the same time and share the tiles that they have in common. Warps in the same row of the thread block share a tile of A, and warps in the same column share a tile of B. At each step, our thread block needs:</p>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+<pl-figure alt="Diagram of the tiles in shared memory" file-name="tutorials/25_GPU/gpu_tiling_shared.png" directory="clientFilesCourse" width="350"></pl-figure>
+	</div>
+    <div class="col-sm-8" style="display: flex; justify-content: center; flex-direction: column;">
+<p>8 tiles of <code>C</code> (one per warp): 8 &times; 4 KB = 32 KB</p>
+<p>4 tiles of <code>A</code> (one per row of warps): 4 &times; 4 KB = 16 KB</p>
+<p>2 tiles of <code>B</code> (one per column of warps): 2 &times; 4 KB = 8 KB</p>
+<p>Total: <b>56 KB</b>, which fits in 128 KB of shared memory.</p>
+	</div>
+  </div>
+</div>
+
+<h3>Prefetching the next tiles</h3>
+
+<p>Because the tiles fit with room to spare, the thread block can also <b>prefetch</b> the next tiles of A and B while it computes with the current ones, so that the threads never have to stall waiting for data. Prefetching the next 4 tiles of A and 2 tiles of B takes another 4 &times; 4 KB + 2 &times; 4 KB = 24 KB, for a total of 80 KB, which still fits in 128 KB of shared memory.</p>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+<pl-figure alt="Diagram of current and prefetched tiles" file-name="tutorials/25_GPU/gpu_tiling_prefetch2.png" directory="clientFilesCourse" width="350"></pl-figure>
+	</div>
+    <div class="col-sm-8" style="display: flex; justify-content: center; flex-direction: column;">
+<p>8 tiles of C (one per warp): 8 &times; 4 KB = 32 KB<br>
+4 tiles of A (one per row of warps): 4 &times; 4 KB = 16 KB<br>
+2 tiles of B (one per column of warps): 2 &times; 4 KB = 8 KB<br>
+<b>Total: 56 KB</b>, which fits in 128 KB of shared memory.</p>
+
+<p>Prefetching the next tiles (medium shades):<br>
+4 tiles of A + 2 tiles of B = 24 KB<br>
+<b>Total with prefetching: 80 KB</b></p>
+	</div>
+  </div>
+</div>
+
+<p>Like with tiling and prefetching for CPUs, all tiles and prefetched data need to fit in the cache.</p>

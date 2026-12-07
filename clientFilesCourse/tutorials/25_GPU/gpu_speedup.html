@@ -1,0 +1,67 @@
+<h2>Estimating the Speedup of a GPU</h2>
+
+<p>How much faster is a GPU than a CPU at matrix multiplication? We can make a rough estimate by counting multiply-accumulates (MACs) and dividing by how many MACs each processor can perform per second. This estimate is an upper bound: it assumes every datapath is busy on every cycle and ignores the time spent moving data to and from memory. (Keeping the datapaths fed with data is exactly why we need tiling.)</p>
+
+<p>We use the same steps for both processors:</p>
+<ol>
+	<li>Count the MACs (or the steps) the processor needs.</li>
+	<li>Divide by how many MACs the processor performs per cycle to get the number of <b>cycles</b>.</li>
+	<li>Divide by the clock frequency to get the <b>execution time</b>.</li>
+</ol>
+
+<p>Then, as always, <b>speedup = old execution time / new execution time</b> = CPU time / GPU time.</p>
+
+<h3>Counting the multiply-accumulates</h3>
+
+<p>Multiplying an M&times;K matrix <code>A</code> by a K&times;N matrix <code>B</code> produces M &times; N output cells, and each output cell of <code>C</code> needs K multiply-accumulates:</p>
+<p style="text-align: center;">total MACs = M &times; N &times; K</p>
+
+<h3>CPU execution time</h3>
+
+<p>A CPU with several cores can give each core part of the output matrix, and each core can use SIMD instructions to perform several MACs with one instruction. If each core performs one SIMD MAC instruction per cycle:</p>
+<p style="text-align: center;">CPU MACs per cycle = (number of cores) &times; (SIMD lanes per core)</p>
+<p style="text-align: center;">CPU cycles = total MACs / CPU MACs per cycle</p>
+<p style="text-align: center;">CPU time = CPU cycles / CPU clock frequency</p>
+
+<h3>GPU execution time</h3>
+
+<p>The GPU uses one thread per output cell, so it needs M &times; N threads. Each GPU core runs one thread at a time and performs one MAC per cycle, so each thread needs K cycles to finish its output cell.</p>
+
+<p>Usually there are many more threads than cores, so the threads run in <b>rounds</b>: in each round, every core runs one thread for K cycles. If the number of threads does not divide evenly by the number of cores, the last round is only partly full, but it still takes K cycles, so we round up:</p>
+<p style="text-align: center;">rounds = &lceil;(M &times; N) / (number of GPU cores)&rceil;</p>
+<p style="text-align: center;">GPU cycles = rounds &times; K</p>
+<p style="text-align: center;">GPU time = GPU cycles / GPU clock frequency</p>
+
+<h3>Example</h3>
+
+<p>Let's multiply <code>A</code> (1024&times;512) by <code>B</code> (512&times;1024), so M = N = 1024 and K = 512.</p>
+
+<ul>
+	<li><b>CPU:</b> AMD Ryzen 7 5800X with 8 cores at 3.8 GHz (its base clock). Each core uses AVX2 SIMD instructions, which hold 8 floats in a 256-bit register, and performs one 8-lane SIMD MAC instruction per cycle.</li>
+	<li><b>GPU:</b> NVIDIA GeForce RTX 4080 with 76 SMs &times; 128 cores = 9,728 cores, at 2.5 GHz.</li>
+</ul>
+
+<p><b>Total MACs:</b> 1024 &times; 1024 &times; 512 = 536,870,912 (= 2<sup>29</sup>).</p>
+
+<p><b>CPU:</b></p>
+<ul>
+	<li>MACs per cycle = 8 cores &times; 8 lanes = 64</li>
+	<li>Cycles = 536,870,912 / 64 = 8,388,608</li>
+	<li>Time = 8,388,608 cycles / (3.8 &times; 10<sup>9</sup> cycles/s) &asymp; 2,208 &micro;s (about 2.2 ms)</li>
+</ul>
+
+<p><b>GPU:</b></p>
+<ul>
+	<li>Threads = 1024 &times; 1024 = 1,048,576</li>
+	<li>Rounds = &lceil;1,048,576 / 9,728&rceil; = &lceil;107.8&rceil; = 108</li>
+	<li>Cycles = 108 &times; 512 = 55,296</li>
+	<li>Time = 55,296 cycles / (2.5 &times; 10<sup>9</sup> cycles/s) &asymp; 22.1 &micro;s</li>
+</ul>
+
+<p><b>Speedup</b> = 2,208 &micro;s / 22.1 &micro;s &asymp; <b>100</b>.</p>
+
+<!--<p><b>A simplification:</b> each core of a real 5800X has two 256-bit FMA (fused multiply-add) units, so it can perform up to 16 MACs per cycle, not 8. We assume one FMA unit per core to keep the model simple. With both units, the CPU would be about twice as fast, and the speedup would be closer to 50.</p>-->
+
+<p>Notice that the GPU's clock is slower than the CPU's, and each GPU core is much simpler than a CPU core. The GPU wins because it has thousands of datapaths working at the same time. Also notice that the speedup comes from throughput, not latency: each individual output cell still takes K = 512 cycles on the GPU, but about 9,700 of them are computed at once.</p>
+
+<p>Real speedups are usually smaller than this estimate, because the datapaths spend time waiting for data from memory. Tiling and prefetching help the GPU get closer to its peak.</p>

@@ -3,9 +3,7 @@
   "title": "MIPS programming (total_tree example)",
   "topic": "MIPS Assembly",
   "tags": [
-    "jbbaile2",
     "generated",
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
@@ -20,5 +18,10 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder/run.sh"
   },
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "jbbaile2@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

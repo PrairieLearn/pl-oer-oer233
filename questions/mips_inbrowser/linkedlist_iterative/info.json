@@ -15,10 +15,13 @@
     "entrypoint": "/grade/serverFilesCourse/mips_autograder3/run.sh"
   },
   "tags": [
-    "rs20",
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "rs20@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

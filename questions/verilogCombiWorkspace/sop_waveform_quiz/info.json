@@ -3,7 +3,6 @@
   "title": "Debug Sum-of-Products circuit (waveform only)",
   "topic": "Verilog",
   "tags": [
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
@@ -13,5 +12,9 @@
     "home": "/home/coder/workspace"
   },
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ]
 }

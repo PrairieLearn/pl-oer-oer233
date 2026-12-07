@@ -1,0 +1,29 @@
+<pl-question-panel>
+  <div class="alert alert-warning" role="alert">
+    The Reflector should guide the team in a conversation about this problem and make sure everyone understands the answer. This question must be submitted by the <strong>REFLECTOR</strong>.
+  </div>
+  <div class="alert alert-warning" role="alert">
+    The TAs will manually grade responses and award credit for thoughtful answers.
+  </div>
+
+<p>A neural net for machine learning might have code that looks something like the following C code.</p>
+
+<pl-code language="c++">
+    for (int i = 0; i < HIDDEN_COUNT; i++) {
+        float sum = hidden[i].inBias;
+        for (int j = 0; j < INPUT_COUNT; j++) {
+            sum += input[j] * hidden[i].in_Weights[j];
+        }
+        hidden[i].value = sigmoid(sum);
+    }
+</pl-code>
+
+<p>How would a GPU improve the performance of this code?</p>
+
+</pl-question-panel>
+
+<p><pl-file-editor
+    file-name="explanation.txt" 
+    ace-mode="ace/mode/plain_text"
+>
+</pl-file-editor></p>

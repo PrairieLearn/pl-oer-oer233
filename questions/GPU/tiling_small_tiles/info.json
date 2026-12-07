@@ -1,0 +1,15 @@
+{
+    "uuid": "be58804a-5354-435b-8ff4-65e3e93b867c",
+    "title": "Tiling: Smaller Tiles and Prefetching",
+    "type": "v3",
+    "topic": "GPU",
+    "tags": [
+    "license:CC-BY-NC-4.0"
+  ],
+    "shareSourcePublicly": true,
+    "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ]
+}

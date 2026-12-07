@@ -14,11 +14,14 @@
     "entrypoint": "/grade/serverFilesCourse/cache_autograder2/run.sh"
   },
   "tags": [
-    "glherman",
-    "msm6",
     "license:CC-BY-NC-4.0"
   ],
   "singleVariant": true,
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "msm6@illinois.edu"
+  ]
 }

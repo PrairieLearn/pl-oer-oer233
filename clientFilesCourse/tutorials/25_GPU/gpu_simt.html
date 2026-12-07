@@ -1,0 +1,105 @@
+<h2>Single Instruction Multiple Threads (SIMT)</h2>
+
+<p>With a separate datapath for each cell, we can dedicate one <b>thread</b> to each cell. Every thread runs the same inner-most loop, just for a different <code>i</code> and <code>j</code>:</p>
+
+<pl-code language="c++">
+// the thread for C[i][j]
+for (int k = 0; k < K; k++) {
+    C[i][j] += A[i][k] * B[k][j];
+}
+</pl-code>
+
+<h3>Same code, different registers</h3>
+
+<p>If one thread computes each output cell of <code>C</code>, every thread runs exactly the same code. The only difference between threads is which cell they compute (i.e., the values of <code>i</code> and <code>j</code>). If each thread has its own registers, the threads can run the same instructions while acting on different data.</p>
+
+<p>All of the threads share the same memory, where <code>A</code>, <code>B</code>, and <code>C</code> are stored.</p>
+
+<p>For example, the loop for one output cell might look like the following pseudo-assembly, where <code>$t3</code> holds the row <code>i</code>, <code>$t4</code> holds the column <code>j</code>, and <code>$t5</code> holds <code>k</code>:</p>
+
+<pl-code language="bash">
+      ld   C[$t3][$t4]              # pseudo-assembly
+for:  bge  $t5, K, done
+      ld   A[$t3][$t5]
+      ld   B[$t5][$t4]
+      mac  C[$t3][$t4], A[$t3][$t5], B[$t5][$t4]   # multiply-accumulate
+      add  $t5, $t5, 1
+      j    for
+done: st   C[$t3][$t4]
+</pl-code>
+
+<p>The thread computing <code>C[0][0]</code> starts with <code>$t3 = 0</code> and <code>$t4 = 0</code>, while the thread computing <code>C[0][1]</code> starts with <code>$t3 = 0</code> and <code>$t4 = 1</code>. Both threads execute the same instruction at the same time, but each instruction reads and writes that thread's own registers.</p>
+
+<p>Compared to the single-cycle datapath we built for MIPS, this changes how each part of the datapath is used:</p>
+<ul>
+	<li><b>Threads share instruction memory and instruction decoder (control)</b>. Every thread runs the same instruction, so we only need to fetch and decode it once for many threads.</li>
+	<li><b>One register file per thread:</b> Each thread needs its own copy of <code>$t3</code>, <code>$t4</code>, <code>$t5</code>, and so on.</li>
+	<li><b>One ALU per thread:</b> Every thread can compute at the same time.</li>
+</ul>
+
+<h3>SIMT vs. SIMD</h3>
+
+<p>GPUs use a <b>S</b>ingle <b>I</b>nstruction <b>M</b>ultiple <b>T</b>hreads <b>(SIMT)</b> architecture: one instruction controls many threads at the same time. SIMT is similar to SIMD:</p>
+
+<ul>
+	<li>Both are possible only because of independence between iterations of a loop (here, between output cells).</li>
+	<li>Both use one instruction (and one copy of the control logic) to control many operations at once.</li>
+</ul>
+
+<p>SIMD creates parallelism by operating on several data elements packed into one wide vector register within a single thread. SIMT creates parallelism by running many separate threads in lockstep, each with its own scalar registers.</p>
+
+<h3>GPU architecture</h3>
+
+<p>The differences between CPUs and GPUs are illustrated in the figure below. A CPU has a few large cores (4 green rectangles) that each have their own control logic and instruction cache (4 yellow rectangles) and data cache (4 purple rectangles). A GPU has many simple cores (many small green squares) that share common instruction cache and decoding (yellow rectangles) and data caches (purple rectangles).  Because caches and control logic are shared by many threads, a higher percentage of the chip is used for computing datapaths.</p>
+
+<pl-figure alt="Diagram comparing CPU and GPU layouts" file-name="tutorials/25_GPU/gpu_cpu_vs_gpu.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<p>In NVIDIA's terminology (used by the CUDA programming language), the cores of a GPU are grouped into <b>streaming multiprocessors (SMs)</b>, and threads are grouped as follows:</p>
+<ul>
+	<li>A <b>warp</b> is a group of 32 threads that execute the same instruction at the same time. Each thread runs on its own simple core with its own registers, but all of the threads in a warp share the instruction fetch and control logic.</li>
+	<li>A <b>thread block</b> is a team of warps that run on the same SM. The warps in a thread block share part of the SM's L1 data cache, called <b>shared memory</b>, so they can share data with each other.</li>
+</ul>
+
+<pl-figure alt="Diagram of a GPU streaming multiprocessor" file-name="tutorials/25_GPU/gpu_sm.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<p>Running thousands of threads at once requires managing a lot of data, so GPUs use some strategies that are different from CPUs:</p>
+<ul>
+	<li><b>Very large register files.</b> Every thread needs its own registers. For example, each SM in an NVIDIA GeForce RTX 4080 has a register file with 64K 32-bit registers, and a single thread can use up to 255 of them.</li>
+	<li><b>Hiding latency by switching warps.</b> Instead of stalling while a warp waits for data from memory, the SM runs a different warp whose data is ready.</li>
+	<li><b>Caches shared by many threads.</b> In the RTX 4080, each SM has 128 KB of combined L1 cache and shared memory, and all of the SMs share a 64 MB L2 cache.</li>
+</ul>
+
+<h3>Threads that share input data</h3>
+
+<p>Because the threads share caches, it matters which threads use the same data. Recall that output cell <code>C[i][j]</code> reads row i of A and column j of B. Therefore:</p>
+<ul>
+	<li>Output cells in the <b>same row</b> of C read the same row of A.</li>
+	<li>Output cells in the <b>same column</b> of C read the same column of B.</li>
+	<li>Output cells in different rows and different columns do not read any of the same input data.</li>
+</ul>
+
+<p>For example, <code>C[1][2]</code> (red and blue) and <code>C[1][4]</code> (red and purple) are in the same row of <code>C</code>, so both read row 1 of <code>A</code> (red). They read different columns of <code>B</code>: column 2 (blue) and column 4 (purple).</p>
+
+<p>Similarly, <code>C[1][2]</code> (red and blue) and <code>C[2][2]</code> (yellow and blue) are in the same column of <code>C</code>, so both read column 2 of <code>B</code> (blue). They read different rows of <code>A</code>: row 1 (red) and row 2 (yellow).</p>
+
+<pl-figure alt="Diagram of matrices C, A, and B with output cells and their inputs highlighted" file-name="tutorials/25_GPU/gpu_shared_inputs_orig.png" directory="clientFilesCourse" width="650"></pl-figure>
+
+<p>Because the threads share input data, they can share the data cache within a warp or thread block.</p>
+
+<h3>What else is SIMT good for?</h3>
+
+<p>SIMT works well for any code with a lot of data parallelism, where many outputs can be computed independently. Two common examples:</p>
+
+<pl-code language="c++">
+// Element-wise array operations
+for (int i = 0; i < N; i++) {
+    out[i] = f(a[i], b[i]);
+}
+
+// Stencils (e.g., blurring an image)
+for (int i = 1; i < N - 1; i++) {
+    out[i] = f(in[i-1], in[i], in[i+1]);
+}
+</pl-code>
+
+<p>In both loops, each iteration writes a different element of <code>out</code> and only reads the input arrays, so every iteration can be its own thread.</p>

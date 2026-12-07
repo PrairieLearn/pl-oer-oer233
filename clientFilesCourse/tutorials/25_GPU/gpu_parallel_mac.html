@@ -1,0 +1,189 @@
+<h2>Parallelism in Matrix Multiplication</h2>
+<p>To add parallelism to a matrix multiplication, we first need to identify the dependencies in the code.</p>
+
+<h3>The inner-most loop is hard to parallelize</h3>
+
+<p>Every iteration of the inner-most loop reads <code>C[i][j]</code> and then writes <code>C[i][j]</code>. Within a single iteration, the read on the right-hand side happens before the write on the left-hand side, which is a <b>WAR</b> dependency:</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["mmw-0-2", "mmw-0-1", "WAR", {"over": true}], ["mmw-1-2", "mmw-1-1", "WAR", {"over": true}], ["mmw-2-2", "mmw-2-1", "WAR", {"over": true}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span id="mmw-0-1">C[0][0]</span> = <span id="mmw-0-2">C[0][0]</span> + A[0][0] * B[0][0];</div><div class="ln"><span id="mmw-1-1">C[0][0]</span> = <span id="mmw-1-2">C[0][0]</span> + A[0][1] * B[1][0];</div><div class="ln"><span id="mmw-2-1">C[0][0]</span> = <span id="mmw-2-2">C[0][0]</span> + A[0][2] * B[2][0];</div></div></div>
+</div></div>
+
+<p>Across iterations, every iteration uses the same element <code>C[i][j]</code>. Each iteration reads the value the previous iteration wrote (<b>RAW</b>), overwrites the value the previous iteration read (<b>WAR</b>), and overwrites the value the previous iteration wrote (<b>WAW</b>):</p>
+
+<div class="simd-figure"><div class="simd-deps" data-deps='[["mma-0-1", "mma-1-2", "RAW"], ["mma-0-2", "mma-1-1", "WAR"], ["mma-0-1", "mma-1-1", "WAW", {"bend": 30}], ["mma-1-1", "mma-2-2", "RAW"], ["mma-1-2", "mma-2-1", "WAR"], ["mma-1-1", "mma-2-1", "WAW", {"bend": 30}]]'>
+<div class="simd-deps-row simd-tight"><div class="simd-code"><div class="ln"><span id="mma-0-1">C[0][0]</span> = <span id="mma-0-2">C[0][0]</span> + A[0][0] * B[0][0];</div><div class="ln"><span id="mma-1-1">C[0][0]</span> = <span id="mma-1-2">C[0][0]</span> + A[0][1] * B[1][0];</div><div class="ln"><span id="mma-2-1">C[0][0]</span> = <span id="mma-2-2">C[0][0]</span> + A[0][2] * B[2][0];</div></div></div>
+</div></div>
+
+<p>The RAW dependencies across iterations mean that we cannot simply vectorize the inner-most loop: each multiply-accumulate needs the result of the previous one.</p>
+
+<h3>The output cells are independent</h3>
+
+<p>Now consider the middle loop. Different iterations of the middle loop compute different output cells:</p>
+
+<pl-code language="c++">
+for (int k = 0; k < K; k++)              for (int k = 0; k < K; k++)
+    C[0][0] += A[0][k] * B[k][0];            C[0][1] += A[0][k] * B[k][1];
+
+for (int k = 0; k < K; k++)              for (int k = 0; k < K; k++)
+    C[1][0] += A[1][k] * B[k][0];            C[1][1] += A[1][k] * B[k][1];
+</pl-code>
+
+<p>Each output cell is only written by its own loop, and A and B are only read. Two reads of the same data are not a dependency, so there are <b>no dependencies between different output cells</b>. This means we can compute every cell of C in parallel!</p>
+
+<h3>Many multiply-accumulates at once</h3>
+
+<p>A multiply-accumulate has high latency: it takes a multiplication and an addition. We can make up for this high latency by increasing our throughput and having many multiply-accumulate datapaths operating in parallel: one for every cell of C. At step <code>k</code>, every datapath computes <code>C[i][j] += A[i][k] * B[k][j]</code> for its own cell.</p>
+
+<pl-figure alt="Diagram of many multiply-accumulate units" file-name="tutorials/25_GPU/gpu_mac_parallel.png" directory="clientFilesCourse" width="750"></pl-figure>
+<p style="text-align:center;">An array of multiply-accumulate units, one for each cell of <code>C</code></p>
+
+<p><b>Example:</b> Multiply two 2&times;2 matrices, computing all four cells of C in parallel. Every cell of C starts at 0.</p>
+
+<p>$$A = \begin{bmatrix}
+1 & 2 \\
+3 & 4 
+\end{bmatrix}, \quad B = \begin{bmatrix}
+5 & 6 \\
+7 & 8 
+\end{bmatrix} $$
+</p>
+
+<ul>
+	<li><b>Step k = 0:</b> every cell adds <code>A[i][0] * B[0][j]</code>.
+		<br><code>C[0][0] = 0 + 1&times;5 = 5</code>, <br><code>C[0][1] = 0 + 1&times;6 = 6</code>, <br><code>C[1][0] = 0 + 3&times;5 = 15</code>, <br><code>C[1][1] = 0 + 3&times;6 = 18</code>.</li>
+	<li><b>Step k = 1:</b> every cell adds <code>A[i][1] * B[1][j]</code>.
+		<br><code>C[0][0] = 5 + 2&times;7 = 19</code>, <br><code>C[0][1] = 6 + 2&times;8 = 22</code>, <br><code>C[1][0] = 15 + 4&times;7 = 43</code>, <br><code>C[1][1] = 18 + 4&times;8 = 50</code>.</li>
+</ul>
+
+<p>After K = 2 steps, C is complete:</p>
+
+<p>$$C = \begin{bmatrix}
+19 & 22 \\
+43 & 50 
+\end{bmatrix}  $$
+</p>
+
+<p>With one datapath per cell, the whole matrix takes 2 steps instead of the 8 multiply-accumulates (2 &times; 2 cells &times; 2 each) a single datapath would need.</p>
+
+
+<style>
+  .simd-deps-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: center; margin: 1rem 0; }
+  .simd-deps { position: relative; display: inline-block; }
+  .simd-code { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 1.05rem; line-height: 2.7;
+               padding: 0.2rem 1rem 0.2rem 1.5rem; margin: 0; background: #f8f9fa; border-radius: 4px; overflow: visible; }
+  .simd-code .lbl { color: #777; }
+  .simd-code .ln { white-space: pre; padding: 0 0.4rem; margin: 0 -0.4rem; }
+  .simd-code .bg-s { background: #e3ebf7; }
+  .simd-code .bg-t { background: #fbe1e1; }
+  .simd-code .bg-u { background: #dcf0f7; }
+  .simd-code .bg-v { background: #fdf0c8; }
+  .simd-tight { gap: 1rem 2.5rem; justify-content: flex-start; flex-wrap: nowrap; margin: 0; }
+  .simd-figure { margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+  .simd-deps-title { font-weight: bold; margin-bottom: 0.25rem; }
+  .simd-deps-note { font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+/* Draws dependency arrows over code written as text. Each .simd-deps element lists its arrows in
+   data-deps as [fromId, toId, "RAW" | "WAR" | "WAW", {bad: true, bend: px}]. RAW = plain arrow,
+   WAR = arrow with a slash, WAW = arrow with a circle, bad = red dashed (a broken dependency). */
+(function () {
+  if (window.simdDeps) { return; }
+  const NS = "http://www.w3.org/2000/svg";
+  const COLORS = { RAW: "#1f5fa8", WAR: "#8e44ad", WAW: "#b5531d", BAD: "#c0392b" };
+  let markerCount = 0;
+
+  function make(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+
+  function draw(container) {
+    const old = container.querySelector(":scope > svg.simd-deps-svg");
+    if (old) { old.remove(); }
+    const svg = make("svg", { "class": "simd-deps-svg", "aria-hidden": "true", "focusable": "false" });
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    container.appendChild(svg);
+    const defs = make("defs", {}, svg);
+    const box = container.getBoundingClientRect();
+    const markers = {};
+
+    JSON.parse(container.dataset.deps).forEach(function (dep) {
+      // look ids up inside this diagram, so repeated copies (e.g., several submission panels) still work
+      const from = container.querySelector("#" + CSS.escape(dep[0]));
+      const to = container.querySelector("#" + CSS.escape(dep[1]));
+      const kind = dep[2];
+      const opt = dep[3] || {};
+      if (!from || !to) { return; }
+      const color = opt.bad ? COLORS.BAD : COLORS[kind];
+      if (!markers[color]) {
+        markers[color] = "simd-dep-marker-" + (markerCount++);
+        const m = make("marker", { id: markers[color], viewBox: "0 0 10 10", refX: "9", refY: "5",
+                                   markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+        make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      let x1, y1, x2, y2, mx, my, path;
+      if (opt.bend) {
+        // curve around the left side of the code (or the right side with {"right": true})
+        x1 = (opt.right ? a.right + 1 : a.left - 1) - box.left; y1 = a.top - box.top + a.height / 2;
+        x2 = (opt.right ? b.right + 3 : b.left - 1) - box.left; y2 = b.top - box.top + b.height / 2;
+        const cx = opt.right ? Math.max(x1, x2) + opt.bend : Math.min(x1, x2) - opt.bend, cy = (y1 + y2) / 2;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+      } else if (Math.abs(b.top - a.top) < 3) {
+        // same line in two columns: arc underneath the line
+        // (or above the line with {"over": true})
+        x1 = a.left - box.left + a.width / 2; y1 = (opt.over ? a.top : a.bottom) - box.top;
+        x2 = b.left - box.left + b.width / 2; y2 = (opt.over ? b.top : b.bottom) - box.top;
+        const cx = (x1 + x2) / 2, cy = opt.over ? y1 - 34 : y1 + 34;
+        path = "M" + x1 + "," + y1 + " Q" + cx + "," + cy + " " + x2 + "," + y2;
+        mx = (x1 + 2 * cx + x2) / 4; my = (y1 + 2 * cy + y2) / 4;
+        opt.curvedFlat = true;
+      } else {
+        const down = b.top > a.top;
+        x1 = a.left - box.left + a.width / 2;
+        x2 = b.left - box.left + b.width / 2;
+        y1 = down ? a.bottom - box.top : a.top - box.top;
+        y2 = down ? b.top - box.top - 1 : b.bottom - box.top + 1;
+        path = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+        mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      }
+      const line = make("path", { d: path, stroke: color, "stroke-width": "2", fill: "none",
+                                  "marker-end": "url(#" + markers[color] + ")" }, svg);
+      if (opt.bad) { line.setAttribute("stroke-dasharray", "6,4"); }
+      if (kind === "WAR") {
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        if (opt.bend) { ux = 0; uy = 1; }
+        const sx = (ux - uy) * 0.7 * 8, sy = (uy + ux) * 0.7 * 8;
+        make("path", { d: "M" + (mx - sx) + "," + (my - sy) + " L" + (mx + sx) + "," + (my + sy),
+                       stroke: color, "stroke-width": "2" }, svg);
+      } else if (kind === "WAW") {
+        make("circle", { cx: mx, cy: my, r: "5", fill: "white", stroke: color, "stroke-width": "2" }, svg);
+      }
+    });
+  }
+
+  const watched = new WeakSet();
+  const observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { draw(e.target); });
+  }) : null;
+  function drawAll() {
+    document.querySelectorAll(".simd-deps[data-deps]").forEach(function (c) {
+      draw(c);
+      // redraw when a diagram changes size (e.g., a collapsed panel is opened)
+      if (observer && !watched.has(c)) { watched.add(c); observer.observe(c); }
+    });
+  }
+  window.simdDeps = { drawAll: drawAll };
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); }
+  if (document.readyState === "complete") { drawAll(); }
+})();
+</script>

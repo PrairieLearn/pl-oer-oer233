@@ -1,0 +1,55 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Tiling Matrix Multiplication on a GPU">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_tiling.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A GPU multiplies <code>C</code>=<code>A</code>&times;<code>B</code>.</p>
+
+<pl-code language="c++">
+float A[M][{{params.K}}];
+float B[{{params.K}}][N];
+float C[M][N];
+</pl-code>
+
+<p>Each <code>float</code> is 4 B. Each Streaming Multiprocessor (SM) has <b>128 KB</b> of shared memory.</p>
+
+<ul>
+<li>Each warp computes a 32&times;32 tile of <code>C</code>. To do so, it loads all of the 32 rows of <code>A</code> (32&times;{{params.K}}) and all of the 32 columns of <code>B</code> ({{params.K}}&times;32) that it needs at once.</li>
+<li>Each thread block has {{params.warps}} warp(s), arranged as {{params.R}} row(s) &times; {{params.Cw}} column(s) of 32&times;32 warp tiles of <code>C</code>.</li>
+<li>Warps in the same row of the thread block share their rows of <code>A</code>, and warps in the same column share their columns of <code>B</code>.</li>
+</ul>
+</pl-question-panel>
+
+<p>How big are the 32 rows of <code>A</code> that one warp needs? <pl-integer-input answers-name="strip" suffix="KB"></pl-integer-input></p>
+
+<pl-question-panel>
+<p>The size of 32 columns of <code>B</code> is the same.</p>
+</pl-question-panel>
+
+<hr>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<ul>
+<li>32 rows of <code>A</code>: 32 &times; {{params.K}} &times; 4B = {{correct_answers.strip}} KB (the 32 columns of <code>B</code> are the same size).</li>
+</ul></div>
+</pl-answer-panel>
+
+<p>How much shared memory does the whole thread block need for its rows of <code>A</code>, its columns of <code>B</code>, and its tile of <code>C</code>? <pl-integer-input answers-name="total" suffix="KB"></pl-integer-input></p>
+
+<pl-answer-panel>
+<div class="alert alert-primary" role="alert">
+<ul>
+<li>The thread block needs {{params.R}} row tile(s) of <code>A</code>, and {{params.Cw}} column tile(s) of <code>B</code>: ({{params.R}} + {{params.Cw}}) &times; {{correct_answers.strip}} KB = {{params.subtotal}} KB.</li>
+<li>The thread block needs ({{params.R}} &times; {{params.Cw}}) tiles of <code>C</code>: {{params.R}} &times; {{params.Cw}} &times; 32 &times; 32 &times; 4 B = {{params.ctile}} KB.</li>
+<li>Total: {{correct_answers.total}} KB</li>
+</ul></div>
+</pl-answer-panel>
+
+
+<p>Does this working set fit in the SM's shared memory?</p>
+<pl-multiple-choice answers-name="fit" weight="1" fixed-order="true" hide-letter-keys="true">
+  <pl-answer correct="{{params.fit_yes}}">Yes, it fits</pl-answer>
+  <pl-answer correct="{{params.fit_no}}">No, it does not fit</pl-answer>
+</pl-multiple-choice>

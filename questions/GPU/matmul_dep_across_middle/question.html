@@ -1,0 +1,35 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Graphics Processing Units (GPUs)">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_matmul.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>Consider the following matrix multiplication code:</p>
+<pl-code language="c++">
+for (int i = 0; i < M; i++) {            // rows of C
+    for (int j = 0; j < N; j++) {        // columns of C
+        for (int k = 0; k < K; k++) {    // multiply-accumulates for C[i][j]
+            C[i][j] += A[i][k] * B[k][j];
+        }
+    }
+}
+</pl-code>
+<p>Consider the <b>middle loop</b> (the <code>j</code> loop). What dependencies exist <b>between different iterations</b> of the middle loop? Select all that apply.</p>
+</pl-question-panel>
+
+<pl-checkbox answers-name="deps" weight="1" partial-credit="true" partial-credit-method="EDC" hide-letter-keys="true" fixed-order="true">
+  <pl-answer correct="false">Read-after-write (RAW)</pl-answer>
+  <pl-answer correct="false">Write-after-read (WAR)</pl-answer>
+  <pl-answer correct="false">Write-after-write (WAW)</pl-answer>
+  <pl-answer correct="true">No dependencies</pl-answer>
+</pl-checkbox>
+
+<pl-answer-panel>
+<p>Unrolling the first three iterations of the <code>j</code> loop for <code>i = 0</code> (each line is a whole <code>k</code> loop):</p>
+<pl-code language="c++">
+for (k = 0; k < K; k++)  C[0][0] += A[0][k] * B[k][0];   // j = 0
+for (k = 0; k < K; k++)  C[0][1] += A[0][k] * B[k][1];   // j = 1
+for (k = 0; k < K; k++)  C[0][2] += A[0][k] * B[k][2];   // j = 2
+</pl-code>
+<p>Each iteration of the <code>j</code> loop writes a different output cell. The iterations read some of the same elements of A, but no iteration writes anything that another iteration reads or writes, so there are no dependencies. Every output cell can be computed independently and in parallel.</p>
+</pl-answer-panel>

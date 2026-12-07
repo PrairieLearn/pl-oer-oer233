@@ -3,8 +3,6 @@
   "title": "Lab 9 Part 1",
   "topic": "MIPS Assembly",
   "tags": [
-    "peter",
-    "glherman",
     "license:CC-BY-NC-4.0"
   ],
   "type": "v3",
@@ -23,5 +21,10 @@
     "enableNetworking": true
   },
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "wenpeng6@illinois.edu",
+    "glherman@illinois.edu"
+  ]
 }

@@ -2,12 +2,13 @@
   "uuid": "801ea6e7-aa12-4beb-bc6f-ade0f13ab5da",
   "title": "XOR tutorial",
   "topic": "Binary Arithmetic",
-  "tags": [
-    "mkhan259",
-    "glherman",
-    "license:CC-BY-NC-4.0"
-  ],
+  "tags": ["license:CC-BY-NC-4.0"],
   "type": "v3",
   "shareSourcePublicly": true,
-  "sharePublicly": true
+  "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu",
+    "mkhan259@illinois.edu"
+  ]
 }

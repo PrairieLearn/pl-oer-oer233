@@ -6,8 +6,9 @@
   "dependencies": {
     "clientFilesCourseScripts": ["wavedrom/default.js", "wavedrom/wavedrom.min.js"]
   },
-  "tags": ["glherman", "license:CC-BY-NC-4.0"],
+  "tags": ["license:CC-BY-NC-4.0"],
   "singleVariant": true,
   "sharePublicly": true,
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "authors": ["https://orcid.org/0000-0002-9501-2295", "glherman@illinois.edu"]
 }

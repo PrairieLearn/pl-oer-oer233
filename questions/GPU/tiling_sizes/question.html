@@ -1,0 +1,23 @@
+<pl-question-panel>
+<pl-hidden-hints>
+<pl-hint hint-name="Tiling Matrix Multiplication on a GPU">
+<pl-template directory="clientFilesCourse" file-name="tutorials/25_GPU/gpu_tiling.html" log-tag-warnings="false"></pl-template>
+</pl-hint>
+</pl-hidden-hints>
+<p>A GPU multiplies a {{params.M}}&times;{{params.K}} matrix <code>A</code> by a {{params.K}}&times;{{params.N}} matrix <code>B</code> to produce a {{params.M}}&times;{{params.N}} matrix <code>C</code>. Every element is a <b>{{params.float_size}}B</b> <code>{{params.type}}</code>.</p>
+<p>How much memory does each matrix need? Reminder: 1 KB = 1024 B and 1 MB = 1024 KB = 1,048,576 B.</p>
+</pl-question-panel>
+
+<p><pl-integer-input answers-name="a" label="A:" suffix="{{params.a_prefix}}B"></pl-integer-input></p>
+<p><pl-integer-input answers-name="b" label="B:" suffix="{{params.b_prefix}}B"></pl-integer-input></p>
+<p><pl-integer-input answers-name="c" label="C:" suffix="{{params.c_prefix}}B"></pl-integer-input></p>
+
+<pl-answer-panel>
+<p>Size = rows &times; columns &times; {{params.float_size}} Bytes:</p>
+<ul>
+<li>A: {{params.M}} &times; {{params.K}} &times; {{params.float_size}} B = {{correct_answers.a}} {{params.a_prefix}}B</li>
+<li>B: {{params.K}} &times; {{params.N}} &times; {{params.float_size}} B = {{correct_answers.b}} {{params.b_prefix}}B</li>
+<li>C: {{params.M}} &times; {{params.N}} &times; {{params.float_size}} B = {{correct_answers.c}} {{params.c_prefix}}B</li>
+</ul>
+<p>Compare these with the 128 KB of L1 cache and shared memory in each SM: the matrices are far too large to store in the cache, which is why we tile.</p>
+</pl-answer-panel>

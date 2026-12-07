@@ -1,0 +1,16 @@
+{
+    "uuid": "45d1f745-664a-404a-a9fa-ad1065c31f72",
+    "title": "Matrix Multiplication: Dependencies Across Inner-Loop Iterations",
+    "type": "v3",
+    "topic": "GPU",
+    "tags": [
+    "license:CC-BY-NC-4.0"
+  ],
+    "singleVariant": true,
+    "shareSourcePublicly": true,
+    "sharePublicly": true,
+  "authors": [
+    "https://orcid.org/0000-0002-9501-2295",
+    "glherman@illinois.edu"
+  ]
+}

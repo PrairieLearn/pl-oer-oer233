@@ -1,0 +1,34 @@
+{
+  "uuid": "e7d0626e-fffb-4359-ba9f-575a2f342f8e",
+  "type": "Homework",
+  "title": "GPUs",
+  "module": "Week14",
+  "set": "PRE",
+  "number": "25",
+  "multipleInstance": false,
+  "maxPoints": 10,
+  "maxBonusPoints": 5,
+  "allowIssueReporting": false,
+  "accessControl": [
+    {
+      "dateControl": { "release": { "date": "2026-11-30T00:00:00" } },
+      "afterComplete": { "questions": { "hidden": false } }
+    }
+  ],
+  "tools": { "calculator": { "enabled": true, "type": "scientific" } },
+  "zones": [
+    {
+      "title": "Readings and Videos",
+      "questions": [{ "id": "Resources/25readings", "autoPoints": 1 }]
+    },
+    {
+      "title": "Dependencies in Matrix Multiplication",
+      "questions": [
+        { "id": "GPU/matmul_dep_within", "autoPoints": 5 },
+        { "id": "GPU/matmul_dep_across_inner", "autoPoints": 5 },
+        { "id": "GPU/matmul_dep_across_middle", "autoPoints": 5 }
+      ]
+    }
+  ],
+  "shareSourcePublicly": true
+}

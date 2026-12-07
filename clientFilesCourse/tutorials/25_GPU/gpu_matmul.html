@@ -1,0 +1,73 @@
+<h2>Graphics Processing Units (GPUs)</h2>
+
+<p>Graphics Processing Units (GPUs) were created to manipulate images, which are composed of large matrices. GPUs were designed to execute matrix operations, especially matrix multiplications, as fast as possible. Matrix multiplications serve as the backbone for many computing disciplines -- scientific simulations, robotics, and artificial intelligence/machine learning (AI/ML) -- so GPUs have become increasingly important in computing and performance. We will explore how GPUs work through the lens of matrix multiplication specifically but any algorithm with high data parallelism can benefit from a GPU.</p>
+
+<h3>CPUs vs. GPUs</h3>
+<p>A CPU has a few large cores designed for general-purpose computing. CPUs excel at tasks that require low latency, sequential processing, or have complex logic. A GPU has many small cores specialized for parallel computing. GPUs excel at repetitive mathematical tasks over large data structures. The CPU offloads tasks that have a lot of parallelism, like large matrix multiplications, to the GPU.</p>
+
+<h3>Matrix multiplication review</h3>
+
+<p>When we multiply two matrices, C = A &times; B, the dimensions must line up:</p>
+<ul>
+	<li>The number of columns of A (K) must match the number of rows of B (K).</li>
+	<li>The number of rows of C (M) must match the number of rows of A (M).</li>
+	<li>The number of columns of C (N) must match the number of columns of B (N).</li>
+</ul>
+
+<p>For example, if A is an 8&times;16 matrix (<code>float A[8][16]</code>) and B is a 16&times;8 matrix (<code>float B[16][8]</code>), then C is an 8&times;8 matrix (<code>float C[8][8]</code>). In general,
+
+<ul>
+	<li>If <code>A</code> is M&times;K</li>
+	<li>and <code>B</code> is K&times;N</li>
+	<li>then <code>C</code> is M&times;N.</li>
+</ul>
+
+<p>Each output cell <code>C[i][j]</code> is computed by multiplying each cell in row <code>i</code> of <code>A</code> with a corresponding cell in column <code>j</code> of <code>B</code> and then summing the products together. Mathematically, <code>C[i][j]</code> is $$C_{ij} = \sum_{k} A_{ik} B_{kj}$$</p>
+
+<p>For example,</p>
+<pre style="background:#f8f8f8; border:1px solid #ddd; border-radius:4px; padding:0.5rem 0.75rem;"><code>C[<span style="color:#FF0000;">2</span>][<span style="color:#0070C0;">3</span>] = A[<span style="color:#FF0000;">2</span>][0]*B[0][<span style="color:#0070C0;">3</span>] + A[<span style="color:#FF0000;">2</span>][1]*B[1][<span style="color:#0070C0;">3</span>] + A[<span style="color:#FF0000;">2</span>][2]*B[2][<span style="color:#0070C0;">3</span>] + ... + A[<span style="color:#FF0000;">2</span>][15]*B[15][<span style="color:#0070C0;">3</span>];</code></pre>
+
+<pl-figure alt="Diagram of matrices C, A, and B with one output cell highlighted" file-name="tutorials/25_GPU/gpu_matmul_shapes.png" directory="clientFilesCourse" width="550"></pl-figure>
+
+<p>We describe this sum as a series of <b>Multiply-ACcumulates (MACs)</b>: multiply one element of A by one element of B, then accumulate (add) the product into the running total for <code>C[i][j]</code>. When computing cell <code>C[2][3]</code> above, a MAC unit might have the values shown on the left. More generally, MACs would have the structure on the right for matrix multiplication. Multiply-accumulates are so common that many processors have a single instruction (and dedicated hardware) for them.</p>
+
+<pl-figure alt="Diagram of two multiply-accumulate units" file-name="tutorials/25_GPU/gpu_mac_side_by_side.png" directory="clientFilesCourse" width="600"></pl-figure>
+<p style="text-align:center;">One multiply-accumulate (MAC): <code>C[i][j] = C[i][j] + A[i][k] * B[k][j]</code></p>
+
+
+<h3>Matrix multiplication in C</h3>
+
+<p>We will use the following C code for matrix multiplication throughout this example:</p>
+
+<pl-code language="c++">
+float A[M][K], B[K][N], C[M][N];   // float is 4 Bytes
+
+for (int i = 0; i < M; i++) {            // rows of C
+    for (int j = 0; j < N; j++) {        // columns of C
+        for (int k = 0; k < K; k++) {    // multiply-accumulates for C[i][j]
+            C[i][j] += A[i][k] * B[k][j];
+        }
+    }
+}
+</pl-code>
+
+<p>The two outer loops choose an output cell <code>C[i][j]</code>, and the inner-most loop performs the K multiply-accumulates for that cell.</p>
+
+<!--
+<h3>Finding the dependencies</h3>
+
+<p>Before we can run any of this code in parallel, we need to know its dependencies. As we saw with vectorization, we can find them by unrolling a loop. Unrolling the first three iterations of the inner-most loop for <code>i = 0</code> and <code>j = 0</code> gives:</p>
+
+<pl-code language="c++">
+C[0][0] = C[0][0] + A[0][0] * B[0][0];   // k = 0
+C[0][0] = C[0][0] + A[0][1] * B[1][0];   // k = 1
+C[0][0] = C[0][0] + A[0][2] * B[2][0];   // k = 2
+</pl-code>
+
+<p>Remember that within a single statement, the reads on the right-hand side happen before the write on the left-hand side. Use the unrolled code to think about three questions:</p>
+<ol>
+	<li>What dependencies exist <b>within</b> one iteration of the inner-most loop?</li>
+	<li>What dependencies exist <b>across</b> iterations of the inner-most loop (between different values of <code>k</code>)?</li>
+	<li>What dependencies exist across iterations of the <b>middle</b> loop (between different values of <code>j</code>)? Hint: unroll the middle loop instead, and compare the statements for <code>C[0][0]</code> and <code>C[0][1]</code>.</li>
+</ol>
+-->
