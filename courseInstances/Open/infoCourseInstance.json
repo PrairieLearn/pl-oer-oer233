@@ -3,5 +3,6 @@
   "longName": "Open Access",
   "groupAssessmentsBy": "Module",
   "publishing": { "startDate": "2026-08-15T12:00:01", "endDate": "2099-12-31T23:59:59" },
-  "shareSourcePublicly": true
+  "shareSourcePublicly": true,
+  "selfEnrollment": { "restrictToInstitution": false }
 }
